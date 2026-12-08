@@ -1,0 +1,549 @@
+lesson: '8.6'
+practice:
+  - id: W-8.6-01
+    level: basic
+    objectives: [OBJ-8.6-1]
+    prompt: >-
+      נתון המעגל $\gamma(t)=(-1+2\cos t,\ 3+2\sin t)$, $t\in[0,2\pi]$. חשבו את $\operatorname{Ind}(\gamma,p)$ עבור
+      כל אחת מן הנקודות $p_1=(-1,3)$, $p_2=(0,2)$ ו-$p_3=(2,3)$, והכריעו אם $\operatorname{Ind}(\gamma,(1,3))$ מוגדר.
+    answer: >-
+      $\operatorname{Ind}(\gamma,p_1)=1$, $\operatorname{Ind}(\gamma,p_2)=1$, $\operatorname{Ind}(\gamma,p_3)=0$,
+      ו-$\operatorname{Ind}(\gamma,(1,3))$ אינו מוגדר כי $(1,3)$ על המעגל.
+    solution:
+      - kind: idea
+        text: >-
+          מזהים את המרכז $(-1,3)$, את הרדיוס $2$ ואת הכיוון נגד השעון, ומחשבים את מרחק כל נקודה מן המרכז כדי לקבוע
+          באיזה רכיב של המשלים היא נמצאת (משפט 8.6.3).
+      - kind: computation
+        text: >-
+          עבור $p_1=(-1,3)$ (המרכז): $x+1=2\cos t$, $y-3=2\sin t$, $\gamma'(t)=(-2\sin t,2\cos t)$. לפי הגדרה 8.6.1,
+          $\operatorname{Ind}(\gamma,p_1)=\frac{1}{2\pi}\int_0^{2\pi}\frac{4\sin^2t+4\cos^2t}{4}\,dt=1$.
+      - kind: computation
+        text: >-
+          עבור $p_2=(0,2)$: $\|p_2-p_1\|_2=\sqrt{(0-(-1))^2+(2-3)^2}=\sqrt{2}<2$, ולכן הקטע הישר מ-$p_1$ ל-$p_2$ מוכל
+          בתוך העיגול הפתוח $B(p_1,2)$ וזר למעגל. לפי משפט 8.6.3(ב), $\operatorname{Ind}(\gamma,p_2)=\operatorname{Ind}(\gamma,p_1)=1$.
+      - kind: computation
+        text: >-
+          עבור $p_3=(2,3)$: $\|p_3-p_1\|_2=3>2$, ולכן $p_3$ ברכיב הלא חסום של $\mathbb{R}^2\setminus\gamma([0,2\pi])$.
+          לפי משפט 8.6.3(ג), $\operatorname{Ind}(\gamma,p_3)=0$.
+      - kind: step
+        text: >-
+          עבור $(1,3)$: $\|(1,3)-(-1,3)\|_2=2$, ואכן $\gamma(0)=(1,3)$. הנקודה יושבת על המסילה, ולכן $\omega_{(1,3)}$
+          אינו מוגדר עליה ו-$\operatorname{Ind}(\gamma,(1,3))$ אינו מוגדר.
+      - kind: result
+        text: >-
+          $\operatorname{Ind}(\gamma,(-1,3))=1$, $\operatorname{Ind}(\gamma,(0,2))=1$, $\operatorname{Ind}(\gamma,(2,3))=0$,
+          וב-$(1,3)$ מספר הליפוף אינו מוגדר.
+
+  - id: W-8.6-02
+    level: basic
+    objectives: [OBJ-8.6-1]
+    prompt: >-
+      חשבו את מספר הליפוף $\operatorname{Ind}(\gamma,(0,0))$ ואת האינטגרל הקווי $\int_\gamma\omega_0\cdot ds$ עבור
+      כל אחת מן המסילות הסגורות הבאות:
+
+      (א) $\gamma_1(t)=(5\cos 4t,\ -5\sin 4t)$, $t\in[0,2\pi]$.
+
+      (ב) $\gamma_2(t)=(2\cos t,\ 2\sin t)$, $t\in[0,6\pi]$.
+    answer: >-
+      (א) $\operatorname{Ind}(\gamma_1,0)=-4$ ו-$\int_{\gamma_1}\omega_0\cdot ds=-8\pi$.
+      (ב) $\operatorname{Ind}(\gamma_2,0)=3$ ו-$\int_{\gamma_2}\omega_0\cdot ds=6\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          מציבים ישירות בהגדרה 8.6.1, שמים לב לכיוון התנועה (המינוס ב-$\gamma_1$ הופך סימן) ולכך שהאינטגרל הקווי שווה
+          ל-$2\pi\,\operatorname{Ind}$.
+      - kind: computation
+        text: >-
+          (א) על $\gamma_1$: $x^2+y^2=25$ ו-$\gamma_1'(t)=(-20\sin 4t,\ -20\cos 4t)$. לכן
+          $-yx'+xy'=(5\sin 4t)(-20\sin 4t)+(5\cos 4t)(-20\cos 4t)=-100$, ומחלוקה ב-$25$ מקבלים $-4$.
+      - kind: computation
+        text: >-
+          לכן $\int_{\gamma_1}\omega_0\cdot ds=\int_0^{2\pi}(-4)\,dt=-8\pi$, ומספר הליפוף הוא
+          $\operatorname{Ind}(\gamma_1,0)=\frac{-8\pi}{2\pi}=-4$ (ארבע הקפות עם כיוון השעון).
+      - kind: computation
+        text: >-
+          (ב) על $\gamma_2$: $x^2+y^2=4$ ו-$\gamma_2'(t)=(-2\sin t,\ 2\cos t)$, ולכן $\omega_0(\gamma_2(t))\cdot\gamma_2'(t)=\frac{4}{4}=1$.
+          אינטגרציה על $[0,6\pi]$ נותנת $\int_{\gamma_2}\omega_0\cdot ds=6\pi$, ו-$\operatorname{Ind}(\gamma_2,0)=\frac{6\pi}{2\pi}=3$.
+      - kind: result
+        text: >-
+          (א) $\operatorname{Ind}(\gamma_1,0)=-4$, אינטגרל $-8\pi$; (ב) $\operatorname{Ind}(\gamma_2,0)=3$, אינטגרל $6\pi$.
+
+  - id: W-8.6-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.6-1, OBJ-8.6-2]
+    prompt: >-
+      נכון או לא נכון? הוכיחו או תנו דוגמה נגדית.
+
+      (א) לכל מסילה סגורה חלקה למקוטעין $\gamma:[a,b]\to\mathbb{R}^2$ ולכל $p\notin\gamma([a,b])$ מתקיים
+      $\operatorname{Ind}(\gamma^-,p)=-\operatorname{Ind}(\gamma,p)$, כאשר $\gamma^-$ היא המסילה בכיוון ההפוך.
+
+      (ב) אם $\gamma:[a,b]\to\mathbb{R}^2$ מסילה סגורה חלקה למקוטעין ו-$p\notin\gamma([a,b])$ מקיימת
+      $\operatorname{Ind}(\gamma,p)=0$, אז $p$ בהכרח נמצאת ברכיב הלא חסום של $\mathbb{R}^2\setminus\gamma([a,b])$.
+    answer: >-
+      (א) נכון (מטענה 8.3.2 / משפט 8.3.3). (ב) לא נכון — דוגמה נגדית: $\gamma=C_1*C_1^-$ (מעגל היחידה פעם אחת נגד השעון
+      ואז פעם אחת עם השעון) ו-$p=(0,0)$ שנמצאת ברכיב החסום הפנימי אך $\operatorname{Ind}(\gamma,0)=1+(-1)=0$.
+    solution:
+      - kind: idea
+        text: >-
+          (א) נובע מיד מהחלפת הסימן של האינטגרל הקווי בהיפוך כיוון; ב-(ב) ההפך של משפט 8.6.3(ג) אינו נכון — סיבובים
+          בכיוונים הפוכים יכולים להתקזז ל-$0$ גם סביב נקודה ברכיב חסום!
+      - kind: step
+        text: >-
+          (א) **נכון.** לפי טענה 8.3.2 (ומשפט 8.3.3), היפוך כיוון המסילה מחליף את סימן האינטגרל הקווי:
+          $\operatorname{Ind}(\gamma^-,p)=\frac{1}{2\pi}\int_{\gamma^-}\omega_p\cdot ds=-\frac{1}{2\pi}\int_\gamma\omega_p\cdot ds=-\operatorname{Ind}(\gamma,p)$.
+      - kind: step
+        text: >-
+          (ב) **לא נכון.** נגדיר $\gamma:[0,4\pi]\to\mathbb{R}^2$ כשרשור $C_1*C_1^-$: על $[0,2\pi]$ המסילה היא
+          $(\cos t,\sin t)$ ועל $[2\pi,4\pi]$ היא $(\cos(4\pi-t),\sin(4\pi-t))$. זו מסילה סגורה חלקה למקוטעין שתמונתה
+          היא מעגל היחידה $S^1$.
+      - kind: computation
+        text: >-
+          הנקודה $p=(0,0)$ נמצאת ברכיב **החסום** $\{x^2+y^2<1\}$ של $\mathbb{R}^2\setminus S^1$ (אי-אפשר לחבר אותה
+          לאינסוף בלי לחצות את $S^1$), ובכל זאת מחיבוריות האינטגרל הקווי (טענה 8.3.2):
+          $\operatorname{Ind}(\gamma,0)=\operatorname{Ind}(C_1,0)+\operatorname{Ind}(C_1^-,0)=1+(-1)=0$.
+      - kind: result
+        text: >-
+          (א) נכון; (ב) לא נכון (דוגמה נגדית: $\gamma=C_1*C_1^-$ ו-$p=(0,0)$).
+
+  - id: W-8.6-04
+    level: mid
+    objectives: [OBJ-8.6-1, OBJ-8.6-2]
+    prompt: >-
+      נתונה מסילת ה״שמונה האופקית״ $\gamma(t)=(\sin t,\ \sin 2t)$, $t\in[0,2\pi]$.
+
+      (א) פרקו את $\gamma$ ב-$t=\pi$ לשתי לולאות סגורות $\gamma_1,\gamma_2$ ובדקו את כיוון התנועה על כל אחת מהן.
+
+      (ב) קבעו את הערכים $\operatorname{Ind}(\gamma,(\frac12,0))$, $\operatorname{Ind}(\gamma,(-\frac12,0))$
+      ו-$\operatorname{Ind}(\gamma,(0,2))$.
+    answer: >-
+      (א) $\gamma_1=\gamma|_{[0,\pi]}$ (ימנית, עם כיוון השעון) ו-$\gamma_2=\gamma|_{[\pi,2\pi]}$ (שמאלית, נגד כיוון השעון).
+      (ב) $\operatorname{Ind}(\gamma,(\frac12,0))=-1$, $\operatorname{Ind}(\gamma,(-\frac12,0))=1$, $\operatorname{Ind}(\gamma,(0,2))=0$.
+    solution:
+      - kind: idea
+        text: >-
+          מפצלים את המסילה בנקודת החיתוך העצמי $\gamma(0)=\gamma(\pi)=(0,0)$ ללולאה בחצי המישור $x\ge0$ וללולאה בחצי
+          המישור $x\le0$, ועוקבים בזהירות אחרי סדר הנקודות על כל לולאה כדי לא להתבלבל בסימן.
+      - kind: step
+        text: >-
+          (א) על $\gamma_1=\gamma|_{[0,\pi]}$ מתקיים $x(t)=\sin t\ge0$, והנקודות העוקבות הן:
+          $\gamma(0)=(0,0)$, $\gamma(\frac\pi4)=(\frac{\sqrt2}{2},1)$, $\gamma(\frac\pi2)=(1,0)$,
+          $\gamma(\frac{3\pi}{4})=(\frac{\sqrt2}{2},-1)$, $\gamma(\pi)=(0,0)$. כלומר המסילה עולה למעלה, יורדת מימין
+          וחוזרת מלמטה — **עם כיוון השעון** סביב $(\frac12,0)$!
+      - kind: step
+        text: >-
+          על $\gamma_2=\gamma|_{[\pi,2\pi]}$ מתקיים $x(t)=\sin t\le0$, והנקודות העוקבות הן:
+          $\gamma(\pi)=(0,0)$, $\gamma(\frac{5\pi}{4})=(-\frac{\sqrt2}{2},1)$, $\gamma(\frac{3\pi}{2})=(-1,0)$,
+          $\gamma(\frac{7\pi}{4})=(-\frac{\sqrt2}{2},-1)$, $\gamma(2\pi)=(0,0)$. כלומר המסילה עולה למעלה, יורדת משמאל
+          וחוזרת מלמטה — **נגד כיוון השעון** סביב $(-\frac12,0)$!
+      - kind: computation
+        text: >-
+          (ב) מכיוון ש-$\gamma_1$ מוכלת ב-$x\ge0$, הנקודה $(-\frac12,0)$ נמצאת ברכיב הלא חסום שלה ולכן
+          $\operatorname{Ind}(\gamma_1,(-\frac12,0))=0$, ואילו $\operatorname{Ind}(\gamma_1,(\frac12,0))=-1$.
+          באופן סימטרי, $\gamma_2$ מוכלת ב-$x\le0$, ולכן $\operatorname{Ind}(\gamma_2,(\frac12,0))=0$ ו-$\operatorname{Ind}(\gamma_2,(-\frac12,0))=1$.
+      - kind: computation
+        text: >-
+          מחיבוריות: $\operatorname{Ind}(\gamma,(\frac12,0))=-1+0=-1$ ו-$\operatorname{Ind}(\gamma,(-\frac12,0))=0+1=1$.
+          עבור $(0,2)$: לכל $t$ מתקיים $|y(t)|=|\sin 2t|\le1<2$, ולכן $(0,2)$ ברכיב הלא חסום, וממשפט 8.6.3(ג)
+          מקבלים $\operatorname{Ind}(\gamma,(0,2))=0$.
+      - kind: check
+        text: >-
+          שימו לב ש-$\gamma(t)=(\sin t,\sin 2t)$ היא השיקוף של ה״שמונה האנכית״ $(\sin 2t,\sin t)$ ביחס לישר $y=x$ —
+          שיקוף שהופך כיוון! ואכן הלולאה הראשונה ($t\in[0,\pi]$) הפכה מ-$+1$ ל-$(-1)$.
+      - kind: result
+        text: >-
+          $\operatorname{Ind}(\gamma,(\frac12,0))=-1$, $\operatorname{Ind}(\gamma,(-\frac12,0))=1$, ו-$\operatorname{Ind}(\gamma,(0,2))=0$.
+
+  - id: W-8.6-05
+    level: mid
+    objectives: [OBJ-8.6-2, OBJ-8.6-3]
+    prompt: >-
+      נתונה המסילה $\gamma(t)=(2\cos 2t,\ -5\sin 2t)$, $t\in[0,2\pi]$. חשבו את האינטגרל הקווי
+      $\int_\gamma\frac{-(y-2)\,dx+(x-1)\,dy}{(x-1)^2+(y-2)^2}$.
+    answer: >-
+      $-4\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          מזהים את האינטגרל כ-$2\pi\operatorname{Ind}(\gamma,(1,2))$, בודקים ש-$(1,2)$ בתוך האליפסה (אותו רכיב כמו
+          הראשית), ומראים ש-$\gamma$ הומוטופית ב-$\mathbb{R}^2\setminus\{0\}$ למעגל היחידה העובר פעמיים עם כיוון השעון.
+      - kind: step
+        text: >-
+          תמונת $\gamma$ היא האליפסה $\frac{x^2}{4}+\frac{y^2}{25}=1$. נבדוק את הנקודה $p=(1,2)$:
+          $\frac{1^2}{4}+\frac{2^2}{25}=\frac{1}{4}+\frac{4}{25}=\frac{41}{100}<1$. לכן הקטע הישר $\sigma(s)=(s,2s)$
+          ($s\in[0,1]$) מ-$(0,0)$ ל-$(1,2)$ מקיים $\frac{s^2}{4}+\frac{4s^2}{25}=\frac{41}{100}s^2<1$ וזר למסילה.
+          לפי משפט 8.6.3(ב), $\operatorname{Ind}(\gamma,(1,2))=\operatorname{Ind}(\gamma,(0,0))$.
+      - kind: step
+        text: >-
+          נגדיר הומוטופיה ב-$\mathbb{R}^2\setminus\{0\}$ בין $\gamma$ לבין המעגל $\delta(t)=(\cos 2t,-\sin 2t)$:
+          $H(s,t)=((2-s)\cos 2t,\ -(5-4s)\sin 2t)$ על $[0,1]\times[0,2\pi]$. לכל $s\in[0,1]$, $2-s\ge1$ ו-$5-4s\ge1$,
+          ולכן $\|H(s,t)\|_2^2\ge\cos^2(2t)+\sin^2(2t)=1>0$, ו-$H(s,0)=H(s,2\pi)$.
+      - kind: computation
+        text: >-
+          לפי משפט 8.6.3(א), $\operatorname{Ind}(\gamma,(0,0))=\operatorname{Ind}(\delta,(0,0))$. בחישוב ישיר על $\delta$:
+          $\delta'(t)=(-2\sin 2t,-2\cos 2t)$, לכן $\operatorname{Ind}(\delta,0)=\frac{1}{2\pi}\int_0^{2\pi}(-2)\,dt=-2$.
+      - kind: computation
+        text: >-
+          לפי הגדרה 8.6.1, האינטגרל הקווי המבוקש הוא $2\pi\,\operatorname{Ind}(\gamma,(1,2))=2\pi\cdot(-2)=-4\pi$.
+      - kind: result
+        text: >-
+          $\int_\gamma\frac{-(y-2)\,dx+(x-1)\,dy}{(x-1)^2+(y-2)^2}=-4\pi$.
+
+  - id: W-8.6-06
+    level: mid
+    objectives: [OBJ-8.6-3]
+    prompt: >-
+      יהי $C_3$ המעגל ברדיוס $3$ סביב הראשית נגד כיוון השעון, ויהי השדה
+      $F=4\,\omega_{(1,1)}-2\,\omega_{(-2,1)}+5\,\omega_{(2,-3)}-\omega_{(0,0)}$. חשבו את $\int_{C_3}F\cdot ds$.
+    answer: >-
+      $2\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          מפעילים את טענה 8.6.4 ובודקים לכל אחת מארבע הנקודות אם ריבוע מרחקה מהראשית קטן מ-$3^2=9$ (בפנים, ליפוף $1$)
+          או גדול מ-$9$ (בחוץ, ליפוף $0$).
+      - kind: computation
+        text: >-
+          נבדוק את ארבע הנקודות ביחס לעיגול $x^2+y^2<9$:
+          (1) $(1,1)$: $1^2+1^2=2<9$ (בפנים $\implies \operatorname{Ind}=1$);
+          (2) $(-2,1)$: $(-2)^2+1^2=5<9$ (בפנים $\implies \operatorname{Ind}=1$);
+          (3) $(2,-3)$: $2^2+(-3)^2=13>9$ (בחוץ $\implies \operatorname{Ind}=0$);
+          (4) $(0,0)$: $0<9$ (בפנים $\implies \operatorname{Ind}=1$).
+      - kind: computation
+        text: >-
+          לפי טענה 8.6.4:
+          $\int_{C_3}F\cdot ds = 2\pi\big(4\cdot 1 - 2\cdot 1 + 5\cdot 0 - 1\cdot 1\big) = 2\pi(4-2-1) = 2\pi$.
+      - kind: check
+        text: >-
+          הנקודה $(2,-3)$ נמצאת מחוץ למעגל כי $\sqrt{13}\approx3.606>3$, ולכן המקדם $5$ שלה כלל אינו תורם.
+      - kind: result
+        text: >-
+          $\int_{C_3}F\cdot ds=2\pi$.
+
+  - id: W-8.6-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.6-2, OBJ-8.6-3]
+    prompt: >-
+      נתונות שתי המסילות הסגורות $\gamma_1(t)=(2\cos t,\ \sin t)$ ו-$\gamma_2(t)=(3\cos t,\ -3\sin t)$, $t\in[0,2\pi]$.
+
+      (א) הוכיחו ש-$\gamma_1$ ו-$\gamma_2$ **אינן הומוטופיות** ב-$\mathbb{R}^2\setminus\{(0,0)\}$.
+
+      (ב) הוכיחו ש-$\gamma_1$ ו-$\gamma_2$ **כן הומוטופיות** ב-$\mathbb{R}^2$, וכתבו הומוטופיה מפורשת ביניהן.
+    answer: >-
+      (א) $\operatorname{Ind}(\gamma_1,0)=1\ne-1=\operatorname{Ind}(\gamma_2,0)$, ולכן לפי משפט 8.6.3(א) אינן הומוטופיות
+      ב-$\mathbb{R}^2\setminus\{0\}$. (ב) ב-$\mathbb{R}^2$ (קמורה) ההומוטופיה הלינארית $H(s,t)=(1-s)\gamma_1(t)+s\gamma_2(t)$
+      עובדת (וחולפת דרך הראשית ב-$s=\frac14,\ t=\frac\pi2$).
+    solution:
+      - kind: idea
+        text: >-
+          משווים מספרי ליפוף סביב הראשית ל-(א), וב-(ב) ב-$\mathbb{R}^2$ אין חור ולכן ההומוטופיה הלינארית חוקית כולה.
+      - kind: computation
+        text: >-
+          (א) $\gamma_1$ הומוטופית למעגל היחידה נגד כיוון השעון ב-$\mathbb{R}^2\setminus\{0\}$ דרך
+          $((2-s)\cos t,\sin t)$, ולכן $\operatorname{Ind}(\gamma_1,0)=1$.
+          על $\gamma_2$ (מעגל ברדיוס $3$ עם כיוון השעון): $\gamma_2'(t)=(-3\sin t,-3\cos t)$, ולכן
+          $\operatorname{Ind}(\gamma_2,0)=\frac{1}{2\pi}\int_0^{2\pi}\frac{-9}{9}\,dt=-1$.
+      - kind: theorem
+        text: >-
+          מאחר ש-$\operatorname{Ind}(\gamma_1,0)=1\ne-1=\operatorname{Ind}(\gamma_2,0)$, לפי משפט 8.6.3(א) המסילות
+          $\gamma_1$ ו-$\gamma_2$ אינן הומוטופיות ב-$\mathbb{R}^2\setminus\{0\}$.
+      - kind: step
+        text: >-
+          (ב) ב-$\mathbb{R}^2$ כולו, נגדיר $H:[0,1]\times[0,2\pi]\to\mathbb{R}^2$ על ידי
+          $H(s,t)=(1-s)\gamma_1(t)+s\gamma_2(t)=\big((2+s)\cos t,\ (1-4s)\sin t\big)$.
+          אז $H$ רציפה, $H(0,t)=\gamma_1(t)$, $H(1,t)=\gamma_2(t)$, ו-$H(s,0)=(2+s,0)=H(s,2\pi)$ לכל $s\in[0,1]$.
+      - kind: check
+        text: >-
+          שימו לב איפה ההומוטופיה הלינארית $H$ ב-(ב) הייתה פוגעת בראשית: עבור $s=\frac14$ ו-$t=\frac\pi2$ מתקיים
+          $H(\frac14,\frac\pi2)=(0,0)$ — בדיוק כשהלולאה מתהפכת דרך ציר ה-$x$! ב-$\mathbb{R}^2$ מותר לעבור בראשית, וב-$\mathbb{R}^2\setminus\{0\}$ אסור.
+      - kind: result
+        text: >-
+          אינן הומוטופיות ב-$\mathbb{R}^2\setminus\{0\}$ (ליפופים $1\ne-1$); הומוטופיות ב-$\mathbb{R}^2$ דרך $H(s,t)=((2+s)\cos t,(1-4s)\sin t)$.
+
+  - id: W-8.6-08
+    level: exam
+    objectives: [OBJ-8.6-2]
+    prompt: >-
+      תהי $\gamma:[a,b]\to\mathbb{R}^2$ מסילה סגורה חלקה למקוטעין, ויהי $r>0$.
+
+      (א) הוכיחו שאם $L(\gamma)<2\pi r$ ונקודה $p\in\mathbb{R}^2$ מקיימת $\operatorname{dist}(p,\gamma([a,b]))\ge r$,
+      אז בהכרח $\operatorname{Ind}(\gamma,p)=0$.
+
+      (ב) הראו בדוגמה מפורשת שהאי-שוויון החזק $L(\gamma)<2\pi r$ הכרחי: קיימים $\gamma$ ו-$p$ עם $L(\gamma)=2\pi r$
+      ו-$\operatorname{dist}(p,\gamma([a,b]))=r$ שבהם $\operatorname{Ind}(\gamma,p)\ne0$.
+    answer: >-
+      (א) לפי חסם ML (משפט 8.3.4), $|\operatorname{Ind}(\gamma,p)|\le\frac{L(\gamma)}{2\pi r}<1$; מאחר ש-$\operatorname{Ind}(\gamma,p)\in\mathbb{Z}$
+      (משפט 8.6.2), בהכרח $\operatorname{Ind}(\gamma,p)=0$. (ב) מעגל ברדיוס $r$ סביב $p$: $L=2\pi r$, $d=r$, ו-$\operatorname{Ind}=1$.
+    solution:
+      - kind: idea
+        text: >-
+          חוסמים את גודל שדה הזווית $\omega_p$ על המסילה ב-$\frac1r$, מפעילים את משפט 8.3.4, ומשתמשים בשלמות מספר
+          הליפוף (משפט 8.6.2) כדי להפוך אי-שוויון $<1$ לשוויון $=0$.
+      - kind: step
+        text: >-
+          (א) מאחר ש-$\operatorname{dist}(p,\gamma([a,b]))\ge r>0$, מתקיים $p\notin\gamma([a,b])$ ולכל $t\in[a,b]$
+          מתקיים $\|\gamma(t)-p\|_2\ge r$. לכן לכל $t\in[a,b]$:
+          $\|\omega_p(\gamma(t))\|_2=\frac{1}{\|\gamma(t)-p\|_2}\le\frac{1}{r}$.
+      - kind: theorem
+        text: >-
+          לפי חסם $ML$ לאינטגרל קווי (משפט 8.3.4):
+          $|\operatorname{Ind}(\gamma,p)|=\frac{1}{2\pi}\left|\int_\gamma\omega_p\cdot ds\right|\le\frac{1}{2\pi}\cdot\frac{1}{r}\cdot L(\gamma)=\frac{L(\gamma)}{2\pi r}<1$.
+      - kind: theorem
+        text: >-
+          לפי משפט 8.6.2, $\operatorname{Ind}(\gamma,p)\in\mathbb{Z}$. המספר השלם היחיד שערכו המוחלט קטן ממש מ-$1$ הוא $0$,
+          ולכן $\operatorname{Ind}(\gamma,p)=0$.
+      - kind: step
+        text: >-
+          (ב) קחו $p=(0,0)$ ואת המעגל $\gamma(t)=(r\cos t,r\sin t)$, $t\in[0,2\pi]$. אז $L(\gamma)=2\pi r$ ו-$\operatorname{dist}(p,\gamma([0,2\pi]))=r$,
+          ובכל זאת $\operatorname{Ind}(\gamma,p)=1\ne0$. החסם חד!
+      - kind: result
+        text: >-
+          מ-$|\operatorname{Ind}(\gamma,p)|\le\frac{L(\gamma)}{2\pi r}<1$ ומשלמות נובע $\operatorname{Ind}(\gamma,p)=0$;
+          המעגל ברדיוס $r$ סביב $p$ מראה ש-$L=2\pi r$ מאפשר $\operatorname{Ind}=1$.
+
+  - id: W-8.6-09
+    level: exam
+    objectives: [OBJ-8.6-3]
+    prompt: >-
+      בתחום $U=\mathbb{R}^2\setminus\{(0,0),\ (3,0),\ (-3,0)\}$ נתון השדה
+      $F(x,y)=c_1\,\omega_{(0,0)}+c_2\,\omega_{(3,0)}+c_3\,\omega_{(-3,0)}+\nabla(e^x\cos y)$,
+      כאשר $c_1,c_2,c_3\in\mathbb{R}$. ידועים שלושת האינטגרלים הבאים (כל המעגלים נגד כיוון השעון):
+
+      - על $\gamma_1$, מעגל ברדיוס $1$ סביב $(0,0)$: $\int_{\gamma_1}F\cdot ds=6\pi$.
+      - על $\gamma_2$, מעגל ברדיוס $4$ סביב $(2,0)$: $\int_{\gamma_2}F\cdot ds=-2\pi$.
+      - על $\gamma_3$, מעגל ברדיוס $5$ סביב $(0,0)$: $\int_{\gamma_3}F\cdot ds=10\pi$.
+
+      מצאו את הקבועים $c_1,c_2,c_3$.
+    answer: >-
+      $c_1=3$, $c_2=-4$, $c_3=6$.
+    solution:
+      - kind: idea
+        text: >-
+          החלק המשמר $\nabla(e^x\cos y)$ תורם $0$ על כל מסילה סגורה. לכל מעגל בודקים אילו משלוש הנקודות הסינגולריות
+          נמצאות בתוכו, ומתרגמים את שלושת האינטגרלים (לפי טענה 8.6.4) למערכת שלוש משוואות לינאריות ב-$c_1,c_2,c_3$.
+      - kind: computation
+        text: >-
+          הפונקציה $\psi(x,y)=e^x\cos y$ שייכת ל-$C^\infty(\mathbb{R}^2)$, ולכן לפי משפט 8.4.2(ב) מתקיים
+          $\int_{\gamma_j}\nabla\psi\cdot ds=0$ לכל $j=1,2,3$.
+      - kind: computation
+        text: >-
+          עבור $\gamma_1$ (מרכז $(0,0)$, רדיוס $1$): מרחק $(0,0)$ הוא $0<1$ (בפנים), ומרחק $(\pm3,0)$ הוא $3>1$ (בחוץ).
+          לפי טענה 8.6.4: $2\pi c_1=6\pi \implies c_1=3$.
+      - kind: computation
+        text: >-
+          עבור $\gamma_2$ (מרכז $(2,0)$, רדיוס $4$): מרחק $(0,0)$ הוא $2<4$ (בפנים), מרחק $(3,0)$ הוא $1<4$ (בפנים),
+          ומרחק $(-3,0)$ הוא $|-3-2|=5>4$ (בחוץ). לפי טענה 8.6.4: $2\pi(c_1+c_2)=-2\pi \implies c_1+c_2=-1$.
+          מ-$c_1=3$ מקבלים $c_2=-4$.
+      - kind: computation
+        text: >-
+          עבור $\gamma_3$ (מרכז $(0,0)$, רדיוס $5$): מרחקי שלוש הנקודות מהמרכז הם $0,3,3<5$, כלומר כולן בפנים.
+          לפי טענה 8.6.4: $2\pi(c_1+c_2+c_3)=10\pi \implies c_1+c_2+c_3=5$. מ-$c_1+c_2=-1$ מקבלים $c_3=6$.
+      - kind: check
+        text: >-
+          הצבה חוזרת: $2\pi(3)=6\pi$, $2\pi(3-4)=-2\pi$, $2\pi(3-4+6)=10\pi$. שלוש המשוואות מתקיימות במדויק.
+      - kind: result
+        text: >-
+          $c_1=3$, $c_2=-4$, $c_3=6$.
+
+  - id: W-8.6-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-8.6-1, OBJ-8.6-2]
+    prompt: >-
+      תהי $\gamma(t)=(x(t),y(t))$ ($t\in[a,b]$) מסילה סגורה חלקה למקוטעין במישור ותהי $p=(p_1,p_2)\notin\gamma([a,b])$.
+      הוכיחו ישירות מהגדרה 8.6.1 את שלוש נוסחאות הטרנספורמציה הבאות:
+
+      (א) **שיקוף בציר $x$:** עבור $\tilde\gamma(t)=(x(t),-y(t))$ ו-$\tilde p=(p_1,-p_2)$, מתקיים
+      $\operatorname{Ind}(\tilde\gamma,\tilde p)=-\operatorname{Ind}(\gamma,p)$.
+
+      (ב) **מתיחה והזזה:** לכל $\lambda>0$ ו-$v=(v_1,v_2)\in\mathbb{R}^2$, עבור $\hat\gamma(t)=\lambda\gamma(t)+v$
+      ו-$\hat p=\lambda p+v$, מתקיים $\operatorname{Ind}(\hat\gamma,\hat p)=\operatorname{Ind}(\gamma,p)$.
+
+      (ג) **שיקוף מרכזי:** עבור $(-\gamma)(t)=(-x(t),-y(t))$ ו-$(-p)=(-p_1,-p_2)$, מתקיים
+      $\operatorname{Ind}(-\gamma,-p)=+\operatorname{Ind}(\gamma,p)$ (ולא מינוס!).
+    answer: >-
+      מציבים ישירות באינטגרנד של הגדרה 8.6.1: ב-(א) $y-p_2$ ו-$y'$ מחליפים סימן בעוד $x-p_1$ ו-$x'$ נשארים, כך שהמונה
+      מוכפל ב-$(-1)$; ב-(ב) $\lambda^2$ מצטמצם בין המונה למכנה ו-$v$ מתבטל בהפרש; ב-(ג) $(-1)(-1)=+1$ (סיבוב ב-$180^\circ$
+      שומר כיוון).
+    solution:
+      - kind: idea
+        text: >-
+          מציבים כל טרנספורמציה בביטוי $\frac{-(Y-P_2)X'+(X-P_1)Y'}{(X-P_1)^2+(Y-P_2)^2}$ ורואים מיד את השינוי בסימן
+          ואת הצמצום של קבוע המתיחה.
+      - kind: computation
+        text: >-
+          (א) נסמן $X=x$, $Y=-y$, $P_1=p_1$, $P_2=-p_2$. אז $X-P_1=x-p_1$, $Y-P_2=-(y-p_2)$, $X'=x'$, $Y'=-y'$.
+          המכנה הוא $(x-p_1)^2+(y-p_2)^2>0$ (ללא שינוי), והמונה הוא:
+          $-(Y-P_2)X'+(X-P_1)Y' = (y-p_2)x'-(x-p_1)y' = -\big(-(y-p_2)x'+(x-p_1)y'\big)$.
+          לכן $\operatorname{Ind}(\tilde\gamma,\tilde p)=-\operatorname{Ind}(\gamma,p)$.
+      - kind: computation
+        text: >-
+          (ב) עבור $\hat\gamma=\lambda\gamma+v$ ו-$\hat p=\lambda p+v$ ($\lambda>0$):
+          $\hat\gamma(t)-\hat p=\lambda(\gamma(t)-p)$ ו-$\hat\gamma'(t)=\lambda\gamma'(t)$.
+          במונה מתקבל גורם $\lambda\cdot\lambda=\lambda^2$, ובמכנה $\|\lambda(\gamma(t)-p)\|_2^2=\lambda^2\|\gamma(t)-p\|_2^2$.
+          הגורם $\lambda^2>0$ מצטמצם זהותית, ולכן $\operatorname{Ind}(\hat\gamma,\hat p)=\operatorname{Ind}(\gamma,p)$.
+      - kind: computation
+        text: >-
+          (ג) עבור $-\gamma$ ו-$-p$ ($\lambda=-1$): $(-\gamma)(t)-(-p)=-(\gamma(t)-p)$ ו-$(-\gamma)'(t)=-\gamma'(t)$.
+          שוב המונה מוכפל ב-$(-1)(-1)=+1$ והמכנה ב-$(-1)^2=+1$, ולכן $\operatorname{Ind}(-\gamma,-p)=+\operatorname{Ind}(\gamma,p)$.
+          (גאומטרית, $(x,y)\mapsto(-x,-y)$ הוא סיבוב ב-$180^\circ$ ולא שיקוף, ולכן שומר על כיוון הסיבוב!)
+      - kind: result
+        text: >-
+          $\operatorname{Ind}(\tilde\gamma,\tilde p)=-\operatorname{Ind}(\gamma,p)$,
+          $\operatorname{Ind}(\lambda\gamma+v,\lambda p+v)=\operatorname{Ind}(\gamma,p)$ לכל $\lambda\ne0$ (ובפרט
+          ל-$\lambda>0$ ול-$\lambda=-1$).
+
+challenge:
+  - id: W-8.6-c1
+    stars: 1
+    objectives: [OBJ-8.6-1, OBJ-8.6-2]
+    prompt: >-
+      **כלל הקפיצה בחציית קשת חלקה.** תהי $\gamma:[a,b]\to\mathbb{R}^2$ מסילה סגורה חלקה למקוטעין, ותהי $z_0=\gamma(t_0)$
+      נקודה ש-$\gamma$ עוברת בה **פעם אחת בלבד** (כלומר $\gamma(t)\ne z_0$ לכל $t\ne t_0$ ב-$[a,b)$) לאורך קשת חלקה
+      ($t_0$ פנימית בקטע חלק ו-$\gamma'(t_0)\ne0$). נסמן ב-$n_L=\frac{(-y'(t_0),\ x'(t_0))}{\|\gamma'(t_0)\|_2}$ את וקטור
+      הנורמל היחידה הפונה **שמאלה** מכיוון התנועה $\gamma'(t_0)$ (סיבוב ב-$90^\circ$ נגד כיוון השעון).
+
+      הוכיחו כי לכל $\varepsilon>0$ קטן מספיק, עבור הנקודה $p_+=z_0+\varepsilon n_L$ (משמאל למסילה) והנקודה
+      $p_-=z_0-\varepsilon n_L$ (מימין למסילה), מתקיים כלל הקפיצה:
+
+      $$
+      \operatorname{Ind}(\gamma,p_+) - \operatorname{Ind}(\gamma,p_-) = +1.
+      $$
+    answer: >-
+      מזיזים ומסובבים כך ש-$z_0=(0,0)$ ו-$\gamma'(t_0)=(v,0)$ ($v>0$), מחליפים קשת קטנה $\gamma_0$ סביב $z_0$
+      בקשת חצי-מעגל עליונה $\alpha_+$ כדי לקבל מסילה $\tilde\gamma$ שאינה מפרידה בין $p_+$ ל-$p_-$, והלולאה הקטנה
+      $\gamma_0*\alpha_+^-$ מקיפה את $p_+$ פעם אחת נגד השעון ואינה מקיפה את $p_-$, מה שנותן הפרש $+1$.
+    solution:
+      - kind: idea
+        text: >-
+          מעבירים את הבעיה בקואורדינטות מוזזות ומסובבות ל-$z_0=(0,0)$ ומהירות ימינה, ו״מנתחים״ את המסילה בתוך כדור
+          קטן $B(0,r)$: מוסיפים ומחסרים קשת עוקפת $\alpha_+$ מעל $p_+$ כדי לפרק את $\gamma$ למסילה אחת שרואה את $p_+$
+          ואת $p_-$ באותו רכיב, ועוד לולאה קטנה שמקיפה אך ורק את $p_+$ פעם אחת נגד כיוון השעון.
+      - kind: step
+        text: >-
+          **1. נרמול קואורדינטות:** הזזה וסיבוב שומר כיוון משמרים את $\omega_p\cdot ds$ (בדיוק כמו ב-W-8.6-10(ב), ובסיבוב
+          בזווית $\alpha$ גם ההפרש וגם הנגזרת מסתובבים ב-$\alpha$, מה ששומר על הנורמה ועל הדטרמיננטה
+          $-(y-p_2)x'+(x-p_1)y'$). לכן ניתן להניח בלי הגבלת הכלליות כי $z_0=(0,0)$ ו-$\gamma'(t_0)=(v,0)$ עם $v>0$;
+          אז $n_L=(0,1)$, $p_+=(0,\varepsilon)$ ו-$p_-=(0,-\varepsilon)$.
+      - kind: step
+        text: >-
+          **2. בידוד קשת קטנה בתוך כדור $B(0,r)$:** מאחר ש-$x'(t_0)=v>0$, $y'(t_0)=0$ ו-$\gamma$ חלקה בסביבת $t_0$, קיים
+          $\delta>0$ כך שעל $[t_0-\delta,t_0+\delta]$ מתקיים $x'(t)>\frac{v}{2}>0$ ו-$|y'(t)|<\frac{v}{4}$. בפרט,
+          הקשת הקטנה $\gamma_0=\gamma|_{[t_0-\delta,t_0+\delta]}$ היא גרף חלק $y=f(x)$ עם $|f'(x)|<\frac12$ ו-$f(0)=0$,
+          מנקודה $A=(x_A,f(x_A))$ ($x_A<0$) אל נקודה $B=(x_B,f(x_B))$ ($x_B>0$).
+      - kind: step
+        text: >-
+          שאר המסילה $K=\gamma([a,b]\setminus(t_0-\delta,t_0+\delta))$ היא קבוצה קומפקטית (איחוד סופי של תמונות רציפות
+          של קטעים סגורים) שאינה מכילה את $(0,0)$. לכן $d_0=\operatorname{dist}(0,K)>0$ (טענה 3.4.10). נבחר $r>0$ קטן
+          מ-$d_0$ ומ-$\min(|x_A|,|x_B|)$, ונקצר את $\gamma_0$ לתת-הקשת שבין שתי נקודות החיתוך הראשונה והאחרונה שלה עם
+          המעגל $\partial B(0,r)$ (שנמצאות סביב $(-r,0)$ ו-$(r,0)$ כי $|f(x)|\le\frac12|x|$).
+      - kind: step
+        text: >-
+          **3. הוספה וחיסור של הקשת העליונה $\alpha_+$:** תהי $\alpha_+$ הקשת העליונה של המעגל $\partial B(0,r)$ מנקודת
+          הכניסה $A'$ (שמאל) אל נקודת היציאה $B'$ (ימין), העוברת דרך $(0,r)$, ותהי $\gamma_1$ שאר המסילה מ-$B'$ חזרה ל-$A'$.
+          נגדיר שתי מסילות סגורות:
+          (1) $\tilde\gamma=\gamma_1*\alpha_+$ (המתקבלת מהחלפת $\gamma_0$ ב-$\alpha_+$);
+          (2) הלולאה הקטנה $\beta=\gamma_0*\alpha_+^-$ (הולכים מ-$A'$ ל-$B'$ לאורך $\gamma_0$ וחוזרים מ-$B'$ ל-$A'$
+          לאורך הקשת העליונה $\alpha_+^-$ בכיוון נגד השעון!).
+      - kind: computation
+        text: >-
+          לכל $p\notin\gamma\cup\alpha_+$, מחיבוריות האינטגרל הקווי (טענה 8.3.2) התרומות של $\alpha_+$ ו-$\alpha_+^-$
+          מתבטלות, ולכן $\operatorname{Ind}(\gamma,p)=\operatorname{Ind}(\tilde\gamma,p)+\operatorname{Ind}(\beta,p)$.
+      - kind: step
+        text: >-
+          **4. השוואת $p_+=(0,\varepsilon)$ ו-$p_-=(0,-\varepsilon)$ עבור $0<\varepsilon<\frac{r}{2}$:**
+          ראשית, $\tilde\gamma$ אינה נכנסת כלל לתוך העיגול הפתוח $B(0,r)$ (שאר המסילה במרחק $\ge d_0>r$ ו-$\alpha_+$ על
+          השפה $\|x\|_2=r$). לכן הקטע הישר בין $p_-$ ל-$p_+$ מוכל כולו ב-$B(0,r)$ וזר ל-$\tilde\gamma$. לפי משפט 8.6.3(ב),
+          $\operatorname{Ind}(\tilde\gamma,p_+)=\operatorname{Ind}(\tilde\gamma,p_-)$.
+      - kind: step
+        text: >-
+          שנית, עבור הלולאה הקטנה $\beta=\gamma_0*\alpha_+^-$: הנקודה $p_-=(0,-\varepsilon)$ נמצאת **מתחת** לגרף $y=f(x)$
+          (הקרן $\{(0,-s):s\ge\varepsilon\}$ אינה חותכת לא את $\gamma_0$ — כי ב-$x=0$ מתקיים $f(0)=0>-\varepsilon$ —
+          ולא את הקשת העליונה $\alpha_+$), ולכן $p_-$ ברכיב הלא חסום של $\beta$, כלומר $\operatorname{Ind}(\beta,p_-)=0$.
+          לעומת זאת, עבור $p_+=(0,\varepsilon)$: לאורך $\gamma_0$ (הגרף $y=f(x)$ מ-$A'$ עם $x_{A'}<0$ אל $B'$ עם $x_{B'}>0$),
+          ב-$x=0$ מתקיים $f(0)-\varepsilon=-\varepsilon<0$, ולכן $\gamma_0$ זרה לקרן העליונה $\ell_+=\{(0,y):y\ge\varepsilon\}$;
+          במישור החתוך $\mathbb{R}^2\setminus\ell_+$ הפוטנציאל החלק $\varphi_+\in(-\frac{3\pi}{2},\frac{\pi}{2})$ של $\omega_{p_+}$
+          נותן $\int_{\gamma_0}\omega_{p_+}\cdot ds=\varphi_+(B')-\varphi_+(A')=\theta_B-\theta_A$ (עם
+          $\theta_A\in(-\frac{3\pi}{2},-\frac{\pi}{2})$ ו-$\theta_B\in(-\frac{\pi}{2},\frac{\pi}{2})$). לאורך הקשת
+          העליונה $\alpha_+^-$ (מ-$B'$ ל-$A'$ דרך $(0,r)$), הנקודה היחידה עם $x=0$ היא $(0,r)$ שבה $r>\varepsilon$, ולכן
+          $\alpha_+^-$ זרה לקרן התחתונה $\ell_-=\{(0,y):y\le\varepsilon\}$; במישור החתוך $\mathbb{R}^2\setminus\ell_-$
+          הפוטנציאל החלק $\varphi_-\in(-\frac{\pi}{2},\frac{3\pi}{2})$ מתלכד עם $\varphi_+$ ב-$x>0$ ($\varphi_-(B')=\theta_B$)
+          ושווה ל-$\varphi_++2\pi$ ב-$x<0$ ($\varphi_-(A')=\theta_A+2\pi$), ולכן
+          $\int_{\alpha_+^-}\omega_{p_+}\cdot ds=(\theta_A+2\pi)-\theta_B$. בחיבור מקבלים
+          $\int_\beta\omega_{p_+}\cdot ds=2\pi$, כלומר $\operatorname{Ind}(\beta,p_+)=+1$.
+      - kind: computation
+        text: >-
+          מחסרים: $\operatorname{Ind}(\gamma,p_+)-\operatorname{Ind}(\gamma,p_-)=\big(\operatorname{Ind}(\tilde\gamma,p_+)+1\big)-\big(\operatorname{Ind}(\tilde\gamma,p_-)+0\big)=+1$.
+      - kind: result
+        text: >-
+          לכל $\varepsilon>0$ קטן מספיק, $\operatorname{Ind}(\gamma,p_+)-\operatorname{Ind}(\gamma,p_-)=+1$: חצייה של
+          קשת חלקה מימין לשמאל מגדילה את מספר הליפוף בדיוק ב-$1$.
+    source:
+      name: 'B. Driver — Math 120B Lecture Notes: Winding Numbers (UCSD)'
+      year: 2018
+      problem: 'Theorem 49.8'
+      url: 'https://mathweb.ucsd.edu/~bdriver/120B-S2018/Lecture%20Notes/Winding%20Numbers.pdf'
+      verified: '2026-12-08'
+      adapted: true
+
+  - id: W-8.6-c2
+    stars: 1
+    objectives: [OBJ-8.6-2, OBJ-8.6-3]
+    prompt: >-
+      (א) תהי $\gamma:[a,b]\to\mathbb{R}^2$ מסילה סגורה חלקה למקוטעין המוכלת כולה בכדור הפתוח $B(x_0,R)$, ותהי
+      $p\in\mathbb{R}^2\setminus B(x_0,R)$. הוכיחו ש-$\operatorname{Ind}(\gamma,p)=0$ ישירות בעזרת הומוטופיה למסילה
+      הקבועה $x_0$ (בלי להשתמש בחסם $ML$).
+
+      (ב) הסיקו: אם $D\subseteq\mathbb{R}^2$ קבוצה פתוחה, $\gamma$ מסילה סגורה חלקה למקוטעין שכווצה ב-$D$ (הומוטופית
+      ב-$D$ למסילה קבועה), ו-$p\in\mathbb{R}^2\setminus D$, אז $\operatorname{Ind}(\gamma,p)=0$. בפרט, מה ניתן לומר על
+      $\operatorname{Ind}(\gamma,p)$ לכל מסילה סגורה חלקה למקוטעין בתחום פשוט קשר $D$ ולכל $p\notin D$?
+    answer: >-
+      (א) ההומוטופיה הלינארית $H(s,t)=(1-s)\gamma(t)+sx_0$ נשארת כולה ב-$B(x_0,R)\subseteq\mathbb{R}^2\setminus\{p\}$,
+      ולכן לפי משפט 8.6.3(א), $\operatorname{Ind}(\gamma,p)=\operatorname{Ind}(x_0,p)=0$. (ב) כי $D\subseteq\mathbb{R}^2\setminus\{p\}$,
+      הכיווץ ב-$D$ הוא הומוטופיה ב-$\mathbb{R}^2\setminus\{p\}$, ולכן $\operatorname{Ind}(\gamma,p)=0$; בתחום פשוט קשר
+      $D$ זה נכון לכל מסילה סגורה $\gamma$ ב-$D$ ולכל $p\notin D$.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) מנצלים את הקמירות של הכדור $B(x_0,R)$ כדי לכווץ את $\gamma$ אל המרכז $x_0$ בלי לעזוב את הכדור (וממילא בלי
+          לפגוע ב-$p\notin B(x_0,R)$); ב-(ב) ההכלה $D\subseteq\mathbb{R}^2\setminus\{p\}$ הופכת כל הומוטופיה ב-$D$
+          להומוטופיה ב-$\mathbb{R}^2\setminus\{p\}$.
+      - kind: step
+        text: >-
+          (א) נגדיר $H:[0,1]\times[a,b]\to\mathbb{R}^2$ על ידי $H(s,t)=(1-s)\gamma(t)+sx_0$.
+          מאחר ש-$\gamma$ רציפה וסגורה, $H$ רציפה ומקיימת $H(0,t)=\gamma(t)$, $H(1,t)=x_0$ (המסילה הקבועה), וכן
+          $H(s,a)=(1-s)\gamma(a)+sx_0=(1-s)\gamma(b)+sx_0=H(s,b)$ לכל $s\in[0,1]$.
+      - kind: step
+        text: >-
+          נוודא ש-$H$ אינה עוברת ב-$p$: לכל $(s,t)\in[0,1]\times[a,b]$, מתקיים
+          $\|H(s,t)-x_0\|_2=\|(1-s)(\gamma(t)-x_0)\|_2=(1-s)\|\gamma(t)-x_0\|_2<R$ (כי $\gamma(t)\in B(x_0,R)$ ו-$1-s\le1$).
+          לכן $H(s,t)\in B(x_0,R)$. מאחר ש-$p\notin B(x_0,R)$, בהכרח $H(s,t)\ne p$ לכל $(s,t)$, כלומר $H$ היא הומוטופיה
+          ב-$\mathbb{R}^2\setminus\{p\}$.
+      - kind: theorem
+        text: >-
+          לפי משפט 8.6.3(א) (אינווריאנטיות מספר הליפוף תחת הומוטופיה):
+          $\operatorname{Ind}(\gamma,p)=\operatorname{Ind}(x_0,p)=\frac{1}{2\pi}\int_a^b\omega_p(x_0)\cdot 0\,dt=0$.
+      - kind: step
+        text: >-
+          (ב) תהי $H:[0,1]\times[a,b]\to D$ הומוטופיה של מסילות סגורות ב-$D$ מ-$\gamma$ אל מסילה קבועה $q\in D$.
+          מאחר ש-$p\notin D$, מתקיים $D\subseteq\mathbb{R}^2\setminus\{p\}$, ולכן $H$ היא בפרט הומוטופיה ב-$\mathbb{R}^2\setminus\{p\}$
+          מ-$\gamma$ אל המסילה הקבועה $q$. לפי משפט 8.6.3(א), $\operatorname{Ind}(\gamma,p)=\operatorname{Ind}(q,p)=0$.
+      - kind: step
+        text: >-
+          בפרט, אם $D$ תחום פשוט קשר (הגדרה 8.5.5), אז **כל** מסילה סגורה $\gamma$ ב-$D$ כווצה ב-$D$, ולכן לכל מסילה
+          סגורה חלקה למקוטעין $\gamma$ ב-$D$ ולכל $p\notin D$ מתקיים $\operatorname{Ind}(\gamma,p)=0$ (כלומר מסילה בתחום
+          פשוט קשר אינה יכולה להקיף אף "חור" מחוץ לתחום!).
+      - kind: result
+        text: >-
+          (א) $\operatorname{Ind}(\gamma,p)=0$ מהומוטופיה לינארית בכדור $B(x_0,R)$; (ב) אם $\gamma$ כווצה ב-$D$ ו-$p\notin D$
+          אז $\operatorname{Ind}(\gamma,p)=0$, ובתחום פשוט קשר $D$ מתקיים $\operatorname{Ind}(\gamma,p)=0$ לכל מסילה סגורה
+          ב-$D$ ולכל $p\notin D$.
+    source:
+      name: 'D. R. Wilkins — MA3427 Algebraic Topology I Slides (Trinity College Dublin)'
+      year: 2018
+      problem: 'Lemma 2.8 & Corollary 2.10'
+      url: 'https://www.maths.tcd.ie/~dwilkins/Courses/MA3427/MA3427_Mich2018_Slides/MA3427_Mich2018_WindingNumbers_Slides.pdf'
+      verified: '2026-12-08'
+      adapted: true

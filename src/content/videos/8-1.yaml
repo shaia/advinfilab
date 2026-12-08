@@ -1,0 +1,24 @@
+- id: v-8-1-mathdoc
+  youtubeId: BJro6_T1gaI
+  title: 'Functions of Bounded Variation, Part 1'
+  channel: 'Miscellaneous Mathdoc'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 14
+  why: >-
+    הצגה מדויקת של הגדרת ההשתנות $V_a^b(f)$ דרך סופרמום על חלוקות, הוכחה שפונקציות מונוטוניות וליפשיציות הן בעלות
+    השתנות חסומה, ודוגמת הנגד הרציפה שאינה בעלת השתנות חסומה — מקביל להגדרת 8.1.1 ולטענות 8.1.2–8.1.3.
+  verified: '2026-12-08'
+- id: v-8-1-jordan
+  youtubeId: 0PUg4YihMS8
+  title: '1.4.2 The Jordan Decomposition Theorem: Bounded Variation as a Difference of Increasing Functions'
+  channel: 'Mathscape - Visual Identity'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 9
+  why: >-
+    המחשה חזותית והוכחה של משפט פירוק ז׳ורדן (משפט 8.1.4): כיצד מפרידים פונקציה בעלת השתנות חסומה להפרש של שתי
+    פונקציות עולות באמצעות $g(x)=V_a^x(f)$ ו-$h(x)=V_a^x(f)-f(x)$.
+  verified: '2026-12-08'

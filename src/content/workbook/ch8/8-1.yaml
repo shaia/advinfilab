@@ -1,0 +1,438 @@
+lesson: '8.1'
+practice:
+  - id: W-8.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.1-1]
+    prompt: >-
+      נסחו במדויק את הגדרת ההשתנות $V_a^b(f)$ ואת שלילת הטענה "$f\in BV[a,b]$", והסבירו:
+
+      (א) מדוע לכל חלוקה סופית $P$ מתקיים $V(f,P)<\infty$ גם כאשר $f\notin BV[a,b]$;
+
+      (ב) מדוע $|f(b)-f(a)|$ אינו ההשתנות אלא רק חסם תחתון שלה.
+    answer: >-
+      $V_a^b(f)=\sup_P\sum_{i=1}^n|f(x_i)-f(x_{i-1})|$; השלילה היא $\forall M>0\ \exists P:\ V(f,P)>M$. כל חלוקה
+      סופית סוכמת מספר סופי של מספרים סופיים, ו-$|f(b)-f(a)|=V(f,\{a,b\})$ הוא הסכום של החלוקה הגסה ביותר בלבד.
+    solution:
+      - kind: definition
+        text: >-
+          לכל חלוקה $P: a=x_0<x_1<\dots<x_n=b$ מוגדר $V(f,P)=\sum_{i=1}^n|f(x_i)-f(x_{i-1})|$, וההשתנות היא
+          $V_a^b(f)=\sup_P V(f,P)$ (הגדרה 8.1.1). $f\in BV[a,b]$ אם קיים $M\ge0$ כך ש-$V(f,P)\le M$ לכל $P$.
+      - kind: step
+        text: >-
+          שלילת הכמתים נותנת: $f\notin BV[a,b]$ אם ורק אם לכל $M>0$ קיימת חלוקה $P$ של $[a,b]$ המקיימת $V(f,P)>M$.
+      - kind: step
+        text: >-
+          (א) מאחר ש-$f$ ממשית ו-$P$ קבוצה סופית, $V(f,P)$ הוא סכום סופי של מספרים ממשיים אי-שליליים, ולכן תמיד
+          סופי. אי-החסימות מתבטאת בכך שאוסף הסכומים $\{V(f,P)\}$ אינו חסום מלעיל.
+      - kind: step
+        text: >-
+          (ב) $|f(b)-f(a)|=V(f,\{a,b\})$ הוא סכום ההשתנות של החלוקה הטריוויאלית. עידון אינו מקטין את הסכום (טענה
+          8.1.2(א)), ולכן $|f(b)-f(a)|\le V(f,P)\le V_a^b(f)$ לכל $P$; עבור $\sin$ על $[0,2\pi]$ נקבל $0<4$.
+      - kind: result
+        text: >-
+          $V_a^b(f)=\sup_P V(f,P)$; השלילה היא $\forall M>0\ \exists P:\ V(f,P)>M$; כל חלוקה נותנת סכום סופי,
+          ו-$|f(b)-f(a)|$ הוא רק החסם התחתון מהחלוקה $\{a,b\}$.
+
+  - id: W-8.1-02
+    level: basic
+    objectives: [OBJ-8.1-1]
+    prompt: >-
+      חשבו את ההשתנות $V_0^{3\pi}(\cos x)$.
+    answer: '$V_0^{3\pi}(\cos x)=6$.'
+    solution:
+      - kind: idea
+        text: >-
+          מפצלים את $[0,3\pi]$ לתת-קטעים שבהם $\cos x$ מונוטונית ומחברים את ההפרשים בערך מוחלט (טענה 8.1.3(א)).
+      - kind: computation
+        text: >-
+          $\cos x$ יורדת ב-$[0,\pi]$ מ-$1$ ל-$(-1)$, עולה ב-$[\pi,2\pi]$ מ-$(-1)$ ל-$1$, ויורדת ב-$[2\pi,3\pi]$ מ-$1$
+          ל-$(-1)$.
+      - kind: computation
+        text: >-
+          לפי טענה 8.1.3(א): $V_0^{3\pi}(\cos)=|-1-1|+|1-(-1)|+|-1-1|=2+2+2=6$.
+      - kind: check
+        text: >-
+          בדיקה לפי נוסחת האינטגרל ל-$C^1$: $\int_0^{3\pi}|\sin t|\,dt=3\int_0^\pi\sin t\,dt=3\cdot2=6$.
+      - kind: result
+        text: '$V_0^{3\pi}(\cos x)=6$.'
+
+  - id: W-8.1-03
+    level: basic
+    objectives: [OBJ-8.1-1]
+    prompt: >-
+      חשבו את ההשתנות $V_{-1}^{3}(f)$ עבור הפונקציה $f(x)=x^2-2x+5$.
+    answer: '$V_{-1}^{3}(f)=8$.'
+    solution:
+      - kind: idea
+        text: >-
+          מוצאים את נקודת הקיצון של הפרבולה ב-$[-1,3]$ ומשתמשים בחיבוריות ובמונוטוניות בכל צד (טענה 8.1.3(א)).
+      - kind: computation
+        text: >-
+          $f'(x)=2x-2$ מתאפסת ב-$x=1\in(-1,3)$: $f$ יורדת ב-$[-1,1]$ ועולה ב-$[1,3]$.
+      - kind: computation
+        text: >-
+          הערכים בקצוות: $f(-1)=1+2+5=8$, $f(1)=1-2+5=4$, $f(3)=9-6+5=8$. לכן $V_{-1}^3(f)=|4-8|+|8-4|=4+4=8$.
+      - kind: check
+        text: >-
+          החלוקה הטריוויאלית $\{-1,3\}$ נותנת $|f(3)-f(-1)|=0$, ואילו הוספת הקודקוד $x=1$ תופסת את הירידה והעלייה
+          בגודל $4$ כל אחת.
+      - kind: result
+        text: '$V_{-1}^{3}(f)=8$.'
+
+  - id: W-8.1-04
+    level: mid
+    objectives: [OBJ-8.1-1]
+    prompt: >-
+      חשבו את ההשתנות $V_0^{2}(f)$ של הפונקציה $f(x)=\lfloor 2x\rfloor - x$ בקטע $[0,2]$, כאשר $\lfloor t\rfloor$
+      הוא הערך השלם התחתון של $t$.
+    answer: '$V_0^{2}(f)=6$.'
+    solution:
+      - kind: idea
+        text: >-
+          מפצלים את $[0,2]$ לארבעת התת-קטעים באורך $\frac12$ שבהם $\lfloor 2x\rfloor$ קבוע, ומוסיפים בכל נקודת קצה
+          ימנית את גודל הקפיצה (טענה 8.1.2(ב)).
+      - kind: computation
+        text: >-
+          על $[0,\frac12)$ מתקיים $f(x)=-x$ (יורדת מ-$0$ לגבול שמאלי $-\frac12$), וב-$x=\frac12$ יש קפיצה מ-$(-\frac12)$
+          ל-$f(\frac12)=1-\frac12=\frac12$ (קפיצה בגודל $1$). לכן לכל $\delta\in(0,\frac12)$, החלוקה
+          $\{0,\frac12-\delta,\frac12\}$ נותנת $(\frac12-\delta)+(1-\delta)=\frac32-2\delta\to\frac32$, ומאידך כל
+          חלוקה של $[0,\frac12]$ תורמת לכל היותר $\frac12+1=\frac32$, כך ש-$V_0^{1/2}(f)=\frac32$.
+      - kind: computation
+        text: >-
+          באותו אופן בדיוק, על כל אחד מארבעת התת-קטעים $[\frac{k}{2},\frac{k+1}{2}]$ ($k=0,1,2,3$) הפונקציה יורדת
+          ב-$\frac12$ ואז קופצת כלפי מעלה ב-$1$ בנקודה $\frac{k+1}{2}$, ולכן ההשתנות על כל תת-קטע היא $\frac32$.
+      - kind: computation
+        text: >-
+          מחיבוריות ההשתנות (טענה 8.1.2(ב)): $V_0^2(f)=4\cdot\frac32=6$.
+      - kind: check
+        text: >-
+          הפונקציה היא הפרש $g(x)-h(x)$ של $\lfloor 2x\rfloor$ (עולה, $V_0^2=4$) ושל $x$ (עולה, $V_0^2=2$). מאחר
+          שהירידות של $-x$ והקפיצות כלפי מעלה של $\lfloor 2x\rfloor$ אינן מקזזות זו את זו, מתקבל שוויון בחסם
+          המשולש $4+2=6$.
+      - kind: result
+        text: '$V_0^{2}(f)=6$.'
+
+  - id: W-8.1-05
+    level: mid
+    objectives: [OBJ-8.1-1, OBJ-8.1-2]
+    prompt: >-
+      חשבו את ההשתנות $V_0^{\pi/2}(f)$ של הפונקציה $f(x)=\sin(2x)-x$ בשתי דרכים: לפי קטעי מונוטוניות (טענה
+      8.1.3(א)), ולפי נוסחת האינטגרל ל-$C^1$ (טענה 8.1.3(ב)).
+    answer: '$V_0^{\pi/2}(f)=\sqrt{3}+\frac{\pi}{6}$.'
+    solution:
+      - kind: idea
+        text: >-
+          מוצאים היכן $f'(x)=2\cos(2x)-1$ משנה סימן ב-$[0,\frac\pi2]$, ומחשבים את ההשתנות הן כסכום הפרשי ערכים והן
+          כאינטגרל של $|f'|$.
+      - kind: computation
+        text: >-
+          $f'(x)=2\cos(2x)-1=0\iff\cos(2x)=\frac12\iff 2x=\frac\pi3\iff x=\frac\pi6\in(0,\frac\pi2)$. ב-$[0,\frac\pi6]$
+          מתקיים $f'\ge0$ ($f$ עולה), וב-$[\frac\pi6,\frac\pi2]$ מתקיים $f'\le0$ ($f$ יורדת).
+      - kind: computation
+        text: >-
+          דרך 1 (מונוטוניות): $f(0)=0$, $f(\frac\pi6)=\frac{\sqrt3}{2}-\frac\pi6>0$, $f(\frac\pi2)=-\frac\pi2$. לכן
+          $V_0^{\pi/2}(f)=\left(\frac{\sqrt3}{2}-\frac\pi6\right)+\left(\frac{\sqrt3}{2}-\frac\pi6+\frac\pi2\right)=\sqrt3+\frac\pi6$.
+      - kind: computation
+        text: >-
+          דרך 2 (אינטגרל $C^1$): $\int_0^{\pi/2}|2\cos 2x-1|\,dx=\int_0^{\pi/6}(2\cos 2x-1)\,dx+\int_{\pi/6}^{\pi/2}(1-2\cos 2x)\,dx=[\sin 2x-x]_0^{\pi/6}+[x-\sin 2x]_{\pi/6}^{\pi/2}=(\frac{\sqrt3}{2}-\frac\pi6)+(\frac\pi2-\frac\pi6+\frac{\sqrt3}{2})=\sqrt3+\frac\pi6$.
+      - kind: result
+        text: '$V_0^{\pi/2}(\sin 2x-x)=\sqrt{3}+\frac{\pi}{6}$ ($\approx 2.256$).'
+
+  - id: W-8.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.1-2]
+    prompt: >-
+      נכון או לא נכון? הוכיחו או תנו דוגמה נגדית:
+
+      (א) אם $f:[0,1]\to\mathbb{R}$ מקיימת תנאי הלדר מסדר $\frac12$, כלומר קיים $C>0$ כך ש-$|f(x)-f(y)|\le C\sqrt{|x-y|}$
+      לכל $x,y\in[0,1]$, אז $f\in BV[0,1]$.
+
+      (ב) אם $f\in BV[a,b]$, אז $|f|\in BV[a,b]$ ומתקיים $V_a^b(|f|)\le V_a^b(f)$.
+    answer: >-
+      (א) לא נכון: $f(x)=x\sin\frac1x$ ($f(0)=0$) מקיימת $|f(x)-f(y)|\le 4\sqrt{|x-y|}$ אך אינה ב-$BV[0,1]$.
+      (ב) נכון, מאי-שוויון המשולש ההפוך $\big||f(x_i)|-|f(x_{i-1})|\big|\le|f(x_i)-f(x_{i-1})|$.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) מראים שדוגמת הנגד $x\sin\frac1x$ מקיימת תנאי הלדר מסדר $\frac12$ (עם קבוע $C=4$) על ידי פיצול לשני
+          מקרים לפי גודל $x-y$ לעומת $x^2$. ב-(ב) מפעילים את אי-שוויון המשולש ההפוך בכל מחובר.
+      - kind: step
+        text: >-
+          (א) **לא נכון.** ניקח $f(x)=x\sin\frac1x$ ל-$x\in(0,1]$ ו-$f(0)=0$. לפי טענה 8.1.3(ד), $f\notin BV[0,1]$.
+          נראה שלכל $0\le y<x\le 1$ מתקיים $|f(x)-f(y)|\le 4\sqrt{x-y}$:
+      - kind: step
+        text: >-
+          מקרה 1: אם $x-y\ge x^2$ או $y<\frac{x}{2}$, אז מ-$x-y\ge\min(x^2,\frac{x}{2})\ge\frac{x^2}{2}$ (כי $x\le1$)
+          מקבלים $x\le\sqrt{2(x-y)}$, ולכן $|f(x)-f(y)|\le x+y\le 2x\le 2\sqrt{2}\sqrt{x-y}\le 4\sqrt{x-y}$.
+      - kind: step
+        text: >-
+          מקרה 2: אם $x-y<x^2$ וגם $y\ge\frac{x}{2}$, אז לכל $t\in[y,x]$ מתקיים
+          $|f'(t)|=|\sin\frac1t-\frac1t\cos\frac1t|\le 1+\frac1y\le 1+\frac2x$. ממשפט הערך הממוצע:
+          $|f(x)-f(y)|\le(1+\frac2x)(x-y)=(x-y)+2\frac{x-y}{x}\le\sqrt{x-y}+2\sqrt{x-y}=3\sqrt{x-y}$ (שכן
+          $\frac{\sqrt{x-y}}{x}<1$). לכן $f$ הלדר-$\frac12$ ואינה ב-$BV[0,1]$.
+      - kind: step
+        text: >-
+          (ב) **נכון.** לכל חלוקה $P: a=x_0<\dots<x_n=b$, מאי-שוויון המשולש ההפוך מתקיים
+          $\big||f(x_i)|-|f(x_{i-1})|\big|\le|f(x_i)-f(x_{i-1})|$ לכל $i$. בסיכום על $i$:
+          $V(|f|,P)\le V(f,P)\le V_a^b(f)$. במעבר לסופרמום: $V_a^b(|f|)\le V_a^b(f)<\infty$.
+      - kind: result
+        text: >-
+          (א) לא נכון (דוגמת נגד $x\sin\frac1x$); (ב) נכון ($V_a^b(|f|)\le V_a^b(f)$).
+
+  - id: W-8.1-07
+    level: mid
+    objectives: [OBJ-8.1-3]
+    prompt: >-
+      תהי $f(x)=\sin x$ על $[0,2\pi]$. מצאו נוסחאות מפורשות לפירוק ז׳ורדן $g(x)=V_0^x(\sin)$ ו-$h(x)=g(x)-\sin x$
+      על כל הקטע $[0,2\pi]$, וחשבו את $g(\frac{3\pi}{2})$ ואת $h(\frac{3\pi}{2})$.
+    answer: >-
+      $g(x)=\sin x$ ב-$[0,\frac\pi2]$, $2-\sin x$ ב-$[\frac\pi2,\frac{3\pi}2]$, $4+\sin x$ ב-$[\frac{3\pi}2,2\pi]$;
+      $h(x)=0$ ב-$[0,\frac\pi2]$, $2-2\sin x$ ב-$[\frac\pi2,\frac{3\pi}2]$, $4$ ב-$[\frac{3\pi}2,2\pi]$;
+      $g(\frac{3\pi}{2})=3$, $h(\frac{3\pi}{2})=4$.
+    solution:
+      - kind: idea
+        text: >-
+          צוברים את $g(x)=V_0^x(\sin)$ על שלושת קטעי המונוטוניות $[0,\frac\pi2]$, $[\frac\pi2,\frac{3\pi}2]$,
+          $[\frac{3\pi}2,2\pi]$ בעזרת חיבוריות (טענה 8.1.2(ב)), ואז מחשבים $h(x)=g(x)-\sin x$.
+      - kind: computation
+        text: >-
+          ב-$[0,\frac\pi2]$: $\sin x$ עולה מ-$0$ ל-$1$, ולכן $g(x)=\sin x-0=\sin x$, ו-$h(x)=\sin x-\sin x=0$.
+      - kind: computation
+        text: >-
+          ב-$[\frac\pi2,\frac{3\pi}2]$: $\sin x$ יורדת מ-$1$ ל-$(-1)$, ולכן
+          $g(x)=g(\frac\pi2)+(1-\sin x)=2-\sin x$, ו-$h(x)=(2-\sin x)-\sin x=2-2\sin x$ (עולה מ-$0$ ל-$4$).
+      - kind: computation
+        text: >-
+          ב-$[\frac{3\pi}2,2\pi]$: $\sin x$ עולה מ-$(-1)$ ל-$0$, ולכן
+          $g(x)=g(\frac{3\pi}2)+(\sin x-(-1))=3+(\sin x+1)=4+\sin x$, ו-$h(x)=(4+\sin x)-\sin x=4$ (קבועה).
+      - kind: check
+        text: >-
+          בנקודה $x=\frac{3\pi}{2}$: $g(\frac{3\pi}{2})=2-\sin\frac{3\pi}{2}=3$,
+          $h(\frac{3\pi}{2})=2-2(-1)=4$, ואכן $g-h=3-4=-1=\sin\frac{3\pi}{2}$.
+      - kind: result
+        text: >-
+          $g(\frac{3\pi}{2})=3$, $h(\frac{3\pi}{2})=4$, עם הנוסחאות למקוטעין לעיל (שתיהן עולות חלש).
+
+  - id: W-8.1-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-8.1-3]
+    prompt: >-
+      (א) האם פירוק ז׳ורדן $f=g-h$ (כאשר $g,h$ עולות חלש על $[a,b]$) יחיד? נמקו.
+
+      (ב) הוכיחו שלכל פירוק $f=g_1-h_1$ שבו $g_1,h_1$ עולות חלש על $[a,b]$ מתקיים
+      $V_a^b(f)\le\big(g_1(b)-g_1(a)\big)+\big(h_1(b)-h_1(a)\big)$.
+
+      (ג) בנו פירוק $f=P-N$ של פונקציה $f\in BV[a,b]$ לשתי פונקציות עולות חלש שבו מתקיים **שוויון** באי-השוויון של (ב).
+    answer: >-
+      (א) לא יחיד (אפשר להוסיף ל-$g$ ול-$h$ כל פונקציה עולה $\psi$). (ב) מ-$V_a^b(g_1-h_1)\le V_a^b(g_1)+V_a^b(h_1)$.
+      (ג) $P(x)=\frac12(V_a^x(f)+f(x)+f(a))$ ו-$N(x)=\frac12(V_a^x(f)-f(x)+f(a))$.
+    solution:
+      - kind: idea
+        text: >-
+          הוספת פונקציה עולה לשני הרכיבים שומרת על ההפרש; אי-השוויון ב-(ב) נובע מאי-שוויון המשולש להשתנות;
+          וב-(ג) "ההשתנות החיובית והשלילית" מחלקות את $V_a^x(f)$ לשני חלקים ללא כפילות.
+      - kind: step
+        text: >-
+          (א) **לא יחיד.** אם $f=g-h$ עם $g,h$ עולות, אז לכל פונקציה עולה $\psi:[a,b]\to\mathbb{R}$ (למשל $\psi(x)=x$
+          או קבוע חיובי) גם $\tilde{g}=g+\psi$ ו-$\tilde{h}=h+\psi$ עולות ומקיימות $\tilde{g}-\tilde{h}=f$.
+      - kind: step
+        text: >-
+          (ב) מאחר ש-$g_1,h_1$ עולות, לפי טענה 8.1.3(א) מתקיים $V_a^b(g_1)=g_1(b)-g_1(a)$ ו-$V_a^b(h_1)=h_1(b)-h_1(a)$.
+          מטענה 8.1.2(ד) (עם $\alpha=1,\beta=-1$):
+          $V_a^b(f)=V_a^b(g_1-h_1)\le V_a^b(g_1)+V_a^b(h_1)=(g_1(b)-g_1(a))+(h_1(b)-h_1(a))$.
+      - kind: step
+        text: >-
+          (ג) נגדיר $P(x)=\frac12\big(V_a^x(f)+f(x)+f(a)\big)$ ו-$N(x)=\frac12\big(V_a^x(f)-f(x)+f(a)\big)$. לכל $x<y$:
+          $P(y)-P(x)=\frac12\big(V_x^y(f)+(f(y)-f(x))\big)\ge0$ ו-$N(y)-N(x)=\frac12\big(V_x^y(f)-(f(y)-f(x))\big)\ge0$,
+          שכן $|f(y)-f(x)|\le V_x^y(f)$. לכן $P,N$ עולות חלש.
+      - kind: computation
+        text: >-
+          בנוסף $P(x)-N(x)=f(x)$ לכל $x\in[a,b]$, ו-$P(a)=f(a)$, $N(a)=0$, ולכן
+          $(P(b)-P(a))+(N(b)-N(a))=\frac12(V_a^b(f)+f(b)-f(a))+\frac12(V_a^b(f)-f(b)+f(a))=V_a^b(f)$ — שוויון מדויק!
+      - kind: result
+        text: >-
+          הפירוק אינו יחיד; $V_a^b(f)\le(g_1(b)-g_1(a))+(h_1(b)-h_1(a))$; שוויון מתקבל עבור
+          $P(x)=\frac12(V_a^x(f)+f(x)+f(a))$ ו-$N(x)=\frac12(V_a^x(f)-f(x)+f(a))$.
+
+  - id: W-8.1-09
+    level: exam
+    objectives: [OBJ-8.1-1, OBJ-8.1-2]
+    prompt: >-
+      תהי $f(x)=e^x-2x$ על $[0,1]$.
+
+      (א) השתמשו בנוסחת האינטגרל ל-$C^1$ (טענה 8.1.3(ב)) כדי לחשב במדויק את $V_0^1(f)$.
+
+      (ב) הסבירו היכן בהוכחת השוויון $V_a^b(f)=\int_a^b|f'(t)|\,dt$ משתמשים ב**רציפות** של $f'$ (ולא רק בקיום $f'$).
+    answer: >-
+      (א) $V_0^1(e^x-2x)=e+4\ln 2-5$ ($\approx 0.491$). (ב) הרציפות של $f'$ על $[a,b]$ הקומפקטי נותנת רציפות במידה
+      שווה של $|f'|$, המאפשרת להשוות את סכום רימן $\sum|f'(\xi_i)|\Delta x_i$ לאינטגרל $\int_a^b|f'|$.
+    solution:
+      - kind: idea
+        text: >-
+          מוצאים את נקודת האפס של $f'(x)=e^x-2$ ב-$[0,1]$, מפצלים את האינטגרל של $|f'|$ לשני קטעים, ומזהים את תפקיד
+          משפט קנטור בהוכחת טענה 8.1.3(ב).
+      - kind: computation
+        text: >-
+          $f\in C^1[0,1]$ ו-$f'(x)=e^x-2$. מתקיים $f'(x)=0\iff x=\ln 2\in(0,1)$ (כי $1<2<e$). ב-$[0,\ln 2]$ מתקיים
+          $f'(x)\le0$, וב-$[\ln 2,1]$ מתקיים $f'(x)\ge0$.
+      - kind: computation
+        text: >-
+          לכן $V_0^1(f)=\int_0^{\ln 2}(2-e^x)\,dx+\int_{\ln 2}^1(e^x-2)\,dx=[2x-e^x]_0^{\ln 2}+[e^x-2x]_{\ln 2}^1=(2\ln 2-2+1)+(e-2-2+2\ln 2)=e+4\ln 2-5$.
+      - kind: check
+        text: >-
+          בדיקה לפי ערכי קצה: $f(0)=1$, $f(\ln 2)=2-2\ln 2\approx 0.614$, $f(1)=e-2\approx 0.718$; סכום ההפרשים
+          $(1-(2-2\ln 2))+((e-2)-(2-2\ln 2))=e+4\ln 2-5\approx 0.491$.
+      - kind: step
+        text: >-
+          (ב) בהוכחת הכיוון $V_a^b(f)\ge\int_a^b|f'|$ משתמשים בכך ש-$|f'|$ רציפה על $[a,b]$ הקומפקטי ולכן רציפה במידה
+          שווה (משפט קנטור, שיעור 3.4), מה שמבטיח שהפרש האינטגרל מסכום הערך הממוצע $\sum|f'(\xi_i)|(x_i-x_{i-1})$ קטן
+          מ-$\varepsilon$. בלעדי הרציפות של $f'$, הפונקציה $|f'|$ עלולה כלל לא להיות אינטגרבילית רימן (ואף לא חסומה,
+          כמו ב-$x^2\sin\frac{1}{x^2}$).
+      - kind: result
+        text: >-
+          $V_0^1(e^x-2x)=e+4\ln 2-5$; רציפות $f'$ נדרשת לרציפות במידה שווה (וגם לאינטגרביליות) של $|f'|$.
+
+  - id: W-8.1-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-8.1-1, OBJ-8.1-3]
+    prompt: >-
+      תהי $f\in BV[a,b]$, ונגדיר $g(x)=V_a^x(f)$ (עם $g(a)=0$). הוכיחו שאם $f$ רציפה בנקודה $c\in[a,b]$, אז גם $g$
+      רציפה ב-$c$ (ולכן, אם $f\in C[a,b]\cap BV[a,b]$, שני הרכיבים $g$ ו-$h=g-f$ בפירוק ז׳ורדן רציפים על $[a,b]$).
+    answer: >-
+      בוחרים חלוקה $P$ של $[c,b]$ הקרובה כדי $\frac{\varepsilon}{2}$ ל-$V_c^b(f)$, מוסיפים נקודה $x\in(c,x_1)$ שבה
+      $|f(x)-f(c)|<\frac{\varepsilon}{2}$, ומחיבוריות מקבלים $0\le g(x)-g(c)=V_c^x(f)<\varepsilon$ (ובדומה משמאל).
+    solution:
+      - kind: idea
+        text: >-
+          מראים רציפות מימין (ל-$c<b$) ורציפות משמאל (ל-$c>a$) בנפרד: מקרבים את $V_c^b(f)$ בחלוקה $P$, מעדנים אותה
+          בנקודה $x$ קרובה מאוד ל-$c$, ומשתמשים בחיבוריות $V_c^b=V_c^x+V_x^b$.
+      - kind: step
+        text: >-
+          נניח $c<b$ ויהי $\varepsilon>0$. לפי הגדרת $V_c^b(f)=\sup_P V(f,P)$, קיימת חלוקה
+          $P: c=x_0<x_1<\dots<x_n=b$ כך ש-$V(f,P)>V_c^b(f)-\frac{\varepsilon}{2}$.
+      - kind: step
+        text: >-
+          מרציפות $f$ ב-$c$, קיים $\delta\in(0,x_1-c)$ כך שלכל $x\in[c,c+\delta)$ מתקיים
+          $|f(x)-f(c)|<\frac{\varepsilon}{2}$.
+      - kind: step
+        text: >-
+          לכל $x\in(c,c+\delta)$, החלוקה $Q=P\cup\{x\}$ היא עידון של $P$ (כאשר $c<x<x_1$). לפי טענה 8.1.2(א)
+          וההגדרה של $V_x^b(f)$:
+          $V_c^b(f)-\frac{\varepsilon}{2}<V(f,P)\le V(f,Q)=|f(x)-f(c)|+V(f,Q\cap[x,b])<\frac{\varepsilon}{2}+V_x^b(f)$.
+      - kind: step
+        text: >-
+          לפי חיבוריות (טענה 8.1.2(ב)), $V_c^b(f)-V_x^b(f)=V_c^x(f)=g(x)-g(c)$. לכן לכל $x\in[c,c+\delta)$ מתקיים
+          $0\le g(x)-g(c)<\varepsilon$, כלומר $g$ רציפה מימין ב-$c$.
+      - kind: step
+        text: >-
+          באותו אופן בדיוק, כאשר $c>a$, מקרבים את $V_a^c(f)$ בחלוקה של $[a,c]$, מוסיפים $x\in(c-\delta,c)$ ומקבלים
+          $0\le g(c)-g(x)=V_x^c(f)<\varepsilon$, כלומר $g$ רציפה משמאל ב-$c$. לכן $g$ רציפה ב-$c$, ומהפרש רציפות גם
+          $h=g-f$ רציפה ב-$c$.
+      - kind: result
+        text: >-
+          $g(x)=V_a^x(f)$ רציפה בכל נקודת רציפות של $f$, ולכן ל-$f\in C[a,b]\cap BV[a,b]$ יש פירוק ז׳ורדן לרציפות
+          עולות $g,h$.
+
+challenge:
+  - id: W-8.1-c1
+    stars: 1
+    objectives: [OBJ-8.1-2]
+    prompt: >-
+      נגדיר $f:[0,1]\to\mathbb{R}$ על ידי $f(x)=x^2\sin\frac{1}{x^2}$ ל-$x\in(0,1]$ ו-$f(0)=0$. הוכיחו כי:
+
+      (א) $f$ גזירה בכל נקודה של הקטע הסגור $[0,1]$ (כולל נגזרת ימנית ב-$0$);
+
+      (ב) אף על פי כן, $f\notin BV[0,1]$.
+    answer: >-
+      (א) $f'(0)=\lim_{h\to0^+}h\sin\frac{1}{h^2}=0$, וב-$(0,1]$ היא גזירה כהרכבה ומכפלה. (ב) בחלוקה עם
+      $t_k=(\frac{\pi}{2}+k\pi)^{-1/2}$ מתקבל $f(t_k)=\frac{(-1)^k}{\frac\pi2+k\pi}$ וסכום ההשתנות מתבדר כהשוואה
+      לטור ההרמוני.
+    solution:
+      - kind: idea
+        text: >-
+          מוכיחים גזירות ב-$0$ ישירות מהגדרה (הגורם $x^2$ הורג את $\frac1x$ במנת ההפרשים), אך בשיאים $t_k$ ערך
+          הפונקציה הוא $t_k^2\sim\frac{1}{k\pi}$ — בדיוק קצב הטור ההרמוני המתבדר!
+      - kind: step
+        text: >-
+          (א) לכל $x\in(0,1]$, $f$ גזירה כמכפלה והרכבה של פונקציות גזירות, עם
+          $f'(x)=2x\sin\frac{1}{x^2}-\frac{2}{x}\cos\frac{1}{x^2}$.
+      - kind: computation
+        text: >-
+          בנקודה $x=0$: לכל $h\in(0,1]$ מתקיים
+          $\left|\frac{f(h)-f(0)}{h-0}\right|=\left|h\sin\frac{1}{h^2}\right|\le h\xrightarrow{h\to 0^+}0$, ולכן
+          $f'(0)=0$. כך ש-$f$ גזירה בכל $[0,1]$.
+      - kind: step
+        text: >-
+          (ב) לכל $k=0,1,2,\dots$ נגדיר $t_k=\frac{1}{\sqrt{\frac{\pi}{2}+k\pi}}\in(0,1)$ (סדרה יורדת ממש ל-$0$, כי
+          $\frac{\pi}{2}>1$). בכל נקודה כזו $\frac{1}{t_k^2}=\frac{\pi}{2}+k\pi$, ולכן
+          $\sin\frac{1}{t_k^2}=(-1)^k$ ו-$f(t_k)=\frac{(-1)^k}{\frac{\pi}{2}+k\pi}$.
+      - kind: computation
+        text: >-
+          לכל $N\in\mathbb{N}$ ניקח את החלוקה $P_N: 0<t_N<t_{N-1}<\dots<t_1<t_0<1$. מאחר שהסימנים של $f(t_k)$
+          מתחלפים:
+          $V(f,P_N)\ge\sum_{k=0}^{N-1}|f(t_k)-f(t_{k+1})|=\sum_{k=0}^{N-1}\left(\frac{1}{\frac\pi2+k\pi}+\frac{1}{\frac\pi2+(k+1)\pi}\right)\ge\sum_{k=1}^{N}\frac{1}{(k+1)\pi}$.
+      - kind: step
+        text: >-
+          הטור ההרמוני $\sum_{k=1}^\infty\frac{1}{(k+1)\pi}$ מתבדר, ולכן לכל $M>0$ קיים $N$ כך ש-$V(f,P_N)>M$,
+          כלומר $V_0^1(f)=\infty$. (הדבר מתאפשר כי $f'$ אינה חסומה ליד $0$.)
+      - kind: result
+        text: >-
+          $f$ גזירה בכל $[0,1]$ (עם $f'(0)=0$), ובכל זאת $V_0^1(f)=\infty$, כלומר $f\notin BV[0,1]$.
+    source:
+      name: 'E. Zakon, Mathematical Analysis I (LibreTexts), Section 5.7.E'
+      year: 2004
+      problem: 'Exercise 1(iv)'
+      url: 'https://math.libretexts.org/Bookshelves/Analysis/Mathematical_Analysis_(Zakon)/05%3A_Differentiation_and_Antidifferentiation/5.07%3A_The_Total_Variation_(Length)_of_a_Function_f_-_E1__E/5.7.E%3A_Problems_on_Total_Variation_and_Graph_Length#ex-1-iv'
+      verified: '2026-12-08'
+      adapted: true
+
+  - id: W-8.1-c2
+    stars: 2
+    objectives: [OBJ-8.1-1, OBJ-8.1-2]
+    prompt: >-
+      תהי $h\in BV[a,b]$.
+
+      (א) הוכיחו שאם קיים קבוע $c>0$ כך ש-$|h(x)|\ge c$ לכל $x\in[a,b]$, אז $\frac{1}{h}\in BV[a,b]$ ומתקיים
+      $V_a^b\!\left(\frac{1}{h}\right)\le\frac{1}{c^2}V_a^b(h)$.
+
+      (ב) הוכיחו בדוגמה נגדית שלא ניתן להחליש את ההנחה "$|h(x)|\ge c>0$" להנחה "$h(x)\ne 0$ לכל $x\in[a,b]$".
+    answer: >-
+      (א) מ-$\left|\frac{1}{h(x_i)}-\frac{1}{h(x_{i-1})}\right|=\frac{|h(x_i)-h(x_{i-1})|}{|h(x_i)h(x_{i-1})|}\le\frac{1}{c^2}|h(x_i)-h(x_{i-1})|$.
+      (ב) $h(x)=x$ ב-$(0,1]$ ו-$h(0)=1$: $h>0$ בכל $[0,1]$ ו-$V_0^1(h)=2$, אך $\frac1h$ אינה חסומה ולכן אינה ב-$BV[0,1]$.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) מביאים למכנה משותף וחוסמים את המכנה מלרע על ידי $c^2$. ב-(ב) בוחרים פונקציה ב-$BV[0,1]$ שמתקרבת
+          לאפס בלי להתאפס (בעזרת קפיצה ב-$0$), כך ש-$\frac1h$ אינה חסומה.
+      - kind: step
+        text: >-
+          (א) תהי $P: a=x_0<x_1<\dots<x_n=b$ חלוקה כלשהי של $[a,b]$. לכל $i=1,\dots,n$ מתקיים
+          $|h(x_i)|\ge c$ ו-$|h(x_{i-1})|\ge c$, ולכן
+          $\left|\frac{1}{h(x_i)}-\frac{1}{h(x_{i-1})}\right|=\frac{|h(x_{i-1})-h(x_i)|}{|h(x_i)|\,|h(x_{i-1})|}\le\frac{1}{c^2}|h(x_i)-h(x_{i-1})|$.
+      - kind: computation
+        text: >-
+          בסיכום על $i=1,\dots,n$ נקבל $V(\frac1h,P)\le\frac{1}{c^2}V(h,P)\le\frac{1}{c^2}V_a^b(h)$.
+      - kind: step
+        text: >-
+          החסם $\frac{1}{c^2}V_a^b(h)$ אינו תלוי בחלוקה $P$, ולכן במעבר לסופרמום
+          $V_a^b(\frac1h)=\sup_P V(\frac1h,P)\le\frac{1}{c^2}V_a^b(h)<\infty$, כלומר $\frac1h\in BV[a,b]$.
+      - kind: step
+        text: >-
+          (ב) נגדיר $h:[0,1]\to\mathbb{R}$ על ידי $h(x)=x$ ל-$x\in(0,1]$ ו-$h(0)=1$. אז $h(x)>0$ לכל $x\in[0,1]$,
+          ו-$h\in BV[0,1]$ (קפיצה בגודל $1$ ב-$0$ ועלייה בגודל $1$ על $(0,1]$, כלומר $V_0^1(h)=2$). אולם
+          $\frac{1}{h(x)}=\frac{1}{x}$ על $(0,1]$ אינה חסומה, ולכן לפי טענה 8.1.2(ג) מתקיים $\frac1h\notin BV[0,1]$.
+      - kind: result
+        text: >-
+          $V_a^b(\frac1h)\le\frac{1}{c^2}V_a^b(h)$ כאשר $|h|\ge c>0$; ללא חסם תחתון חיובי, $h(x)=x$ ב-$(0,1]$ עם
+          $h(0)=1$ היא דוגמה נגדית.
+    source:
+      name: 'E. Zakon, Mathematical Analysis I (LibreTexts), Section 5.7.E'
+      year: 2004
+      problem: 'Exercise 5'
+      url: 'https://math.libretexts.org/Bookshelves/Analysis/Mathematical_Analysis_(Zakon)/05%3A_Differentiation_and_Antidifferentiation/5.07%3A_The_Total_Variation_(Length)_of_a_Function_f_-_E1__E/5.7.E%3A_Problems_on_Total_Variation_and_Graph_Length#ex-5'
+      verified: '2026-12-08'
+      adapted: true

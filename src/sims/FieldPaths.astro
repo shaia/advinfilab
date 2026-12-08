@@ -1,0 +1,7 @@
+---
+/** Lesson 8.4 figure: <Spread figure={FieldPaths} figureProps={{ preset, presets, c1x, c1y, c2x, c2y, showContours, showLoop, tasks }}>. */
+import FieldPaths, { type FieldPathsProps } from './FieldPaths';
+type Props = FieldPathsProps;
+---
+
+<FieldPaths client:visible {...Astro.props} />

@@ -1,0 +1,7 @@
+---
+/** Lesson 8.3 figure: <Spread figure={LineIntegral} figureProps={{ preset, presets, u, reversed, warped, showBound, tasks }}>. */
+import LineIntegral, { type LineIntegralProps } from './LineIntegral';
+type Props = LineIntegralProps;
+---
+
+<LineIntegral client:visible {...Astro.props} />

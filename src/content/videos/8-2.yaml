@@ -1,0 +1,24 @@
+- id: v-8-2-khan
+  youtubeId: DXHM7LYGcbI
+  title: 'Parametric curve arc length | Applications of definite integrals | AP Calculus BC | Khan Academy'
+  channel: 'Khan Academy'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 8
+  why: >-
+    אינטואיציה גאומטרית לנוסחת האינטגרל $L(\gamma)=\int_a^b\|\gamma'(t)\|_2\,dt$ (משפט 8.2.4) מקירוב בקווים שבורים
+    וחישוב מפורש על מסילה פרמטרית.
+  verified: '2026-12-08'
+- id: v-8-2-rectifiable
+  youtubeId: CLd0AAHznj8
+  title: 'Rectifiable Curves, arclength parameterization'
+  channel: 'Young Measures'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 15
+  why: >-
+    הגדרה ריגורוזית של אורך מסילה כסופרמום על קווים שבורים חסומים (הגדרה 8.2.2), קשר להשתנות חסומה (משפט 8.2.3),
+    ובניית פרמטר אורך הקשת $\tilde\gamma(s)$ במהירות יחידה (טענה 8.2.5).
+  verified: '2026-12-08'

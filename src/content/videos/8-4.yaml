@@ -1,0 +1,24 @@
+- id: v-8-4-technion
+  youtubeId: lJNoM1YpbZM
+  title: 'חדו"א 2 - הרצאה 40 -  שדות משמרים'
+  channel: 'הטכניון - מכון טכנולוגי לישראל'
+  lang: he
+  captions: [he]
+  start: 0
+  minutes: 45
+  why: >-
+    הרצאה אקדמית בעברית על שדות משמרים, פונקציית פוטנציאל, המשפט היסודי של האינטגרלים הקוויים (משפט 8.4.2), השקילות
+    עם אי-תלות במסילה (משפט 8.4.3) ותנאי הנגזרות המוצלבות (טענה 8.4.4).
+  verified: '2026-12-08'
+- id: v-8-4-bazett
+  youtubeId: 76nzOtupeRc
+  title: 'Conservative Vector Fields  //  Vector Calculus'
+  channel: 'Dr. Trefor Bazett'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 12
+  why: >-
+    סקירה חזותית של הקשר בין גרדיאנט, אי-תלות במסילה, ואינטגרל אפס על מסילה סגורה, כולל דוגמה מפורשת למציאת
+    פוטנציאל באינטגרציה חלקית.
+  verified: '2026-12-08'

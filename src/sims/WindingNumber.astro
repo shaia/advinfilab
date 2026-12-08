@@ -1,0 +1,7 @@
+---
+/** Lesson 8.6 figure: <Spread figure={WindingNumber} figureProps={{ preset, presets, px, py, tFrac, showRegions, tasks }}>. */
+import WindingNumber, { type WindingNumberProps } from './WindingNumber';
+type Props = WindingNumberProps;
+---
+
+<WindingNumber client:visible {...Astro.props} />

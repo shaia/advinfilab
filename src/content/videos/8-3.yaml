@@ -1,0 +1,24 @@
+- id: v-8-3-technion
+  youtubeId: P4Znu7wwOk4
+  title: 'חדו"א 2 - הרצאה 36 -  אינטגרל קווי'
+  channel: 'הטכניון - מכון טכנולוגי לישראל'
+  lang: he
+  captions: [he]
+  start: 0
+  minutes: 45
+  why: >-
+    הרצאה אקדמית בעברית על שדות וקטוריים, הגדרת האינטגרל הקווי $\int_\gamma F\cdot ds$ (הגדרה 8.3.1), תלות בכיוון
+    ואי-תלות בפרמטריזציה שומרת כיוון (משפט 8.3.3).
+  verified: '2026-12-08'
+- id: v-8-3-khan
+  youtubeId: t3cJYNdQLYg
+  title: 'Line integrals and vector fields | Multivariable Calculus | Khan Academy'
+  channel: 'Khan Academy'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 9
+  why: >-
+    המחשה גאומטרית של המכפלה הפנימית $F(\gamma(t))\cdot\gamma'(t)$ לאורך מסילה ושל המשמעות של עבודה חיובית, שלילית
+    ואפסית של שדה וקטורי.
+  verified: '2026-12-08'

@@ -1,0 +1,451 @@
+lesson: '8.2'
+practice:
+  - id: W-8.2-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.2-1]
+    prompt: >-
+      נתונה המסילה $\gamma(t)=(\cos t,\ \sin 2t)$ עבור $t\in[0,2\pi]$. קבעו אם $\gamma$ סגורה, אם היא פשוטה
+      (או סגורה פשוטה), ואם היא חלקה. נמקו כל תשובה.
+    answer: >-
+      סגורה ($\gamma(0)=\gamma(2\pi)=(1,0)$), אינה פשוטה ($\gamma(\frac{\pi}{2})=\gamma(\frac{3\pi}{2})=(0,0)$),
+      וחלקה ($\gamma'(t)=(-\sin t,2\cos 2t)\ne(0,0)$ לכל $t$).
+    solution:
+      - kind: idea
+        text: >-
+          בודקים את שלושת התנאים מהגדרה 8.2.1 בנפרד: שוויון בקצוות, חד-חד-ערכיות ב-$[0,2\pi)$, ואי-התאפסות הנגזרת.
+      - kind: step
+        text: >-
+          סגירות: $\gamma(0)=(\cos 0,\sin 0)=(1,0)$ ו-$\gamma(2\pi)=(\cos 2\pi,\sin 4\pi)=(1,0)$, ולכן $\gamma$ סגורה.
+      - kind: step
+        text: >-
+          פשטות: עבור $t_1=\frac{\pi}{2}$ ו-$t_2=\frac{3\pi}{2}$ ב-$[0,2\pi)$ מתקיים
+          $\gamma(\frac{\pi}{2})=(0,\sin\pi)=(0,0)=\gamma(\frac{3\pi}{2})$. לכן $\gamma$ אינה חד-חד-ערכית על $[0,2\pi)$
+          ואינה סגורה פשוטה.
+      - kind: step
+        text: >-
+          חלקות: $\gamma\in C^\infty([0,2\pi],\mathbb{R}^2)$ ונגזרתה $\gamma'(t)=(-\sin t,\ 2\cos 2t)$. אם $-\sin t=0$,
+          אז $t\in\{0,\pi,2\pi\}$, ובכל שלוש הנקודות הללו $2\cos 2t=2\ne0$. לכן $\gamma'(t)\ne(0,0)$ לכל $t\in[0,2\pi]$,
+          כלומר $\gamma$ חלקה.
+      - kind: result
+        text: >-
+          $\gamma$ סגורה וחלקה, אך אינה פשוטה (ואינה סגורה פשוטה).
+
+  - id: W-8.2-02
+    level: basic
+    objectives: [OBJ-8.2-3]
+    prompt: >-
+      חשבו את אורכה של קשת הספירלה הלוגריתמית $\gamma(t)=(e^t\cos t,\ e^t\sin t)$ עבור $t\in[0,\ln 2]$.
+    answer: >-
+      $L(\gamma)=\sqrt{2}\approx1.414$.
+    solution:
+      - kind: idea
+        text: >-
+          גוזרים לפי כלל המכפלה, מקבלים $\|\gamma'(t)\|_2=\sqrt{2}\,e^t$, ומשלבים לפי משפט 8.2.4.
+      - kind: computation
+        text: >-
+          $\gamma'(t)=\big(e^t(\cos t-\sin t),\ e^t(\sin t+\cos t)\big)$. לכן
+          $\|\gamma'(t)\|_2^2=e^{2t}\big((\cos t-\sin t)^2+(\sin t+\cos t)^2\big)=e^{2t}\cdot 2$, ומכאן
+          $\|\gamma'(t)\|_2=\sqrt{2}\,e^t$.
+      - kind: computation
+        text: >-
+          לפי משפט 8.2.4:
+          $L(\gamma)=\int_0^{\ln 2}\sqrt{2}\,e^t\,dt=\sqrt{2}\big[e^t\big]_0^{\ln 2}=\sqrt{2}(2-1)=\sqrt{2}$.
+      - kind: check
+        text: >-
+          המרחק בין הקצוות $(1,0)$ ו-$(2\cos(\ln 2),2\sin(\ln 2))$ קטן מ-$\sqrt{2}\approx1.414$, והמהירות גדלה מ-$\sqrt{2}$
+          ל-$2\sqrt{2}$ על קטע באורך $\ln 2\approx0.693$.
+      - kind: result
+        text: >-
+          $L(\gamma)=\sqrt{2}\approx1.414$.
+
+  - id: W-8.2-03
+    level: basic
+    objectives: [OBJ-8.2-3]
+    prompt: >-
+      חשבו את אורך המסילה המרחבית $\gamma(t)=\big(t,\ t^2,\ \frac{2}{3}t^3\big)$ עבור $t\in[0,3]$.
+    answer: >-
+      $L(\gamma)=21$.
+    solution:
+      - kind: idea
+        text: >-
+          סכום הריבועים של רכיבי $\gamma'(t)$ הוא ריבוע שלם, $(1+2t^2)^2$, ולכן השורש נעלם.
+      - kind: computation
+        text: >-
+          $\gamma'(t)=(1,\ 2t,\ 2t^2)$, ולכן
+          $\|\gamma'(t)\|_2=\sqrt{1+4t^2+4t^4}=\sqrt{(1+2t^2)^2}=1+2t^2$ (חיובי לכל $t$).
+      - kind: computation
+        text: >-
+          לפי משפט 8.2.4:
+          $L(\gamma)=\int_0^3(1+2t^2)\,dt=\left[t+\frac{2}{3}t^3\right]_0^3=3+\frac{2}{3}\cdot 27=3+18=21$.
+      - kind: check
+        text: >-
+          המיתר בין $\gamma(0)=(0,0,0)$ ל-$\gamma(3)=(3,9,18)$ אורכו $\sqrt{9+81+324}=\sqrt{414}\approx20.347<21$,
+          וחסם ההשתנויות הוא $3+9+18=30>21$.
+      - kind: result
+        text: >-
+          $L(\gamma)=21$.
+
+  - id: W-8.2-04
+    level: mid
+    objectives: [OBJ-8.2-1, OBJ-8.2-3]
+    prompt: >-
+      נתונה האסטרואידה $\gamma(t)=(\cos^3 t,\ \sin^3 t)$ עבור $t\in[0,2\pi]$.
+
+      (א) מצאו את כל הנקודות ב-$[0,2\pi]$ שבהן $\gamma'(t)=(0,0)$, והסבירו מדוע $\gamma\in C^\infty$ אך אינה חלקה (ואף אינה חלקה למקוטעין לפי הגדרה 8.2.1(ה)), אף ש-$\gamma'(t)\ne0$ בכל תת-קטע פתוח שבין הנקודות הללו.
+
+      (ב) הסבירו מדוע משפט 8.2.4 חל ישירות על $[0,2\pi]$ וחשבו את אורכה הכולל $L(\gamma)$.
+    answer: >-
+      (א) $\gamma'(t)=0$ ב-$t\in\{0,\frac{\pi}{2},\pi,\frac{3\pi}{2},2\pi\}$ (ארבעה חודים), ולכן אף ש-$\gamma\in C^\infty([0,2\pi],\mathbb{R}^2)$, היא אינה חלקה ואינה חלקה למקוטעין לפי הגדרה 8.2.1(ה) (הנגזרות החד-צדדיות מתאפסות בארבעת החודים).
+      (ב) מאחר ש-$\gamma\in C^1([0,2\pi],\mathbb{R}^2)$, משפט 8.2.4 חל ישירות בלי פיצול ונותן $L(\gamma)=6$.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים $\|\gamma'(t)\|_2=3|\sin t\cos t|=\frac{3}{2}|\sin 2t|$; בודקים היכן $\gamma'=0$ לפי הגדרה 8.2.1(ה), זוכרים להשאיר ערך מוחלט כשמוציאים שורש, ומנצלים סימטריה של ארבעת הרבעים.
+      - kind: computation
+        text: >-
+          $\gamma\in C^\infty([0,2\pi],\mathbb{R}^2)$ ו-$\gamma'(t)=(-3\cos^2 t\sin t,\ 3\sin^2 t\cos t)$, לכן
+          $\|\gamma'(t)\|_2^2=9\sin^2 t\cos^2 t(\cos^2 t+\sin^2 t)=9\sin^2 t\cos^2 t$, ומכאן
+          $\|\gamma'(t)\|_2=3|\sin t\cos t|=\frac{3}{2}|\sin 2t|$.
+      - kind: step
+        text: >-
+          (א) $\gamma'(t)=0\iff\sin 2t=0\iff t\in\{0,\frac{\pi}{2},\pi,\frac{3\pi}{2},2\pi\}$ (ארבע נקודות חוד בתמונה: $(\pm1,0)$ ו-$(0,\pm1)$). מאחר ש-$\gamma'$ מתאפסת בנקודות אלה (כולל הנגזרות החד-צדדיות בקצות כל תת-קטע סגור המכיל אותן), $\gamma$ אינה חלקה ואינה חלקה למקוטעין במובן הגדרה 8.2.1(ה), אף שעל כל תת-קטע פתוח שבין החודים מתקיים $\gamma'(t)\ne0$.
+      - kind: computation
+        text: >-
+          (ב) משפט 8.2.4 דורש רק $\gamma\in C^1([0,2\pi],\mathbb{R}^2)$ (ולא חלקות), ולכן חל ישירות על $[0,2\pi]$ בלי צורך בפיצול. מסימטריית $|\sin 2t|$ על ארבעת תת-הקטעים באורך $\frac{\pi}{2}$:
+          $L(\gamma)=\int_0^{2\pi}\frac{3}{2}|\sin 2t|\,dt=4\int_0^{\pi/2}\frac{3}{2}\sin 2t\,dt=6\left[-\frac12\cos 2t\right]_0^{\pi/2}=6\cdot\left(\frac12+\frac12\right)=6$.
+      - kind: check
+        text: >-
+          אילו שכחנו את הערך המוחלט היינו מקבלים $\int_0^{2\pi}\frac{3}{2}\sin 2t\,dt=0$ — שטות מוחלטת!
+          התוצאה $6$ נמצאת בין היקף המעוין הפנימי $4\sqrt{2}\approx5.657$ לבין היקף המעגל החוסם $2\pi\approx6.283$.
+      - kind: result
+        text: >-
+          (א) $\gamma'(t)=0$ ב-$0,\frac{\pi}{2},\pi,\frac{3\pi}{2},2\pi$, לכן $C^\infty$ אך אינה חלקה ואינה חלקה למקוטעין לפי הגדרה 8.2.1(ה); (ב) $L(\gamma)=6$.
+
+  - id: W-8.2-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.2-2]
+    prompt: >-
+      תהי $\gamma:[a,b]\to\mathbb{R}^n$ מסילה ויהי $c\in(a,b)$. הוכיחו ישירות מהגדרה 8.2.2 ש-$\gamma$ ברת-מדידה אם
+      ורק אם שני הצמצומים $\gamma_1=\gamma|_{[a,c]}$ ו-$\gamma_2=\gamma|_{[c,b]}$ הם מסילות ברות-מדידה, ובמקרה זה
+      $L(\gamma)=L(\gamma_1)+L(\gamma_2)$.
+    answer: >-
+      הוספת $c$ לחלוקה $P$ מגדילה או משמרת את אורך הקו השבור ומפרקת אותו לסכום על $[a,c]$ ו-$[c,b]$; מעבר לסופרמום בשני
+      הכיוונים נותן $L(\gamma)=L(\gamma_1)+L(\gamma_2)$.
+    solution:
+      - kind: idea
+        text: >-
+          משתמשים בכך שעידון חלוקה אינו מקטין את אורך הקו השבור (אי-שוויון המשולש), ולכן אפשר להגביל את הסופרמום לחלוקות
+          המכילות את $c$.
+      - kind: step
+        text: >-
+          כיוון ראשון ($L(\gamma)\le L(\gamma_1)+L(\gamma_2)$): תהי $P$ חלוקה כלשהי של $[a,b]$, ונגדיר $Q=P\cup\{c\}$.
+          מעידון חלוקה, $\ell(\gamma,P)\le\ell(\gamma,Q)$. החלוקה $Q$ מתפצלת לחלוקה $Q_1$ של $[a,c]$ ולחלוקה $Q_2$ של
+          $[c,b]$, ומתקיים $\ell(\gamma,Q)=\ell(\gamma_1,Q_1)+\ell(\gamma_2,Q_2)\le L(\gamma_1)+L(\gamma_2)$.
+          במעבר לסופרמום על $P$ נקבל $L(\gamma)\le L(\gamma_1)+L(\gamma_2)$.
+      - kind: step
+        text: >-
+          כיוון שני ($L(\gamma_1)+L(\gamma_2)\le L(\gamma)$): יהיו $P_1$ חלוקה כלשהי של $[a,c]$ ו-$P_2$ חלוקה כלשהי של
+          $[c,b]$. האיחוד $P=P_1\cup P_2$ הוא חלוקה של $[a,b]$ שמקיימת
+          $\ell(\gamma_1,P_1)+\ell(\gamma_2,P_2)=\ell(\gamma,P)\le L(\gamma)$.
+      - kind: step
+        text: >-
+          נעבור לסופרמום בלתי תלוי על $P_1$ ועל $P_2$ ונקבל $L(\gamma_1)+L(\gamma_2)\le L(\gamma)$. משני הכיוונים יחד
+          מתקיים השוויון $L(\gamma)=L(\gamma_1)+L(\gamma_2)$ ב-$[0,\infty]$, ולכן $L(\gamma)<\infty\iff L(\gamma_1)<\infty$
+          וגם $L(\gamma_2)<\infty$.
+      - kind: result
+        text: >-
+          $L(\gamma)=L(\gamma|_{[a,c]})+L(\gamma|_{[c,b]})$ ו-$\gamma$ ברת-מדידה אם ורק אם שני החלקים ברי-מדידה.
+
+  - id: W-8.2-06
+    level: mid
+    objectives: [OBJ-8.2-2]
+    prompt: >-
+      נתונה האליפסה $\delta(t)=(3\cos t,\ 2\sin t)$ עבור $t\in[0,2\pi]$.
+
+      (א) חשבו במדויק את אורך האליפסה בנורמה $\|\cdot\|_1$, כלומר $L_1(\delta)$.
+
+      (ב) בלי לחשב אינטגרל אליפטי, הוכיחו בעזרת משפט 8.2.3 שהאורך האוקלידי מקיים $12\le L_2(\delta)\le 20$.
+    answer: >-
+      (א) $L_1(\delta)=20$. (ב) $V_0^{2\pi}(3\cos t)=12$ ו-$V_0^{2\pi}(2\sin t)=8$, ולכן ממשפט 8.2.3
+      $\max(12,8)=12\le L_2(\delta)\le 12+8=20$.
+    solution:
+      - kind: idea
+        text: >-
+          בנורמה $\|\cdot\|_1$ אורך המסילה הוא סכום ההשתנויות של הרכיבים, ומשפט 8.2.3 נותן חסמי מקסימום וסכום ל-$L_2$.
+      - kind: computation
+        text: >-
+          $x(t)=3\cos t$ יורדת מ-$3$ ל-$-3$ ב-$[0,\pi]$ ועולה מ-$-3$ ל-$3$ ב-$[\pi,2\pi]$, ולכן
+          $V_0^{2\pi}(x)=6+6=12$.
+          $y(t)=2\sin t$ עולה מ-$0$ ל-$2$, יורדת ל-$-2$ ועולה ל-$0$, ולכן $V_0^{2\pi}(y)=2+4+2=8$.
+      - kind: step
+        text: >-
+          (א) לכל חלוקה $P$, $\ell_1(\delta,P)=V(x,P)+V(y,P)\le 12+8=20$. עבור החלוקה $P^*=\{0,\frac{\pi}{2},\pi,\frac{3\pi}{2},2\pi\}$
+          שני הסכומים מגיעים בדיוק למקסימום שלהם ($12$ ו-$8$), ולכן $L_1(\delta)=20$.
+      - kind: theorem
+        text: >-
+          (ב) ממשפט 8.2.3 מתקיים $\max(V_0^{2\pi}(x),V_0^{2\pi}(y))\le L_2(\delta)\le V_0^{2\pi}(x)+V_0^{2\pi}(y)$,
+          כלומר $\max(12,8)=12\le L_2(\delta)\le 12+8=20$.
+      - kind: check
+        text: >-
+          חישוב נומרי של האינטגרל האליפטי $\int_0^{2\pi}\sqrt{9\sin^2 t+4\cos^2 t}\,dt$ נותן $L_2(\delta)\approx15.865$,
+          שאכן נמצא בין $12$ ל-$20$.
+      - kind: result
+        text: >-
+          (א) $L_1(\delta)=20$; (ב) $12\le L_2(\delta)\le 20$.
+
+  - id: W-8.2-07
+    level: mid
+    objectives: [OBJ-8.2-3]
+    prompt: >-
+      מצאו את הפרמטריזציה לפי אורך הקשת $\tilde\gamma(s)$ של גרף הקוסינוס ההיפרבולי $\gamma(x)=(x,\ \cosh x)$ על הקטע
+      $[0,a]$ ($a>0$), ובדקו ישירות ש-$\|\tilde\gamma'(s)\|_2=1$.
+    answer: >-
+      $L(\gamma)=\sinh a$; $\tilde\gamma(s)=\big(\ln(s+\sqrt{s^2+1}),\ \sqrt{s^2+1}\big)$ עבור $s\in[0,\sinh a]$.
+    solution:
+      - kind: idea
+        text: >-
+          הזהות $\cosh^2 x-\sinh^2 x=1$ הופכת את $\sqrt{1+\sinh^2 x}$ ל-$\cosh x$, שפונקצייתה הקדומה היא $\sinh x$
+          והופכיתה מפורשת!
+      - kind: computation
+        text: >-
+          $\gamma'(x)=(1,\ \sinh x)$, ולכן $\|\gamma'(x)\|_2=\sqrt{1+\sinh^2 x}=\cosh x\ge 1>0$ (מסילה חלקה).
+      - kind: computation
+        text: >-
+          פונקציית אורך הקשת היא $s(x)=\int_0^x\cosh u\,du=\sinh x$, כך ש-$L(\gamma)=\sinh a$ ו-$s\in[0,\sinh a]$.
+      - kind: computation
+        text: >-
+          נהפוך $s=\sinh x=\frac{e^x-e^{-x}}{2}$: מקבלים $e^{2x}-2se^x-1=0$, ומאחר ש-$e^x>0$ הפתרון היחיד הוא
+          $e^x=s+\sqrt{s^2+1}$, כלומר $x(s)=\ln(s+\sqrt{s^2+1})$. בנוסף, $\cosh(x(s))=\sqrt{1+\sinh^2(x(s))}=\sqrt{s^2+1}$.
+      - kind: check
+        text: >-
+          נגזור את $\tilde\gamma(s)=\big(\ln(s+\sqrt{s^2+1}),\ \sqrt{s^2+1}\big)$:
+          $\tilde\gamma'(s)=\left(\frac{1+\frac{s}{\sqrt{s^2+1}}}{s+\sqrt{s^2+1}},\ \frac{s}{\sqrt{s^2+1}}\right)=\left(\frac{1}{\sqrt{s^2+1}},\ \frac{s}{\sqrt{s^2+1}}\right)$,
+          ואכן $\|\tilde\gamma'(s)\|_2^2=\frac{1+s^2}{s^2+1}=1$.
+      - kind: result
+        text: >-
+          $\tilde\gamma(s)=\big(\ln(s+\sqrt{s^2+1}),\ \sqrt{s^2+1}\big)$ עבור $s\in[0,\sinh a]$.
+
+  - id: W-8.2-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-8.2-1, OBJ-8.2-2]
+    prompt: >-
+      לכל אחת מהטענות הבאות קבעו אם היא נכונה או לא נכונה, והוכיחו או תנו דוגמה נגדית:
+
+      (א) כל מסילה פשוטה (חד-חד-ערכית ורציפה) $\gamma:[a,b]\to\mathbb{R}^2$ היא ברת-מדידה.
+
+      (ב) אם $\gamma:[a,b]\to\mathbb{R}^n$ ברת-מדידה ו-$\varphi:[c,d]\to[a,b]$ פונקציה רציפה, עולה ממש ועל $[a,b]$, אז
+      $\delta=\gamma\circ\varphi$ ברת-מדידה ו-$L(\delta)=L(\gamma)$.
+    answer: >-
+      (א) לא נכון (דוגמה נגדית: $(t,t\sin\frac{\pi}{2t})$ על $[0,1]$ פשוטה ואינה ברת-מדידה).
+      (ב) נכון ($\varphi$ משרה התאמה חד-חד-ערכית ועל בין חלוקות $[c,d]$ לחלוקות $[a,b]$ השומרת על אורכי הקווים השבורים).
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) גרף של כל פונקציה הוא מסילה פשוטה, בלי קשר להשתנותה; ב-(ב) מראים שקבוצת אורכי הקווים השבורים של $\delta$
+          זהה לזו של $\gamma$.
+      - kind: step
+        text: >-
+          (א) לא נכון. תהי $\gamma(t)=(t,\ t\sin\frac{\pi}{2t})$ ל-$t\in(0,1]$ ו-$\gamma(0)=(0,0)$. המסילה רציפה, והרכיב
+          הראשון $t$ חד-חד-ערכי, ולכן $\gamma$ פשוטה. עם זאת $L(\gamma)=\infty$ (משפט 8.2.3 והמסקנה שלאחריו).
+      - kind: step
+        text: >-
+          (ב) נכון. מאחר ש-$\varphi:[c,d]\to[a,b]$ עולה ממש ועל, היא הפיכה ומתקיים $\varphi(c)=a$, $\varphi(d)=b$.
+          לכל חלוקה $Q:\ c=u_0<u_1<\dots<u_m=d$ של $[c,d]$, הנקודות $t_i=\varphi(u_i)$ יוצרות חלוקה $P=\varphi(Q)$ של
+          $[a,b]$ עם $\delta(u_i)=\gamma(t_i)$, ולכן $\ell(\delta,Q)=\ell(\gamma,P)$.
+      - kind: step
+        text: >-
+          להפך, לכל חלוקה $P:\ a=t_0<\dots<t_m=b$ של $[a,b]$, הנקודות $u_i=\varphi^{-1}(t_i)$ יוצרות חלוקה $Q$ של $[c,d]$
+          עם $\ell(\gamma,P)=\ell(\delta,Q)$. לכן קבוצות האורכים $\{\ell(\delta,Q)\}$ ו-$\{\ell(\gamma,P)\}$ זהות,
+          ומכאן הסופרמום שלהן שווה: $L(\delta)=L(\gamma)<\infty$.
+      - kind: result
+        text: >-
+          (א) לא נכון; (ב) נכון ($L(\delta)=L(\gamma)$).
+
+  - id: W-8.2-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-8.2-2, OBJ-8.2-3]
+    prompt: >-
+      תהי $\gamma\in C^1([a,b],\mathbb{R}^n)$ מסילה שנקודות הקצה שלה שונות, $p=\gamma(a)\ne\gamma(b)=q$.
+
+      (א) הוכיחו ש-$L(\gamma)\ge\|q-p\|_2$.
+
+      (ב) הוכיחו שאם מתקיים השוויון $L(\gamma)=\|q-p\|_2$, אז לכל $t\in[a,b]$ מתקיים
+      $\gamma'(t)=\|\gamma'(t)\|_2\,u$, כאשר $u=\frac{q-p}{\|q-p\|_2}$ (ולכן תמונת $\gamma$ היא בדיוק הקטע הישר בין $p$ ל-$q$).
+    answer: >-
+      (א) מהגדרה 8.2.2 עם החלוקה $\{a,b\}$ (או מאי-שוויון קושי-שוורץ באינטגרל).
+      (ב) $\int_a^b(\|\gamma'(t)\|_2-\gamma'(t)\cdot u)\,dt=0$ לפונקציה רציפה אי-שלילית גורר שוויון בקושי-שוורץ בכל $t$,
+      כלומר $\gamma'(t)=\|\gamma'(t)\|_2\,u$.
+    solution:
+      - kind: idea
+        text: >-
+          כותבים את $\|q-p\|_2=(q-p)\cdot u=\int_a^b\gamma'(t)\cdot u\,dt$ ומשווים לאינטגרל של $\|\gamma'(t)\|_2$ בעזרת
+          קושי-שוורץ ורציפות האינטגרנד.
+      - kind: step
+        text: >-
+          (א) עבור החלוקה הגסה $P=\{a,b\}$, הגדרה 8.2.2 נותנת מיד $L(\gamma)\ge\ell(\gamma,\{a,b\})=\|\gamma(b)-\gamma(a)\|_2=\|q-p\|_2$.
+      - kind: step
+        text: >-
+          (ב) יהי $u=\frac{q-p}{\|q-p\|_2}$ ($\|u\|_2=1$). מהמשפט היסודי בכל רכיב ומשפט 8.2.4:
+          $\|q-p\|_2=(q-p)\cdot u=\int_a^b(\gamma'(t)\cdot u)\,dt$, בעוד $L(\gamma)=\int_a^b\|\gamma'(t)\|_2\,dt$.
+      - kind: step
+        text: >-
+          נחסר ונשתמש בהנחת השוויון $L(\gamma)=\|q-p\|_2$:
+          $\int_a^b\big(\|\gamma'(t)\|_2-\gamma'(t)\cdot u\big)\,dt=0$.
+          לפי אי-שוויון קושי-שוורץ, האינטגרנד $g(t)=\|\gamma'(t)\|_2-\gamma'(t)\cdot u$ מקיים $g(t)\ge0$ לכל $t\in[a,b]$,
+          והוא רציף כי $\gamma\in C^1$.
+      - kind: step
+        text: >-
+          פונקציה רציפה אי-שלילית שהאינטגרל שלה הוא $0$ מתאפסת זהותית: $\gamma'(t)\cdot u=\|\gamma'(t)\|_2\|u\|_2$ לכל
+          $t\in[a,b]$. מתנאי השוויון באי-שוויון קושי-שוורץ (עם סימן חיובי), $\gamma'(t)=\|\gamma'(t)\|_2\,u$ לכל $t\in[a,b]$.
+          מאינטגרציה, $\gamma(t)=p+s(t)u$ עם $0\le s(t)\le\|q-p\|_2$, כלומר המסילה נעה לאורך הקטע הישר מ-$p$ ל-$q$.
+      - kind: result
+        text: >-
+          $L(\gamma)\ge\|q-p\|_2$, ושוויון ב-$C^1$ מתקיים רק כש-$\gamma'(t)=\|\gamma'(t)\|_2\,u$ לכל $t\in[a,b]$.
+
+  - id: W-8.2-10
+    level: exam
+    objectives: [OBJ-8.2-3]
+    prompt: >-
+      (א) תהי $\gamma\in C^1([a,b],\mathbb{R}^n)$ ותהי $\varphi\in C^1([c,d],[a,b])$ חד-חד-ערכית ועל $[a,b]$ כך ש-$\varphi'(u)\ne0$
+      לכל $u\in[c,d]$ (ייתכן $\varphi'>0$ או $\varphi'<0$). הוכיחו ישירות מנוסחת האינטגרל (משפט 8.2.4) ש-$\delta=\gamma\circ\varphi$
+      מקיימת $L(\delta)=L(\gamma)$.
+
+      (ב) הסבירו מדוע $\delta(u)=(\cos 2u,\sin 2u)$ על $[0,2\pi]$ אינה סותרת את סעיף (א) אף ש-$L(\delta)=4\pi\ne2\pi$.
+    answer: >-
+      (א) כלל השרשרת נותן $\|\delta'(u)\|_2=\|\gamma'(\varphi(u))\|_2|\varphi'(u)|$, והחלפת משתנים $t=\varphi(u)$ מחזירה
+      $\int_a^b\|\gamma'(t)\|_2\,dt$ בשני הסימנים של $\varphi'$.
+      (ב) $\varphi(u)=2u$ מעתיקה את $[0,2\pi]$ אל $[0,4\pi]$, לא אל $[0,2\pi]$ (או שעל המעגל היא 2-ל-1, לא חד-חד-ערכית).
+    solution:
+      - kind: idea
+        text: >-
+          משתמשים בכלל השרשרת ובמשפט החלפת המשתנים באינטגרל מסוים, ומקפידים על היפוך גבולות האינטגרציה כש-$\varphi'<0$.
+      - kind: step
+        text: >-
+          (א) לפי כלל השרשרת, $\delta'(u)=\gamma'(\varphi(u))\varphi'(u)$, ולכן
+          $\|\delta'(u)\|_2=\|\gamma'(\varphi(u))\|_2\,|\varphi'(u)|$.
+      - kind: computation
+        text: >-
+          אם $\varphi'>0$, אז $\varphi(c)=a$, $\varphi(d)=b$ ו-$|\varphi'(u)|=\varphi'(u)$. מהחלפת משתנים $t=\varphi(u)$:
+          $L(\delta)=\int_c^d\|\gamma'(\varphi(u))\|_2\varphi'(u)\,du=\int_a^b\|\gamma'(t)\|_2\,dt=L(\gamma)$.
+      - kind: computation
+        text: >-
+          אם $\varphi'<0$, אז $\varphi(c)=b$, $\varphi(d)=a$ ו-$|\varphi'(u)|=-\varphi'(u)$. מהחלפת משתנים $t=\varphi(u)$:
+          $L(\delta)=\int_c^d\|\gamma'(\varphi(u))\|_2(-\varphi'(u))\,du=-\int_b^a\|\gamma'(t)\|_2\,dt=\int_a^b\|\gamma'(t)\|_2\,dt=L(\gamma)$.
+      - kind: step
+        text: >-
+          (ב) כדי לקבל את $(\cos 2u,\sin 2u)$ על $[0,2\pi]$ מ-$(\cos t,\sin t)$ על $[0,2\pi]$, יש צורך ב-$\varphi(u)=2u$
+          שתמונתה $[0,4\pi]\ne[0,2\pi]$. היא חוצה את המעגל פעמיים ואינה התאמה חד-חד-ערכית ועל $[0,2\pi]$, ולכן תנאי
+          סעיף (א) אינם מתקיימים.
+      - kind: result
+        text: >-
+          $L(\gamma\circ\varphi)=L(\gamma)$ לכל פרמטריזציה מחדש חד-חד-ערכית ועל (שומרת או הופכת כיוון); מעגל כפול אינו
+          פרמטריזציה מחדש של מעגל יחיד.
+
+challenge:
+  - id: W-8.2-c1
+    stars: 1
+    objectives: [OBJ-8.2-3]
+    prompt: >-
+      נתונה הספירלה הלוגריתמית $\gamma(t)=e^t(\cos t,\ \sin t)$ עבור $t\in\mathbb{R}$.
+
+      (א) חלק הספירלה שמוכל בעיגול היחידה הסגור $x^2+y^2\le 1$ מתאים לקרן $(-\infty,0]$. חשבו את אורכו כגבול
+      $\lim_{a\to-\infty}L(\gamma|_{[a,0]})$.
+
+      (ב) פרמטרו מחדש את הספירלה כולה לפי אורך הקשת $s>0$ הנמדד מהראשית ($t\to-\infty$), ומצאו ביטוי מפורש
+      ל-$\tilde\gamma(s)$. בדקו ש-$\|\tilde\gamma'(s)\|_2=1$ לכל $s>0$.
+    answer: >-
+      (א) $\sqrt{2}$.
+      (ב) $\tilde\gamma(s)=\frac{s}{\sqrt{2}}\left(\cos\left(\ln\frac{s}{\sqrt{2}}\right),\ \sin\left(\ln\frac{s}{\sqrt{2}}\right)\right)$
+      עבור $s>0$.
+    solution:
+      - kind: idea
+        text: >-
+          המהירות היא $\sqrt{2}\,e^t$, שדועכת אקספוננציאלית כש-$t\to-\infty$ ולכן האינטגרל הלא אמיתי מתכנס ומאפשר למדוד
+          אורך קשת ממש מהראשית!
+      - kind: computation
+        text: >-
+          $\|\gamma(t)\|_2=e^t$, ולכן $\gamma(t)$ נמצאת בעיגול היחידה $x^2+y^2\le1\iff e^t\le1\iff t\le0$.
+          כמו ב-W-8.2-02, $\gamma'(t)=e^t(\cos t-\sin t,\ \sin t+\cos t)$ ו-$\|\gamma'(t)\|_2=\sqrt{2}\,e^t$.
+      - kind: computation
+        text: >-
+          (א) לכל $a<0$: $L(\gamma|_{[a,0]})=\int_a^0\sqrt{2}\,e^t\,dt=\sqrt{2}(1-e^a)$. כאשר $a\to-\infty$ מתקיים
+          $e^a\to0$, ולכן האורך בתוך עיגול היחידה הוא $\sqrt{2}$ (אף שהספירלה מקיפה את הראשית אינסוף פעמים!).
+      - kind: computation
+        text: >-
+          (ב) אורך הקשת מ-$-\infty$ עד $t$ הוא $s(t)=\lim_{a\to-\infty}\int_a^t\sqrt{2}\,e^u\,du=\sqrt{2}\,e^t>0$.
+          נהפוך: $e^t=\frac{s}{\sqrt{2}}$ ו-$t(s)=\ln\frac{s}{\sqrt{2}}$ לכל $s>0$.
+          נציב ב-$\gamma(t)$ ונקבל
+          $\tilde\gamma(s)=\frac{s}{\sqrt{2}}\left(\cos\left(\ln\frac{s}{\sqrt{2}}\right),\ \sin\left(\ln\frac{s}{\sqrt{2}}\right)\right)$.
+      - kind: check
+        text: >-
+          נסמן $\theta(s)=\ln\frac{s}{\sqrt{2}}$, כך ש-$\theta'(s)=\frac{1}{s}$. גזירה נותנת
+          $\tilde\gamma'(s)=\frac{1}{\sqrt{2}}\big(\cos\theta-\sin\theta,\ \sin\theta+\cos\theta\big)$, ולכן
+          $\|\tilde\gamma'(s)\|_2^2=\frac{1}{2}\big((\cos\theta-\sin\theta)^2+(\sin\theta+\cos\theta)^2\big)=\frac{1}{2}\cdot 2=1$.
+      - kind: result
+        text: >-
+          (א) $L=\sqrt{2}$; (ב) $\tilde\gamma(s)=\frac{s}{\sqrt{2}}\big(\cos(\ln\frac{s}{\sqrt{2}}),\ \sin(\ln\frac{s}{\sqrt{2}})\big)$
+          עבור $s>0$.
+    source:
+      name: 'Joel Feldman, Andrew Rechnitzer & Elyse Yeager, CLP-4 Vector Calculus (UBC)'
+      year: 2024
+      problem: 'Section 1.2, Exercise 5'
+      url: 'https://personal.math.ubc.ca/~CLP/CLP4/clp_4_vc/sec_reparam.html'
+      verified: '2026-12-08'
+      adapted: true
+
+  - id: W-8.2-c2
+    stars: 2
+    objectives: [OBJ-8.2-1, OBJ-8.2-3]
+    prompt: >-
+      נתונה המסילה $\gamma(t)=\big(\frac{1}{2}t^2,\ \frac{1}{3}t^3\big)$ עבור $t\in[-1,1]$.
+
+      (א) חשבו את אורכה $L(\gamma)$ על $[-1,1]$ ואת פונקציית אורך הקשת $s(t)=\int_{-1}^t\|\gamma'(u)\|_2\,du$ לכל
+      $t\in[-1,1]$.
+
+      (ב) מצאו את הפרמטריזציה לפי אורך הקשת $\tilde\gamma(s)$ בקטע $[s(0),L(\gamma)]$ (המתאים ל-$t\in[0,1]$) ובקטע
+      $[0,s(0)]$ (המתאים ל-$t\in[-1,0]$), והוכיחו ש-$\tilde\gamma$ **אינה גזירה** בנקודה $s_0=s(0)$.
+    answer: >-
+      (א) $L(\gamma)=\frac{4\sqrt{2}-2}{3}\approx1.219$, $s_0=s(0)=\frac{2\sqrt{2}-1}{3}\approx0.609$.
+      (ב) $t(s)=\pm\sqrt{(1+3|s-s_0|)^{2/3}-1}$ (עם $-$ ל-$s\le s_0$ ו-$+$ ל-$s\ge s_0$); ב-$s_0$ הנגזרות החד-צדדיות של
+      $\tilde\gamma$ הן $(-1,0)$ משמאל ו-$(1,0)$ מימין, ולכן $\tilde\gamma$ אינה גזירה ב-$s_0$.
+    solution:
+      - kind: idea
+        text: >-
+          $\|\gamma'(t)\|_2=|t|\sqrt{1+t^2}$ מתאפסת ב-$t=0$ (חוד); מחלקים את האינטגרל לשני חצאים כדי לטפל ב-$|t|$ בזהירות,
+          ובודקים את וקטור המשיק היחידתי משני הצדדים של $t=0$.
+      - kind: computation
+        text: >-
+          $\gamma'(t)=(t,\ t^2)$, ולכן $\|\gamma'(t)\|_2=\sqrt{t^2+t^4}=|t|\sqrt{1+t^2}$.
+          ל-$t\in[-1,0]$ (שם $|u|=-u$): בהצבה $w=1+u^2$ ($dw=2u\,du$) נקבל
+          $s(t)=\int_{-1}^t(-u)\sqrt{1+u^2}\,du=\left[-\frac13(1+u^2)^{3/2}\right]_{-1}^t=\frac{2\sqrt{2}-(1+t^2)^{3/2}}{3}$.
+      - kind: computation
+        text: >-
+          בפרט $s_0=s(0)=\frac{2\sqrt{2}-1}{3}\approx0.609$. ל-$t\in[0,1]$:
+          $s(t)=s_0+\int_0^t u\sqrt{1+u^2}\,du=s_0+\frac{(1+t^2)^{3/2}-1}{3}$,
+          והאורך הכולל הוא $L(\gamma)=s(1)=2s_0=\frac{4\sqrt{2}-2}{3}\approx1.219$.
+      - kind: computation
+        text: >-
+          (ב) שתי הנוסחאות יחד אומרות $(1+t^2)^{3/2}=1+3|s-s_0|$, ולכן $t^2=(1+3|s-s_0|)^{2/3}-1$.
+          מכאן עבור $s\in[0,s_0]$ ($t\le0$) מתקיים $t(s)=-\sqrt{(1+3(s_0-s))^{2/3}-1}$, ועבור $s\in[s_0,L]$ ($t\ge0$)
+          מתקיים $t(s)=+\sqrt{(1+3(s-s_0))^{2/3}-1}$, ו-$\tilde\gamma(s)=(\frac12 t(s)^2,\ \frac13 t(s)^3)$.
+      - kind: step
+        text: >-
+          בכל $s\ne s_0$ (כלומר $t\ne0$) מתקיים $\tilde\gamma'(s)=\frac{\gamma'(t)}{\|\gamma'(t)\|_2}=\frac{(t,t^2)}{|t|\sqrt{1+t^2}}$.
+          עבור $s<s_0$ ($t<0$): $\tilde\gamma'(s)=\frac{(-1,-t)}{\sqrt{1+t^2}}\xrightarrow[s\to s_0^-]{}(-1,0)$.
+          עבור $s>s_0$ ($t>0$): $\tilde\gamma'(s)=\frac{(1,t)}{\sqrt{1+t^2}}\xrightarrow[s\to s_0^+]{}(1,0)$.
+          מכיוון שהנגזרות החד-צדדיות של $\tilde\gamma$ ב-$s_0$ שונות (הפוכות זו לזו!), $\tilde\gamma$ אינה גזירה ב-$s_0$.
+      - kind: result
+        text: >-
+          $L(\gamma)=\frac{4\sqrt{2}-2}{3}$, $s_0=\frac{2\sqrt{2}-1}{3}$, $t(s)=\operatorname{sgn}(s-s_0)\sqrt{(1+3|s-s_0|)^{2/3}-1}$,
+          ו-$\tilde\gamma$ אינה גזירה ב-$s_0$ (כי $\gamma'(0)=0$).
+    source:
+      name: 'Joel Feldman, Andrew Rechnitzer & Elyse Yeager, CLP-4 Vector Calculus (UBC)'
+      year: 2024
+      problem: 'Section 1.2, Exercise 7'
+      url: 'https://personal.math.ubc.ca/~CLP/CLP4/clp_4_vc.pdf'
+      verified: '2026-12-08'
+      adapted: true

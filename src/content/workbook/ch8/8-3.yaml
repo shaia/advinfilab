@@ -1,0 +1,430 @@
+lesson: '8.3'
+practice:
+  - id: W-8.3-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.3-1]
+    prompt: >-
+      תהי $g:[0,\infty)\to\mathbb{R}$ פונקציה רציפה, ונגדיר שדה רדיאלי כללי $F(x,y)=g(x^2+y^2)(x,y)$ ב-$\mathbb{R}^2$.
+      הראו בלי לחשב אינטגרל של $g$ ש-$\int_{C_R} F\cdot ds = 0$ לכל מעגל $C_R$ ברדיוס $R>0$ סביב הראשית, והסבירו זאת גאומטרית.
+    answer: >-
+      $0$, כי לכל $t$ מתקיים $F(C_R(t))\cdot C_R'(t)=g(R^2)(-R^2\cos t\sin t+R^2\sin t\cos t)=0$ (השדה ניצב למשיק המעגל).
+    solution:
+      - kind: given
+        text: >-
+          $F(x,y)=g(x^2+y^2)(x,y)$ ו-$C_R(t)=(R\cos t,R\sin t)$ עבור $t\in[0,2\pi]$.
+      - kind: idea
+        text: >-
+          בודקים ישירות את המכפלה הסקלרית $F(C_R(t))\cdot C_R'(t)$: השדה מצביע בכיוון הרדיוס ווקטור המהירות משיק למעגל,
+          ולכן הם ניצבים בכל נקודה.
+      - kind: computation
+        text: >-
+          $C_R'(t)=(-R\sin t,R\cos t)$ ו-$x^2+y^2=R^2$ על $C_R$, ולכן
+          $F(C_R(t))\cdot C_R'(t)=g(R^2)\big((R\cos t)(-R\sin t)+(R\sin t)(R\cos t)\big)=0$.
+      - kind: result
+        text: >-
+          $\int_{C_R} F\cdot ds = \int_0^{2\pi} 0\,dt = 0$; גאומטרית, השדה ניצב לתנועה בכל נקודה ואינו מבצע עבודה.
+
+  - id: W-8.3-02
+    level: basic
+    objectives: [OBJ-8.3-1]
+    prompt: >-
+      חשבו את האינטגרל הקווי $\int_\gamma (y^2\,dx + 2xy\,dy)$ לאורך המסילה $\gamma(t)=(t^2,t^3)$, $t\in[0,1]$.
+    answer: '$1$'
+    solution:
+      - kind: given
+        text: >-
+          $F(x,y)=(y^2,2xy)$ ו-$\gamma(t)=(t^2,t^3)$ עבור $t\in[0,1]$.
+      - kind: idea
+        text: >-
+          מציבים $x=t^2$, $y=t^3$, $dx=2t\,dt$ ו-$dy=3t^2\,dt$ בהגדרה 8.3.1 ומשלבים פולינום על $[0,1]$.
+      - kind: computation
+        text: >-
+          $\gamma'(t)=(2t,3t^2)$ ו-$F(\gamma(t))=(t^6,2t^5)$. המכפלה הסקלרית היא
+          $F(\gamma(t))\cdot\gamma'(t)=t^6(2t)+2t^5(3t^2)=2t^7+6t^7=8t^7$.
+      - kind: computation
+        text: >-
+          $\int_\gamma F\cdot ds = \int_0^1 8t^7\,dt = \left[t^8\right]_0^1 = 1$.
+      - kind: check
+        text: >-
+          שימו לב ש-$8t^7=\frac{d}{dt}(t^8)=\frac{d}{dt}(x(t)y(t)^2)$, וההפרש בין הקצוות $(1,1)$ ו-$(0,0)$ הוא $1-0=1$.
+      - kind: result
+        text: >-
+          $\int_\gamma (y^2\,dx + 2xy\,dy) = 1$.
+
+  - id: W-8.3-03
+    level: basic
+    objectives: [OBJ-8.3-1]
+    prompt: >-
+      חשבו את $\int_\gamma (xy\,dx + z\,dy + y\,dz)$ לאורך הקטע הישר $\gamma$ מ-$(1,0,2)$ אל $(3,4,0)$.
+    answer: '$\frac{28}{3}$'
+    solution:
+      - kind: given
+        text: >-
+          $F(x,y,z)=(xy,z,y)$ וקטע ישר מ-$p=(1,0,2)$ אל $q=(3,4,0)$.
+      - kind: idea
+        text: >-
+          כותבים פרמטריזציה לינארית $\gamma(t)=p+t(q-p)$ על $[0,1]$ ומחשבים לפי הגדרה 8.3.1.
+      - kind: computation
+        text: >-
+          $q-p=(2,4,-2)$, לכן $\gamma(t)=(1+2t,\ 4t,\ 2-2t)$ על $[0,1]$ ו-$\gamma'(t)=(2,4,-2)$.
+      - kind: computation
+        text: >-
+          $F(\gamma(t))=\big((1+2t)(4t),\ 2-2t,\ 4t\big)=(4t+8t^2,\ 2-2t,\ 4t)$. לכן
+          $F(\gamma(t))\cdot\gamma'(t)=2(4t+8t^2)+4(2-2t)-2(4t)=16t^2-8t+8$.
+      - kind: computation
+        text: >-
+          $\int_0^1 (16t^2-8t+8)\,dt = \left[\frac{16}{3}t^3 - 4t^2 + 8t\right]_0^1 = \frac{16}{3} + 4 = \frac{28}{3}$.
+      - kind: result
+        text: >-
+          $\int_\gamma (xy\,dx + z\,dy + y\,dz) = \frac{28}{3}$.
+
+  - id: W-8.3-04
+    level: mid
+    objectives: [OBJ-8.3-1]
+    prompt: >-
+      חשבו את $\int_\gamma (x^2-y)\,dx + (x+y^2)\,dy$, כאשר $\gamma$ היא שפת חצי העיגול העליון
+      $\{(x,y)\in\mathbb{R}^2:\ x^2+y^2\le 4,\ y\ge 0\}$, שעוברים עליה פעם אחת נגד כיוון השעון.
+    answer: '$4\pi$'
+    solution:
+      - kind: given
+        text: >-
+          $F(x,y)=(x^2-y,x+y^2)$ והמסילה החלקה למקוטעין $\gamma=\gamma_1*\gamma_2$: הקוטר מ-$(-2,0)$ ל-$(2,0)$
+          ואחריו חצי המעגל העליון מ-$(2,0)$ ל-$(-2,0)$.
+      - kind: idea
+        text: >-
+          מפרקים לשני קטעים חלקים לפי טענה 8.3.2(ב), נותנים פרמטריזציה בכיוון התנועה לכל חלק ומסכמים.
+      - kind: computation
+        text: >-
+          חלק ראשון (הקוטר): $\gamma_1(t)=(t,0)$, $t\in[-2,2]$, $\gamma_1'(t)=(1,0)$. כאן $F(\gamma_1(t))=(t^2,t)$, ולכן
+          $\int_{\gamma_1} F\cdot ds = \int_{-2}^2 t^2\,dt = \left[\frac{t^3}{3}\right]_{-2}^2 = \frac{16}{3}$.
+      - kind: computation
+        text: >-
+          חלק שני (חצי המעגל): $\gamma_2(t)=(2\cos t,2\sin t)$, $t\in[0,\pi]$, $\gamma_2'(t)=(-2\sin t,2\cos t)$.
+          מתקיים $F(\gamma_2(t))\cdot\gamma_2'(t)=(4\cos^2 t-2\sin t)(-2\sin t)+(2\cos t+4\sin^2 t)(2\cos t)=4-8\cos^2 t\sin t+8\sin^2 t\cos t$.
+      - kind: computation
+        text: >-
+          נשלב מ-$0$ עד $\pi$: $\int_0^\pi 4\,dt=4\pi$,
+          $\int_0^\pi (-8\cos^2 t\sin t)\,dt=\left[\frac{8}{3}\cos^3 t\right]_0^\pi=-\frac{16}{3}$,
+          ו-$\int_0^\pi 8\sin^2 t\cos t\,dt=\left[\frac{8}{3}\sin^3 t\right]_0^\pi=0$. לכן $\int_{\gamma_2} F\cdot ds = 4\pi-\frac{16}{3}$.
+      - kind: computation
+        text: >-
+          בסיכום שני החלקים: $\int_\gamma F\cdot ds = \frac{16}{3}+\left(4\pi-\frac{16}{3}\right)=4\pi$.
+      - kind: result
+        text: >-
+          $\int_\gamma (x^2-y)\,dx + (x+y^2)\,dy = 4\pi$.
+
+  - id: W-8.3-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.3-2]
+    prompt: >-
+      תהי $\gamma:[0,1]\to U$ מסילה חלקה ו-$F:U\to\mathbb{R}^2$ שדה רציף. קבעו לכל טענה אם היא נכונה או לא נכונה,
+      והוכיחו או תנו דוגמה נגדית.
+
+      (א) עבור $\sigma(t)=\gamma(t^3)$ ב-$[0,1]$ מתקיים $\int_\sigma F\cdot ds = \int_\gamma F\cdot ds$.
+
+      (ב) עבור $\tau(t)=\gamma(\sin(\pi t))$ ב-$[0,1]$ מתקיים $\int_\tau F\cdot ds = 0$.
+    answer: >-
+      (א) נכון (הצבת $u=t^3$, אף ש-$\sigma'(0)=0$). (ב) נכון (המסילה עולה על $\gamma$ וחוזרת בדיוק באותה דרך לאחור).
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) מציבים $u=t^3$ בהוכחת משפט 8.3.3. ב-(ב) מפרקים $[0,1]=[0,\frac12]\cup[\frac12,1]$: חצי ראשון שומר כיוון
+          וחצי שני הופך כיוון.
+      - kind: step
+        text: >-
+          (א) נכון. $\varphi(t)=t^3\in C^1[0,1]$ מקיימת $\varphi(0)=0$, $\varphi(1)=1$ ו-$\sigma'(t)=\gamma'(t^3)\cdot 3t^2$.
+          לפי החלפת המשתנה $u=t^3$, $du=3t^2\,dt$:
+          $\int_\sigma F\cdot ds=\int_0^1 F(\gamma(t^3))\cdot\gamma'(t^3)\,3t^2\,dt=\int_0^1 F(\gamma(u))\cdot\gamma'(u)\,du=\int_\gamma F\cdot ds$.
+      - kind: step
+        text: >-
+          (ב) נכון. נסמן $\psi(t)=\sin(\pi t)$. על $[0,\frac12]$, $\psi\in C^1$ עולה ממש מ-$\psi(0)=0$ ל-$\psi(\frac12)=1$,
+          ולכן לפי משפט 8.3.3(א) $\int_0^{1/2} F(\tau(t))\cdot\tau'(t)\,dt=\int_\gamma F\cdot ds$.
+      - kind: step
+        text: >-
+          על $[\frac12,1]$, $\psi\in C^1$ יורדת ממש מ-$\psi(\frac12)=1$ ל-$\psi(1)=0$, ולכן לפי משפט 8.3.3(ב)
+          $\int_{1/2}^1 F(\tau(t))\cdot\tau'(t)\,dt=-\int_\gamma F\cdot ds$.
+          בסיכום שני הקטעים מתקבל $\int_\gamma F\cdot ds-\int_\gamma F\cdot ds=0$.
+      - kind: result
+        text: >-
+          שתי הטענות (א) ו-(ב) נכונות.
+
+  - id: W-8.3-06
+    level: mid
+    objectives: [OBJ-8.3-2]
+    prompt: >-
+      תהי $\gamma:[0,2]\to U$ מסילה חלקה ו-$F,G:U\to\mathbb{R}^2$ שדות רציפים המקיימים $\int_\gamma F\cdot ds=7$
+      ו-$\int_\gamma G\cdot ds=-3$. חשבו:
+
+      (א) $\int_{\delta_1} (2F-3G)\cdot ds$ כאשר $\delta_1(u)=\gamma(2\sin u)$, $u\in[0,\frac\pi2]$;
+
+      (ב) $\int_{\delta_2} (F+G)\cdot ds$ כאשר $\delta_2(u)=\gamma(2-2u^2)$, $u\in[0,1]$.
+    answer: >-
+      (א) $23$; (ב) $-4$.
+    solution:
+      - kind: idea
+        text: >-
+          משלבים לינאריות בשדה (טענה 8.3.2(א)) עם זיהוי כיוון הפרמטריזציה (משפט 8.3.3).
+      - kind: computation
+        text: >-
+          ל-(א): $\varphi_1(u)=2\sin u$ על $[0,\frac\pi2]$ היא $C^1$, עולה ממש מ-$\varphi_1(0)=0$ ל-$\varphi_1(\frac\pi2)=2$
+          (שומרת כיוון). לכן לפי משפט 8.3.3(א) וטענה 8.3.2(א):
+          $\int_{\delta_1}(2F-3G)\cdot ds = 2\int_\gamma F\cdot ds - 3\int_\gamma G\cdot ds = 2\cdot 7 - 3\cdot(-3) = 23$.
+      - kind: computation
+        text: >-
+          ל-(ב): $\varphi_2(u)=2-2u^2$ על $[0,1]$ היא $C^1$, יורדת ממש מ-$\varphi_2(0)=2$ ל-$\varphi_2(1)=0$ (הופכת כיוון).
+          לכן לפי משפט 8.3.3(ב) וטענה 8.3.2(א):
+          $\int_{\delta_2}(F+G)\cdot ds = -\left(\int_\gamma F\cdot ds + \int_\gamma G\cdot ds\right) = -(7-3) = -4$.
+      - kind: result
+        text: >-
+          (א) $23$; (ב) $-4$.
+
+  - id: W-8.3-07
+    level: mid
+    objectives: [OBJ-8.3-3]
+    prompt: >-
+      תהי $\gamma(t)=(3\cos t,2\sin t)$, $t\in[0,\frac\pi2]$, רבע אליפסה ברביע הראשון, ויהי
+      $F(x,y)=\left(-\frac{y}{2},\ \frac{x}{3}\right)$.
+
+      (א) חסמו את אורך הקשת $L(\gamma)$ מלעיל בלי לחשב את האינטגרל האליפטי, ומצאו בעזרת משפט 8.3.4 חסם מפורש על
+      $\left|\int_\gamma F\cdot ds\right|$.
+
+      (ב) חשבו במדויק את $\int_\gamma F\cdot ds$ ואמתו שהוא אכן קטן מהחסם.
+    answer: >-
+      (א) $L(\gamma)\le\frac{3\pi}{2}$ ו-$\|F(\gamma(t))\|_2=1$, לכן $\left|\int_\gamma F\cdot ds\right|\le\frac{3\pi}{2}$;
+      (ב) $\int_\gamma F\cdot ds=\frac{5\pi}{4}<\frac{3\pi}{2}$.
+    solution:
+      - kind: idea
+        text: >-
+          חוסמים $\|\gamma'(t)\|_2\le 3$ על $[0,\frac\pi2]$, מראים ש-$\|F\|_2\equiv 1$ על האליפסה, ומפעילים את משפט 8.3.4.
+      - kind: computation
+        text: >-
+          $\gamma'(t)=(-3\sin t,2\cos t)$, ולכן
+          $\|\gamma'(t)\|_2=\sqrt{9\sin^2 t+4\cos^2 t}\le\sqrt{9(\sin^2 t+\cos^2 t)}=3$.
+          מכאן $L(\gamma)=\int_0^{\pi/2}\|\gamma'(t)\|_2\,dt\le 3\cdot\frac\pi2=\frac{3\pi}{2}$.
+      - kind: computation
+        text: >-
+          על $\gamma$: $F(\gamma(t))=(-\sin t,\cos t)$, ולכן $\|F(\gamma(t))\|_2=\sqrt{\sin^2 t+\cos^2 t}=1$ לכל $t$.
+          לפי משפט 8.3.4: $\left|\int_\gamma F\cdot ds\right|\le 1\cdot L(\gamma)\le\frac{3\pi}{2}$.
+      - kind: computation
+        text: >-
+          חישוב מדויק ל-(ב): $F(\gamma(t))\cdot\gamma'(t)=(-\sin t)(-3\sin t)+(\cos t)(2\cos t)=3\sin^2 t+2\cos^2 t$.
+          מאחר ש-$\int_0^{\pi/2}\sin^2 t\,dt=\int_0^{\pi/2}\cos^2 t\,dt=\frac\pi4$, מתקבל
+          $\int_\gamma F\cdot ds = 3\cdot\frac\pi4+2\cdot\frac\pi4=\frac{5\pi}{4}$.
+      - kind: check
+        text: >-
+          אכן $\frac{5\pi}{4}\approx 3.927 < \frac{3\pi}{2}\approx 4.712$ (וגם קטן מהאורך המדויק $L(\gamma)\approx 3.966$).
+      - kind: result
+        text: >-
+          החסם הוא $\frac{3\pi}{2}$ והערך המדויק הוא $\frac{5\pi}{4}$.
+
+  - id: W-8.3-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-8.3-3]
+    prompt: >-
+      יהי $F:\mathbb{R}^2\to\mathbb{R}^2$ שדה וקטורי רציף, ו-$C_R(t)=(R\cos t,R\sin t)$ ($t\in[0,2\pi]$) המעגל ברדיוס
+      $R>0$ סביב הראשית.
+
+      (א) הוכיחו שאם קיים קבוע $C>0$ כך ש-$\|F(x,y)\|_2\le\frac{C}{1+x^2+y^2}$ לכל $(x,y)\in\mathbb{R}^2$, אז
+      $\lim_{R\to\infty}\int_{C_R} F\cdot ds = 0$.
+
+      (ב) הראו בדוגמה נגדית שההנחה החלשה יותר $\|F(x,y)\|_2\le\frac{C}{\sqrt{x^2+y^2}}$ (לכל $(x,y)\ne(0,0)$) אינה
+      מספיקה כדי להבטיח שהגבול הוא $0$.
+    answer: >-
+      (א) מחסם $ML$: $\left|\int_{C_R}F\cdot ds\right|\le\frac{2\pi CR}{1+R^2}\to 0$;
+      (ב) $F(x,y)=\frac{(-y,x)}{1+x^2+y^2}$ מקיים $\|F\|_2\le\frac{1}{r}$ אך $\int_{C_R}F\cdot ds=\frac{2\pi R^2}{1+R^2}\to 2\pi\ne 0$.
+    solution:
+      - kind: idea
+        text: >-
+          אורך המעגל גדל כמו $R$, ולכן דעיכה של $\|F\|$ בקצב $R^{-2}$ מנצחת את ההיקף, בעוד דעיכה בקצב $R^{-1}$ רק
+          מקזזת אותו.
+      - kind: theorem
+        text: >-
+          ל-(א): $L(C_R)=2\pi R$, ועל $C_R$ מתקיים $\|F(x,y)\|_2\le\frac{C}{1+R^2}$. לפי משפט 8.3.4:
+          $\left|\int_{C_R} F\cdot ds\right|\le 2\pi R\cdot\frac{C}{1+R^2}=\frac{2\pi CR}{1+R^2}\xrightarrow[R\to\infty]{} 0$.
+          ממשפט הסנדוויץ׳, $\lim_{R\to\infty}\int_{C_R} F\cdot ds=0$.
+      - kind: step
+        text: >-
+          ל-(ב): נגדיר $F(x,y)=\left(\frac{-y}{1+x^2+y^2},\ \frac{x}{1+x^2+y^2}\right)$, שדה רציף בכל $\mathbb{R}^2$.
+          לכל $(x,y)\ne(0,0)$ עם $r=\sqrt{x^2+y^2}>0$ מתקיים $\|F(x,y)\|_2=\frac{r}{1+r^2}<\frac{r}{r^2}=\frac{1}{r}$,
+          כך שתנאי הדעיכה מתקיים עם $C=1$.
+      - kind: computation
+        text: >-
+          ועל המעגל $C_R$: $F(C_R(t))\cdot C_R'(t)=\frac{R^2(\sin^2 t+\cos^2 t)}{1+R^2}=\frac{R^2}{1+R^2}$, ולכן
+          $\int_{C_R} F\cdot ds=\frac{2\pi R^2}{1+R^2}\xrightarrow[R\to\infty]{} 2\pi\ne 0$.
+      - kind: result
+        text: >-
+          דעיכה $O(R^{-2})$ גוררת שאיפה ל-$0$; דעיכה $O(R^{-1})$ אינה מספיקה, כפי שמדגים $F(x,y)=\frac{(-y,x)}{1+x^2+y^2}$.
+
+  - id: W-8.3-09
+    level: exam
+    objectives: [OBJ-8.3-1, OBJ-8.3-2]
+    prompt: >-
+      תהי $\gamma(t)=(t\cos t,t\sin t)$, $t\in[0,2\pi]$, ספירלת ארכימדס, ויהי $F(x,y)=(x-y,\ x+y)$.
+
+      (א) חשבו את $\int_\gamma F\cdot ds$.
+
+      (ב) חשבו ללא אינטגרציה חוזרת את $\int_\delta F\cdot ds$ עבור $\delta(u)=\gamma(2\pi\cos^2 u)$, $u\in[0,\frac\pi2]$.
+    answer: >-
+      (א) $2\pi^2+\frac{8\pi^3}{3}$; (ב) $-2\pi^2-\frac{8\pi^3}{3}$.
+    solution:
+      - kind: idea
+        text: >-
+          מפרקים $F=(x,y)+(-y,x)$ או מחשבים ישירות את המכפלה הסקלרית — האיברים הטריגונומטריים מתאפסים דרך
+          $\sin^2 t+\cos^2 t=1$! וב-(ב) בודקים את כיוון $\varphi(u)=2\pi\cos^2 u$.
+      - kind: computation
+        text: >-
+          ל-(א): $\gamma'(t)=(\cos t-t\sin t,\ \sin t+t\cos t)$.
+          נחשב בנפרד לפי טענה 8.3.2(א):
+          $(x,y)\cdot\gamma'(t)=(t\cos t)(\cos t-t\sin t)+(t\sin t)(\sin t+t\cos t)=t(\cos^2 t+\sin^2 t)=t$,
+          ו-$(-y,x)\cdot\gamma'(t)=(-t\sin t)(\cos t-t\sin t)+(t\cos t)(\sin t+t\cos t)=t^2(\sin^2 t+\cos^2 t)=t^2$.
+      - kind: computation
+        text: >-
+          לכן $F(\gamma(t))\cdot\gamma'(t)=t+t^2$, ו-
+          $\int_\gamma F\cdot ds = \int_0^{2\pi}(t+t^2)\,dt = \left[\frac{t^2}{2}+\frac{t^3}{3}\right]_0^{2\pi} = 2\pi^2+\frac{8\pi^3}{3}$.
+      - kind: step
+        text: >-
+          ל-(ב): $\varphi(u)=2\pi\cos^2 u$ על $[0,\frac\pi2]$ היא $C^1$ ומקיימת $\varphi(0)=2\pi$, $\varphi(\frac\pi2)=0$,
+          ו-$\varphi'(u)=-4\pi\cos u\sin u<0$ ב-$(0,\frac\pi2)$ — פרמטריזציה הופכת כיוון. לפי משפט 8.3.3(ב),
+          $\int_\delta F\cdot ds = -\int_\gamma F\cdot ds$.
+      - kind: result
+        text: >-
+          (א) $2\pi^2+\frac{8\pi^3}{3}$; (ב) $-2\pi^2-\frac{8\pi^3}{3}$.
+
+  - id: W-8.3-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-8.3-1, OBJ-8.3-3]
+    prompt: >-
+      יהי $F:U\to\mathbb{R}^n$ שדה וקטורי רציף בקבוצה פתוחה $U$, ותהי $p\in U$. לכל וקטור יחידה $v\in\mathbb{R}^n$
+      ($\|v\|_2=1$) ולכל $h>0$ קטן מספיק כך שהקטע $\gamma_{v,h}(t)=p+tv$ ($t\in[0,h]$) מוכל ב-$U$:
+
+      (א) הוכיחו בעזרת חסם $ML$ (משפט 8.3.4) ש-$\lim_{h\to 0^+}\frac{1}{h}\int_{\gamma_{v,h}} F\cdot ds = F(p)\cdot v$.
+
+      (ב) הסיקו שאם $\int_\gamma F\cdot ds = 0$ לכל קטע ישר $\gamma$ המוכל ב-$U$, אז $F(x)=0$ לכל $x\in U$.
+    answer: >-
+      (א) מפעילים את משפט 8.3.4 על השדה $G(x)=F(x)-F(p)$ על הקטע באורך $h$; (ב) מתקבל $F(p)\cdot e_j=0$ לכל $j$ ולכל $p\in U$.
+    solution:
+      - kind: idea
+        text: >-
+          כותבים $F(x)=F(p)+(F(x)-F(p))$, מחשבים את האינטגרל של השדה הקבוע $F(p)$ במדויק, וחוסמים את השארית במשפט 8.3.4
+          בעזרת הרציפות של $F$ ב-$p$.
+      - kind: step
+        text: >-
+          ל-(א): מאחר ש-$U$ פתוחה ו-$p\in U$, קיים $r>0$ עם $B(p,r)\subseteq U$, ולכן לכל $0<h<r$ הקטע $\gamma_{v,h}$ מוכל ב-$U$.
+          על הקטע $\gamma_{v,h}'(t)=v$ ואורכו $L(\gamma_{v,h})=h\|v\|_2=h$. לשדה הקבוע $F(p)$ מתקיים
+          $\int_{\gamma_{v,h}} F(p)\cdot ds=\int_0^h F(p)\cdot v\,dt=h(F(p)\cdot v)$.
+      - kind: theorem
+        text: >-
+          לפי לינאריות (טענה 8.3.2(א)) ומשפט 8.3.4 על השדה $F(x)-F(p)$:
+          $\left|\frac{1}{h}\int_{\gamma_{v,h}} F\cdot ds - F(p)\cdot v\right|=\frac{1}{h}\left|\int_{\gamma_{v,h}}(F-F(p))\cdot ds\right|\le \frac{1}{h}\cdot h\cdot\max_{t\in[0,h]}\|F(p+tv)-F(p)\|_2$.
+      - kind: step
+        text: >-
+          לכל $\varepsilon>0$, מרציפות $F$ ב-$p$ קיים $\delta\in(0,r)$ כך ש-$\|x-p\|_2\le\delta\implies\|F(x)-F(p)\|_2<\varepsilon$.
+          לכן לכל $0<h<\delta$ המרחק $\|p+tv-p\|_2=t\le h<\delta$, וההפרש קטן מ-$\varepsilon$. מכאן הגבול הוא $F(p)\cdot v$.
+      - kind: step
+        text: >-
+          ל-(ב): אם $\int_\gamma F\cdot ds=0$ לכל קטע ב-$U$, אז לכל $p\in U$ ולכל וקטור בסיס סטנדרטי $v=e_j$
+          מתקבל מסעיף (א) ש-$F_j(p)=F(p)\cdot e_j=\lim_{h\to 0^+}\frac{0}{h}=0$. לכן $F(p)=0$ לכל $p\in U$.
+      - kind: result
+        text: >-
+          $\lim_{h\to 0^+}\frac{1}{h}\int_{\gamma_{v,h}} F\cdot ds = F(p)\cdot v$, ומכאן התאפסות על כל הקטעים ב-$U$ גוררת $F\equiv 0$.
+
+challenge:
+  - id: W-8.3-c1
+    stars: 1
+    objectives: [OBJ-8.3-1]
+    prompt: >-
+      חשבו את העבודה $\int_\gamma F\cdot ds$ של השדה המרחבי $F(x,y,z)=(xz-y,\ z+x,\ y)$ לאורך המסילה
+      $\gamma$ הנתונה על ידי $y=x^2$ ו-$z=x^3$, מן הנקודה $(0,0,0)$ אל הנקודה $(1,1,1)$.
+    answer: '$\frac{23}{15}$'
+    solution:
+      - kind: given
+        text: >-
+          $F(x,y,z)=(xz-y,\ z+x,\ y)$ והמסילה $y=x^2$, $z=x^3$ מ-$(0,0,0)$ ל-$(1,1,1)$.
+      - kind: idea
+        text: >-
+          בוחרים ב-$x=t$ כפרמטר על $[0,1]$, מקבלים את הקובית המפותלת $\gamma(t)=(t,t^2,t^3)$, מציבים ב-$F$ ומכפילים ב-$\gamma'(t)$.
+      - kind: computation
+        text: >-
+          $\gamma(t)=(t,t^2,t^3)$ עבור $t\in[0,1]$ (ואכן $\gamma(0)=(0,0,0)$, $\gamma(1)=(1,1,1)$), ו-$\gamma'(t)=(1,2t,3t^2)$.
+      - kind: computation
+        text: >-
+          $F(\gamma(t))=(t\cdot t^3-t^2,\ t^3+t,\ t^2)=(t^4-t^2,\ t^3+t,\ t^2)$. המכפלה הסקלרית היא
+          $(t^4-t^2)\cdot 1 + (t^3+t)\cdot 2t + t^2\cdot 3t^2 = t^4-t^2+2t^4+2t^2+3t^4 = 6t^4+t^2$.
+      - kind: computation
+        text: >-
+          $\int_\gamma F\cdot ds = \int_0^1 (6t^4+t^2)\,dt = \left[\frac{6}{5}t^5+\frac{1}{3}t^3\right]_0^1 = \frac{6}{5}+\frac{1}{3} = \frac{23}{15}$.
+      - kind: check
+        text: >-
+          $\frac{23}{15}\approx 1.533$. בכל $t\in(0,1)$ האינטגרנד $6t^4+t^2$ חיובי ממש, ולכן הערך חיובי כצפוי.
+      - kind: result
+        text: >-
+          $\int_\gamma F\cdot ds = \frac{23}{15}$.
+    source:
+      name: 'Joel Feldman, Andrew Rechnitzer, Elyse Yeager, CLP-4 Vector Calculus (UBC)'
+      year: 2024
+      problem: 'Section 2.4, Exercise 41'
+      url: 'https://personal.math.ubc.ca/~CLP/CLP4/clp_4_vc/sec_workIntegrals.html'
+      verified: '2026-12-08'
+      adapted: true
+
+  - id: W-8.3-c2
+    stars: 2
+    objectives: [OBJ-8.3-3]
+    prompt: >-
+      תהי $\gamma:[a,b]\to\mathbb{R}^n$ מסילה חלקה ($\gamma'(t)\ne 0$ לכל $t\in[a,b]$), ויהי $F$ שדה וקטורי רציף על
+      $\gamma([a,b])$ המקיים $\|F(\gamma(t))\|_2\le M$ לכל $t\in[a,b]$, עבור $M>0$.
+
+      (א) הוכיחו את חסם $ML$: $\left|\int_\gamma F\cdot ds\right|\le M\cdot L(\gamma)$.
+
+      (ב) הוכיחו כי מתקיים שוויון $\left|\int_\gamma F\cdot ds\right| = M\cdot L(\gamma)$ אם ורק אם קיים סימן קבוע
+      $\sigma\in\{+1,-1\}$ כך שלכל $t\in[a,b]$ מתקיים $F(\gamma(t)) = \sigma M\,\frac{\gamma'(t)}{\|\gamma'(t)\|_2}$.
+    answer: >-
+      (א) מאי-שוויון המשולש לאינטגרלים וקושי-שוורץ; (ב) אם $\int_\gamma F\cdot ds=\sigma M L(\gamma)$ עם $\sigma\in\{\pm 1\}$,
+      אז $g(t)=M\|\gamma'(t)\|_2-\sigma F(\gamma(t))\cdot\gamma'(t)\ge 0$ רציפה ואינטגרלה $0$, ולכן $g\equiv 0$ ושוויון בקושי-שוורץ נותן את הנוסחה.
+    solution:
+      - kind: idea
+        text: >-
+          המפתח ל-(ב) הוא להמיר את הערך המוחלט בסימן קבוע $\sigma\in\{\pm 1\}$ התלוי רק בסימן האינטגרל הכולל, ואז
+          להשתמש בכך שפונקציה רציפה אי-שלילית שאינטגרלה $0$ מתאפסת זהותית.
+      - kind: step
+        text: >-
+          ל-(א): לפי אי-שוויון המשולש לאינטגרלים, קושי-שוורץ ו-$\|F(\gamma(t))\|_2\le M$:
+          $\left|\int_\gamma F\cdot ds\right|\le\int_a^b|F(\gamma(t))\cdot\gamma'(t)|\,dt\le\int_a^b\|F(\gamma(t))\|_2\|\gamma'(t)\|_2\,dt\le M\int_a^b\|\gamma'(t)\|_2\,dt=M L(\gamma)$.
+      - kind: step
+        text: >-
+          ל-(ב), כיוון ראשון ($\Leftarrow$): אם $F(\gamma(t))=\sigma M\frac{\gamma'(t)}{\|\gamma'(t)\|_2}$ לכל $t$, אז
+          $F(\gamma(t))\cdot\gamma'(t)=\sigma M\|\gamma'(t)\|_2$, ולכן $\int_\gamma F\cdot ds=\sigma M L(\gamma)$
+          וערכו המוחלט הוא $M L(\gamma)$.
+      - kind: step
+        text: >-
+          כיוון שני ($\Rightarrow$): נניח $\left|\int_\gamma F\cdot ds\right|=M L(\gamma)$. מאחר ש-$\gamma'\ne 0$ ו-$M>0$,
+          מתקיים $M L(\gamma)>0$, ולכן קיים $\sigma\in\{+1,-1\}$ יחיד כך ש-$\int_\gamma F\cdot ds=\sigma M L(\gamma)$.
+      - kind: step
+        text: >-
+          נגדיר $g(t)=M\|\gamma'(t)\|_2-\sigma\big(F(\gamma(t))\cdot\gamma'(t)\big)$ על $[a,b]$. לכל $t$, מקושי-שוורץ
+          ו-$\|F\|\le M$ מתקיים $\sigma(F(\gamma(t))\cdot\gamma'(t))\le|F(\gamma(t))\cdot\gamma'(t)|\le\|F(\gamma(t))\|_2\|\gamma'(t)\|_2\le M\|\gamma'(t)\|_2$,
+          ולכן $g(t)\ge 0$ לכל $t\in[a,b]$.
+      - kind: step
+        text: >-
+          הפונקציה $g$ רציפה על $[a,b]$ ומקיימת $\int_a^b g(t)\,dt = M L(\gamma)-\sigma\int_\gamma F\cdot ds=0$.
+          מחדו״א 1 (פונקציה רציפה ואי-שלילית שאינטגרלה אפס), בהכרח $g(t)=0$ לכל $t\in[a,b]$.
+      - kind: step
+        text: >-
+          מ-$g(t)=0$ נקבל שני שוויונים בו-זמנית לכל $t$:
+          $(\sigma F(\gamma(t)))\cdot\gamma'(t)=\|F(\gamma(t))\|_2\|\gamma'(t)\|_2$ ו-$\|F(\gamma(t))\|_2\|\gamma'(t)\|_2=M\|\gamma'(t)\|_2$.
+          מאחר ש-$\gamma'(t)\ne 0$, מהשני נובע $\|F(\gamma(t))\|_2=M>0$, ומתנאי השוויון בקושי-שוורץ נובע ש-$\sigma F(\gamma(t))=\lambda(t)\gamma'(t)$
+          עם $\lambda(t)>0$. מהשוואת נורמות $\lambda(t)=\frac{M}{\|\gamma'(t)\|_2}$, כלומר $F(\gamma(t))=\sigma M\frac{\gamma'(t)}{\|\gamma'(t)\|_2}$.
+      - kind: result
+        text: >-
+          מתקיים $\left|\int_\gamma F\cdot ds\right|=M L(\gamma)$ אם ורק אם קיים $\sigma\in\{+1,-1\}$ קבוע כך ש-$F(\gamma(t))=\sigma M\frac{\gamma'(t)}{\|\gamma'(t)\|_2}$ לכל $t\in[a,b]$.
+    source:
+      name: 'Michael Corral, Vector Calculus (LibreTexts)'
+      year: 2024
+      problem: 'Section 4.1, Exercises 4.1.14 & 4.1.16'
+      url: 'https://math.libretexts.org/Bookshelves/Calculus/Exercises_(Calculus)/Exercises%3A_Vector_Calculus_(Corral)/4.E%3A_Line_and_Surface_Integrals_(Exercises)'
+      verified: '2026-12-08'
+      adapted: true

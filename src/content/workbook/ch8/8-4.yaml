@@ -1,0 +1,429 @@
+lesson: '8.4'
+practice:
+  - id: W-8.4-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.4-1]
+    prompt: >-
+      נסחו במדויק את המשפט היסודי של האינטגרלים הקוויים (משפט 8.4.2), והסבירו מדוע נדרשת הנחת הקשירות המסילתית של
+      התחום $U$ ליחידות הפוטנציאל עד כדי קבוע אחד. תנו דוגמה נגדית בקבוצה פתוחה שאינה קשירה מסילתית.
+    answer: >-
+      אם $F=\nabla\varphi$ ב-$U$ פתוחה ו-$\gamma$ חלקה למקוטעין מ-$p$ ל-$q$, אז $\int_\gamma F\cdot ds=\varphi(q)-\varphi(p)$
+      (ו-$0$ על מסילה סגורה). בלי קשירות מסילתית, ב-$U=\{(x,y):y\ne0\}$ הפונקציות $0$ ו-$\operatorname{sgn}(y)$ בעלות
+      אותו גרדיאנט $0$ ואינן נבדלות בקבוע אחד.
+    solution:
+      - kind: theorem
+        text: >-
+          משפט 8.4.2: תהי $U\subseteq\mathbb{R}^n$ פתוחה, $\varphi\in C^1(U,\mathbb{R})$ ו-$F=\nabla\varphi$. לכל מסילה
+          חלקה למקוטעין $\gamma:[a,b]\to U$ מ-$p$ ל-$q$ מתקיים $\int_\gamma F\cdot ds=\varphi(q)-\varphi(p)$, ובפרט $0$
+          לכל מסילה סגורה. אם $U$ גם קשירה מסילתית, כל שני פוטנציאלים של $F$ נבדלים בקבוע אחד.
+      - kind: step
+        text: >-
+          ליחידות הקבוע אנו מפעילים את משפט 5.6.8 על ההפרש $h=\varphi_2-\varphi_1$, שמקיים $\nabla h=0$ ב-$U$: משפט 5.6.8
+          מסיק ש-$h$ קבועה רק על קבוצה פתוחה וקשירה מסילתית.
+      - kind: step
+        text: >-
+          דוגמה נגדית בלי קשירות מסילתית: $U=\{(x,y)\in\mathbb{R}^2:y\ne0\}$ ו-$F=(0,0)$. הפונקציה $\varphi_1(x,y)=0$
+          והפונקציה $\varphi_2(x,y)=1$ ב-$y>0$, $\varphi_2(x,y)=-1$ ב-$y<0$, הן שתיהן פוטנציאלים של $F$ ב-$U$, אך
+          $\varphi_2-\varphi_1$ מקבלת שני ערכים שונים.
+      - kind: result
+        text: >-
+          הקשירות המסילתית מחברת בין רכיבים ומכריחה את הקבוע להיות אחיד על כל $U$; בלעדיה הקבוע יכול להיות שונה בכל
+          רכיב (למשל $0$ מול $\operatorname{sgn}(y)$ ב-$y\ne0$).
+
+  - id: W-8.4-02
+    level: basic
+    objectives: [OBJ-8.4-2]
+    prompt: >-
+      נתון השדה $F(x,y)=(4x^3+2xy^2,\ 2x^2y-3y^2)$ על $\mathbb{R}^2$. בדקו את תנאי הנגזרות המוצלבות, מצאו פונקציית
+      פוטנציאל $\varphi$, וחשבו את $\int_\gamma F\cdot ds$ לאורך כל מסילה חלקה למקוטעין מ-$(1,1)$ ל-$(2,-1)$.
+    answer: >-
+      $\varphi(x,y)=x^4+x^2y^2-y^3$; האינטגרל הוא $\varphi(2,-1)-\varphi(1,1)=21-1=20$.
+    solution:
+      - kind: idea
+        text: >-
+          בודקים $\partial_yP=\partial_xQ$, משלבים את $P$ לפי $x$ עם $c(y)$, קובעים את $c(y)$ מ-$Q$, ומציבים בקצוות לפי
+          משפט 8.4.2(א).
+      - kind: computation
+        text: >-
+          $\partial_yP=\partial_y(4x^3+2xy^2)=4xy$, ו-$\partial_xQ=\partial_x(2x^2y-3y^2)=4xy$: תנאי הנגזרות המוצלבות
+          מתקיים.
+      - kind: computation
+        text: >-
+          $\varphi(x,y)=\int(4x^3+2xy^2)\,dx=x^4+x^2y^2+c(y)$. גזירה לפי $y$: $\partial_y\varphi=2x^2y+c'(y)=2x^2y-3y^2$,
+          ולכן $c'(y)=-3y^2$ ו-$c(y)=-y^3$ (עד כדי קבוע).
+      - kind: check
+        text: >-
+          $\nabla(x^4+x^2y^2-y^3)=(4x^3+2xy^2,\ 2x^2y-3y^2)=F$.
+      - kind: computation
+        text: >-
+          $\varphi(2,-1)=16+4-(-1)=21$ ו-$\varphi(1,1)=1+1-1=1$, ולכן $\int_\gamma F\cdot ds=21-1=20$.
+      - kind: result
+        text: >-
+          $\varphi(x,y)=x^4+x^2y^2-y^3+C$, ו-$\int_\gamma F\cdot ds=20$.
+
+  - id: W-8.4-03
+    level: basic
+    objectives: [OBJ-8.4-2]
+    prompt: >-
+      נתון השדה $F(x,y)=\big(y\cos(xy)+2x,\ x\cos(xy)-1\big)$ על $\mathbb{R}^2$. מצאו פונקציית פוטנציאל $\varphi$
+      וחשבו את $\int_\gamma F\cdot ds$ מ-$(0,2)$ ל-$(\frac\pi2,1)$.
+    answer: >-
+      $\varphi(x,y)=\sin(xy)+x^2-y$; האינטגרל הוא $\frac{\pi^2}{4}+2$.
+    solution:
+      - kind: idea
+        text: >-
+          מוודאים נגזרות מוצלבות, משלבים את $P$ לפי $x$, קובעים את $c(y)$ מהרכיב השני, ומפעילים את משפט 8.4.2(א).
+      - kind: computation
+        text: >-
+          $\partial_yP=\cos(xy)-xy\sin(xy)=\partial_xQ$.
+      - kind: computation
+        text: >-
+          $\varphi(x,y)=\int(y\cos(xy)+2x)\,dx=\sin(xy)+x^2+c(y)$. גזירה לפי $y$:
+          $x\cos(xy)+c'(y)=x\cos(xy)-1 \implies c'(y)=-1 \implies c(y)=-y$.
+      - kind: computation
+        text: >-
+          $\varphi(\frac\pi2,1)=\sin(\frac\pi2)+\frac{\pi^2}{4}-1=\frac{\pi^2}{4}$, ו-$\varphi(0,2)=\sin 0+0-2=-2$.
+          לכן $\int_\gamma F\cdot ds=\frac{\pi^2}{4}-(-2)=\frac{\pi^2}{4}+2$.
+      - kind: result
+        text: >-
+          $\varphi(x,y)=\sin(xy)+x^2-y+C$, ו-$\int_\gamma F\cdot ds=\frac{\pi^2}{4}+2$.
+
+  - id: W-8.4-04
+    level: mid
+    objectives: [OBJ-8.4-2]
+    prompt: >-
+      נתון השדה ב-$\mathbb{R}^3$: $F(x,y,z)=\big(y\cos(xy)+z^2,\ x\cos(xy)+2yz,\ 2xz+y^2-3\big)$. בדקו את שלושת תנאי
+      הנגזרות המוצלבות, מצאו פונקציית פוטנציאל $\varphi$, וחשבו את $\int_\gamma F\cdot ds$ לאורך כל מסילה חלקה למקוטעין
+      מ-$(0,1,1)$ ל-$(1,\frac\pi2,2)$.
+    answer: >-
+      $\varphi(x,y,z)=\sin(xy)+xz^2+y^2z-3z$; האינטגרל הוא $\frac{\pi^2}{2}+1$.
+    solution:
+      - kind: idea
+        text: >-
+          משלבים בשלבים: תחילה לפי $x$ עם $c(y,z)$, אחר כך משווים ל-$Q$ למציאת $c$ עד כדי $d(z)$, ולבסוף משווים ל-$R$.
+      - kind: computation
+        text: >-
+          $\partial_yP=\cos(xy)-xy\sin(xy)=\partial_xQ$, $\partial_zP=2z=\partial_xR$, $\partial_zQ=2y=\partial_yR$.
+      - kind: computation
+        text: >-
+          שילוב $P$ לפי $x$: $\varphi(x,y,z)=\sin(xy)+xz^2+c(y,z)$. מ-$\partial_y\varphi=x\cos(xy)+\partial_yc=Q$ מקבלים
+          $\partial_yc=2yz$, ולכן $c(y,z)=y^2z+d(z)$.
+      - kind: computation
+        text: >-
+          מ-$\partial_z\varphi=2xz+y^2+d'(z)=2xz+y^2-3$ מקבלים $d'(z)=-3$, כלומר $d(z)=-3z$. לכן
+          $\varphi(x,y,z)=\sin(xy)+xz^2+y^2z-3z$.
+      - kind: computation
+        text: >-
+          $\varphi(1,\frac\pi2,2)=\sin\frac\pi2+4+\frac{\pi^2}{4}\cdot2-6=\frac{\pi^2}{2}-1$, ו-$\varphi(0,1,1)=0+0+1-3=-2$.
+          ההפרש הוא $(\frac{\pi^2}{2}-1)-(-2)=\frac{\pi^2}{2}+1$.
+      - kind: result
+        text: >-
+          $\varphi(x,y,z)=\sin(xy)+xz^2+y^2z-3z+C$, ו-$\int_\gamma F\cdot ds=\frac{\pi^2}{2}+1$.
+
+  - id: W-8.4-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.4-1, OBJ-8.4-2]
+    prompt: >-
+      נכון או לא נכון? הוכיחו או תנו דוגמה נגדית.
+
+      (א) אם $F$ ו-$G$ שדות משמרים בקבוצה פתוחה $U\subseteq\mathbb{R}^n$ ו-$a,b\in\mathbb{R}$, אז $aF+bG$ משמר ב-$U$.
+
+      (ב) אם $F(x,y)=(P(x,y),Q(x,y))$ משמר ב-$\mathbb{R}^2$, אז גם השדה $G(x,y)=(Q(x,y),P(x,y))$ משמר ב-$\mathbb{R}^2$.
+    answer: >-
+      (א) נכון (פוטנציאל $a\varphi+b\psi$). (ב) לא נכון (דוגמה נגדית: $F=(x,0)=\nabla(\frac12x^2)$ משמר, אך $G=(0,x)$
+      מקיים $\partial_yG_1=0\ne1=\partial_xG_2$).
+    solution:
+      - kind: idea
+        text: >-
+          הגרדיאנט לינארי, ולכן צירוף לינארי של פוטנציאלים הוא פוטנציאל; החלפת רכיבים לעומת זאת הופכת נגזרות מוצלבות
+          לנגזרות לא מוצלבות.
+      - kind: step
+        text: >-
+          (א) **נכון.** יהיו $\varphi,\psi\in C^1(U,\mathbb{R})$ פוטנציאלים של $F,G$. אז $a\varphi+b\psi\in C^1(U,\mathbb{R})$
+          ומתקיים $\nabla(a\varphi+b\psi)=a\nabla\varphi+b\nabla\psi=aF+bG$.
+      - kind: step
+        text: >-
+          (ב) **לא נכון.** קחו $F(x,y)=(x,0)$, שהוא משמר ב-$\mathbb{R}^2$ עם $\varphi(x,y)=\frac12x^2$. לאחר החלפת
+          הרכיבים מקבלים $G(x,y)=(0,x)$, שמתקיים עבורו $\partial_yG_1=0\ne1=\partial_xG_2$, ולכן לפי טענה 8.4.4 אינו משמר.
+      - kind: result
+        text: >-
+          (א) נכון; (ב) לא נכון.
+
+  - id: W-8.4-06
+    level: mid
+    objectives: [OBJ-8.4-2]
+    prompt: >-
+      מצאו את כל הפרמטרים $\alpha,\beta\in\mathbb{R}$ שעבורם השדה
+      $F(x,y)=\big((\alpha xy+2y+3y^2)e^x,\ (2x+\beta y)e^x\big)$ משמר ב-$\mathbb{R}^2$, וכתבו פונקציית פוטנציאל
+      $\varphi(x,y)$ עבור ערכים אלה.
+    answer: >-
+      $\alpha=2$ ו-$\beta=6$, והפוטנציאל הוא $\varphi(x,y)=(2xy+3y^2)e^x+C$.
+    solution:
+      - kind: idea
+        text: >-
+          מפעילים תחילה את התנאי ההכרחי $\partial_yP=\partial_xQ$ כדי לקבוע את $\alpha,\beta$, ואז בונים פוטנציאל מפורש
+          כדי להוכיח שהשדה אכן משמר.
+      - kind: computation
+        text: >-
+          $\partial_yP=(\alpha x+2+6y)e^x$, ו-$\partial_xQ=(2+2x+\beta y)e^x$.
+      - kind: computation
+        text: >-
+          מאחר ש-$e^x>0$ לכל $x$, השוויון מתקיים לכל $(x,y)\in\mathbb{R}^2$ אם ורק אם $\alpha x+2+6y=2x+2+\beta y$
+          לכל $x,y$, כלומר $\alpha=2$ ו-$\beta=6$.
+      - kind: computation
+        text: >-
+          עבור $\alpha=2,\beta=6$: משלבים את $Q=(2x+6y)e^x$ לפי $y$ (קל יותר!): $\varphi(x,y)=(2xy+3y^2)e^x+c(x)$.
+          גזירה לפי $x$: $\partial_x\varphi=(2y+2xy+3y^2)e^x+c'(x)=P \implies c'(x)=0$, כלומר $c(x)=C$.
+      - kind: check
+        text: >-
+          ל-$\varphi=(2xy+3y^2)e^x$ מתקיים $\nabla\varphi=((2xy+2y+3y^2)e^x,\ (2x+6y)e^x)=F$.
+      - kind: result
+        text: >-
+          $\alpha=2$, $\beta=6$, ו-$\varphi(x,y)=(2xy+3y^2)e^x+C$.
+
+  - id: W-8.4-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.4-3]
+    prompt: >-
+      נתון שדה הזווית המוזז לנקודה $p=(2,1)$:
+      $\omega_p(x,y)=\left(\frac{-(y-1)}{(x-2)^2+(y-1)^2},\ \frac{x-2}{(x-2)^2+(y-1)^2}\right)$ על
+      $U=\mathbb{R}^2\setminus\{(2,1)\}$.
+
+      (א) הראו ש-$\omega_p$ מקיים את תנאי הנגזרות המוצלבות ב-$U$, אך אינו משמר ב-$U$.
+
+      (ב) הראו שבחצי המישור הפתוח $V=\{(x,y):x<2\}$ השדה $\omega_p$ כן משמר, ומצאו לו פוטנציאל מפורש ב-$V$.
+    answer: >-
+      (א) $\partial_yP=\partial_xQ$ ב-$U$, אך על מעגל סביב $(2,1)$ האינטגרל $2\pi\ne0$, ולכן אינו משמר ב-$U$. (ב) ב-$V=\{x<2\}$
+      הפוטנציאל הוא $\varphi(x,y)=\arctan\frac{y-1}{x-2}$ (עד כדי קבוע).
+    solution:
+      - kind: idea
+        text: >-
+          שינוי משתנים $u=x-2,v=y-1$ מתרגם הכול לטענה 8.4.5, וב-$x<2$ המכנה $x-2\ne0$ כך ש-$\arctan\frac{y-1}{x-2}$ חלקה
+          וגרדיאנטה הוא $\omega_p$.
+      - kind: computation
+        text: >-
+          (א) נסמן $u=x-2,v=y-1$. לפי טענה 8.4.5(א), $\partial_yP=\partial_v\frac{-v}{u^2+v^2}=\frac{v^2-u^2}{(u^2+v^2)^2}=\partial_u\frac{u}{u^2+v^2}=\partial_xQ$
+          בכל $U$.
+      - kind: computation
+        text: >-
+          על המעגל $\gamma(t)=(2+r\cos t,\ 1+r\sin t)$ ($t\in[0,2\pi]$, $r>0$) מתקיים $\omega_p(\gamma(t))\cdot\gamma'(t)=1$,
+          ולכן $\int_\gamma\omega_p\cdot ds=2\pi\ne0$. לפי משפט 8.4.2(ב), $\omega_p$ אינו משמר ב-$U$.
+      - kind: computation
+        text: >-
+          (ב) ב-$V=\{(x,y):x<2\}$ מתקיים $x-2<0$, ולכן $\varphi(x,y)=\arctan\frac{y-1}{x-2}\in C^\infty(V)$. בגזירה:
+          $\partial_x\varphi=\frac{1}{1+\left(\frac{y-1}{x-2}\right)^2}\cdot\frac{-(y-1)}{(x-2)^2}=\frac{-(y-1)}{(x-2)^2+(y-1)^2}$
+          ו-$\partial_y\varphi=\frac{1}{1+\left(\frac{y-1}{x-2}\right)^2}\cdot\frac{1}{x-2}=\frac{x-2}{(x-2)^2+(y-1)^2}$.
+          לכן $\nabla\varphi=\omega_p$ בכל $V$.
+      - kind: result
+        text: >-
+          $\omega_p$ אינו משמר ב-$\mathbb{R}^2\setminus\{(2,1)\}$ (אינטגרל $2\pi$ על מעגל סביב $(2,1)$), אך משמר
+          ב-$V=\{x<2\}$ עם פוטנציאל $\varphi(x,y)=\arctan\frac{y-1}{x-2}$.
+
+  - id: W-8.4-08
+    level: exam
+    objectives: [OBJ-8.4-1, OBJ-8.4-2]
+    prompt: >-
+      תהי $g:(0,\infty)\to\mathbb{R}$ רציפה, ויהי השדה הרדיאלי $F(x)=g(\|x\|_2)\,x$ על $U=\mathbb{R}^n\setminus\{0\}$.
+
+      (א) הוכיחו ש-$F$ משמר ב-$\mathbb{R}^n\setminus\{0\}$ (לכל $n\ge2$, אף שהראשית חסרה!) על ידי בניית פוטנציאל מפורש
+      מהצורה $\varphi(x)=G(\|x\|_2)$.
+
+      (ב) הפעילו את (א) על השדה הכבידתי $F(x)=\frac{x}{\|x\|_2^3}$ ב-$\mathbb{R}^3\setminus\{0\}$ וחשבו את
+      $\int_\gamma F\cdot ds$ לאורך כל מסילה חלקה למקוטעין ב-$\mathbb{R}^3\setminus\{0\}$ מ-$(1,0,0)$ ל-$(0,3,4)$.
+    answer: >-
+      (א) $\varphi(x)=\int_1^{\|x\|_2}rg(r)\,dr$ מקיימת $\nabla\varphi=F$. (ב) $\varphi(x)=-\frac{1}{\|x\|_2}$, והאינטגרל
+      הוא $-\frac15-(-1)=\frac45$.
+    solution:
+      - kind: idea
+        text: >-
+          משתמשים בכך ש-$\nabla(\|x\|_2)=\frac{x}{\|x\|_2}$, ולכן לפי כלל השרשרת $\nabla(G(\|x\|_2))=G'(\|x\|_2)\frac{x}{\|x\|_2}$:
+          די לבחור קדומה $G$ של $r\mapsto rg(r)$.
+      - kind: step
+        text: >-
+          (א) מאחר ש-$r\mapsto rg(r)$ רציפה על $(0,\infty)$, הפונקציה $G(r)=\int_1^r sg(s)\,ds$ שייכת ל-$C^1(0,\infty)$
+          ומקיימת $G'(r)=rg(r)$. נגדיר $\varphi(x)=G(\|x\|_2)$ על $U=\mathbb{R}^n\setminus\{0\}$.
+      - kind: computation
+        text: >-
+          לכל $x\in U$, הפונקציה $r(x)=\|x\|_2=\sqrt{x_1^2+\dots+x_n^2}$ היא $C^\infty(U)$ עם $\partial_ir(x)=\frac{x_i}{\|x\|_2}$.
+          לפי כלל השרשרת, $\partial_i\varphi(x)=G'(\|x\|_2)\frac{x_i}{\|x\|_2}=\|x\|_2g(\|x\|_2)\frac{x_i}{\|x\|_2}=g(\|x\|_2)x_i=F_i(x)$.
+          מכאן $\varphi\in C^1(U,\mathbb{R})$ ו-$\nabla\varphi=F$.
+      - kind: computation
+        text: >-
+          (ב) כאן $g(r)=r^{-3}$, ולכן $rg(r)=r^{-2}$ וקדומה שלה היא $G(r)=-\frac1r$, כלומר $\varphi(x)=-\frac{1}{\|x\|_2}$
+          על $\mathbb{R}^3\setminus\{0\}$.
+      - kind: computation
+        text: >-
+          $\|(1,0,0)\|_2=1$ ו-$\|(0,3,4)\|_2=\sqrt{9+16}=5$. לפי משפט 8.4.2(א):
+          $\int_\gamma F\cdot ds=\varphi(0,3,4)-\varphi(1,0,0)=-\frac15-(-1)=\frac45$.
+      - kind: result
+        text: >-
+          $\varphi(x)=\int_1^{\|x\|_2}sg(s)\,ds$; לשדה $\frac{x}{\|x\|_2^3}$ מתקבל $\varphi(x)=-\frac{1}{\|x\|_2}$ והאינטגרל
+          הוא $\frac45$.
+
+  - id: W-8.4-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-8.4-1, OBJ-8.4-3]
+    prompt: >-
+      יהי $F:U\to\mathbb{R}^2$ שדה וקטורי רציף על קבוצה פתוחה וקשירה מסילתית $U\subseteq\mathbb{R}^2$. נניח שקבוצת כל
+      ערכי האינטגרל הקווי $\int_\gamma F\cdot ds$ על פני כל המסילות הסגורות החלקות למקוטעין $\gamma$ ב-$U$ — נסמן קבוצה
+      זו ב-$S$ — היא קבוצה **סופית**. הוכיחו ש-$F$ חייב להיות שדה משמר ב-$U$. (בפרט, עבור שדה הזווית $\omega$
+      ב-$\mathbb{R}^2\setminus\{0\}$, מדוע הקבוצה $S$ אינסופית?)
+    answer: >-
+      אם הייתה מסילה סגורה $\gamma_0$ עם $c=\int_{\gamma_0}F\cdot ds\ne0$, אז שרשורה עם עצמה $k$ פעמים היה נותן $kc\in S$
+      לכל $k\in\mathbb{N}$ — סתירה לסופיות $S$. לכן $S=\{0\}$, וממשפט 8.4.3 השדה משמר.
+    solution:
+      - kind: idea
+        text: >-
+          מנצלים את חיבוריות האינטגרל הקווי בשרשור מסילה סגורה עם עצמה $k$ פעמים: ערך אחד שונה מאפס מייצר מיד אינסוף
+          ערכים שונים ב-$S$, ואז משפט 8.4.3 משלים את ההוכחה.
+      - kind: step
+        text: >-
+          נניח בשלילה שקיימת מסילה סגורה חלקה למקוטעין $\gamma_0$ ב-$U$ כך ש-$c=\int_{\gamma_0}F\cdot ds\ne0$.
+      - kind: step
+        text: >-
+          לכל $k\in\mathbb{N}$, נגדיר $\gamma_0^k=\gamma_0*\gamma_0*\dots*\gamma_0$ ($k$ פעמים), שהיא מסילה סגורה חלקה
+          למקוטעין ב-$U$. מחיבוריות האינטגרל הקווי (טענה 8.3.2), $\int_{\gamma_0^k}F\cdot ds=k\cdot c\in S$.
+      - kind: step
+        text: >-
+          מאחר ש-$c\ne0$, הערכים $c,2c,3c,\dots$ שונים זה מזה בזוגות, בסתירה לכך ש-$S$ סופית. לכן לכל מסילה סגורה חלקה
+          למקוטעין $\gamma$ ב-$U$ מתקיים $\int_\gamma F\cdot ds=0$.
+      - kind: theorem
+        text: >-
+          מאחר ש-$U$ פתוחה וקשירה מסילתית ו-$F$ רציף, לפי משפט 8.4.3 השדה $F$ משמר ב-$U$. עבור שדה הזווית $\omega$
+          ב-$\mathbb{R}^2\setminus\{0\}$, מעגל היחידה המוקף $k$ פעמים נותן $2\pi k\in S$ לכל $k\in\mathbb{Z}$, ולכן $S$ אינסופית.
+      - kind: result
+        text: >-
+          $S$ סופית גוררת $S=\{0\}$, ולפי משפט 8.4.3 השדה $F$ משמר ב-$U$.
+
+  - id: W-8.4-10
+    level: exam
+    objectives: [OBJ-8.4-2, OBJ-8.4-3]
+    prompt: >-
+      נתון השדה על $U=\mathbb{R}^2\setminus\{0\}$:
+      $F(x,y)=\left(\frac{-y}{x^2+y^2}+\frac{x}{(x^2+y^2)^2},\ \frac{x}{x^2+y^2}+\frac{y}{(x^2+y^2)^2}\right)$.
+
+      (א) חשבו את $\int_{C_r}F\cdot ds$ על כל מעגל $C_r$ ברדיוס $r>0$ סביב הראשית נגד כיוון השעון, והכריעו אם $F$ משמר
+      ב-$U$.
+
+      (ב) מצאו פוטנציאל של $F$ במישור החתוך $U_{\mathrm{slit}}=\mathbb{R}^2\setminus\{(x,0):x\le0\}$, וחשבו בעזרתו את
+      $\int_\gamma F\cdot ds$ לאורך הקטע הישר מ-$(1,0)$ ל-$(0,1)$.
+    answer: >-
+      (א) $\int_{C_r}F\cdot ds=2\pi\ne0$, ולכן $F$ אינו משמר ב-$U$. (ב) ב-$U_{\mathrm{slit}}$ הפוטנציאל הוא
+      $\Phi(x,y)=\theta(x,y)-\frac{1}{2(x^2+y^2)}$, והאינטגרל הוא $\frac\pi2$.
+    solution:
+      - kind: idea
+        text: >-
+          מפרקים $F=\omega+\nabla\psi$ עם $\psi(x,y)=-\frac{1}{2(x^2+y^2)}$, שהוא משמר בכל $\mathbb{R}^2\setminus\{0\}$;
+          אז ב-$C_r$ רק $\omega$ תורם, וב-$U_{\mathrm{slit}}$ מחליפים את $\omega$ ב-$\nabla\theta$.
+      - kind: computation
+        text: >-
+          נגדיר $\psi(x,y)=-\frac{1}{2(x^2+y^2)}$ על $U$. בגזירה:
+          $\partial_x\psi=\frac{x}{(x^2+y^2)^2}$ ו-$\partial_y\psi=\frac{y}{(x^2+y^2)^2}$. לכן $F=\omega+\nabla\psi$ בכל $U$.
+      - kind: computation
+        text: >-
+          (א) לפי משפט 8.4.2(ב) וטענה 8.4.5(ב): $\int_{C_r}F\cdot ds=\int_{C_r}\omega\cdot ds+\int_{C_r}\nabla\psi\cdot ds=2\pi+0=2\pi\ne0$.
+          לכן $F$ אינו משמר ב-$U$.
+      - kind: computation
+        text: >-
+          (ב) במישור החתוך $U_{\mathrm{slit}}$, לפי טענה 8.4.5(ג) מתקיים $\omega=\nabla\theta$ ($\theta\in(-\pi,\pi)$),
+          ולכן $\Phi(x,y)=\theta(x,y)-\frac{1}{2(x^2+y^2)}$ מקיימת $\nabla\Phi=F$.
+      - kind: computation
+        text: >-
+          הקטע $\gamma(t)=(1-t,t)$ ($t\in[0,1]$) מוכל כולו ברביע הראשון (בלי הראשית), ולכן ב-$U_{\mathrm{slit}}$. לפי משפט
+          8.4.2(א): $\Phi(0,1)-\Phi(1,0)=(\frac\pi2-\frac12)-(0-\frac12)=\frac\pi2$.
+      - kind: result
+        text: >-
+          (א) $2\pi$, אינו משמר ב-$U$; (ב) $\Phi(x,y)=\theta(x,y)-\frac{1}{2(x^2+y^2)}$, והאינטגרל הוא $\frac\pi2$.
+
+challenge:
+  - id: W-8.4-c1
+    stars: 1
+    objectives: [OBJ-8.4-2]
+    prompt: >-
+      יהיו $A,B\in\mathbb{R}$ פרמטרים, ויהי השדה הווקטורי ב-$\mathbb{R}^3$:
+      $F(x,y,z)=\big(e^{z^2},\ 2Byz^3,\ Axze^{z^2}+3By^2z^2\big)$.
+
+      (א) מצאו את כל ערכי $A$ ו-$B$ שעבורם $F$ הוא שדה משמר ב-$\mathbb{R}^3$.
+
+      (ב) לכל זוג ערכים כזה, מצאו את כל פונקציות הפוטנציאל של $F$ על $\mathbb{R}^3$.
+    answer: >-
+      $A=2$ וכל $B\in\mathbb{R}$; הפוטנציאלים הם $\varphi(x,y,z)=xe^{z^2}+By^2z^3+C$ ($C\in\mathbb{R}$).
+    solution:
+      - kind: idea
+        text: >-
+          מפעילים את שלושת תנאי הנגזרות המוצלבות (טענה 8.4.4) כדי לקבל תנאי הכרחי על $A,B$, ואז בונים פוטנציאל מפורש
+          להוכיח שהתנאי גם מספיק, ומסיקים יחידות עד כדי קבוע ממשפט 8.4.2(ג).
+      - kind: computation
+        text: >-
+          נסמן $F=(P,Q,R)$. נבדוק את שלושת הזוגות המוצלבים:
+          (1) $\partial_yP=0=\partial_xQ$ (מתקיים לכל $A,B$);
+          (2) $\partial_zP=2ze^{z^2}$ בעוד $\partial_xR=Aze^{z^2}$ — השוויון לכל $z\in\mathbb{R}$ מחייב $A=2$;
+          (3) $\partial_zQ=6Byz^2=\partial_yR$ (מתקיים לכל $B\in\mathbb{R}$).
+      - kind: computation
+        text: >-
+          עבור $A=2$ וכל $B\in\mathbb{R}$: שילוב $P=e^{z^2}$ לפי $x$ נותן $\varphi(x,y,z)=xe^{z^2}+c(y,z)$.
+          מ-$\partial_y\varphi=\partial_yc(y,z)=2Byz^3$ מקבלים $c(y,z)=By^2z^3+d(z)$.
+      - kind: computation
+        text: >-
+          מ-$\partial_z\varphi=2xze^{z^2}+3By^2z^2+d'(z)=R$ מקבלים $d'(z)=0$, כלומר $d(z)=C\in\mathbb{R}$.
+      - kind: check
+        text: >-
+          גזירה ישירה מאשרת $\nabla(xe^{z^2}+By^2z^3+C)=(e^{z^2},\ 2Byz^3,\ 2xze^{z^2}+3By^2z^2)=F$ על כל $\mathbb{R}^3$.
+          מאחר ש-$\mathbb{R}^3$ פתוחה וקשירה מסילתית, לפי משפט 8.4.2(ג) אלה כל הפוטנציאלים.
+      - kind: result
+        text: >-
+          $F$ משמר ב-$\mathbb{R}^3$ אם ורק אם $A=2$ ו-$B\in\mathbb{R}$ חופשי; כל הפוטנציאלים הם $\varphi(x,y,z)=xe^{z^2}+By^2z^3+C$.
+    source:
+      name: 'J. Feldman, A. Rechnitzer, E. Yeager — CLP-4 Vector Calculus (UBC)'
+      year: 2024
+      problem: 'Section 2.3, Exercise 11'
+      url: 'https://personal.math.ubc.ca/~CLP/CLP4/clp_4_vc/sec_conservativeFields.html'
+      verified: '2026-12-08'
+      adapted: true
+
+  - id: W-8.4-c2
+    stars: 1
+    objectives: [OBJ-8.4-2, OBJ-8.4-1]
+    prompt: >-
+      יהיו $f,g,h\in C^2(\mathbb{R})$ פונקציות גזירות פעמיים ברציפות במשתנה אחד, ונגדיר שדה וקטורי ב-$\mathbb{R}^3$:
+      $F(x,y,z)=\big(2f(x)f'(x),\ g'(y)h(z),\ g(y)h'(z)\big)$.
+
+      (א) בדקו ש-$F$ מקיים את שלושת תנאי הנגזרות המוצלבות ב-$\mathbb{R}^3$.
+
+      (ב) הוכיחו ש-$F$ משמר ב-$\mathbb{R}^3$ ומצאו פונקציית פוטנציאל מפורשת $\varphi(x,y,z)$ (הסבירו מדוע הבנייה עובדת
+      גם אם $f,g,h\in C^1(\mathbb{R})$ בלבד!).
+
+      (ג) בטאו את $\int_\gamma F\cdot ds$ לאורך כל מסילה חלקה למקוטעין מ-$(a_1,a_2,a_3)$ ל-$(b_1,b_2,b_3)$.
+    answer: >-
+      $\varphi(x,y,z)=(f(x))^2+g(y)h(z)+C$; האינטגרל הוא $\big(f(b_1)^2-f(a_1)^2\big)+\big(g(b_2)h(b_3)-g(a_2)h(a_3)\big)$.
+    solution:
+      - kind: idea
+        text: >-
+          מזהים את הרכיב הראשון כנגזרת של $(f(x))^2$, ואת שני הרכיבים האחרונים כנגזרות החלקיות של המכפלה $g(y)h(z)$.
+      - kind: computation
+        text: >-
+          (א) נסמן $F=(P,Q,R)$. מאחר ש-$P$ תלוי ב-$x$ בלבד, $\partial_yP=0=\partial_xQ$ ו-$\partial_zP=0=\partial_xR$.
+          עבור הזוג השלישי: $\partial_zQ=g'(y)h'(z)=\partial_yR$.
+      - kind: computation
+        text: >-
+          (ב) נגדיר $\varphi(x,y,z)=(f(x))^2+g(y)h(z)$ על $\mathbb{R}^3$. אם $f,g,h\in C^1(\mathbb{R})$, אז $\varphi\in C^1(\mathbb{R}^3,\mathbb{R})$
+          ומכלל השרשרת וכלל המכפלה: $\partial_x\varphi=2f(x)f'(x)=P$, $\partial_y\varphi=g'(y)h(z)=Q$, ו-$\partial_z\varphi=g(y)h'(z)=R$.
+          לכן $\nabla\varphi=F$ ו-$F$ משמר ב-$\mathbb{R}^3$ כבר עבור $f,g,h\in C^1(\mathbb{R})$ (בלי צורך בנגזרות שניות!).
+      - kind: theorem
+        text: >-
+          (ג) לפי משפט 8.4.2(א):
+          $\int_\gamma F\cdot ds=\varphi(b_1,b_2,b_3)-\varphi(a_1,a_2,a_3)=\big(f(b_1)^2-f(a_1)^2\big)+\big(g(b_2)h(b_3)-g(a_2)h(a_3)\big)$.
+      - kind: result
+        text: >-
+          $\varphi(x,y,z)=(f(x))^2+g(y)h(z)+C$, ו-$\int_\gamma F\cdot ds=f(b_1)^2-f(a_1)^2+g(b_2)h(b_3)-g(a_2)h(a_3)$.
+    source:
+      name: 'J. Feldman, A. Rechnitzer, E. Yeager — CLP-4 Vector Calculus (UBC)'
+      year: 2024
+      problem: 'Section 2.3, Exercise 15'
+      url: 'https://personal.math.ubc.ca/~CLP/CLP4/clp_4_vc/sec_conservativeFields.html#ex-15'
+      verified: '2026-12-08'
+      adapted: true

@@ -1,0 +1,523 @@
+lesson: '8.5'
+practice:
+  - id: W-8.5-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.5-1]
+    prompt: >-
+      לכל אחד מהשדות הבאים, קבעו אם הוא **משמר מקומית** בתחום הנתון ונמקו:
+
+      (א) $F_1(x,y)=(2x\cos y,\ -x^2\sin y)$ ב-$\mathbb{R}^2$.
+
+      (ב) $F_2(x,y)=(x+y,\ 2x+y)$ ב-$\mathbb{R}^2$.
+
+      (ג) $F_3(x,y)=(0,\ \sqrt[3]{y})$ ב-$\mathbb{R}^2$.
+    answer: >-
+      (א) כן ($C^\infty$ עם $\partial_y P=-2x\sin y=\partial_x Q$, ואף משמר עם $x^2\cos y$). (ב) לא ($\partial_y P=1\ne2=\partial_x Q$
+      בכל נקודה). (ג) כן (רציף ואינו גזיר ב-$y=0$, ובכל זאת משמר עם $\varphi(x,y)=\frac34 y^{4/3}$).
+    solution:
+      - kind: idea
+        text: >-
+          לשדות $C^1$ בודקים את תנאי הנגזרות המוצלבות (טענה 8.4.4 ומסקנה 8.5.2א); לשדה שאינו $C^1$ חוזרים להגדרה 8.5.1
+          ומחפשים פוטנציאל מפורש.
+      - kind: computation
+        text: >-
+          (א) $F_1\in C^\infty(\mathbb{R}^2,\mathbb{R}^2)$ ומתקיים $\partial_y(2x\cos y)=-2x\sin y=\partial_x(-x^2\sin y)$.
+          לפי מסקנה 8.5.2א (ואף ישירות עם $\varphi(x,y)=x^2\cos y$), $F_1$ משמר מקומית (ומשמר) ב-$\mathbb{R}^2$.
+      - kind: computation
+        text: >-
+          (ב) $F_2\in C^\infty(\mathbb{R}^2,\mathbb{R}^2)$, אך $\partial_y(x+y)=1\ne2=\partial_x(2x+y)$ בכל נקודה. לפי
+          טענה 8.4.4, ל-$F_2$ אין פוטנציאל באף כדור פתוח, ולכן אינו משמר מקומית.
+      - kind: step
+        text: >-
+          (ג) $F_3$ רציף ב-$\mathbb{R}^2$ אך אינו גזיר ב-$y=0$. נגדיר $\varphi(x,y)=\frac34 y^{4/3}=\frac34 (y^4)^{1/3}$:
+          במשתנה אחד הנגזרת של $\frac34 y^{4/3}$ היא $y^{1/3}=\sqrt[3]{y}$ לכל $y\in\mathbb{R}$ (כולל ב-$y=0$:
+          $\frac{\frac34 h^{4/3}}{h}=\frac34 h^{1/3}\to0$). לכן $\varphi\in C^1(\mathbb{R}^2,\mathbb{R})$ עם
+          $\nabla\varphi=(0,\sqrt[3]{y})=F_3$: השדה משמר, ובפרט משמר מקומית ב-$\mathbb{R}^2$.
+      - kind: result
+        text: >-
+          (א) כן; (ב) לא; (ג) כן (עם פוטנציאל $\varphi(x,y)=\frac34 y^{4/3}$).
+
+  - id: W-8.5-02
+    level: basic
+    objectives: [OBJ-8.5-1]
+    prompt: >-
+      נתון השדה $F(x,y)=(2xy+3,\ x^2-4y)$ בכדור $B=B((1,2),5)$. בדקו את תנאי הנגזרות המוצלבות, וחשבו פוטנציאל $\varphi(x,y)$
+      **ישירות מנוסחת למת פואנקרה** (משפט 8.5.2) סביב המרכז $(x_0,y_0)=(1,2)$:
+      $\varphi(x,y)=\int_1^x P(u,2)\,du+\int_2^y Q(x,v)\,dv$. ודאו ש-$\nabla\varphi=F$ וש-$\varphi(1,2)=0$.
+    answer: >-
+      $\varphi(x,y)=x^2y-2y^2+3x+3$, ומקיימת $\nabla\varphi=(2xy+3,\ x^2-4y)$ ו-$\varphi(1,2)=0$.
+    solution:
+      - kind: idea
+        text: >-
+          מוודאים $\partial_y P=\partial_x Q$, ואז מחשבים את האינטגרל האופקי על $y=2$ והאינטגרל האנכי ב-$x$ קבוע ומחברים.
+      - kind: computation
+        text: >-
+          $\partial_y(2xy+3)=2x=\partial_x(x^2-4y)$, ולכן הנחות משפט 8.5.2 מתקיימות ב-$B$.
+      - kind: computation
+        text: >-
+          האינטגרל האופקי: $P(u,2)=4u+3$, ולכן $\int_1^x(4u+3)\,du=[2u^2+3u]_1^x=2x^2+3x-5$.
+      - kind: computation
+        text: >-
+          האינטגרל האנכי: $Q(x,v)=x^2-4v$, ולכן $\int_2^y(x^2-4v)\,dv=[x^2v-2v^2]_2^y=x^2y-2y^2-2x^2+8$.
+      - kind: computation
+        text: >-
+          בחיבור האיברים, $2x^2$ ו-$-2x^2$ מתקזזים: $\varphi(x,y)=(2x^2+3x-5)+(x^2y-2y^2-2x^2+8)=x^2y-2y^2+3x+3$.
+      - kind: check
+        text: >-
+          $\partial_x\varphi=2xy+3=P$, $\partial_y\varphi=x^2-4y=Q$, ו-$\varphi(1,2)=2-8+3+3=0$.
+      - kind: result
+        text: >-
+          $\varphi(x,y)=x^2y-2y^2+3x+3$.
+
+  - id: W-8.5-03
+    level: basic
+    objectives: [OBJ-8.5-2]
+    prompt: >-
+      במישור המנוקב $U=\mathbb{R}^2\setminus\{0\}$, נתונות שתי המסילות הסגורות
+      $\gamma_0(t)=(2\cos t,\ 2\sin t)$ ו-$\gamma_1(t)=(\frac12+3\cos t,\ 3\sin t)$, $t\in[0,2\pi]$.
+
+      (א) בנו הומוטופיה מפורשת $H:[0,1]\times[0,2\pi]\to U$ בין $\gamma_0$ ל-$\gamma_1$, והוכיחו שכל שלושת תנאי
+      הגדרה 8.5.3 מתקיימים (ובפרט ש-$H$ אינה עוברת בראשית).
+
+      (ב) הסיקו את ערך האינטגרל $\int_{\gamma_1}\omega\cdot ds$ לשדה הזווית $\omega$.
+    answer: >-
+      (א) $H(s,t)=(1-s)\gamma_0(t)+s\gamma_1(t)=(\frac12 s+(2+s)\cos t,\ (2+s)\sin t)$ מקיימת $\|H(s,t)\|_2\ge 2+\frac12 s\ge 2>0$.
+      (ב) $\int_{\gamma_1}\omega\cdot ds=\int_{\gamma_0}\omega\cdot ds=2\pi$.
+    solution:
+      - kind: idea
+        text: >-
+          מחברים את $\gamma_0(t)$ ו-$\gamma_1(t)$ בקו ישר באותו $t$, ומפעילים את אי-שוויון המשולש ההפוך כדי להראות
+          שהמרכז המוזז $(\frac12 s,0)$ קטן תמיד מהרדיוס $2+s$.
+      - kind: computation
+        text: >-
+          (א) נגדיר $H(s,t)=(1-s)\gamma_0(t)+s\gamma_1(t)=\big(\frac12 s+(2+s)\cos t,\ (2+s)\sin t\big)$ על $[0,1]\times[0,2\pi]$.
+      - kind: step
+        text: >-
+          $H$ רציפה (צירוף פולינומים וטריגונומטריה), $H(0,t)=\gamma_0(t)$, $H(1,t)=\gamma_1(t)$, ולכל $s\in[0,1]$ מתקיים
+          $H(s,0)=(\frac12 s+2+s,\ 0)=H(s,2\pi)$ (סגירות).
+      - kind: step
+        text: >-
+          הישארות ב-$U=\mathbb{R}^2\setminus\{0\}$: נכתוב $H(s,t)=(2+s)(\cos t,\sin t)+(\frac12 s,0)$. מאי-שוויון המשולש
+          ההפוך: $\|H(s,t)\|_2\ge \|(2+s)(\cos t,\sin t)\|_2-\|(\frac12 s,0)\|_2=(2+s)-\frac12 s=2+\frac12 s\ge 2>0$.
+          לכן $H([0,1]\times[0,2\pi])\subseteq U$.
+      - kind: theorem
+        text: >-
+          (ב) $\omega$ משמר מקומית ב-$U$ (מסקנה 8.5.2א) ו-$\gamma_0,\gamma_1$ חלקות והומוטופיות ב-$U$. לפי משפט 8.5.4
+          וטענה 8.4.5(ב), $\int_{\gamma_1}\omega\cdot ds=\int_{\gamma_0}\omega\cdot ds=2\pi$.
+      - kind: result
+        text: >-
+          $H(s,t)=(\frac12 s+(2+s)\cos t,\ (2+s)\sin t)$ הומוטופיה ב-$U$, ו-$\int_{\gamma_1}\omega\cdot ds=2\pi$.
+
+  - id: W-8.5-04
+    level: mid
+    objectives: [OBJ-8.5-2]
+    prompt: >-
+      תהי $\Gamma$ שפת המעוין $\{(x,y)\in\mathbb{R}^2:|x|+|y|=3\}$, פעם אחת נגד כיוון השעון. בלי לחשב ארבעה אינטגרלים
+      על הצלעות, חשבו את $\int_\Gamma\omega\cdot ds$ לשדה הזווית $\omega$ על ידי בניית הומוטופיה מפורשת ב-$\mathbb{R}^2\setminus\{0\}$
+      אל מעגל היחידה.
+    answer: >-
+      $\int_\Gamma\omega\cdot ds=2\pi$, באמצעות ההומוטופיה הרדיאלית $H(s,t)=(1-s)(\cos t,\sin t)+s\frac{3}{|\cos t|+|\sin t|}(\cos t,\sin t)$
+      שמרחקה מהראשית לפחות $1$.
+    solution:
+      - kind: idea
+        text: >-
+          מפרמטרים את שפת המעוין רדיאלית באותה זווית $t$ של מעגל היחידה, מחברים בקו ישר, ומשתמשים בחסם
+          $|\cos t|+|\sin t|\le\sqrt{2}$ כדי לוודא שכל נקודת ביניים רחוקה לפחות $1$ מהראשית.
+      - kind: step
+        text: >-
+          לכל $t\in[0,2\pi]$, הקרן בכיוון $(\cos t,\sin t)$ פוגשת את $|x|+|y|=3$ בנקודה
+          $\gamma_1(t)=\frac{3}{|\cos t|+|\sin t|}(\cos t,\sin t)$, שכן
+          $|\gamma_{1,1}(t)|+|\gamma_{1,2}(t)|=\frac{3(|\cos t|+|\sin t|)}{|\cos t|+|\sin t|}=3$. זוהי פרמטריזציה חלקה
+          למקוטעין של $\Gamma$ נגד כיוון השעון (ארבע צלעות חלקות, פינות ב-$t=0,\frac\pi2,\pi,\frac{3\pi}{2}$).
+      - kind: computation
+        text: >-
+          מאי-שוויון קושי-שוורץ, $1\le |\cos t|+|\sin t|\le\sqrt{2(\cos^2 t+\sin^2 t)}=\sqrt{2}$, ולכן
+          $r_1(t)=\frac{3}{|\cos t|+|\sin t|}\ge\frac{3}{\sqrt{2}}>2>1$.
+      - kind: step
+        text: >-
+          נגדיר $H(s,t)=(1-s)\gamma_0(t)+s\gamma_1(t)=\big((1-s)+s r_1(t)\big)(\cos t,\sin t)$ על $[0,1]\times[0,2\pi]$,
+          כאשר $\gamma_0(t)=(\cos t,\sin t)$. ההעתקה $H$ רציפה, מקיימת $H(0,\cdot)=\gamma_0$, $H(1,\cdot)=\gamma_1$,
+          $H(s,0)=H(s,2\pi)$, ו-$\|H(s,t)\|_2=(1-s)+s r_1(t)\ge (1-s)+s\cdot 1=1>0$. לכן $H$ נשארת ב-$\mathbb{R}^2\setminus\{0\}$.
+      - kind: theorem
+        text: >-
+          שדה הזווית $\omega$ משמר מקומית ב-$\mathbb{R}^2\setminus\{0\}$ (מסקנה 8.5.2א). לפי משפט 8.5.4 וטענה 8.4.5(ב),
+          $\int_\Gamma\omega\cdot ds=\int_{\gamma_0}\omega\cdot ds=2\pi$.
+      - kind: result
+        text: >-
+          $\int_\Gamma\omega\cdot ds=2\pi$.
+
+  - id: W-8.5-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.5-2]
+    prompt: >-
+      תהי $U\subseteq\mathbb{R}^n$ קבוצה פתוחה. הוכיחו שיחס ההומוטופיה של מסילות סגורות רציפות $\gamma:[a,b]\to U$
+      (הגדרה 8.5.3) הוא **יחס שקילות**: רפלקסיבי ($\gamma\simeq\gamma$), סימטרי ($\gamma_0\simeq\gamma_1\implies\gamma_1\simeq\gamma_0$)
+      וטרנזיטיבי ($\gamma_0\simeq\gamma_1$ ו-$\gamma_1\simeq\gamma_2\implies\gamma_0\simeq\gamma_2$).
+    answer: >-
+      רפלקסיביות: $H(s,t)=\gamma(t)$. סימטריות: $\widetilde H(s,t)=H(1-s,t)$. טרנזיטיביות: הדבקה ב-$s=\frac12$,
+      $K(s,t)=H_1(2s,t)$ ל-$s\le\frac12$ ו-$H_2(2s-1,t)$ ל-$s\ge\frac12$.
+    solution:
+      - kind: idea
+        text: >-
+          לרפלקסיביות משאירים את המסילה במקומה; לסימטריות מריצים את זמן העיוות $s$ לאחור; לטרנזיטיביות מבצעים את העיוות
+          הראשון בקצב כפול על $[0,\frac12]$ ואת השני על $[\frac12,1]$ ומוודאים התאמה רציפה ב-$s=\frac12$.
+      - kind: step
+        text: >-
+          **רפלקסיביות ($\gamma\simeq\gamma$):** נגדיר $H(s,t)=\gamma(t)$ על $[0,1]\times[a,b]$. $H$ רציפה (הרכבת
+          הטלה עם $\gamma$), תמונתה מוכלת ב-$U$, $H(0,t)=H(1,t)=\gamma(t)$, ו-$H(s,a)=\gamma(a)=\gamma(b)=H(s,b)$.
+      - kind: step
+        text: >-
+          **סימטריות:** תהי $H:[0,1]\times[a,b]\to U$ הומוטופיה מ-$\gamma_0$ ל-$\gamma_1$. נגדיר
+          $\widetilde H(s,t)=H(1-s,t)$. אז $\widetilde H$ רציפה לתוך $U$, $\widetilde H(0,t)=H(1,t)=\gamma_1(t)$,
+          $\widetilde H(1,t)=H(0,t)=\gamma_0(t)$, ו-$\widetilde H(s,a)=H(1-s,a)=H(1-s,b)=\widetilde H(s,b)$.
+      - kind: step
+        text: >-
+          **טרנזיטיביות:** תהיינה $H_1$ הומוטופיה מ-$\gamma_0$ ל-$\gamma_1$ ו-$H_2$ הומוטופיה מ-$\gamma_1$ ל-$\gamma_2$.
+          נגדיר $K:[0,1]\times[a,b]\to U$ על ידי $K(s,t)=H_1(2s,t)$ עבור $s\in[0,\frac12]$ ו-$K(s,t)=H_2(2s-1,t)$ עבור
+          $s\in[\frac12,1]$. על החיתוך $s=\frac12$ שתי ההגדרות מסכימות: $H_1(1,t)=\gamma_1(t)=H_2(0,t)$. מאחר ש-$K$ רציפה
+          על שתי הקבוצות הסגורות $[0,\frac12]\times[a,b]$ ו-$[\frac12,1]\times[a,b]$, היא רציפה על איחודן (כל סדרה
+          מתכנסת מתפצלת לכל היותר לשתי תת-סדרות בשני החצאים, ולשתיהן אותו גבול).
+      - kind: check
+        text: >-
+          $K(0,t)=H_1(0,t)=\gamma_0(t)$, $K(1,t)=H_2(1,t)=\gamma_2(t)$, ולכל $s\in[0,1]$ מתקיים $K(s,a)=K(s,b)$ (בכל
+          חצי מסגירות $H_1$ או $H_2$), וערכי $K$ כולם ב-$U$.
+      - kind: result
+        text: >-
+          יחס ההומוטופיה של מסילות סגורות ב-$U$ הוא יחס שקילות.
+
+  - id: W-8.5-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.5-3]
+    prompt: >-
+      לכל אחת מארבע הקבוצות הפתוחות הבאות ב-$\mathbb{R}^2$, קבעו אם היא **תחום פשוט קשר** והוכיחו את תשובתכם:
+
+      (א) הרביע הראשון הפתוח $Q_1=\{(x,y):x>0,\ y>0\}$.
+
+      (ב) העיגול המנוקב $D^*=\{x\in\mathbb{R}^2:0<\|x\|_2<2\}$.
+
+      (ג) המישור בלי חצי ציר $y$ החיובי: $V=\mathbb{R}^2\setminus\{(0,y):y\ge0\}$.
+
+      (ד) איחוד שני עיגולים זרים: $W=B((-2,0),1)\cup B((2,0),1)$.
+    answer: >-
+      (א) כן (קמורה). (ב) לא ($\omega$ משמר מקומית ואינטגרלו על מעגל היחידה $2\pi\ne0$). (ג) כן (כוכבית ביחס ל-$(0,-1)$).
+      (ד) לא (אינה קשירה מסילתית).
+    solution:
+      - kind: idea
+        text: >-
+          לקבוצות קמורות וכוכביות מפעילים כיווץ לינארי לנקודת בסיס; לעיגול המנוקב מפריכים עם משפט 8.5.6 ושדה הזווית;
+          ולאיחוד עיגולים זרים בודקים את תנאי הקשירות המסילתית (תנאי 1 בהגדרה 8.5.5).
+      - kind: step
+        text: >-
+          (א) **כן.** $Q_1$ קמורה: לכל $(x_1,y_1),(x_2,y_2)\in Q_1$ ו-$s\in[0,1]$, שתי הקואורדינטות של
+          $(1-s)(x_1,y_1)+s(x_2,y_2)$ חיוביות ממש. לכן היא קשירה מסילתית, וכל מסילה סגורה $\gamma$ מתכווצת ב-$Q_1$
+          לנקודה $(1,1)$ דרך $H(s,t)=(1-s)\gamma(t)+s(1,1)$.
+      - kind: step
+        text: >-
+          (ב) **לא.** $D^*\subseteq\mathbb{R}^2\setminus\{0\}$, ולכן שדה הזווית $\omega$ משמר מקומית ב-$D^*$ (מסקנה 8.5.2א).
+          מעגל היחידה $C_1$ מוכל ב-$D^*$ ו-$\int_{C_1}\omega\cdot ds=2\pi\ne0$, ולכן $\omega$ אינו משמר ב-$D^*$. לפי
+          משפט 8.5.6, $D^*$ אינו פשוט קשר.
+      - kind: step
+        text: >-
+          (ג) **כן.** $V$ כוכבית ביחס ל-$p_0=(0,-1)\in V$: יהי $q=(x,y)\in V$ ו-$s\in[0,1]$, ונסמן
+          $z(s)=((1-s)x,\ (1-s)y-s)$. אם $x\ne0$, אז לכל $s<1$ הקואורדינטה הראשונה אינה $0$ (וב-$s=1$ זו $(0,-1)\in V$).
+          אם $x=0$, אז בהכרח $y<0$, ולכן $(1-s)y-s<0$ לכל $s\in[0,1]$. בשני המקרים $z(s)\in V$, ולכן $V$ קשירה מסילתית
+          ו-$H(s,t)=(1-s)\gamma(t)+s(0,-1)$ מכווצת כל מסילה סגורה ב-$V$ ל-$(0,-1)$.
+      - kind: step
+        text: >-
+          (ד) **לא.** אילו הייתה מסילה רציפה $\alpha:[0,1]\to W$ מ-$(-2,0)$ ל-$(2,0)$, אז הקואורדינטה הראשונה $\alpha_1$
+          הייתה מקבלת את הערך $0$ לפי משפט ערך הביניים, אך אף נקודה ב-$W$ אינה בעלת $x=0$. לכן $W$ אינה קשירה מסילתית,
+          ובהגדרה 8.5.5 אינה תחום פשוט קשר.
+      - kind: result
+        text: >-
+          (א) ו-(ג) פשוטות קשר; (ב) ו-(ד) אינן פשוטות קשר.
+
+  - id: W-8.5-07
+    level: mid
+    objectives: [OBJ-8.5-1, OBJ-8.5-3]
+    prompt: >-
+      תהי $U=\{(x,y)\in\mathbb{R}^2:y>0\}$ (חצי המישור העליון הפתוח), ויהי השדה
+      $F(x,y)=\left(\frac{y}{x^2+y^2}+3x^2,\ \frac{-x}{x^2+y^2}+2y\right)$ ב-$U$.
+
+      (א) בדקו את תנאי הנגזרות המוצלבות והסבירו בעזרת משפטי השיעור מדוע $F$ משמר ב-$U$.
+
+      (ב) מצאו פונקציית פוטנציאל מפורשת $\varphi(x,y)$ של $F$ ב-$U$.
+
+      (ג) חשבו את $\int_\gamma F\cdot ds$ לאורך כל מסילה חלקה למקוטעין $\gamma$ ב-$U$ מ-$(-1,1)$ ל-$(1,1)$.
+    answer: >-
+      (א) $U$ קמורה (ולכן פשוטת קשר) ו-$\partial_y P=\partial_x Q$, ולכן לפי מסקנה 8.5.6א השדה משמר ב-$U$.
+      (ב) $\varphi(x,y)=\arctan\frac{x}{y}+x^3+y^2$. (ג) $\frac\pi2+2$.
+    solution:
+      - kind: idea
+        text: >-
+          מזהים $F=-\omega+\nabla(x^3+y^2)$. ב-$y>0$ חצי המישור קמור ופשוט קשר, והנגזרת של $\arctan\frac{x}{y}$ היא בדיוק
+          $-\omega$.
+      - kind: computation
+        text: >-
+          (א) ב-$U=\{y>0\}$ מתקיים $x^2+y^2>0$, ולכן $F\in C^\infty(U,\mathbb{R}^2)$. בגזירה:
+          $\partial_y P=\frac{(x^2+y^2)-2y^2}{(x^2+y^2)^2}=\frac{x^2-y^2}{(x^2+y^2)^2}$
+          ו-$\partial_x Q=\frac{-(x^2+y^2)+2x^2}{(x^2+y^2)^2}=\frac{x^2-y^2}{(x^2+y^2)^2}$, כלומר $\partial_y P=\partial_x Q$.
+      - kind: theorem
+        text: >-
+          חצי המישור $U=\{y>0\}$ פתוח וקמור, ולכן תחום פשוט קשר. לפי מסקנה 8.5.6א (מסקנה 8.5.2א + משפט 8.5.6), $F$ משמר ב-$U$.
+      - kind: computation
+        text: >-
+          (ב) ב-$U$ מתקיים $y>0$, ולכן $\psi(x,y)=\arctan\frac{x}{y}\in C^\infty(U)$. גזירה לפי כלל השרשרת נותנת
+          $\partial_x\psi=\frac{1/y}{1+(x/y)^2}=\frac{y}{x^2+y^2}$ ו-$\partial_y\psi=\frac{-x/y^2}{1+(x/y)^2}=\frac{-x}{x^2+y^2}$.
+          לכן $\varphi(x,y)=\arctan\frac{x}{y}+x^3+y^2$ מקיימת $\nabla\varphi=F$ בכל $U$.
+      - kind: computation
+        text: >-
+          (ג) לפי משפט 8.4.2(א): $\varphi(1,1)=\arctan(1)+1+1=\frac\pi4+2$, ו-$\varphi(-1,1)=\arctan(-1)-1+1=-\frac\pi4$.
+          לכן $\int_\gamma F\cdot ds=(\frac\pi4+2)-(-\frac\pi4)=\frac\pi2+2$.
+      - kind: check
+        text: >-
+          לאורך הקטע האופקי $y=1$, $x\in[-1,1]$: $\int_{-1}^1(\frac{1}{x^2+1}+3x^2)\,dx=[\arctan x+x^3]_{-1}^1=\frac\pi2+2$.
+      - kind: result
+        text: >-
+          $\varphi(x,y)=\arctan\frac{x}{y}+x^3+y^2+C$, ו-$\int_\gamma F\cdot ds=\frac\pi2+2$.
+
+  - id: W-8.5-08
+    level: exam
+    objectives: [OBJ-8.5-2]
+    prompt: >-
+      לכל $k\in\mathbb{Z}$, נגדיר ב-$U=\mathbb{R}^2\setminus\{0\}$ את המסילה הסגורה $\gamma_k(t)=(\cos kt,\ \sin kt)$,
+      $t\in[0,2\pi]$. הוכיחו בעזרת משפט 8.5.4 שאם $k\ne m$ (שניהם שלמים), אז $\gamma_k$ ו-$\gamma_m$ **אינן הומוטופיות**
+      ב-$U=\mathbb{R}^2\setminus\{0\}$ — אף שעבור $k,m\ne0$ יש להן אותה תמונה בדיוק (מעגל היחידה)!
+    answer: >-
+      $\int_{\gamma_k}\omega\cdot ds=2\pi k$; מאחר ש-$\omega$ משמר מקומית ב-$U$, אם $k\ne m$ אז $2\pi k\ne 2\pi m$,
+      וממשפט 8.5.4 המסילות אינן הומוטופיות ב-$U$.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים ישירות את האינטגרל של שדה הזווית $\omega$ (שהוא משמר מקומית ב-$U$) על $\gamma_k$, מקבלים $2\pi k$,
+          ומפעילים את משפט 8.5.4 בדרך השלילה.
+      - kind: computation
+        text: >-
+          לכל $k\in\mathbb{Z}$, המסילה $\gamma_k:[0,2\pi]\to U$ היא $C^\infty$ וסגורה ($\gamma_k(0)=(1,0)=\gamma_k(2\pi)$),
+          עם $\gamma_k'(t)=(-k\sin kt,\ k\cos kt)$ ו-$\|\gamma_k(t)\|_2^2=1$.
+      - kind: computation
+        text: >-
+          נציב בהגדרה 8.3.1 עבור שדה הזווית $\omega(x,y)=\frac{(-y,x)}{x^2+y^2}$:
+          $\omega(\gamma_k(t))\cdot\gamma_k'(t)=(-\sin kt)(-k\sin kt)+(\cos kt)(k\cos kt)=k(\sin^2 kt+\cos^2 kt)=k$.
+          לכן $\int_{\gamma_k}\omega\cdot ds=\int_0^{2\pi}k\,dt=2\pi k$.
+      - kind: theorem
+        text: >-
+          מאחר ש-$\omega$ משמר מקומית ב-$U$ (מסקנה 8.5.2א), אילו $\gamma_k$ ו-$\gamma_m$ היו הומוטופיות ב-$U$, אז לפי
+          משפט 8.5.4 היה מתקיים $2\pi k=\int_{\gamma_k}\omega\cdot ds=\int_{\gamma_m}\omega\cdot ds=2\pi m$, כלומר $k=m$,
+          בסתירה ל-$k\ne m$.
+      - kind: result
+        text: >-
+          לכל $k\ne m$ שלמים, $\gamma_k$ ו-$\gamma_m$ אינן הומוטופיות ב-$\mathbb{R}^2\setminus\{0\}$.
+
+  - id: W-8.5-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-8.5-1, OBJ-8.5-2]
+    prompt: >-
+      יהי $U=\{x\in\mathbb{R}^2:\|x\|_2>1\}$ (חוץ מעגל היחידה), ויהי $F=(P,Q)\in C^1(U,\mathbb{R}^2)$ שדה המקיים
+      $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}$ בכל $U$. לכל $r>1$, נסמן ב-$C_r$ את המעגל ברדיוס $r$
+      סביב הראשית נגד כיוון השעון.
+
+      (א) הוכיחו שהפונקציה $I(r)=\int_{C_r}F\cdot ds$ **קבועה** לכל $r>1$.
+
+      (ב) נניח בנוסף שקיים קבוע $M>0$ כך ש-$\|F(x)\|_2\le\frac{M}{\|x\|_2^2}$ לכל $x\in U$. הוכיחו ש-$\int_{C_r}F\cdot ds=0$
+      לכל $r>1$! (רמז: שלבו את (א) עם החסם הסטנדרטי, משפט 8.3.4.)
+    answer: >-
+      (א) $F$ משמר מקומית ב-$U$ וכל שני מעגלים $C_{r_1},C_{r_2}$ הומוטופיים ב-$U$, ולכן $I(r_1)=I(r_2)=c$. (ב) מהחסם
+      הסטנדרטי $|c|\le(2\pi r)\cdot\frac{M}{r^2}=\frac{2\pi M}{r}\to0$ כש-$r\to\infty$, ולכן $c=0$.
+    solution:
+      - kind: idea
+        text: >-
+          מסקנה 8.5.2א נותנת שימור מקומי, הומוטופיה רדיאלית משווה את האינטגרלים על כל הרדיוסים $r>1$, והחסם הסטנדרטי
+          כש-$r\to\infty$ מכריח את הקבוע המשותף להיות $0$.
+      - kind: theorem
+        text: >-
+          (א) $U$ פתוחה ו-$F\in C^1(U,\mathbb{R}^2)$ מקיים $\partial_y P=\partial_x Q$ בכל $U$, ולכן לפי מסקנה 8.5.2א
+          השדה $F$ משמר מקומית ב-$U$.
+      - kind: step
+        text: >-
+          יהיו $r_1,r_2>1$. נגדיר $H(s,t)=\big((1-s)r_1+s r_2\big)(\cos t,\sin t)$ על $[0,1]\times[0,2\pi]$. אז $H$ רציפה,
+          סגורה ($H(s,0)=H(s,2\pi)$), מקיימת $H(0,\cdot)=C_{r_1}$ ו-$H(1,\cdot)=C_{r_2}$, ולכל $(s,t)$ מתקיים
+          $\|H(s,t)\|_2=(1-s)r_1+s r_2\ge\min(r_1,r_2)>1$, כלומר $H$ נשארת כולה ב-$U$.
+      - kind: theorem
+        text: >-
+          לפי משפט 8.5.4, $I(r_1)=\int_{C_{r_1}}F\cdot ds=\int_{C_{r_2}}F\cdot ds=I(r_2)$. לכן קיים קבוע $c\in\mathbb{R}$
+          כך ש-$\int_{C_r}F\cdot ds=c$ לכל $r>1$.
+      - kind: computation
+        text: >-
+          (ב) לכל $r>1$, אורך המעגל הוא $L(C_r)=2\pi r$, ועל $C_r$ מתקיים $\|F(x)\|_2\le\frac{M}{r^2}$. לפי החסם הסטנדרטי
+          (משפט 8.3.4): $|c|=\left|\int_{C_r}F\cdot ds\right|\le L(C_r)\cdot\frac{M}{r^2}=2\pi r\cdot\frac{M}{r^2}=\frac{2\pi M}{r}$.
+      - kind: step
+        text: >-
+          אי-השוויון $0\le|c|\le\frac{2\pi M}{r}$ מתקיים לכל $r>1$. כש-$r\to\infty$, אגף ימין שואף ל-$0$, ולכן $c=0$.
+      - kind: result
+        text: >-
+          $I(r)$ קבועה ל-$r>1$, ותחת חסם הדעיכה $\frac{M}{\|x\|_2^2}$ מתקיים $\int_{C_r}F\cdot ds=0$ לכל $r>1$.
+
+  - id: W-8.5-10
+    level: exam
+    objectives: [OBJ-8.5-1, OBJ-8.5-2, OBJ-8.5-3]
+    prompt: >-
+      במרחב בלי ציר $z$, כלומר $W=\mathbb{R}^3\setminus\{(0,0,z):z\in\mathbb{R}\}$, נתון השדה
+      $F(x,y,z)=\left(\frac{-y}{x^2+y^2}+2xz,\ \frac{x}{x^2+y^2}+e^z,\ x^2+ye^z\right)$.
+
+      (א) בדקו את שלושת תנאי הנגזרות המוצלבות והסיקו ש-$F$ משמר מקומית ב-$W$.
+
+      (ב) חשבו את $\int_\gamma F\cdot ds$ על המסילה הנטויה $\gamma(t)=(2\cos t,\ 3\sin t,\ \cos t+5)$, $t\in[0,2\pi]$,
+      באמצעות הומוטופיה מפורשת ב-$W$ אל המעגל $\gamma_0(t)=(\cos t,\sin t,0)$.
+
+      (ג) מצאו פוטנציאל של $F$ בתחום פשוט הקשר $W^*=\mathbb{R}^3\setminus\{(x,0,z):x\le0,\ z\in\mathbb{R}\}$, וחשבו את
+      $\int_\delta F\cdot ds$ לכל מסילה חלקה למקוטעין ב-$W^*$ מ-$(1,0,0)$ ל-$(0,1,1)$.
+    answer: >-
+      (א) שלושת התנאים המוצלבים מתקיימים ב-$W$ ולכן $F$ משמר מקומית. (ב) $\int_\gamma F\cdot ds=2\pi$.
+      (ג) $\Phi(x,y,z)=\theta(x,y)+x^2z+ye^z$ (כאשר $\theta\in(-\pi,\pi)$), והאינטגרל הוא $\frac\pi2+e$.
+    solution:
+      - kind: idea
+        text: >-
+          מפרקים $F=G+\nabla(x^2z+ye^z)$ כאשר $G=\left(\frac{-y}{x^2+y^2},\frac{x}{x^2+y^2},0\right)$; עיוות לינארי
+          ב-$W$ מוריד את המסילה למישור $z=0$ ולמעגל היחידה בלי לגעת בציר $z$, וב-$W^*$ מוסיפים את הזווית הקוטבית $\theta(x,y)$.
+      - kind: computation
+        text: >-
+          (א) ב-$W$ מתקיים $x^2+y^2>0$, ולכן $F\in C^\infty(W,\mathbb{R}^3)$. שלושת התנאים המוצלבים:
+          $\partial_y P=\frac{y^2-x^2}{(x^2+y^2)^2}=\partial_x Q$, $\partial_z P=2x=\partial_x R$, ו-$\partial_z Q=e^z=\partial_y R$.
+          לפי מסקנה 8.5.2א (ב-$\mathbb{R}^3$), $F$ משמר מקומית ב-$W$.
+      - kind: step
+        text: >-
+          (ב) נגדיר $H(s,t)=(1-s)\gamma_0(t)+s\gamma(t)=\big((1+s)\cos t,\ (1+2s)\sin t,\ s(\cos t+5)\big)$ על
+          $[0,1]\times[0,2\pi]$. ההעתקה $H$ רציפה, סגורה ($H(s,0)=H(s,2\pi)$), ונשארת ב-$W$: הטלת $H(s,t)$ למישור $xy$
+          מקיימת $(1+s)^2\cos^2 t+(1+2s)^2\sin^2 t\ge(1+s)^2\ge1>0$, ולכן $H(s,t)$ לעולם אינה פוגעת בציר $z$.
+      - kind: computation
+        text: >-
+          לפי משפט 8.5.4, $\int_\gamma F\cdot ds=\int_{\gamma_0}F\cdot ds$. על $\gamma_0(t)=(\cos t,\sin t,0)$ מתקיים
+          $z=0$ ו-$z'=0$, ולכן $\int_{\gamma_0}F\cdot ds=\int_{\gamma_0}\omega\cdot ds+\int_{\gamma_0}\nabla(x^2z+ye^z)\cdot ds=2\pi+0=2\pi$.
+      - kind: computation
+        text: >-
+          (ג) ב-$W^*$ (כוכבית ביחס ל-$(1,0,0)$ ולכן פשוטת קשר), הזווית הקוטבית $\theta(x,y)\in(-\pi,\pi)$ שייכת ל-$C^\infty(W^*)$
+          ומקיימת $\nabla\theta=G$. לכן $\Phi(x,y,z)=\theta(x,y)+x^2z+ye^z$ היא פוטנציאל של $F$ ב-$W^*$.
+      - kind: computation
+        text: >-
+          לפי משפט 8.4.2(א): $\Phi(0,1,1)=\frac\pi2+0+e=\frac\pi2+e$ ו-$\Phi(1,0,0)=0+0+0=0$, ולכן $\int_\delta F\cdot ds=\frac\pi2+e$.
+      - kind: result
+        text: >-
+          (א) משמר מקומית ב-$W$; (ב) $2\pi$; (ג) $\Phi(x,y,z)=\theta(x,y)+x^2z+ye^z$, והאינטגרל הוא $\frac\pi2+e$.
+
+challenge:
+  - id: W-8.5-c1
+    stars: 1
+    objectives: [OBJ-8.5-3, OBJ-8.5-2]
+    prompt: >-
+      קבוצה פתוחה $U\subseteq\mathbb{R}^n$ נקראת **כוכבית** (star-shaped) אם קיימת נקודה $p_0\in U$ כך שלכל $x\in U$
+      הקטע הישר $[p_0,x]=\{(1-s)x+s p_0:s\in[0,1]\}$ מוכל כולו ב-$U$.
+
+      (א) הוכיחו במלוא הדיוק שכל קבוצה פתוחה וכוכבית $U\subseteq\mathbb{R}^n$ היא **תחום פשוט קשר** (הגדרה 8.5.5).
+
+      (ב) השתמשו ב-(א) ובמשפט 8.5.6 כדי להוכיח שכל שדה $F=(P,Q)\in C^1$ על המישור החתוך
+      $U^*=\mathbb{R}^2\setminus\{(x,0):x\le0\}$ המקיים $\partial_y P=\partial_x Q$ הוא **שדה משמר** ב-$U^*$ — אף ש-$U^*$
+      אינה קבוצה קמורה (תנו דוגמה לשתי נקודות ב-$U^*$ שהקטע ביניהן יוצא מ-$U^*$).
+    answer: >-
+      (א) $U$ קשירה מסילתית דרך $p_0$, ו-$H(s,t)=(1-s)\gamma(t)+s p_0$ מכווצת כל מסילה סגורה ב-$U$ למסילה הקבועה $p_0$.
+      (ב) $U^*$ כוכבית ביחס ל-$(1,0)$ (ואינה קמורה, למשל הקטע בין $(-1,1)$ ל-$(-1,-1)$ חותך את $(-1,0)\notin U^*$), ולכן
+      פשוטת קשר וממסקנה 8.5.6א כל שדה $C^1$ עם $\partial_y P=\partial_x Q$ משמר בה.
+    solution:
+      - kind: idea
+        text: >-
+          תכונת הכוכביות סביב $p_0$ נותנת גם מסילה מכל נקודה ל-$p_0$ (ולכן קשירות מסילתית) וגם כיווץ לינארי רציף
+          בתוך $U$ של כל מסילה סגורה לנקודה $p_0$.
+      - kind: step
+        text: >-
+          (א) **קשירות מסילתית:** יהיו $x,y\in U$. מכוכביות, הקטע $\alpha_1(t)=(1-t)x+t p_0$ ($t\in[0,1]$) מוכל ב-$U$
+          ומחבר את $x$ ל-$p_0$, והקטע $\alpha_2(t)=(1-t)p_0+t y$ מוכל ב-$U$ ומחבר את $p_0$ ל-$y$. שרשורם $\alpha_1*\alpha_2$
+          הוא מסילה רציפה ב-$U$ מ-$x$ ל-$y$.
+      - kind: step
+        text: >-
+          **כיווץ כל מסילה סגורה:** תהי $\gamma:[a,b]\to U$ מסילה סגורה רציפה. נגדיר $H:[0,1]\times[a,b]\to\mathbb{R}^n$
+          על ידי $H(s,t)=(1-s)\gamma(t)+s p_0$. לכל $(s,t)\in[0,1]\times[a,b]$, הנקודה $H(s,t)$ שייכת לקטע $[p_0,\gamma(t)]\subseteq U$
+          מכוכביות $U$, ולכן $H([0,1]\times[a,b])\subseteq U$.
+      - kind: step
+        text: >-
+          $H$ רציפה (צירוף של פונקציות רציפות), $H(0,t)=\gamma(t)$, $H(1,t)=p_0$ (מסילה קבועה ב-$U$), ולכל $s\in[0,1]$
+          מתקיים $H(s,a)=(1-s)\gamma(a)+s p_0=(1-s)\gamma(b)+s p_0=H(s,b)$. לכן $U$ תחום פשוט קשר לפי הגדרה 8.5.5.
+      - kind: step
+        text: >-
+          (ב) $U^*$ פתוחה ואינה קמורה: הנקודות $(-1,1),(-1,-1)\in U^*$, אך אמצע הקטע ביניהן הוא $(-1,0)\notin U^*$.
+          עם זאת, $U^*$ כוכבית ביחס ל-$p_0=(1,0)\in U^*$: לכל $(x,y)\in U^*$ ו-$s\in[0,1]$, אם $y\ne0$ אז לכל $s<1$
+          מתקיים $(1-s)y\ne0$ (וב-$s=1$ מקבלים $(1,0)\in U^*$); ואם $y=0$ אז בהכרח $x>0$, ולכן $(1-s)x+s>0$.
+      - kind: theorem
+        text: >-
+          מ-(א) נובע ש-$U^*$ תחום פשוט קשר. לפי מסקנה 8.5.2א, כל שדה $F\in C^1(U^*,\mathbb{R}^2)$ עם $\partial_y P=\partial_x Q$
+          הוא משמר מקומית ב-$U^*$, וממשפט 8.5.6 הוא **משמר** ב-$U^*$.
+      - kind: result
+        text: >-
+          כל קבוצה פתוחה וכוכבית ב-$\mathbb{R}^n$ פשוטת קשר; בפרט $U^*$ פשוטת קשר וכל שדה משמר מקומית בה הוא משמר.
+    source:
+      name: 'D. R. Wilkins — MA3427 Algebraic Topology I Slides (Trinity College Dublin)'
+      year: 2018
+      problem: 'Lemma 2.11'
+      url: 'https://www.maths.tcd.ie/~dwilkins/Courses/MA3427/MA3427_Mich2018_Slides/MA3427_Mich2018_WindingNumbers_Slides.pdf'
+      verified: '2026-12-08'
+      adapted: true
+
+  - id: W-8.5-c2
+    stars: 1
+    objectives: [OBJ-8.5-2, OBJ-8.5-1]
+    prompt: >-
+      במישור המנוקב בשתי נקודות $U=\mathbb{R}^2\setminus\{(0,0),(2,0)\}$, נתבונן בשני שדות הזווית המוזזים
+      $\omega_0(x,y)=\left(\frac{-y}{x^2+y^2},\ \frac{x}{x^2+y^2}\right)$
+      ו-$\omega_2(x,y)=\left(\frac{-y}{(x-2)^2+y^2},\ \frac{x-2}{(x-2)^2+y^2}\right)$,
+      ובשלוש המסילות הסגורות (כולן נגד כיוון השעון, $t\in[0,2\pi]$):
+      $\gamma_1(t)=(\frac12\cos t,\ \frac12\sin t)$, $\gamma_2(t)=(2+\frac12\cos t,\ \frac12\sin t)$,
+      ו-$\gamma_3(t)=(1+3\cos t,\ 3\sin t)$.
+
+      (א) הראו ש-$\omega_0$ ו-$\omega_2$ שניהם משמרים מקומית ב-$U$.
+
+      (ב) חשבו את ששת האינטגרלים $\int_{\gamma_j}\omega_0\cdot ds$ ו-$\int_{\gamma_j}\omega_2\cdot ds$ עבור $j=1,2,3$
+      (ללא חישוב פרמטרי ישיר ל-$\gamma_3$, בעזרת הומוטופיה!).
+
+      (ג) הסיקו ש**אף שתיים** מבין $\gamma_1,\gamma_2,\gamma_3$ אינן הומוטופיות זו לזו ב-$U$, ושאף אחת מהן אינה הומוטופית
+      למסילה קבועה ב-$U$.
+    answer: >-
+      זוגות האינטגרלים $(\int\omega_0,\int\omega_2)$ הם: ל-$\gamma_1$: $(2\pi,0)$; ל-$\gamma_2$: $(0,2\pi)$; ל-$\gamma_3$:
+      $(2\pi,2\pi)$; ולמסילה קבועה: $(0,0)$. ארבעת הזוגות שונים, ולכן ממשפט 8.5.4 אף שתיים מהמסילות אינן הומוטופיות ב-$U$.
+    solution:
+      - kind: idea
+        text: >-
+          כל שדה $\omega_p$ מוגדר ומשמר מקומית בכל $\mathbb{R}^2\setminus\{p\}\supseteq U$: ניתן אפוא להפעיל משפט 8.5.4
+          על כל שדה בנפרד בתחום הגדול יותר $\mathbb{R}^2\setminus\{p\}$ כדי לחשב את האינטגרלים, ואז להשתמש בזוג האינטגרלים
+          כ״טביעת אצבע״ אינווריאנטית תחת הומוטופיה ב-$U$.
+      - kind: step
+        text: >-
+          (א) $U\subseteq\mathbb{R}^2\setminus\{(0,0)\}$ ו-$U\subseteq\mathbb{R}^2\setminus\{(2,0)\}$. בשני התחומים
+          $\omega_0$ ו-$\omega_2$ הם $C^\infty$ ומקיימים את תנאי הנגזרות המוצלבות (טענה 8.4.5(א) והזזה), ולכן לפי
+          מסקנה 8.5.2א שניהם משמרים מקומית ב-$U$ (וגם בתחומים הגדולים יותר $\mathbb{R}^2\setminus\{(0,0)\}$ ו-$\mathbb{R}^2\setminus\{(2,0)\}$ בהתאמה).
+      - kind: computation
+        text: >-
+          (ב) עבור $\gamma_1$ (מעגל רדיוס $\frac12$ סביב $(0,0)$): ישירות $\int_{\gamma_1}\omega_0\cdot ds=2\pi$. ואילו
+          $\gamma_1$ מוכלת כולה בחצי המישור $\{x<2\}$ (שבו $\omega_2$ משמר, או פשוט $\gamma_1$ מתכווצת ל-$(0,0)$ ב-$\mathbb{R}^2\setminus\{(2,0)\}$),
+          ולכן $\int_{\gamma_1}\omega_2\cdot ds=0$.
+      - kind: computation
+        text: >-
+          בסימטריה מלאה עבור $\gamma_2$ (מעגל רדיוס $\frac12$ סביב $(2,0)$): $\int_{\gamma_2}\omega_2\cdot ds=2\pi$,
+          ומאחר ש-$\gamma_2$ מוכלת בחצי המישור $\{x>0\}$ (שבו $\omega_0$ משמר), $\int_{\gamma_2}\omega_0\cdot ds=0$.
+      - kind: computation
+        text: >-
+          עבור $\gamma_3(t)=(1+3\cos t,3\sin t)$: ב-$\mathbb{R}^2\setminus\{(0,0)\}$ היא הומוטופית למעגל $(3\cos t,3\sin t)$
+          דרך $H_0(s,t)=(s+3\cos t,3\sin t)$ (כי $\|H_0(s,t)\|_2\ge 3-s\ge 2>0$), ולכן לפי משפט 8.5.4 מתקיים
+          $\int_{\gamma_3}\omega_0\cdot ds=2\pi$. בדומה, ב-$\mathbb{R}^2\setminus\{(2,0)\}$ ההומוטופיה
+          $H_2(s,t)=(2-s+3\cos t,3\sin t)$ שומרת מרחק $\ge 3-s\ge 2>0$ מ-$(2,0)$, ולכן $\int_{\gamma_3}\omega_2\cdot ds=2\pi$.
+      - kind: theorem
+        text: >-
+          (ג) לפי משפט 8.5.4, אם שתי מסילות סגורות חלקות הומוטופיות ב-$U$, אז זוג האינטגרלים $(\int\omega_0\cdot ds,\ \int\omega_2\cdot ds)$
+          חייב להיות זהה עבורן. אך ארבעת הזוגות המתקבלים שונים זה מזה בזוגות:
+          ל-$\gamma_1$: $(2\pi,0)$; ל-$\gamma_2$: $(0,2\pi)$; ל-$\gamma_3$: $(2\pi,2\pi)$; ולמסילה קבועה: $(0,0)$.
+      - kind: result
+        text: >-
+          אף שתיים מבין $\gamma_1,\gamma_2,\gamma_3$ אינן הומוטופיות ב-$U$, ואף אחת מהן אינה הומוטופית למסילה קבועה ב-$U$.
+    source:
+      name: 'J. Feldman, A. Rechnitzer, E. Yeager — CLP-4 Vector Calculus (UBC)'
+      year: 2024
+      problem: 'Section 4.5, Theorem 4.5.4'
+      url: 'https://personal.math.ubc.ca/~CLP/CLP4/clp_4_vc/sec_cohomology.html'
+      verified: '2026-12-08'
+      adapted: true

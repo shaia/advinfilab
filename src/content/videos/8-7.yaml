@@ -1,0 +1,24 @@
+- id: v-8-7-evans
+  youtubeId: 0-c4pxa9lBY
+  title: '1.01 Winding numbers and the fundamental theorem of algebra'
+  channel: 'Jonathan Evans'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 10
+  why: >-
+    הוכחת המשפט היסודי של האלגברה באמצעות מספר הליפוף של תמונת מעגל ברדיוס $R$ תחת פולינום $q(z)$ (משפט 8.7.6),
+    כולל הרעיון ההומוטופי שסוגר את הסתירה.
+  verified: '2026-12-08'
+- id: v-8-7-algtop
+  youtubeId: QEheabkbDmI
+  title: 'Algebraic Topology: The fundamental theorem of Algebra'
+  channel: 'Mathematics for all'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 12
+  why: >-
+    פירוק מפורט של שלבי ההוכחה הטופולוגית למשפט היסודי של האלגברה: שליטת האיבר המוביל $z^n$ על מעגל גדול, אינווריאנטיות
+    מספר הליפוף בהומוטופיה, והסתירה מ-$n\ge1$.
+  verified: '2026-12-08'

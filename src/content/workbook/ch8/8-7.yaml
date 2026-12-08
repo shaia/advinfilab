@@ -1,0 +1,496 @@
+lesson: '8.7'
+practice:
+  - id: W-8.7-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-8.7-1]
+    prompt: >-
+      (א) הסבירו את ההבדל בין **ענף רציף של הזווית** $\varphi:V\to\mathbb{R}$ סביב $p$ לבין **פונקציית זווית רציפה**
+      $\theta:[a,b]\to\mathbb{R}$ לאורך מסילה $\gamma:[a,b]\to\mathbb{R}^2\setminus\{p\}$, והוכיחו שלא קיים ענף רציף
+      של הזווית סביב הראשית על כל $\mathbb{R}^2\setminus\{0\}$.
+
+      (ב) בנו ענף רציף מפורש $\varphi:V\to(-\frac\pi2,\frac{3\pi}{2})$ של הזווית סביב הראשית על המישור החתוך לאורך חצי
+      הציר השלילי של $y$, כלומר $V=\mathbb{R}^2\setminus\{(0,y):y\le0\}$.
+    answer: >-
+      (א) ענף רציף הוא פונקציה של נקודה במישור, ואילו $\theta$ היא פונקציה של הפרמטר $t$; אילו היה ענף רציף בכל
+      $\mathbb{R}^2\setminus\{0\}$, היה מתקבל $\operatorname{Ind}(C_1,0)=0\ne1$. (ב) ב-$x>0$: $\arctan\frac{y}{x}$;
+      ב-$y>0$: $\frac\pi2-\arctan\frac{x}{y}$; ב-$x<0$: $\pi+\arctan\frac{y}{x}$.
+    solution:
+      - kind: definition
+        text: >-
+          (א) ענף רציף $\varphi:V\to\mathbb{R}$ מתאים זווית לכל **נקודה** $x\in V$ באופן רציף ב-$x$ (כלומר לכל נקודה ערך
+          אחד בלבד). פונקציית זווית רציפה $\theta:[a,b]\to\mathbb{R}$ היא פונקציה של **הפרמטר** $t$, ולכן אם המסילה
+          חוזרת לאותה נקודה אחרי סיבוב, $\theta$ רשאית לקבל בה ערך גבוה ב-$2\pi$.
+      - kind: step
+        text: >-
+          אילו היה קיים ענף רציף $\varphi:\mathbb{R}^2\setminus\{0\}\to\mathbb{R}$ סביב $0$, אז עבור מעגל היחידה
+          $\gamma(t)=(\cos t,\sin t)$ ($t\in[0,2\pi]$) הייתה $\theta=\varphi\circ\gamma$ פונקציית זווית רציפה עם
+          $\theta(2\pi)=\varphi(1,0)=\theta(0)$, ומכאן $\operatorname{Ind}(\gamma,0)=0$, בסתירה ל-$\operatorname{Ind}(\gamma,0)=1$.
+      - kind: step
+        text: >-
+          (ב) הקבוצה $V=\mathbb{R}^2\setminus\{(0,y):y\le0\}$ מכוסה על ידי שלושת חצאי המישור הפתוחים $H_R=\{x>0\}$,
+          $H_+=\{y>0\}$ ו-$H_L=\{x<0\}$. נגדיר:
+          ב-$H_R$: $\varphi(x,y)=\arctan\frac{y}{x}\in(-\frac\pi2,\frac\pi2)$;
+          ב-$H_+$: $\varphi(x,y)=\frac\pi2-\arctan\frac{x}{y}\in(0,\pi)$;
+          ב-$H_L$: $\varphi(x,y)=\pi+\arctan\frac{y}{x}\in(\frac\pi2,\frac{3\pi}{2})$.
+      - kind: check
+        text: >-
+          בחפיפות: ברביע הראשון ($x>0,y>0$) מתקיים $\arctan\frac{y}{x}+\arctan\frac{x}{y}=\frac\pi2$, כך ששתי הנוסחאות
+          מסכימות; ברביע השני ($x<0,y>0$) מתקיים $\frac{y}{x}<0$ ו-$\arctan\frac{y}{x}+\arctan\frac{x}{y}=-\frac\pi2$,
+          ולכן $\pi+\arctan\frac{y}{x}=\frac\pi2-\arctan\frac{x}{y}$ — שוב התאמה מלאה. בכל חצי מישור הנוסחה רציפה
+          (אף $C^\infty$) ונותנת זווית של $(x,y)$ ב-$(-\frac\pi2,\frac{3\pi}{2})$.
+      - kind: result
+        text: >-
+          אין ענף רציף ב-$\mathbb{R}^2\setminus\{0\}$ (סתירה ל-$\operatorname{Ind}(C_1,0)=1$); ב-$V$ הענף המפורש ניתן
+          על ידי $\arctan\frac{y}{x}$ ב-$x>0$, $\frac\pi2-\arctan\frac{x}{y}$ ב-$y>0$, ו-$\pi+\arctan\frac{y}{x}$ ב-$x<0$.
+
+  - id: W-8.7-02
+    level: basic
+    objectives: [OBJ-8.7-1]
+    prompt: >-
+      נתונה המסילה הסגורה הרציפה $\gamma:[0,2\pi]\to\mathbb{R}^2$:
+      $\gamma(t)=(3+|t-\pi|)(\cos 4t,\ -\sin 4t)$.
+
+      (א) מצאו פונקציית זווית רציפה $\theta_1$ של $\gamma$ סביב הראשית המקיימת $\theta_1(0)=0$, וחשבו את
+      $\operatorname{Ind}(\gamma,(0,0))$.
+
+      (ב) מצאו את כל פונקציות הזווית הרציפות $\theta$ של $\gamma$ סביב הראשית, ובפרט את זו המקיימת $\theta(0)=6\pi$.
+    answer: >-
+      (א) $\theta_1(t)=-4t$, ו-$\operatorname{Ind}(\gamma,(0,0))=-4$. (ב) כל הפונקציות הן $\theta(t)=-4t+2\pi k$
+      ($k\in\mathbb{Z}$); עבור $\theta(0)=6\pi$ מקבלים $\theta(t)=6\pi-4t$.
+    solution:
+      - kind: idea
+        text: >-
+          כותבים $(\cos 4t,-\sin 4t)=(\cos(-4t),\sin(-4t))$, מוודאים שהרדיוס חיובי ושהמסילה סגורה, ומפעילים את משפט 8.7.2(ב)
+          ואת הגדרה וטענה 8.7.3.
+      - kind: step
+        text: >-
+          לכל $t\in[0,2\pi]$ מתקיים $\|\gamma(t)\|_2=3+|t-\pi|\ge3>0$, ו-$\gamma(0)=(3+\pi,0)=\gamma(2\pi)$, כך ש-$\gamma$
+          מסילה סגורה רציפה שאינה עוברת בראשית.
+      - kind: computation
+        text: >-
+          (א) מאחר ש-$\cos(-4t)=\cos 4t$ ו-$\sin(-4t)=-\sin 4t$, מתקיים
+          $\gamma(t)=\|\gamma(t)\|_2(\cos(-4t),\sin(-4t))$. הפונקציה $\theta_1(t)=-4t$ רציפה על $[0,2\pi]$ ומקיימת
+          $\theta_1(0)=0$, ולכן היא פונקציית זווית רציפה של $\gamma$ סביב $(0,0)$.
+      - kind: computation
+        text: >-
+          לפי הגדרה וטענה 8.7.3: $\operatorname{Ind}(\gamma,(0,0))=\frac{\theta_1(2\pi)-\theta_1(0)}{2\pi}=\frac{-8\pi-0}{2\pi}=-4$.
+      - kind: step
+        text: >-
+          (ב) לפי משפט 8.7.2(ב), כל פונקציית זווית רציפה של $\gamma$ סביב $(0,0)$ היא מהצורה $\theta(t)=\theta_1(t)+2\pi k=-4t+2\pi k$
+          עבור $k\in\mathbb{Z}$ יחיד. מהדרישה $\theta(0)=6\pi$ נקבל $2\pi k=6\pi$, כלומר $k=3$, ולכן $\theta(t)=6\pi-4t$.
+      - kind: result
+        text: >-
+          $\theta_1(t)=-4t$, $\operatorname{Ind}(\gamma,(0,0))=-4$, וכל הפונקציות הן $-4t+2\pi k$ (ובפרט $6\pi-4t$).
+
+  - id: W-8.7-03
+    level: basic
+    objectives: [OBJ-8.7-2]
+    prompt: >-
+      חשבו את $\operatorname{Ind}(\sigma,(0,0))$ עבור המסילה הסגורה
+      $\sigma(t)=(4\cos 3t+\cos t,\ 4\sin 3t+2\sin t)$, $t\in[0,2\pi]$.
+    answer: >-
+      $\operatorname{Ind}(\sigma,(0,0))=3$ (לפי למת הרצועה מול המעגל $\gamma(t)=(4\cos 3t,4\sin 3t)$).
+    solution:
+      - kind: idea
+        text: >-
+          מפרידים את המעגל הראשי $\gamma(t)=(4\cos 3t,4\sin 3t)$ ברדיוס $4$ מההפרעה $(\cos t,2\sin t)$ שאורכה לכל היותר
+          $2<4$, ומפעילים את למת הרצועה.
+      - kind: computation
+        text: >-
+          נגדיר $\gamma(t)=(4\cos 3t,4\sin 3t)$ על $[0,2\pi]$. אז $\|\gamma(t)\|_2=4$ לכל $t$, ופונקציית הזווית הרציפה
+          שלה היא $\theta_\gamma(t)=3t$, ולכן $\operatorname{Ind}(\gamma,(0,0))=\frac{6\pi-0}{2\pi}=3$.
+      - kind: computation
+        text: >-
+          לכל $t\in[0,2\pi]$:
+          $\|\sigma(t)-\gamma(t)\|_2=\sqrt{\cos^2 t+4\sin^2 t}=\sqrt{1+3\sin^2 t}\le\sqrt{4}=2 < 4 = \|\gamma(t)\|_2$.
+      - kind: theorem
+        text: >-
+          לפי למת הרצועה (למה 8.7.4), $\sigma$ אינה עוברת בראשית ו-$\operatorname{Ind}(\sigma,(0,0))=\operatorname{Ind}(\gamma,(0,0))=3$.
+      - kind: result
+        text: >-
+          $\operatorname{Ind}(\sigma,(0,0))=3$.
+
+  - id: W-8.7-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.7-1]
+    prompt: >-
+      (א) הוכיחו שאם $\gamma:[a,b]\to\mathbb{R}^2\setminus\{p\}$ היא מסילה סגורה רציפה שאינה חותכת לפחות קרן אחת
+      $\ell_\beta=\{p+\lambda(\cos\beta,\sin\beta):\lambda\ge0\}$ היוצאת מ-$p$, אז $\operatorname{Ind}(\gamma,p)=0$.
+
+      (ב) הסיקו שאם תמונת מסילה סגורה רציפה $\gamma$ מוכלת בכדור הפתוח $B(q,r)$ שאינו מכיל את $p$ (כלומר $r\le\|q-p\|_2$),
+      אז $\operatorname{Ind}(\gamma,p)=0$.
+    answer: >-
+      (א) במישור בלי $\ell_\beta$ קיים ענף רציף $\varphi_\beta$, ולכן $\theta=\varphi_\beta\circ\gamma$ נותנת
+      $\theta(b)-\theta(a)=0$. (ב) הקרן ההפוכה מ-$p$ לכיוון $-(q-p)$ זרה ל-$B(q,r)$, ומ-(א) מקבלים $\operatorname{Ind}(\gamma,p)=0$.
+    solution:
+      - kind: idea
+        text: >-
+          משלימים את ההוכחה ב-(א) מהענף הרציף $\varphi_\beta$ על $\mathbb{R}^2\setminus\ell_\beta$, וב-(ב) בונים את
+          הקרן ההפוכה בדיוק כמו בשלב 3 של משפט 8.7.2.
+      - kind: step
+        text: >-
+          (א) מאחר ש-$\gamma([a,b])\cap\ell_\beta=\emptyset$, תמונת $\gamma$ מוכלת בקבוצה הפתוחה
+          $V_\beta=\mathbb{R}^2\setminus\ell_\beta$. ב-$V_\beta$ קיים ענף רציף $\varphi_\beta:V_\beta\to(\beta,\beta+2\pi)$
+          של הזווית סביב $p$ (הגדרה 8.7.1).
+      - kind: step
+        text: >-
+          הפונקציה $\theta=\varphi_\beta\circ\gamma:[a,b]\to\mathbb{R}$ היא פונקציית זווית רציפה של $\gamma$ סביב $p$.
+          כי $\gamma(b)=\gamma(a)$, מתקיים $\theta(b)-\theta(a)=\varphi_\beta(\gamma(b))-\varphi_\beta(\gamma(a))=0$,
+          ומכאן $\operatorname{Ind}(\gamma,p)=0$.
+      - kind: step
+        text: >-
+          (ב) אם $\gamma([a,b])\subseteq B(q,r)$ ו-$r\le\|q-p\|_2$, נגדיר את הקרן $\ell=\{p-\lambda(q-p):\lambda\ge0\}$
+          (שימו לב ש-$q\ne p$ כי אחרת $r\le0$ והכדור ריק). לכל $w=p-\lambda(q-p)\in\ell$ ($\lambda\ge0$):
+          $\|w-q\|_2=(1+\lambda)\|q-p\|_2\ge\|q-p\|_2\ge r$, ולכן $w\notin B(q,r)$.
+      - kind: step
+        text: >-
+          קיבלנו ש-$B(q,r)$ (ולכן גם תמונת $\gamma$) זרה לקרן $\ell$ היוצאת מ-$p$. לפי סעיף (א), $\operatorname{Ind}(\gamma,p)=0$.
+      - kind: result
+        text: >-
+          הימנעות מקרן אחת מ-$p$ (ובפרט הכלה בכדור $B(q,r)$ שלא מכיל את $p$) גוררת $\operatorname{Ind}(\gamma,p)=0$.
+
+  - id: W-8.7-05
+    level: mid
+    objectives: [OBJ-8.7-2]
+    prompt: >-
+      חשבו את מספר הליפוף $\operatorname{Ind}(\sigma,p)$ סביב הנקודה $p=(1,0)$ עבור המסילה הסגורה
+      $\sigma(t)=\big(1+3\cos t+\frac12\sin 4t,\ 2\sin t-\frac12\cos 4t\big)$, $t\in[0,2\pi]$.
+    answer: >-
+      $\operatorname{Ind}(\sigma,(1,0))=1$.
+    solution:
+      - kind: idea
+        text: >-
+          מפרידים את האליפסה $\gamma(t)=(1+3\cos t,2\sin t)$ שסביב $p=(1,0)$ מרחקה לפחות $2$, מההפרעה באורך קבוע
+          $\frac12<2$, ומקשרים את האליפסה למעגל סביב $p$ בהומוטופיה.
+      - kind: computation
+        text: >-
+          נגדיר $\gamma(t)=(1+3\cos t,2\sin t)$ על $[0,2\pi]$. לכל $t$:
+          $\|\gamma(t)-p\|_2=\sqrt{9\cos^2 t+4\sin^2 t}=\sqrt{4+5\cos^2 t}\ge 2$.
+      - kind: computation
+        text: >-
+          אורך הרצועה לכל $t\in[0,2\pi]$:
+          $\|\sigma(t)-\gamma(t)\|_2=\left\|\left(\frac12\sin 4t,-\frac12\cos 4t\right)\right\|_2=\frac12 < 2 \le \|\gamma(t)-p\|_2$.
+          לפי למת הרצועה (למה 8.7.4), $\sigma$ אינה עוברת ב-$p$ ו-$\operatorname{Ind}(\sigma,p)=\operatorname{Ind}(\gamma,p)$.
+      - kind: step
+        text: >-
+          כדי למצוא $\operatorname{Ind}(\gamma,p)$, נגדיר הומוטופיה $H(s,t)=(1+(3-s)\cos t,\ 2\sin t)$ על $[0,1]\times[0,2\pi]$.
+          לכל $s\in[0,1]$ מתקיים $3-s\ge2$, ולכן $\|H(s,t)-p\|_2\ge2>0$: $H$ היא הומוטופיה ב-$\mathbb{R}^2\setminus\{p\}$
+          מן האליפסה $\gamma$ אל המעגל $\delta(t)=(1+2\cos t,2\sin t)$ סביב $p$, שפונקציית הזווית שלו $\theta_\delta(t)=t$
+          ומספר הליפוף שלו $1$.
+      - kind: theorem
+        text: >-
+          לפי טענה 8.7.5, $\operatorname{Ind}(\gamma,p)=\operatorname{Ind}(\delta,p)=1$, ולכן $\operatorname{Ind}(\sigma,(1,0))=1$.
+      - kind: result
+        text: >-
+          $\operatorname{Ind}(\sigma,(1,0))=1$.
+
+  - id: W-8.7-06
+    level: mid
+    objectives: [OBJ-8.7-3, OBJ-8.7-2]
+    prompt: >-
+      מזהים את $\mathbb{R}^2$ עם $\mathbb{C}$. נתון הפולינום $q(z)=z^3+5z+2$, ונסמן $\gamma_R(t)=Re^{it}$ ($t\in[0,2\pi]$).
+      חשבו את $\operatorname{Ind}(q\circ\gamma_R,0)$ עבור $R=\frac14$, $R=1$, ו-$R=3$.
+    answer: >-
+      עבור $R=\frac14$: $0$; עבור $R=1$: $1$; עבור $R=3$: $3$.
+    solution:
+      - kind: idea
+        text: >-
+          על כל מעגל מזהים את האיבר הדומיננטי ($2$ ב-$R=\frac14$, $5z$ ב-$R=1$, $z^3$ ב-$R=3$) ומפעילים את למת הרצועה.
+      - kind: computation
+        text: >-
+          עבור $R=\frac14$: נשווה לקבוע $g_0(z)=2$. על $|z|=\frac14$:
+          $|q(z)-2|=|z^3+5z|\le\frac{1}{64}+\frac54=\frac{81}{64}<2=|2|$.
+          לפי למת הרצועה, $\operatorname{Ind}(q\circ\gamma_{1/4},0)=\operatorname{Ind}(g_0\circ\gamma_{1/4},0)=0$.
+      - kind: computation
+        text: >-
+          עבור $R=1$: נשווה ל-$g_1(z)=5z$. על $|z|=1$:
+          $|q(z)-5z|=|z^3+2|\le 1+2=3<5=|5z|$.
+          ל-$g_1\circ\gamma_1(t)=5e^{it}$ מספר ליפוף $1$, ולכן לפי למת הרצועה $\operatorname{Ind}(q\circ\gamma_1,0)=1$.
+      - kind: computation
+        text: >-
+          עבור $R=3$: נשווה ל-$g_3(z)=z^3$. על $|z|=3$:
+          $|q(z)-z^3|=|5z+2|\le 15+2=17<27=|z^3|$.
+          ל-$g_3\circ\gamma_3(t)=27e^{3it}$ מספר ליפוף $3$, ולכן לפי למת הרצועה $\operatorname{Ind}(q\circ\gamma_3,0)=3$.
+      - kind: result
+        text: >-
+          $\operatorname{Ind}(q\circ\gamma_{1/4},0)=0$, $\operatorname{Ind}(q\circ\gamma_1,0)=1$, ו-$\operatorname{Ind}(q\circ\gamma_3,0)=3$.
+
+  - id: W-8.7-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-8.7-2, OBJ-8.7-3]
+    prompt: >-
+      נכון או לא נכון? הוכיחו או תנו דוגמה נגדית.
+
+      (א) יהיו $\gamma,\sigma:[a,b]\to\mathbb{R}^2\setminus\{0\}$ מסילות סגורות רציפות. אם אין אף $t\in[a,b]$ ואף
+      $\lambda>0$ שעבורם $\sigma(t)=-\lambda\gamma(t)$ (כלומר $\gamma(t)$ ו-$\sigma(t)$ לעולם אינם מנוגדים בכיוונם),
+      אז $\operatorname{Ind}(\sigma,0)=\operatorname{Ind}(\gamma,0)$.
+
+      (ב) לכל פולינום מתוקן $q(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0$ ($n\ge1$), אם בוחרים בדיוק $R=\max(1,\sum_{k=0}^{n-1}|a_k|)$
+      (עם שוויון במקום אי-שוויון חזק $>$), אז ל-$q$ אין שורש על המעגל $|z|=R$.
+    answer: >-
+      (א) נכון (ההומוטופיה הישרה $(1-s)\gamma(t)+s\sigma(t)$ אינה עוברת ב-$0$). (ב) לא נכון (דוגמה נגדית: $q(z)=z-1$,
+      $M=1$, $R=\max(1,1)=1$, ו-$q(1)=0$).
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) הקטע הישר בין $\gamma(t)$ ל-$\sigma(t)$ עובר ב-$0$ בדיוק כשהווקטורים הפוכים בכיוונם, כך שמתקבלת הומוטופיה
+          ב-$\mathbb{R}^2\setminus\{0\}$; ב-(ב) מנסים $q(z)=z-1$ כדי לראות מדוע משפט 8.7.6 דרש $R>\max(1,M)$ ממש.
+      - kind: step
+        text: >-
+          (א) **נכון.** נגדיר $H(s,t)=(1-s)\gamma(t)+s\sigma(t)$ על $[0,1]\times[a,b]$. $H$ רציפה ומקיימת
+          $H(s,a)=H(s,b)$ לכל $s$. נראה ש-$H(s,t)\ne0$ לכל $(s,t)$: עבור $s=0$ זה $\gamma(t)\ne0$, ועבור $s=1$ זה
+          $\sigma(t)\ne0$. אם $s\in(0,1)$ ו-$H(s,t)=0$, אז $s\sigma(t)=-(1-s)\gamma(t)$, כלומר $\sigma(t)=-\lambda\gamma(t)$
+          עם $\lambda=\frac{1-s}{s}>0$ — בסתירה להנחה!
+      - kind: theorem
+        text: >-
+          לכן $H$ היא הומוטופיה ב-$\mathbb{R}^2\setminus\{0\}$ בין $\gamma$ ל-$\sigma$, ולפי טענה 8.7.5 מתקיים
+          $\operatorname{Ind}(\sigma,0)=\operatorname{Ind}(\gamma,0)$.
+      - kind: step
+        text: >-
+          (ב) **לא נכון.** דוגמה נגדית: $q(z)=z-1$ ($n=1$, $a_0=-1$). כאן $M=|a_0|=1$, ולכן $R=\max(1,M)=1$. אולם
+          $z=1$ נמצא על המעגל $|z|=1$ ומקיים $q(1)=1-1=0$.
+      - kind: result
+        text: >-
+          (א) נכון; (ב) לא נכון ($q(z)=z-1$ מתאפס על $|z|=1=\max(1,M)$).
+
+  - id: W-8.7-08
+    level: exam
+    objectives: [OBJ-8.7-1, OBJ-8.7-2]
+    prompt: >-
+      מזהים את $\mathbb{R}^2$ עם $\mathbb{C}$. תהי $\gamma:[a,b]\to\mathbb{C}\setminus\{0\}$ מסילה סגורה רציפה.
+
+      (א) הוכיחו שעבור המסילה הצמודה $\bar\gamma(t)=\overline{\gamma(t)}$ ועבור המסילה ההופכית $\gamma^{-1}(t)=\frac{1}{\gamma(t)}$
+      מתקיים $\operatorname{Ind}(\bar\gamma,0)=-\operatorname{Ind}(\gamma,0)$ ו-$\operatorname{Ind}(\gamma^{-1},0)=-\operatorname{Ind}(\gamma,0)$.
+
+      (ב) הסיקו שלכל $k\in\mathbb{Z}$, למסילה $\gamma^k(t)=(\gamma(t))^k$ מתקיים $\operatorname{Ind}(\gamma^k,0)=k\operatorname{Ind}(\gamma,0)$.
+    answer: >-
+      (א) אם $\theta$ פונקציית זווית רציפה של $\gamma$, אז $-\theta$ פונקציית זווית רציפה של $\bar\gamma$ ושל $\gamma^{-1}$,
+      ולכן שתיהן נותנות $-\operatorname{Ind}(\gamma,0)$. (ב) $k\theta$ היא פונקציית זווית רציפה של $\gamma^k$, ולכן
+      $\operatorname{Ind}(\gamma^k,0)=k\operatorname{Ind}(\gamma,0)$.
+    solution:
+      - kind: idea
+        text: >-
+          בונים ישירות את פונקציות הזווית הרציפות של $\bar\gamma$, $\gamma^{-1}$ ו-$\gamma^k$ מתוך פונקציית הזווית הרציפה
+          $\theta$ של $\gamma$ באמצעות $\overline{e^{i\theta}}=e^{-i\theta}$, $(e^{i\theta})^{-1}=e^{-i\theta}$,
+          ונוסחת דה-מואבר $(e^{i\theta})^k=e^{ik\theta}$.
+      - kind: step
+        text: >-
+          תהי $\theta:[a,b]\to\mathbb{R}$ פונקציית זווית רציפה של $\gamma$ סביב $0$ (משפט 8.7.2(א)), כך ש-
+          $\gamma(t)=|\gamma(t)|e^{i\theta(t)}$ לכל $t\in[a,b]$.
+      - kind: computation
+        text: >-
+          (א) לכל $t\in[a,b]$, $|\bar\gamma(t)|=|\gamma(t)|>0$ ו-$|\gamma^{-1}(t)|=\frac{1}{|\gamma(t)|}>0$, ומתקיים:
+          $\bar\gamma(t)=|\gamma(t)|(\cos\theta(t)-i\sin\theta(t))=|\bar\gamma(t)|e^{i(-\theta(t))}$, וכן
+          $\gamma^{-1}(t)=\frac{\overline{\gamma(t)}}{|\gamma(t)|^2}=\frac{1}{|\gamma(t)|}e^{i(-\theta(t))}$.
+      - kind: computation
+        text: >-
+          לכן הפונקציה הרציפה $-\theta$ היא פונקציית זווית רציפה הן של $\bar\gamma$ והן של $\gamma^{-1}$ סביב $0$.
+          מכאן $\operatorname{Ind}(\bar\gamma,0)=\operatorname{Ind}(\gamma^{-1},0)=\frac{(-\theta(b))-(-\theta(a))}{2\pi}=-\operatorname{Ind}(\gamma,0)$.
+      - kind: computation
+        text: >-
+          (ב) לכל $k\in\mathbb{Z}$, לפי נוסחת דה-מואבר (ל-$k\ge0$ באינדוקציה, ול-$k<0$ מסעיף (א)):
+          $(\gamma(t))^k=|\gamma(t)|^k e^{ik\theta(t)}=|\gamma^k(t)|e^{i(k\theta(t))}$.
+          הפונקציה $k\theta$ רציפה על $[a,b]$, ולכן היא פונקציית זווית רציפה של $\gamma^k$, ומכאן
+          $\operatorname{Ind}(\gamma^k,0)=\frac{k\theta(b)-k\theta(a)}{2\pi}=k\operatorname{Ind}(\gamma,0)$.
+      - kind: result
+        text: >-
+          $\operatorname{Ind}(\bar\gamma,0)=\operatorname{Ind}(\gamma^{-1},0)=-\operatorname{Ind}(\gamma,0)$ ו-$\operatorname{Ind}(\gamma^k,0)=k\operatorname{Ind}(\gamma,0)$
+          לכל $k\in\mathbb{Z}$.
+
+  - id: W-8.7-09
+    level: exam
+    objectives: [OBJ-8.7-3]
+    prompt: >-
+      (א) הסיקו מהמשפט היסודי של האלגברה (משפט 8.7.6) שכל פולינום מרוכב $q(z)=a_nz^n+\dots+a_0$ ($a_n\ne0$, $n\ge1$)
+      מתפרק לגורמים לינאריים ב-$\mathbb{C}$: קיימים $r_1,\dots,r_n\in\mathbb{C}$ (לא בהכרח שונים) כך ש-
+      $q(z)=a_n\prod_{j=1}^n(z-r_j)$.
+
+      (ב) הוכיחו שכל שורש $z_0$ של הפולינום המתוקן $q(z)=z^n+a_{n-1}z^{n-1}+\dots+a_0$ ($n\ge1$) מקיים
+      $|z_0|\le\max\big(1,\sum_{k=0}^{n-1}|a_k|\big)$.
+    answer: >-
+      (א) באינדוקציה על $n$: מוצאים שורש $r_n$ ממשפט 8.7.6 ומחלקים ב-$(z-r_n)$ לקבלת פולינום ממעלה $n-1$. (ב) לכל
+      $|z|>\max(1,M)$ הראינו בשלב 1 של משפט 8.7.6 כי $|q(z)-z^n|<|z|^n$, ולכן $|q(z)|\ge|z|^n-|q(z)-z^n|>0$.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) אינדוקציה על המעלה $n$ עם זהות $z^k-r^k=(z-r)\sum_{j=0}^{k-1}z^j r^{k-1-j}$; ב-(ב) ההערכה משלב 1 של
+          משפט 8.7.6 מראה ש-$q(z)\ne0$ לכל $|z|>\max(1,M)$.
+      - kind: step
+        text: >-
+          (א) נוכיח באינדוקציה על $n\ge1$. בסיס $n=1$: $q(z)=a_1z+a_0=a_1(z-(-a_0/a_1))$.
+      - kind: step
+        text: >-
+          צעד האינדוקציה: נניח שהטענה נכונה למעלה $n-1$, ותהי $q$ ממעלה $n\ge2$ עם מקדם מוביל $a_n\ne0$. לפולינום המתוקן
+          $\tilde q(z)=\frac{1}{a_n}q(z)$ קיים שורש $r_n\in\mathbb{C}$ לפי משפט 8.7.6, ולכן $q(r_n)=0$.
+      - kind: computation
+        text: >-
+          נחסר $q(r_n)=0$ מ-$q(z)$:
+          $q(z)=q(z)-q(r_n)=\sum_{k=1}^n a_k(z^k-r_n^k)=(z-r_n)\sum_{k=1}^n a_k\sum_{j=0}^{k-1}z^j r_n^{k-1-j}=(z-r_n)h(z)$,
+          כאשר $h$ פולינום ממעלה $n-1$ עם מקדם מוביל $a_n$. מהנחת האינדוקציה $h(z)=a_n\prod_{j=1}^{n-1}(z-r_j)$,
+          ומכאן $q(z)=a_n\prod_{j=1}^n(z-r_j)$.
+      - kind: step
+        text: >-
+          (ב) נסמן $M=\sum_{k=0}^{n-1}|a_k|$. לכל $z\in\mathbb{C}$ עם $|z|=R>\max(1,M)$ מתקיים (כמו בשלב 1 של משפט 8.7.6):
+          $|q(z)-z^n|\le\sum_{k=0}^{n-1}|a_k|R^k\le M R^{n-1}<R^n=|z|^n$.
+      - kind: computation
+        text: >-
+          מאי-שוויון המשולש ההפוך, $|q(z)|=|z^n+(q(z)-z^n)|\ge|z|^n-|q(z)-z^n|>0$. לכן ל-$q$ אין אף שורש מחוץ לעיגול
+          הסגור $|z|\le\max(1,M)$, כלומר כל שורש $z_0$ מקיים $|z_0|\le\max(1,M)$.
+      - kind: result
+        text: >-
+          כל פולינום ממעלה $n$ מתפרק ל-$n$ גורמים לינאריים ב-$\mathbb{C}$, וכל שורשי פולינום מתוקן שוכנים ב-$|z|\le\max(1,\sum_{k=0}^{n-1}|a_k|)$.
+
+  - id: W-8.7-10
+    level: exam
+    objectives: [OBJ-8.7-2, OBJ-8.7-3]
+    prompt: >-
+      מזהים את $\mathbb{R}^2$ עם $\mathbb{C}$. נתונה הפונקציה הרציפה $f(z)=z^3+\frac12\bar z+\frac14$ על $\mathbb{C}$
+      (שימו לב: $f$ **אינה** פולינום ב-$z$ בגלל הצמוד $\bar z$!).
+
+      (א) חשבו את $\operatorname{Ind}(f\circ\gamma_2,0)$, כאשר $\gamma_2(t)=2e^{it}$, $t\in[0,2\pi]$.
+
+      (ב) הוכיחו שלמשוואה $z^3+\frac12\bar z+\frac14=0$ קיים לפחות פתרון אחד בעיגול הפתוח $|z|<2$.
+    answer: >-
+      (א) $\operatorname{Ind}(f\circ\gamma_2,0)=3$. (ב) אילו לא היה פתרון ב-$|z|\le2$, ההומוטופיה $H(s,t)=f(2se^{it})$
+      הייתה נותנת $\operatorname{Ind}(f\circ\gamma_2,0)=\operatorname{Ind}(f(0),0)=0\ne3$ — סתירה.
+    solution:
+      - kind: idea
+        text: >-
+          הוכחת מספר הליפוף של משפט 8.7.6 אינה משתמשת כלל בכך ש-$f$ פולינום ב-$z$ אלא רק ברציפות של $f$, בשליטת $z^3$
+          על $|z|=2$, ובהומוטופיית הכיווץ $H(s,t)=f(2se^{it})$.
+      - kind: computation
+        text: >-
+          (א) נסמן $g_3(z)=z^3$. לכל $z$ על המעגל $|z|=2$ מתקיים $|\bar z|=|z|=2$, ולכן
+          $|f(z)-z^3|=\left|\frac12\bar z+\frac14\right|\le\frac12\cdot2+\frac14=\frac54 < 8 = 2^3 = |z^3|$.
+      - kind: theorem
+        text: >-
+          לפי למת הרצועה (למה 8.7.4), $f\circ\gamma_2$ אינה עוברת ב-$0$ (כלומר $f(z)\ne0$ על $|z|=2$) ומתקיים
+          $\operatorname{Ind}(f\circ\gamma_2,0)=\operatorname{Ind}(g_3\circ\gamma_2,0)=3$.
+      - kind: step
+        text: >-
+          (ב) נניח בשלילה ש-$f(z)\ne0$ לכל $|z|<2$. יחד עם (א), $f(z)\ne0$ לכל $|z|\le2$. נגדיר
+          $H(s,t)=f(2se^{it})$ על $[0,1]\times[0,2\pi]$. מאחר ש-$f$ רציפה (כי $z\mapsto\bar z$ רציפה), $|2se^{it}|=2s\le2$,
+          ו-$H(s,0)=H(s,2\pi)$, ההעתקה $H$ היא הומוטופיה ב-$\mathbb{C}\setminus\{0\}$ מן המסילה הקבועה $f(0)=\frac14\ne0$
+          אל $f\circ\gamma_2$.
+      - kind: theorem
+        text: >-
+          לפי טענה 8.7.5 והגדרה וטענה 8.7.3(ג), $\operatorname{Ind}(f\circ\gamma_2,0)=\operatorname{Ind}(H(0,\cdot),0)=0$,
+          בסתירה ל-$\operatorname{Ind}(f\circ\gamma_2,0)=3$ מסעיף (א). לכן קיים $z_0\in\mathbb{C}$ עם $|z_0|<2$ ו-$f(z_0)=0$.
+      - kind: result
+        text: >-
+          $\operatorname{Ind}(f\circ\gamma_2,0)=3$, וקיים לפחות פתרון אחד למשוואה בעיגול הפתוח $|z|<2$.
+
+challenge:
+  - id: W-8.7-c1
+    stars: 1
+    objectives: [OBJ-8.7-2]
+    prompt: >-
+      תהי $\gamma:[0,1]\to\mathbb{R}^2$ המסילה הסגורה
+      $$\gamma(t)=\Big(3\cos(6\pi t)+\sin(16\pi t)\sin(8\pi t),\ 4\sin(6\pi t)-2e^{\cos(8\pi t)-1}\cos(8\pi t)\Big).$$
+      הוכיחו ש-$\gamma$ אינה עוברת בראשית וחשבו את $\operatorname{Ind}(\gamma,(0,0))$ באמצעות שתי הפעלות עוקבות של
+      למת הרצועה (השוו תחילה לאליפסה $\sigma(t)=(3\cos 6\pi t,4\sin 6\pi t)$, ואחר כך למעגל $\eta(t)=(4\cos 6\pi t,4\sin 6\pi t)$).
+    answer: >-
+      $\operatorname{Ind}(\gamma,(0,0))=3$: תחילה $\|\gamma-\sigma\|_2\le\sqrt5<3\le\|\sigma\|_2$, ואחר כך
+      $\|\sigma-\eta\|_2=|\cos 6\pi t|\le1<4=\|\eta\|_2$, ול-$\eta$ פונקציית זווית $6\pi t$.
+    solution:
+      - kind: idea
+        text: >-
+          מפעילים את למת הרצועה פעמיים בשרשרת: פעם אחת להסרת ההפרעה המסובכת ולהגעה לאליפסה $\sigma$, ופעם שנייה להשוואת
+          האליפסה $\sigma$ למעגל $\eta$ ברדיוס $4$ שזוויתו $6\pi t$.
+      - kind: computation
+        text: >-
+          נגדיר $\sigma(t)=(3\cos 6\pi t,\ 4\sin 6\pi t)$ על $[0,1]$. לכל $t\in[0,1]$:
+          $\|\sigma(t)\|_2=\sqrt{9\cos^2(6\pi t)+16\sin^2(6\pi t)}=\sqrt{9+7\sin^2(6\pi t)}\ge 3$.
+      - kind: computation
+        text: >-
+          נחסום את ההפרש $\gamma(t)-\sigma(t)$: ברכיב הראשון $|\sin(16\pi t)\sin(8\pi t)|\le 1\cdot1=1$. ברכיב השני,
+          כיוון ש-$\cos(8\pi t)-1\le0$, מתקיים $0<e^{\cos(8\pi t)-1}\le e^0=1$, ולכן
+          $|-2e^{\cos(8\pi t)-1}\cos(8\pi t)|\le 2\cdot1\cdot1=2$.
+      - kind: computation
+        text: >-
+          מכאן לכל $t\in[0,1]$:
+          $\|\gamma(t)-\sigma(t)\|_2\le\sqrt{1^2+2^2}=\sqrt5 < 3 \le \|\sigma(t)\|_2$.
+          לפי למת הרצועה (למה 8.7.4), $\gamma$ אינה עוברת בראשית ו-$\operatorname{Ind}(\gamma,(0,0))=\operatorname{Ind}(\sigma,(0,0))$.
+      - kind: computation
+        text: >-
+          כעת נגדיר $\eta(t)=(4\cos 6\pi t,\ 4\sin 6\pi t)$ על $[0,1]$. לכל $t\in[0,1]$ מתקיים $\|\eta(t)\|_2=4$ ו-
+          $\|\sigma(t)-\eta(t)\|_2=\|(-\cos 6\pi t,\ 0)\|_2=|\cos 6\pi t|\le 1 < 4 = \|\eta(t)\|_2$.
+          שוב לפי למת הרצועה (עם $\eta$ בתפקיד האדם ו-$\sigma$ בתפקיד הכלב), $\operatorname{Ind}(\sigma,(0,0))=\operatorname{Ind}(\eta,(0,0))$.
+      - kind: computation
+        text: >-
+          למסילה $\eta$ פונקציית זווית רציפה $\theta_\eta(t)=6\pi t$ על $[0,1]$, ולכן
+          $\operatorname{Ind}(\eta,(0,0))=\frac{6\pi-0}{2\pi}=3$.
+      - kind: result
+        text: >-
+          $\gamma$ אינה עוברת בראשית ו-$\operatorname{Ind}(\gamma,(0,0))=3$.
+    source:
+      name: 'D. R. Wilkins — MA3427 Algebraic Topology I Slides (Trinity College Dublin)'
+      year: 2018
+      problem: 'Section 2.4, Example (pp. 24–26)'
+      url: 'https://www.maths.tcd.ie/~dwilkins/Courses/MA3427/MA3427_Mich2018_Slides/MA3427_Mich2018_WindingNumbers_Slides.pdf'
+      verified: '2026-12-08'
+      adapted: true
+
+  - id: W-8.7-c2
+    stars: 2
+    objectives: [OBJ-8.7-2]
+    prompt: >-
+      יהי $D=\{x\in\mathbb{R}^2:\|x\|_2\le1\}$ עיגול היחידה הסגור, ותהי $S^1=\{x\in\mathbb{R}^2:\|x\|_2=1\}$ שפתו.
+
+      (א) **משפט אי-הנסיגה:** הוכיחו בעזרת מספר הליפוף שלא קיימת העתקה רציפה $r:D\to S^1$ המקיימת $r(x)=x$ לכל $x\in S^1$.
+
+      (ב) **משפט נקודת השבת של בראואר במימד 2:** הסיקו מ-(א) שלכל העתקה רציפה $f:D\to D$ קיימת לפחות נקודת שבת אחת
+      $x_0\in D$ (כלומר $f(x_0)=x_0$). (רמז: הניחו בשלילה ש-$f(x)\ne x$ לכל $x\in D$, ושלחו כל $x\in D$ לנקודת החיתוך של
+      הקרן היוצאת מ-$f(x)$ דרך $x$ עם $S^1$.)
+    answer: >-
+      (א) אם $r:D\to S^1$ הייתה קיימת, $H(s,t)=r(s\cos t,s\sin t)$ הייתה הומוטופיה ב-$\mathbb{R}^2\setminus\{0\}$
+      מנקודה $r(0)$ (ליפוף $0$) למעגל היחידה (ליפוף $1$) — סתירה. (ב) בהנחה $f(x)\ne x$, ההעתקה
+      $r(x)=x+\lambda(x)\frac{x-f(x)}{\|x-f(x)\|_2}$ עם $\lambda(x)=-(x\cdot u)+\sqrt{(x\cdot u)^2+1-\|x\|_2^2}$ היא
+      נסיגה רציפה $D\to S^1$ — סתירה ל-(א).
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) הרכבת $r$ על כיווץ העיגול אל הראשית בונה הומוטופיה ב-$\mathbb{R}^2\setminus\{0\}$ מנקודה למעגל היחידה;
+          ב-(ב) היעדר נקודת שבת מאפשר להקרין כל נקודה $x\in D$ לאורך הקרן מ-$f(x)$ דרך $x$ עד השפה $S^1$, ובכך לבנות
+          נסיגה רציפה הסותרת את (א).
+      - kind: step
+        text: >-
+          (א) נניח בשלילה שקיימת העתקה רציפה $r:D\to S^1$ עם $r(x)=x$ לכל $x\in S^1$. נגדיר
+          $H:[0,1]\times[0,2\pi]\to\mathbb{R}^2\setminus\{0\}$ על ידי $H(s,t)=r(s\cos t,s\sin t)$.
+      - kind: step
+        text: >-
+          לכל $(s,t)$, $(s\cos t,s\sin t)\in D$ ולכן $H(s,t)\in S^1\subseteq\mathbb{R}^2\setminus\{0\}$. $H$ רציפה ומקיימת
+          $H(s,0)=H(s,2\pi)$ לכל $s$. ב-$s=0$, $H(0,t)\equiv r(0,0)$ היא מסילה קבועה (ליפוף $0$ לפי הגדרה וטענה 8.7.3(ג)).
+          ב-$s=1$, $H(1,t)=r(\cos t,\sin t)=(\cos t,\sin t)$ היא מעגל היחידה (ליפוף $1$).
+      - kind: theorem
+        text: >-
+          לפי טענה 8.7.5 (אינווריאנטיות בהומוטופיה של מסילות רציפות), $0=\operatorname{Ind}(H(0,\cdot),0)=\operatorname{Ind}(H(1,\cdot),0)=1$,
+          סתירה! לכן לא קיימת נסיגה רציפה $r:D\to S^1$.
+      - kind: step
+        text: >-
+          (ב) נניח בשלילה ש-$f(x)\ne x$ לכל $x\in D$. לכל $x\in D$, נסמן את וקטור היחידה $u(x)=\frac{x-f(x)}{\|x-f(x)\|_2}$
+          (רציף ב-$D$ כי המכנה אינו מתאפס), ונחפש $\lambda(x)\ge0$ כך ש-$r(x)=x+\lambda(x)u(x)\in S^1$.
+      - kind: computation
+        text: >-
+          התנאי $\|x+\lambda u\|_2^2=1$ שקול למשוואה הריבועית $\lambda^2+2(x\cdot u)\lambda+(\|x\|_2^2-1)=0$.
+          מאחר ש-$1-\|x\|_2^2\ge0$, הדיסקרימיננטה מקיימת $(x\cdot u)^2+1-\|x\|_2^2\ge(x\cdot u)^2\ge0$, ולכן השורש האי-שלילי
+          הוא $\lambda(x)=-(x\cdot u(x))+\sqrt{(x\cdot u(x))^2+1-\|x\|_2^2}\ge0$, שהוא פונקציה רציפה ב-$D$.
+      - kind: check
+        text: >-
+          לכל $x\in D$, $r(x)=x+\lambda(x)u(x)$ רציפה ומקיימת $\|r(x)\|_2=1$, כלומר $r:D\to S^1$. אם $x\in S^1$, אז
+          $\|x\|_2=1$, ומאי-שוויון קושי-שוורץ $x\cdot f(x)\le\|x\|_2\|f(x)\|_2\le 1=\|x\|_2^2$ (ושוויון כאן אפשרי רק אם
+          $f(x)=x$, וזה לא קורה!), ולכן $x\cdot(x-f(x))>0$, כלומר $x\cdot u(x)>0$. מכאן
+          $\lambda(x)=-(x\cdot u(x))+\sqrt{(x\cdot u(x))^2+0}=0$, ולכן $r(x)=x$ לכל $x\in S^1$.
+      - kind: result
+        text: >-
+          בנינו נסיגה רציפה $r:D\to S^1$, בסתירה לסעיף (א). מכאן שלכל $f:D\to D$ רציפה יש נקודת שבת $x_0\in D$.
+    source:
+      name: 'D. R. Wilkins — MA3427 Algebraic Topology I Slides (Trinity College Dublin)'
+      year: 2018
+      problem: 'Corollary 2.15 & Theorem 2.16 (No-Retraction and Brouwer Fixed-Point Theorem)'
+      url: 'https://www.maths.tcd.ie/~dwilkins/Courses/MA3427/MA3427_Mich2018_Slides/MA3427_Mich2018_WindingNumbers_Slides.pdf'
+      verified: '2026-12-08'
+      adapted: true

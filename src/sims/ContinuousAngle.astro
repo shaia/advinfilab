@@ -1,0 +1,7 @@
+---
+/** Lesson 8.7 figure: <Spread figure={ContinuousAngle} figureProps={{ mode, leashPreset, leashPresets, u, showPrincipal, polyPreset, polyPresets, R, showDominant, allowModeSwitch, tasks }}>. */
+import ContinuousAngle, { type ContinuousAngleProps } from './ContinuousAngle';
+type Props = ContinuousAngleProps;
+---
+
+<ContinuousAngle client:visible {...Astro.props} />

@@ -1,0 +1,7 @@
+---
+/** Lesson 8.1 figure: <Spread figure={BoundedVariation} figureProps={{ preset, presets, n, showJordan, peakMode, tasks }}>. */
+import BoundedVariation, { type BoundedVariationProps } from './BoundedVariation';
+type Props = BoundedVariationProps;
+---
+
+<BoundedVariation client:visible {...Astro.props} />

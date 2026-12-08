@@ -1,0 +1,7 @@
+---
+/** Lesson 8.2 figure: <Spread figure={ArcLength} figureProps={{ preset, presets, n, norm, sampling, tasks }}>. */
+import ArcLength, { type ArcLengthProps } from './ArcLength';
+type Props = ArcLengthProps;
+---
+
+<ArcLength client:visible {...Astro.props} />

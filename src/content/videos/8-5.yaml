@@ -1,0 +1,24 @@
+- id: v-8-5-bazett
+  youtubeId: zzeADy0MSFA
+  title: 'Weird Topological Spaces  //  Connected vs Path Connected vs Simply Connected'
+  channel: 'Dr. Trefor Bazett'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 11
+  why: >-
+    השוואה חזותית חדה בין קבוצה קשירה מסילתית לבין תחום פשוט קשר (הגדרה 8.5.5), עם דוגמאות של חורים שמונעים כיווץ
+    מסילה סגורה לנקודה.
+  verified: '2026-12-08'
+- id: v-8-5-homotopy
+  youtubeId: 3cK-96b_oLs
+  title: 'Algebraic Topology 1.3 : Path Homotopy and Product (Animation Included)'
+  channel: 'Fematika'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 12
+  why: >-
+    אנימציה והגדרה פורמלית של הומוטופיה של מסילות (הגדרה 8.5.3) ועיוות רציף בתוך תחום, כולל הומוטופיות לינאריות
+    בקבוצות קמורות.
+  verified: '2026-12-08'

@@ -1,0 +1,7 @@
+---
+/** Lesson 8.8 figure: <Spread figure={CurveApprox} figureProps={{ mode, allowModeSwitch, preset, presets, k, ceK, showBalls, showC2Speed, tasks }}>. */
+import CurveApprox, { type CurveApproxProps } from './CurveApprox';
+type Props = CurveApproxProps;
+---
+
+<CurveApprox client:visible {...Astro.props} />

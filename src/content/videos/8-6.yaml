@@ -1,0 +1,24 @@
+- id: v-8-6-brightside
+  youtubeId: FNvwQaKmQ2A
+  title: 'Complex Analysis 24 | Winding Number'
+  channel: 'The Bright Side of Mathematics'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 11
+  why: >-
+    הגדרת מספר הליפוף באמצעות אינטגרל קווי (הגדרה 8.6.1), הוכחה שהוא תמיד שלם באמצעות הפונקציה המעריכית (משפט 8.6.2),
+    וקביעותו על רכיבי המשלים (משפט 8.6.3).
+  verified: '2026-12-08'
+- id: v-8-6-3b1b
+  youtubeId: b7FxPsqfkOY
+  title: 'Winding numbers and domain coloring'
+  channel: '3Blue1Brown'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 18
+  why: >-
+    אינטואיציה גאומטרית מרהיבה למספר הליפוף סביב נקודות שונות במישור ולקפיצה של מספר הליפוף כאשר הנקודה חוצה את
+    המסילה.
+  verified: '2026-12-08'

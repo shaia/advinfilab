@@ -1,0 +1,7 @@
+---
+/** Lesson 8.5 figure: <Spread figure={HomotopyDeform} figureProps={{ preset, presets, s, showGrid, showField, tasks }}>. */
+import HomotopyDeform, { type HomotopyDeformProps } from './HomotopyDeform';
+type Props = HomotopyDeformProps;
+---
+
+<HomotopyDeform client:visible {...Astro.props} />
