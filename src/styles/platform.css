@@ -528,3 +528,10 @@
   overflow-x: auto;
   overflow-y: hidden;
 }
+@media (max-width: 640px) {
+  .summary-body :is(ul, ol):has(.katex) {
+    /* a list scrolls as a whole: an overflowing <li> would clip its own bullet */
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+}
