@@ -1,0 +1,24 @@
+- id: v-6-1-brightside
+  youtubeId: ponHSUQs1O0
+  title: 'Multivariable Calculus 16 | Taylor''s Theorem [dark version]'
+  channel: 'The Bright Side of Mathematics'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 13
+  why: >-
+    ניסוח פורמלי והוכחה של משפט טיילור בכמה משתנים בעזרת צמצום לקטע $g(t)=f(a+th)$, כולל הגרדיאנט, המטריצה ההסיאנית
+    ושארית לגרנז'. זה בדיוק המסלול של הגדרה 6.1.1, טענה 6.1.2, משפט 6.1.3 ומשפט 6.1.5.
+  verified: '2026-12-05'
+- id: v-6-1-khan
+  youtubeId: szHMvVXxp-g
+  title: 'Quadratic approximation formula, part 2'
+  channel: 'Khan Academy'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 8
+  why: >-
+    בניית נוסחת הקירוב הריבועי $P_2$ בשני משתנים ופירוש האיברים מסדר שני, ובפרט למה המקדם של האיבר המעורב $h_1h_2$ הוא
+    $\partial_x\partial_y f(a)$ בלי חצי (הגדרה 6.1.1 ופריסת התבנית הריבועית).
+  verified: '2026-12-05'

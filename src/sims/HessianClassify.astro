@@ -1,0 +1,7 @@
+---
+/** Lesson 6.4 figure: <Spread figure={HessianClassify} figureProps={{ preset, presets, rho, theta, tasks }}>. */
+import HessianClassify, { type HessianClassifyProps } from './HessianClassify';
+type Props = HessianClassifyProps;
+---
+
+<HessianClassify client:visible {...Astro.props} />

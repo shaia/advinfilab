@@ -1,0 +1,560 @@
+# Workbook of lesson 6.3 — quadratic forms and the Hessian matrix.
+# Objectives (src/course.ts):
+#   OBJ-6.3-1  classify a quadratic form as positive/negative definite, semi-definite or indefinite by its eigenvalues
+#   OBJ-6.3-2  apply Sylvester's criterion with the leading principal minors, and the determinant-and-trace test in dimension 2
+#   OBJ-6.3-3  prove that a positive definite form is bounded below by a positive constant times the squared norm
+lesson: '6.3'
+practice:
+  - id: W-6.3-01
+    level: basic
+    objectives: [OBJ-6.3-1]
+    prompt: >-
+      לכל אחת מהתבניות הריבועיות הבאות על $\mathbb{R}^2$, כתבו את המטריצה הסימטרית המייצגת אותה, מצאו את הערכים
+      העצמיים (או השלימו לריבוע) וסווגו אותה:
+
+      (א) $Q_1(x,y)=4x^2+4xy+2y^2$.
+
+      (ב) $Q_2(x,y)=-3x^2+2xy-3y^2$.
+
+      (ג) $Q_3(x,y)=x^2-6xy+9y^2$.
+    answer: >-
+      (א) $A_1=\begin{pmatrix}4 & 2\\ 2 & 2\end{pmatrix}$, ערכים עצמיים $3\pm\sqrt5>0$: חיובית מוגדרת.
+      (ב) $A_2=\begin{pmatrix}-3 & 1\\ 1 & -3\end{pmatrix}$, ערכים עצמיים $-4,-2<0$: שלילית מוגדרת.
+      (ג) $A_3=\begin{pmatrix}1 & -3\\ -3 & 9\end{pmatrix}$, ערכים עצמיים $0,10$: חיובית חצי מוגדרת (אינה מוגדרת).
+    solution:
+      - kind: idea
+        text: >-
+          לפי הגדרה 6.3.1, את מקדם $xy$ מחלקים ב-$2$ כדי לקבל את האיבר החוץ-אלכסוני של המטריצה הסימטרית. אחר כך מסווגים
+          לפי הערכים העצמיים (משפט 6.3.4) או לפי מסקנה 6.3.9.
+      - kind: computation
+        text: >-
+          (א) $A_1=\begin{pmatrix}4 & 2\\ 2 & 2\end{pmatrix}$. $\operatorname{tr}A_1=6$ ו-$\det A_1=8-4=4$. הפולינום
+          האופייני $\lambda^2-6\lambda+4=0$ נותן $\lambda=3\pm\sqrt5$; שניהם חיוביים (כי $\sqrt5<3$), ולכן $Q_1$ חיובית
+          מוגדרת.
+      - kind: computation
+        text: >-
+          (ב) $A_2=\begin{pmatrix}-3 & 1\\ 1 & -3\end{pmatrix}$. $\operatorname{tr}A_2=-6$ ו-$\det A_2=9-1=8$. שורשי
+          $\lambda^2+6\lambda+8=(\lambda+2)(\lambda+4)=0$ הם $-4,-2<0$, ולכן $Q_2$ שלילית מוגדרת.
+      - kind: computation
+        text: >-
+          (ג) $A_3=\begin{pmatrix}1 & -3\\ -3 & 9\end{pmatrix}$. $\operatorname{tr}A_3=10$ ו-$\det A_3=9-9=0$, ולכן הערכים
+          העצמיים הם $0$ ו-$10$. ואכן $Q_3(x,y)=(x-3y)^2\ge0$, ומתאפסת ב-$(3,1)\ne(0,0)$: חיובית חצי מוגדרת ואינה מוגדרת.
+      - kind: check
+        text: >-
+          ב-(א) השלמה לריבוע: $Q_1=(2x+y)^2+y^2>0$ לכל $(x,y)\ne(0,0)$. ב-(ב) $Q_2(1,1)=-4<0$ ו-$Q_2(1,-1)=-8<0$. ב-(ג)
+          $Q_3(3,1)=0$ ו-$Q_3(1,0)=1$.
+      - kind: result
+        text: >-
+          (א) חיובית מוגדרת; (ב) שלילית מוגדרת; (ג) חיובית חצי מוגדרת (אינה מוגדרת).
+
+  - id: W-6.3-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-6.3-1]
+    prompt: >-
+      נכון או לא נכון? הוכיחו או תנו דוגמה נגדית (לכל $A\in\mathbb{R}^{n\times n}$ סימטרית).
+
+      (א) אם כל איברי האלכסון של $A$ חיוביים ($a_{ii}>0$ לכל $i$), אז $A$ חיובית מוגדרת.
+
+      (ב) אם $A$ חיובית מוגדרת, אז $\det A>0$ ו-$\operatorname{tr}A>0$.
+
+      (ג) כל תבנית חיובית מוגדרת היא גם חיובית חצי מוגדרת.
+    answer: >-
+      (א) לא נכון ($\begin{pmatrix}1 & 2\\ 2 & 1\end{pmatrix}$). (ב) נכון. (ג) נכון.
+    solution:
+      - kind: idea
+        text: >-
+          (א) איברי האלכסון בודקים רק את כיווני הצירים. (ב) הדטרמיננטה והעקבה הן מכפלת הערכים העצמיים וסכומם. (ג) השוו
+          ישירות בין התנאים בהגדרה 6.3.3.
+      - kind: step
+        text: >-
+          (א) לא נכון. עבור $A=\begin{pmatrix}1 & 2\\ 2 & 1\end{pmatrix}$ מתקיים $a_{11}=a_{22}=1>0$, אבל
+          $Q_A(1,-1)=1-4+1=-2<0$, ולכן $A$ לא מוגדרת.
+      - kind: step
+        text: >-
+          (ב) נכון. לפי משפט 6.3.4(א), כל הערכים העצמיים $\lambda_1,\dots,\lambda_n$ של $A$ חיוביים ממש. מהמשפט הספקטרלי
+          $A=U\Lambda U^T$, ולכן $\det A=\prod_{i=1}^n\lambda_i>0$ ו-$\operatorname{tr}A=\sum_{i=1}^n\lambda_i>0$.
+      - kind: step
+        text: >-
+          (ג) נכון. אם $Q_A$ חיובית מוגדרת, אז $Q_A(h)>0$ לכל $h\ne0$ ו-$Q_A(0)=0$, ובפרט $Q_A(h)\ge0$ לכל
+          $h\in\mathbb{R}^n$, שזו בדיוק ההגדרה של תבנית חיובית חצי מוגדרת (הגדרה 6.3.3).
+      - kind: check
+        text: >-
+          שימו לב שההפך של (ב) **כן** נכון במימד 2 (מסקנה 6.3.9(א): $\det A>0$ ו-$\operatorname{tr}A>0$ גוררים
+          $\lambda_1,\lambda_2>0$), אך **נכשל החל ממימד 3**: ל-$\operatorname{diag}(5,-1,-1)$ יש $\det=5>0$
+          ו-$\operatorname{tr}=3>0$, והיא לא מוגדרת. (לעומת זאת $\det A>0$ **לבדו** נכשל כבר במימד 2, למשל $-I_2$.)
+      - kind: result
+        text: >-
+          (א) לא נכון; (ב) נכון; (ג) נכון.
+
+  - id: W-6.3-03
+    level: basic
+    objectives: [OBJ-6.3-2]
+    prompt: >-
+      הפעילו את קריטריון סילבסטר (או קריטריון הדטרמיננטה והעקבה במימד 2) כדי לסווג כל אחת מהמטריצות הבאות:
+
+      (א) $A=\begin{pmatrix}3 & -2\\ -2 & 2\end{pmatrix}$.
+
+      (ב) $B=\begin{pmatrix}-2 & 1\\ 1 & -1\end{pmatrix}$.
+
+      (ג) $C=\begin{pmatrix}1 & 2\\ 2 & 3\end{pmatrix}$.
+    answer: >-
+      (א) חיובית מוגדרת ($\Delta_1=3>0,\ \Delta_2=2>0$).
+      (ב) שלילית מוגדרת ($\Delta_1=-2<0,\ \Delta_2=1>0$).
+      (ג) לא מוגדרת ($\Delta_2=-1<0$).
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים $\Delta_1=a_{11}$, $\Delta_2=\det$ ו-$\operatorname{tr}$, ומפעילים את משפט 6.3.8 ומסקנה 6.3.9.
+      - kind: computation
+        text: >-
+          (א) $\Delta_1=3>0$, $\Delta_2=3\cdot2-(-2)^2=2>0$ (וגם $\operatorname{tr}A=5>0$). לפי מסקנה 6.3.9(א), $A$ חיובית
+          מוגדרת.
+      - kind: computation
+        text: >-
+          (ב) $\Delta_1=-2<0$, $\Delta_2=(-2)(-1)-1^2=1>0$ (וגם $\operatorname{tr}B=-3<0$). סימנים מתחלפים החל משלילי;
+          לפי משפט 6.3.8(ב) (ומסקנה 6.3.9(ב)), $B$ שלילית מוגדרת.
+      - kind: computation
+        text: >-
+          (ג) $\Delta_1=1>0$, $\Delta_2=1\cdot3-2^2=-1<0$. לפי מסקנה 6.3.9(ג), $C$ לא מוגדרת (למרות שכל איבריה חיוביים!).
+      - kind: check
+        text: >-
+          ב-(א): $Q_A(x,y)=3x^2-4xy+2y^2=3(x-\frac23 y)^2+\frac23 y^2>0$. ב-(ב): $Q_B(x,y)=-2(x-\frac12 y)^2-\frac12 y^2<0$.
+          ב-(ג): $Q_C(1,0)=1>0$ ו-$Q_C(2,-1)=4-8+3=-1<0$.
+      - kind: result
+        text: >-
+          (א) חיובית מוגדרת; (ב) שלילית מוגדרת; (ג) לא מוגדרת.
+
+  - id: W-6.3-04
+    level: mid
+    objectives: [OBJ-6.3-2]
+    prompt: >-
+      השתמשו בקריטריון סילבסטר כדי לסווג את שתי המטריצות הסימטריות הבאות:
+
+      (א) $A=\begin{pmatrix}2 & -1 & 0\\ -1 & 2 & -1\\ 0 & -1 & 2\end{pmatrix}$.
+
+      (ב) $B=\begin{pmatrix}-3 & 1 & 1\\ 1 & -2 & 0\\ 1 & 0 & -1\end{pmatrix}$.
+    answer: >-
+      (א) חיובית מוגדרת ($\Delta_1=2,\ \Delta_2=3,\ \Delta_3=4$).
+      (ב) שלילית מוגדרת ($\Delta_1=-3,\ \Delta_2=5,\ \Delta_3=-3$).
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים את שלושת המינורים הראשיים המובילים $\Delta_1,\Delta_2,\Delta_3$ ובודקים את דפוס הסימנים לפי משפט 6.3.8.
+      - kind: computation
+        text: >-
+          (א) $\Delta_1=2>0$; $\Delta_2=\det\begin{pmatrix}2 & -1\\ -1 & 2\end{pmatrix}=4-1=3>0$;
+          $\Delta_3=\det A=2(4-1)-(-1)(-2-0)=6-2=4>0$.
+      - kind: theorem
+        text: >-
+          כל המינורים הראשיים המובילים של $A$ חיוביים, ולכן לפי משפט 6.3.8(א) $A$ חיובית מוגדרת.
+      - kind: computation
+        text: >-
+          (ב) $\Delta_1=-3<0$; $\Delta_2=\det\begin{pmatrix}-3 & 1\\ 1 & -2\end{pmatrix}=6-1=5>0$;
+          בפיתוח לפי השורה השלישית: $\Delta_3=\det B=1\cdot\det\begin{pmatrix}1 & 1\\ -2 & 0\end{pmatrix}-1\cdot\det\begin{pmatrix}-3 & 1\\ 1 & -2\end{pmatrix}=1\cdot2-1\cdot5=-3<0$.
+      - kind: theorem
+        text: >-
+          מתקיים $(-1)^1\Delta_1=3>0$, $(-1)^2\Delta_2=5>0$, $(-1)^3\Delta_3=3>0$. לפי משפט 6.3.8(ב), $B$ שלילית מוגדרת.
+      - kind: check
+        text: >-
+          ב-(א): $Q_A(x,y,z)=x^2+(x-y)^2+(y-z)^2+z^2>0$ לכל $(x,y,z)\ne(0,0,0)$. ב-(ב):
+          $Q_B(x,y,z)=-(x-z)^2-2(y-\frac12 x)^2-\frac32 x^2<0$ לכל $(x,y,z)\ne(0,0,0)$.
+      - kind: result
+        text: >-
+          (א) חיובית מוגדרת; (ב) שלילית מוגדרת.
+
+  - id: W-6.3-05
+    level: mid
+    objectives: [OBJ-6.3-3]
+    prompt: >-
+      תהי $Q(x,y)=4x^2-2xy+4y^2$ על $\mathbb{R}^2$.
+
+      (א) מצאו את הקבועים החדים ביותר $m,M>0$ כך ש-$m\|h\|_2^2\le Q(h)\le M\|h\|_2^2$ לכל $h\in\mathbb{R}^2$, ומצאו
+      וקטורי יחידה שבהם מתקבל שוויון בכל אחד מהחסמים.
+
+      (ב) הסיקו שקיים $m_1>0$ כך ש-$Q(h)\ge m_1\|h\|_1^2$ לכל $h\in\mathbb{R}^2$, וחשבו ערך מפורש כזה של $m_1$.
+    answer: >-
+      (א) $m=3$ (בכיוון $\frac{1}{\sqrt2}(1,1)$) ו-$M=5$ (בכיוון $\frac{1}{\sqrt2}(1,-1)$).
+      (ב) $m_1=\frac32$ (אף חד!).
+    solution:
+      - kind: idea
+        text: >-
+          לפי משפט 6.3.5(א), הקבועים החדים בנורמה האוקלידית הם $\lambda_{\min}$ ו-$\lambda_{\max}$. למעבר לנורמת
+          $\|\cdot\|_1$ משתמשים באי-שוויון קושי-שוורץ $\|h\|_1\le\sqrt2\|h\|_2$.
+      - kind: computation
+        text: >-
+          (א) המטריצה הסימטרית היא $A=\begin{pmatrix}4 & -1\\ -1 & 4\end{pmatrix}$. $\operatorname{tr}A=8$ ו-$\det A=15$,
+          והפולינום האופייני $\lambda^2-8\lambda+15=(\lambda-3)(\lambda-5)=0$ נותן $\lambda_{\min}=3$ ו-$\lambda_{\max}=5$.
+      - kind: computation
+        text: >-
+          וקטור עצמי ל-$\lambda=3$: $(A-3I)v=\begin{pmatrix}1 & -1\\ -1 & 1\end{pmatrix}v=0\Rightarrow u_1=\frac{1}{\sqrt2}(1,1)$.
+          וקטור עצמי ל-$\lambda=5$: $(A-5I)v=\begin{pmatrix}-1 & -1\\ -1 & -1\end{pmatrix}v=0\Rightarrow u_2=\frac{1}{\sqrt2}(1,-1)$.
+          לכן $3\|h\|_2^2\le Q(h)\le5\|h\|_2^2$ לכל $h$, ושני הקבועים חדים.
+      - kind: step
+        text: >-
+          (ב) לכל $h=(x,y)\in\mathbb{R}^2$, לפי אי-שוויון קושי-שוורץ (או משפט 1.7.3): $\|h\|_1^2=(|x|+|y|)^2\le2(x^2+y^2)=2\|h\|_2^2$,
+          ולכן $\|h\|_2^2\ge\frac12\|h\|_1^2$. מסעיף (א) נקבל $Q(h)\ge3\|h\|_2^2\ge\frac32\|h\|_1^2$, כלומר $m_1=\frac32$ מתאים.
+      - kind: check
+        text: >-
+          ב-$h=(\frac12,\frac12)$ מתקיים $\|h\|_1=1$ ו-$Q(\frac12,\frac12)=1-\frac12+1=\frac32$, כך ש-$m_1=\frac32$ הוא אפילו
+          הקבוע הגדול ביותר האפשרי בנורמת $\|\cdot\|_1$!
+      - kind: result
+        text: >-
+          (א) $m=3$ ב-$\frac{1}{\sqrt2}(1,1)$, $M=5$ ב-$\frac{1}{\sqrt2}(1,-1)$; (ב) $Q(h)\ge\frac32\|h\|_1^2$.
+
+  - id: W-6.3-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.3-2]
+    prompt: >-
+      סטודנט התבקש לסווג את המטריצה
+      $$A=\begin{pmatrix}0 & 0 & 0\\ 0 & -2 & 1\\ 0 & 1 & -2\end{pmatrix}.$$
+      הוא חישב $\Delta_1=0,\ \Delta_2=0,\ \Delta_3=0$, והסיק: "כל המינורים הראשיים המובילים אי-שליליים, ולכן $A$ חיובית
+      חצי מוגדרת".
+
+      (א) הסבירו מדוע הנימוק של הסטודנט שגוי, ומהו התנאי הנכון לחיובית חצי מוגדרת בעזרת מינורים.
+
+      (ב) מצאו את הסיווג הנכון של $A$ ואת כל ערכיה העצמיים.
+    answer: >-
+      (א) מינורים מובילים $\ge0$ אינם מספיקים (טענה 6.3.10); דרושים כל המינורים הראשיים $\ge0$, וכאן $a_{22}=-2<0$.
+      (ב) שלילית חצי מוגדרת (אינה מוגדרת); ערכים עצמיים $-3,-1,0$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי טענה 6.3.10, כששורה ראשונה מתאפסת כל המינורים המובילים הם $0$, והם אינם רואים כלל את תת-המטריצה התחתונה.
+      - kind: step
+        text: >-
+          (א) טענה 6.3.10(ב)–(ג) מראה שהתנאי $\Delta_k\ge0$ לכל $k$ הכרחי לחיובית חצי מוגדרת אך **אינו מספיק**: נדרש
+          ש**כל** $2^n-1$ המינורים הראשיים $\det(A_{I,I})$ יהיו אי-שליליים. כאן כבר המינור הראשי עבור $I=\{2\}$ הוא
+          $a_{22}=-2<0$, השולל חיובית חצי מוגדרת ($Q_A(0,1,0)=-2<0$).
+      - kind: computation
+        text: >-
+          (ב) התבנית היא $Q_A(x,y,z)=-2y^2+2yz-2z^2$. תת-המטריצה התחתונה $B=\begin{pmatrix}-2 & 1\\ 1 & -2\end{pmatrix}$
+          מקיימת $\operatorname{tr}B=-4$ ו-$\det B=3$, ולכן ערכיה העצמיים הם $-3$ ו-$-1$. יחד עם וקטור היחידה $e_1$ (שלו
+          ערך עצמי $0$), הערכים העצמיים של $A$ הם $-3,-1,0$.
+      - kind: theorem
+        text: >-
+          לפי משפט 6.3.4(ד), כיוון שכל הערכים העצמיים $\le0$ ואחד מהם הוא $0$ (ויש גם שליליים), $A$ היא **שלילית חצי
+          מוגדרת** ואינה שלילית מוגדרת.
+      - kind: check
+        text: >-
+          בהשלמה לריבוע: $Q_A(x,y,z)=-(y-z)^2-y^2-z^2\le0$, מתאפסת ב-$(1,0,0)$ ושלילית ב-$(0,1,0)$.
+      - kind: result
+        text: >-
+          (א) הנימוק שגוי כי נדרשים כל המינורים הראשיים $\ge0$; (ב) ערכים עצמיים $-3,-1,0$, שלילית חצי מוגדרת.
+
+  - id: W-6.3-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-6.3-1, OBJ-6.3-3]
+    prompt: >-
+      תהי $A\in\mathbb{R}^{n\times n}$ סימטרית ושלילית מוגדרת.
+
+      (א) הוכיחו ישירות בעזרת קומפקטיות ספרת היחידה (בלי להשתמש במשפט הספקטרלי) שקיים $M>0$ כך ש-
+      $Q_A(h)\le -M\|h\|_2^2$ לכל $h\in\mathbb{R}^n$.
+
+      (ב) הסבירו מדוע הנימוק "לכל $u\in S^{n-1}$ מתקיים $Q_A(u)<0$, ולכן $s=\sup_{u\in S^{n-1}}Q_A(u)<0$" אינו תקף
+      בלי קומפקטיות, ותנו דוגמה לפונקציה רציפה שלילית על קבוצה לא קומפקטית ב-$\mathbb{R}$ שבה $\sup=0$.
+    answer: >-
+      (א) $S^{n-1}$ קומפקטית ו-$Q_A$ רציפה, ולכן מקבלת מקסימום $Q_A(u_0)<0$; לוקחים $M=-Q_A(u_0)>0$ ומשתמשים
+      בהומוגניות. (ב) סופרמום של מספרים שליליים יכול להיות $0$, למשל $f(x)=-e^{-x}$ על $[0,\infty)$ או $f(x)=-x$ על $(0,1]$.
+    solution:
+      - kind: idea
+        text: >-
+          משכפלים את ההוכחה השנייה של משפט 6.3.5 עם מקסימום במקום מינימום (או מפעילים את משפט 6.3.5 על $-A$).
+      - kind: step
+        text: >-
+          (א) **1.** ספרת היחידה $S^{n-1}=\{u\in\mathbb{R}^n:\ \|u\|_2=1\}$ סגורה וחסומה ב-$\mathbb{R}^n$, ולכן קומפקטית
+          (היינה-בורל) ולא ריקה.
+      - kind: step
+        text: >-
+          **2.** $Q_A$ פולינום ולכן רציפה (טענה 6.3.2(ג)). לפי משפט ויירשטראס (מסקנה 3.4.3), $Q_A$ מקבלת על $S^{n-1}$
+          מקסימום בנקודה $u_0\in S^{n-1}$: $Q_A(u)\le Q_A(u_0)$ לכל $u\in S^{n-1}$.
+      - kind: step
+        text: >-
+          **3.** כיוון ש-$u_0\ne0$ ו-$A$ שלילית מוגדרת, $Q_A(u_0)<0$. נגדיר $M=-Q_A(u_0)>0$. לכל $h\ne0$, $u=\frac{h}{\|h\|_2}\in S^{n-1}$,
+          ובהומוגניות מסדר 2: $Q_A(h)=\|h\|_2^2 Q_A(u)\le -M\|h\|_2^2$. ב-$h=0$ שני האגפים $0$.
+      - kind: step
+        text: >-
+          (ב) סופרמום של קבוצת מספרים שליליים יכול להיות $0$: הקומפקטיות של $S^{n-1}$ חיונית כדי להבטיח שהסופרמום
+          **מתקבל כערך** $Q_A(u_0)$, שרק לגביו ההנחה $Q_A<0$ נותנת $<0$. דוגמה נגדית בלי קומפקטיות: $f(x)=-x<0$ על $(0,1]$
+          (או $f(x)=-e^{-x}<0$ על $[0,\infty)$ הסגורה והלא-חסומה) מקיימת $\sup f=0$.
+      - kind: check
+        text: >-
+          אם כן משתמשים במשפט הספקטרלי, הקבוע הטוב ביותר $M$ הוא $-\lambda_{\max}(A)>0$ (כאשר $\lambda_{\max}<0$ הוא הערך
+          העצמי הקרוב ביותר ל-$0$).
+      - kind: result
+        text: >-
+          (א) $Q_A(h)\le -M\|h\|_2^2$ עם $M=-Q_A(u_0)>0$; (ב) בלי קומפקטיות $\sup$ של שליליים יכול להיות $0$, כגון
+          $-e^{-x}$ על $[0,\infty)$.
+
+  - id: W-6.3-08
+    level: exam
+    objectives: [OBJ-6.3-2]
+    prompt: >-
+      לכל $\alpha\in\mathbb{R}$ נגדיר את המטריצה הסימטרית
+      $$A_\alpha=\begin{pmatrix}1 & \alpha & \alpha\\ \alpha & 1 & \alpha\\ \alpha & \alpha & 1\end{pmatrix}.$$
+      מצאו את כל ערכי $\alpha\in\mathbb{R}$ שבהם $A_\alpha$:
+
+      (א) חיובית מוגדרת.
+
+      (ב) חיובית חצי מוגדרת ואינה חיובית מוגדרת.
+
+      (ג) לא מוגדרת. האם יש $\alpha$ שבו $A_\alpha$ שלילית מוגדרת או שלילית חצי מוגדרת?
+    answer: >-
+      (א) $-\frac12<\alpha<1$. (ב) $\alpha=-\frac12$ או $\alpha=1$. (ג) $\alpha<-\frac12$ או $\alpha>1$; אין $\alpha$ שבו
+      היא שלילית מוגדרת או שלילית חצי מוגדרת.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים את שלושת המינורים המובילים ומפעילים את קריטריון סילבסטר (משפט 6.3.8); לבדיקה מלאה (ובפרט בנקודות הגבול)
+          מוצאים גם את הערכים העצמיים של $A_\alpha$.
+      - kind: computation
+        text: >-
+          המינורים המובילים: $\Delta_1=1$; $\Delta_2=1-\alpha^2=(1-\alpha)(1+\alpha)$;
+          $\Delta_3=\det A_\alpha=1(1-\alpha^2)-\alpha(\alpha-\alpha^2)+\alpha(\alpha^2-\alpha)=1-3\alpha^2+2\alpha^3=(1-\alpha)^2(1+2\alpha)$.
+      - kind: step
+        text: >-
+          (א) לפי משפט 6.3.8(א), $A_\alpha$ חיובית מוגדרת $\iff$ $\Delta_1>0,\ \Delta_2>0,\ \Delta_3>0$. תנאים אלה שקולים
+          ל-$|\alpha|<1$ וגם $1+2\alpha>0$, כלומר $-\frac12<\alpha<1$.
+      - kind: computation
+        text: >-
+          ל-(ב)–(ג), נמצא את הערכים העצמיים ישירות: $A_\alpha=(1-\alpha)I_3+\alpha\mathbf{1}\mathbf{1}^T$ (כאשר
+          $\mathbf{1}=(1,1,1)^T$). עבור $\mathbf{1}$: $A_\alpha\mathbf{1}=(1+2\alpha)\mathbf{1}$. לכל $v\perp\mathbf{1}$
+          (מרחב ממימד 2): $A_\alpha v=(1-\alpha)v$. לכן הערכים העצמיים הם $1-\alpha, 1-\alpha, 1+2\alpha$.
+      - kind: step
+        text: >-
+          (ב) חיובית חצי מוגדרת ולא מוגדרת $\iff$ כל הערכים העצמיים $\ge0$ ואחד מהם $0$: זה קורה בדיוק ב-$\alpha=1$
+          (ערכים עצמיים $0,0,3$) וב-$\alpha=-\frac12$ (ערכים עצמיים $0,\frac32,\frac32$).
+      - kind: step
+        text: >-
+          (ג) עבור $\alpha<-\frac12$: $1+2\alpha<0<1-\alpha$. עבור $\alpha>1$: $1-\alpha<0<1+2\alpha$. בשני המקרים יש ערך
+          עצמי חיובי וערך עצמי שלילי, ולכן $A_\alpha$ לא מוגדרת. ואין $\alpha$ לשלילית (חצי) מוגדרת, כי
+          $Q_{A_\alpha}(1,0,0)=a_{11}=1>0$ לכל $\alpha$.
+      - kind: check
+        text: >-
+          ב-$\alpha=1$: $Q=(x+y+z)^2\ge0$. ב-$\alpha=-\frac12$: $Q=x^2+y^2+z^2-xy-yz-zx=\frac12\big((x-y)^2+(y-z)^2+(z-x)^2\big)\ge0$,
+          ומתאפס ב-$(1,1,1)$. מכפלת הערכים העצמיים $(1-\alpha)^2(1+2\alpha)$ תואמת את $\Delta_3$.
+      - kind: result
+        text: >-
+          (א) $\alpha\in(-\frac12,1)$; (ב) $\alpha\in\{-\frac12,1\}$; (ג) $\alpha\in(-\infty,-\frac12)\cup(1,\infty)$, ואף פעם
+          לא שלילית (חצי) מוגדרת.
+
+  - id: W-6.3-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-6.3-1, OBJ-6.3-3]
+    prompt: >-
+      (א) תהי $A\in\mathbb{R}^{n\times n}$ סימטרית ותהי $P\in\mathbb{R}^{n\times n}$ מטריצה הפיכה. הוכיחו ש-$B=P^TAP$
+      סימטרית ושיש לה בדיוק אותו סיווג כמו $A$ (חיובית מוגדרת / שלילית מוגדרת / חיובית חצי מוגדרת / שלילית חצי מוגדרת /
+      לא מוגדרת).
+
+      (ב) תהי $M\in\mathbb{R}^{m\times n}$ כלשהי ונגדיר $G=M^TM\in\mathbb{R}^{n\times n}$. הוכיחו ש-$G$ תמיד סימטרית
+      וחיובית חצי מוגדרת, ושהיא חיובית מוגדרת אם ורק אם $\ker M=\{0\}$ (כלומר עמודות $M$ בת"ל).
+
+      (ג) הסיקו שאם $\ker M=\{0\}$, קיים $c>0$ כך ש-$\|Mh\|_2\ge c\|h\|_2$ לכל $h\in\mathbb{R}^n$.
+    answer: >-
+      (א) $Q_B(h)=Q_A(Ph)$ ו-$P$ הפיכה, ולכן טווח הערכים של $Q_B$ על $\mathbb{R}^n\setminus\{0\}$ זהה לזה של $Q_A$.
+      (ב) $Q_G(h)=\|Mh\|_2^2\ge0$, ומתאפס ב-$h\ne0$ אמ"ם $h\in\ker M$. (ג) ממשפט 6.3.5, $\|Mh\|_2^2\ge\lambda_{\min}(G)\|h\|_2^2$,
+      לכן $c=\sqrt{\lambda_{\min}(G)}>0$.
+    solution:
+      - kind: idea
+        text: >-
+          שינוי משתנים הפיך $w=Ph$ משמר את קבוצת הערכים ש-$Q_A$ מקבלת על וקטורים שונים מאפס; וב-(ב)–(ג) מזהים ש-$h^TM^TMh=\|Mh\|_2^2$.
+      - kind: step
+        text: >-
+          (א) $B^T=(P^TAP)^T=P^TA^T(P^T)^T=P^TAP=B$, לכן $B$ סימטרית. לכל $h\in\mathbb{R}^n$:
+          $Q_B(h)=h^TP^TAPh=(Ph)^TA(Ph)=Q_A(Ph)$. כיוון ש-$P$ הפיכה, ההעתקה $h\mapsto Ph$ היא התאמה חח"ע ועל מ-$\mathbb{R}^n\setminus\{0\}$
+          לעצמה. לכן קבוצת הערכים $\{Q_B(h):h\ne0\}$ שווה לקבוצה $\{Q_A(w):w\ne0\}$, ומכאן חמשת הסוגים בהגדרה 6.3.3 זהים
+          בדיוק עבור $A$ ו-$B$.
+      - kind: step
+        text: >-
+          (ב) $G^T=(M^TM)^T=M^TM=G$, לכן $G$ סימטרית. לכל $h\in\mathbb{R}^n$:
+          $Q_G(h)=h^TM^TMh=(Mh)^T(Mh)=\|Mh\|_2^2\ge0$, ולכן $G$ תמיד חיובית חצי מוגדרת.
+      - kind: step
+        text: >-
+          $G$ חיובית מוגדרת $\iff$ $\|Mh\|_2^2>0$ לכל $h\ne0$ $\iff$ $Mh\ne0$ לכל $h\ne0$ $\iff$ $\ker M=\{0\}$.
+      - kind: step
+        text: >-
+          (ג) אם $\ker M=\{0\}$, לפי (ב) המטריצה $G=M^TM$ חיובית מוגדרת. לפי משפט 6.3.5(א),
+          $\|Mh\|_2^2=Q_G(h)\ge\lambda_{\min}(G)\|h\|_2^2$ עם $\lambda_{\min}(G)>0$. בהוצאת שורש מקבלים
+          $\|Mh\|_2\ge c\|h\|_2$ עם $c=\sqrt{\lambda_{\min}(G)}>0$.
+      - kind: check
+        text: >-
+          ב-(א) הוכחת קריטריון סילבסטר (משפט 6.3.8, שלב 7) השתמשה בדיוק בטענה הזו! וב-(ג), $c=\sqrt{\lambda_{\min}(M^TM)}$ הוא
+          הערך הסינגולרי הקטן ביותר של $M$, והקבוע הטוב ביותר.
+      - kind: result
+        text: >-
+          (א) $P^TAP$ שומרת על הסיווג; (ב) $M^TM$ חיובית מוגדרת אמ"ם $\ker M=\{0\}$; (ג) $\|Mh\|_2\ge\sqrt{\lambda_{\min}(M^TM)}\,\|h\|_2$.
+
+  - id: W-6.3-10
+    level: exam
+    objectives: [OBJ-6.3-1, OBJ-6.3-2, OBJ-6.3-3]
+    prompt: >-
+      תהי $g(x,y)=2x^2-2xy+2y^2-x^3-y^3$ על $\mathbb{R}^2$.
+
+      (א) חשבו את $H_g(x,y)$ לכל $(x,y)\in\mathbb{R}^2$, סווגו את $H_g(0,0)$ ומצאו את $\lambda_{\min}\big(H_g(0,0)\big)$.
+
+      (ב) הוכיחו שלכל $(x,y)\in B\big((0,0),\frac16\big)$ המטריצה $H_g(x,y)$ חיובית מוגדרת ומקיימת
+      $h^T H_g(x,y) h\ge\|h\|_2^2$ לכל $h\in\mathbb{R}^2$.
+
+      (ג) הראו שעל אף זאת $(0,0)$ אינה נקודת מינימום מוחלט של $g$ על $\mathbb{R}^2$, והסבירו למה היציבות של משפט
+      6.3.11 נותנת חסם מקומי בלבד.
+    answer: >-
+      (א) $H_g(x,y)=\begin{pmatrix}4-6x & -2\\ -2 & 4-6y\end{pmatrix}$; $H_g(0,0)$ חיובית מוגדרת עם $\lambda_{\min}=2$.
+      (ב) $h^T(H_g(x,y)-H_g(0,0))h=-6xh_1^2-6yh_2^2\ge-\|h\|_2^2$ בכדור. (ג) $g(2,2)=-8<0=g(0,0)$.
+    solution:
+      - kind: idea
+        text: >-
+          מפרידים את $H_g(x,y)$ ל-$H_g(0,0)$ ועוד מטריצה אלכסונית קטנה, ומשתמשים במשפט 6.3.5 ובעקרון היציבות של משפט
+          6.3.11. במרחק גדול מהראשית האיברים ממעלה 3 מנצחים את התבנית הריבועית.
+      - kind: computation
+        text: >-
+          (א) $\partial_x g=4x-2y-3x^2$, $\partial_y g=-2x+4y-3y^2$, ולכן
+          $H_g(x,y)=\begin{pmatrix}4-6x & -2\\ -2 & 4-6y\end{pmatrix}$ ו-$H_g(0,0)=\begin{pmatrix}4 & -2\\ -2 & 4\end{pmatrix}$.
+          ל-$H_g(0,0)$: $\operatorname{tr}=8$, $\det=16-4=12$, ערכים עצמיים $2$ ו-$6$: חיובית מוגדרת עם $\lambda_{\min}=2$.
+      - kind: step
+        text: >-
+          (ב) לכל $(x,y)\in B\big((0,0),\frac16\big)$ מתקיים $|x|,|y|<\frac16$. לכן לכל $h=(h_1,h_2)^T\in\mathbb{R}^2$:
+          $\big|h^T\big(H_g(x,y)-H_g(0,0)\big)h\big|=|-6xh_1^2-6yh_2^2|\le6\cdot\frac16(h_1^2+h_2^2)=\|h\|_2^2$.
+      - kind: step
+        text: >-
+          לפי משפט 6.3.5(א), $h^TH_g(0,0)h\ge2\|h\|_2^2$. מכאן
+          $h^TH_g(x,y)h\ge2\|h\|_2^2-\|h\|_2^2=\|h\|_2^2$, ולכן $H_g(x,y)$ חיובית מוגדרת בכל הכדור $B\big((0,0),\frac16\big)$.
+      - kind: computation
+        text: >-
+          (ג) על האלכסון $y=x$: $g(t,t)=2t^2-2t^2+2t^2-2t^3=2t^2(1-t)$. עבור $t=2$ מתקיים $g(2,2)=-8<0=g(0,0)$ (וכש-$t\to\infty$,
+          $g(t,t)\to-\infty$). היציבות של משפט 6.3.11 מבטיחה ש-$H_g(c)$ חיובית מוגדרת רק כל עוד ההפרעה קטנה מ-$\lambda_{\min}$,
+          כלומר בסביבה קטנה של הראשית בלבד.
+      - kind: check
+        text: >-
+          לפי משפט טיילור עם שארית לגרנז', $g(x,y)\ge\frac12(x^2+y^2)>0$ לכל $(x,y)\in B(0,\frac16)\setminus\{(0,0)\}$: הראשית
+          היא מינימום מקומי ממש, אך לא מוחלט.
+      - kind: result
+        text: >-
+          (א) $\lambda_{\min}=2$, חיובית מוגדרת; (ב) $h^TH_g(x,y)h\ge\|h\|_2^2$ על $B(0,\frac16)$; (ג) $g(2,2)=-8<0$, לכן
+          אינה מינימום מוחלט.
+
+challenge:
+  - id: W-6.3-c1
+    stars: 2
+    objectives: [OBJ-6.3-1, OBJ-6.3-2]
+    prompt: >-
+      תהי $f=(f_1,f_2):\mathbb{R}^2\to\mathbb{R}^2$ פונקציה בעלת נגזרות חלקיות ראשונות רציפות בכל $\mathbb{R}^2$, כך
+      שעבור כל $(x,y)\in\mathbb{R}^2$ מתקיימים שלושת אי-השוויונות:
+      $$\frac{\partial f_1}{\partial x}>0,\qquad \frac{\partial f_2}{\partial y}>0,\qquad \frac{\partial f_1}{\partial x}\frac{\partial f_2}{\partial y}-\frac14\left(\frac{\partial f_1}{\partial y}+\frac{\partial f_2}{\partial x}\right)^2>0.$$
+      הוכיחו ש-$f$ חד-חד-ערכית על כל $\mathbb{R}^2$.
+    answer: >-
+      החלק הסימטרי $S(p)=\frac12(J_f(p)+J_f(p)^T)$ חיובי מוגדר בכל נקודה לפי קריטריון סילבסטר. לכן לכל $a\ne b$, הפונקציה
+      $g(t)=(b-a)\cdot f(a+t(b-a))$ מקיימת $g'(t)=(b-a)^T S(a+t(b-a))(b-a)>0$, ומכאן $(b-a)\cdot(f(b)-f(a))>0$ ו-$f(b)\ne f(a)$.
+    solution:
+      - kind: idea
+        text: >-
+          מזהים שהתנאים הנתונים הם בדיוק קריטריון סילבסטר לחיובית מוגדרת עבור המטריצה הסימטרית
+          $S(p)=\frac12\big(J_f(p)+J_f(p)^T\big)$. אם מטילים את $f$ לאורך הקטע המחבר שתי נקודות שונות $a,b$ בכיוון $v=b-a$,
+          הנגזרת היא בדיוק $v^T S(p) v>0$ (בזכות טענה 6.3.2(א)!).
+      - kind: step
+        text: >-
+          **1.** לכל $p=(x,y)\in\mathbb{R}^2$, מטריצת יעקובי של $f$ היא
+          $J_f(p)=\begin{pmatrix}\partial_x f_1 & \partial_y f_1\\ \partial_x f_2 & \partial_y f_2\end{pmatrix}$.
+          נגדיר את הסימטריזציה שלה:
+          $$S(p)=\frac12\big(J_f(p)+J_f(p)^T\big)=\begin{pmatrix}\partial_x f_1 & \frac12(\partial_y f_1+\partial_x f_2)\\ \frac12(\partial_y f_1+\partial_x f_2) & \partial_y f_2\end{pmatrix}.$$
+      - kind: theorem
+        text: >-
+          **2.** המינורים הראשיים המובילים של המטריצה הסימטרית $S(p)$ הם
+          $\Delta_1(p)=\partial_x f_1(p)>0$ ו-
+          $\Delta_2(p)=\partial_x f_1(p)\,\partial_y f_2(p)-\frac14\big(\partial_y f_1(p)+\partial_x f_2(p)\big)^2>0$.
+          לפי קריטריון סילבסטר (משפט 6.3.8(א)), $S(p)$ **חיובית מוגדרת** בכל $p\in\mathbb{R}^2$.
+      - kind: step
+        text: >-
+          **3.** יהיו $a,b\in\mathbb{R}^2$ שתי נקודות שונות, ונסמן $v=b-a\ne0$. נגדיר פונקציה של משתנה אחד
+          $g:[0,1]\to\mathbb{R}$ על ידי $g(t)=v^T f(a+tv)=v_1 f_1(a+tv)+v_2 f_2(a+tv)$.
+      - kind: computation
+        text: >-
+          **4.** כיוון ש-$f\in C^1(\mathbb{R}^2)$, $g$ גזירה ברציפות על $[0,1]$, ולפי כלל השרשרת (שיעור 5.5) וטענה 6.3.2(א):
+          $$g'(t)=v^T J_f(a+tv)\,v=v^T S(a+tv)\,v.$$
+      - kind: step
+        text: >-
+          **5.** כיוון ש-$v\ne0$ ו-$S(a+tv)$ חיובית מוגדרת לכל $t\in[0,1]$, מתקיים $g'(t)>0$ לכל $t\in[0,1]$. לכן $g$ עולה
+          ממש על $[0,1]$ (לפי משפט לגרנז' במשתנה אחד), ובפרט
+          $$v^T\big(f(b)-f(a)\big)=g(1)-g(0)>0.$$
+      - kind: step
+        text: >-
+          **6.** אם היה $f(b)=f(a)$, היה $v^T(f(b)-f(a))=0$, בסתירה לשלב 5. לכן $f(b)\ne f(a)$, ו-$f$ חד-חד-ערכית על כל
+          $\mathbb{R}^2$.
+      - kind: check
+        text: >-
+          שימו לב לעוצמת התוצאה: בשיעור 7.1 נראה ש-$\det J_f>0$ בכל נקודה **אינו** מבטיח חח"ע גלובלית (למשל $e^x\cos y, e^x\sin y$).
+          כאן החיוביות המוגדרת של החלק הסימטרי $\frac12(J_f+J_f^T)$ — תנאי חזק יותר מ-$\det J_f>0$ — מבטיחה חח"ע **גלובלית**
+          בשש שורות בלבד!
+      - kind: result
+        text: >-
+          $S(p)=\frac12(J_f(p)+J_f(p)^T)$ חיובית מוגדרת בכל נקודה, ולכן $(b-a)\cdot(f(b)-f(a))>0$ לכל $a\ne b$, ומכאן $f$
+          חד-חד-ערכית על $\mathbb{R}^2$.
+    source:
+      name: '79th William Lowell Putnam Mathematical Competition'
+      year: 2018
+      problem: 'Problem B5'
+      url: 'https://kskedlaya.org/putnam-archive/2018.pdf'
+      verified: '2026-12-05'
+      adapted: true
+
+  - id: W-6.3-c2
+    stars: 1
+    objectives: [OBJ-6.3-1, OBJ-6.3-2]
+    prompt: >-
+      לכל $n\ge2$ ולכל $c\in\mathbb{R}$ נגדיר את המטריצה הסימטרית $A_c\in\mathbb{R}^{n\times n}$ שכל איברי האלכסון שלה הם
+      $c$ וכל האיברים שמחוץ לאלכסון הם $1$, כלומר $A_c=(c-1)I_n+\mathbf{1}\mathbf{1}^T$ (כאשר $\mathbf{1}=(1,\dots,1)^T$).
+
+      (א) עבור $n=3$, חשבו את המינורים המובילים $\Delta_1,\Delta_2,\Delta_3$ ומצאו לפי קריטריון סילבסטר את כל ערכי $c$
+      שבהם $A_c$ חיובית מוגדרת.
+
+      (ב) לכל $n\ge2$, כתבו את התבנית הריבועית $Q_{A_c}(h)$ בצורה מפורשת, מצאו את כל הערכים העצמיים של $A_c$ (עם
+      ריבויים), וסווגו את $A_c$ לכל $c\in\mathbb{R}$ (חיובית מוגדרת, חיובית חצי מוגדרת, שלילית מוגדרת, שלילית חצי
+      מוגדרת, לא מוגדרת).
+    answer: >-
+      (א) $\Delta_1=c$, $\Delta_2=c^2-1$, $\Delta_3=(c-1)^2(c+2)$; חיובית מוגדרת אמ"ם $c>1$.
+      (ב) $Q_{A_c}(h)=(c-1)\|h\|_2^2+\big(\sum h_i\big)^2$; ערכים עצמיים $c-1$ (ריבוי $n-1$) ו-$c+n-1$ (ריבוי 1).
+      חיובית מוגדרת: $c>1$; חיובית חצי מוגדרת (לא מוגדרת): $c=1$; לא מוגדרת: $1-n<c<1$; שלילית חצי מוגדרת (לא מוגדרת):
+      $c=1-n$; שלילית מוגדרת: $c<1-n$.
+    solution:
+      - kind: idea
+        text: >-
+          המטריצה $\mathbf{1}\mathbf{1}^T$ היא מדרגה 1: על $\mathbf{1}$ היא כופלת ב-$n$, ועל כל וקטור שניצב ל-$\mathbf{1}$
+          היא מאפסת. הזזה ב-$(c-1)I_n$ מזיזה את כל הערכים העצמיים ב-$c-1$.
+      - kind: computation
+        text: >-
+          (א) עבור $n=3$: $\Delta_1=c$, $\Delta_2=c^2-1=(c-1)(c+1)$, ו-
+          $\Delta_3=\det\begin{pmatrix}c & 1 & 1\\ 1 & c & 1\\ 1 & 1 & c\end{pmatrix}=c(c^2-1)-1(c-1)+1(1-c)=(c-1)(c^2+c-2)=(c-1)^2(c+2)$.
+      - kind: theorem
+        text: >-
+          לפי קריטריון סילבסטר (משפט 6.3.8(א)), $\Delta_1>0,\ \Delta_2>0,\ \Delta_3>0$ מתקיימים יחד אם ורק אם $c>0$, $c^2>1$
+          ו-$c>-2$ (עם $c\ne1$), כלומר בדיוק כש-$c>1$.
+      - kind: computation
+        text: >-
+          (ב) לכל $n\ge2$ ולכל $h=(h_1,\dots,h_n)^T\in\mathbb{R}^n$:
+          $$Q_{A_c}(h)=h^T\big((c-1)I_n+\mathbf{1}\mathbf{1}^T\big)h=(c-1)\|h\|_2^2+(\mathbf{1}^Th)^2=(c-1)\sum_{i=1}^n h_i^2+\Big(\sum_{i=1}^n h_i\Big)^2.$$
+      - kind: computation
+        text: >-
+          עבור $u=\mathbf{1}$: $A_c\mathbf{1}=(c-1)\mathbf{1}+n\mathbf{1}=(c+n-1)\mathbf{1}$, כלומר $\lambda_{\max}=c+n-1$ הוא
+          ערך עצמי. לכל $v\in\mathbf{1}^\perp$ (כלומר $\sum_{i=1}^n v_i=0$, תת-מרחב ממימד $n-1$):
+          $A_c v=(c-1)v+(\mathbf{1}^Tv)\mathbf{1}=(c-1)v$, ולכן $\lambda_{\min}=c-1$ הוא ערך עצמי מריבוי $n-1$.
+      - kind: theorem
+        text: >-
+          כיוון ש-$c-1<c+n-1$ (כי $n\ge2$), ממשפט 6.3.4 מקבלים את הסיווג המלא:
+          $c>1$: חיובית מוגדרת; $c=1$: חיובית חצי מוגדרת ואינה מוגדרת ($\lambda=0,n$); $1-n<c<1$: לא מוגדרת
+          ($c-1<0<c+n-1$); $c=1-n$: שלילית חצי מוגדרת ואינה מוגדרת ($\lambda=-n,0$); $c<1-n$: שלילית מוגדרת.
+      - kind: check
+        text: >-
+          עבור $n=3$, מכפלת הערכים העצמיים $(c-1)^2(c+2)$ מתלכדת בדיוק עם $\Delta_3$ שחישבנו ב-(א). וב-$c=1-n$,
+          $Q_{A_{1-n}}(h)=-n\|h\|_2^2+(\sum h_i)^2\le0$ (בדיוק אי-שוויון קושי-שוורץ!), עם שוויון על $\operatorname{span}\{\mathbf{1}\}$.
+      - kind: result
+        text: >-
+          (א) $c>1$; (ב) ערכים עצמיים $c-1$ (ריבוי $n-1$) ו-$c+n-1$ (ריבוי 1), והסיווג נקבע לפי נקודות הסף $c=1-n$ ו-$c=1$.
+    source:
+      name: 'MIT 18.06 Linear Algebra (G. Strang), Spring 2010, Problem Set 8'
+      year: 2010
+      problem: 'Problem 1'
+      url: 'https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/mit18_06s10_pset8_s10_q/'
+      verified: '2026-12-05'
+      adapted: true

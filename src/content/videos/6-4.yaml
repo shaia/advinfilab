@@ -1,0 +1,24 @@
+- id: v-6-4-bazett
+  youtubeId: _Ffcr98c7EE
+  title: Multi-variable Optimization & the Second Derivative Test
+  channel: Dr. Trefor Bazett
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 13
+  why: >-
+    מציאת נקודות קריטיות והפעלת מבחן הנגזרת השנייה בשני משתנים בעזרת דטרמיננטת ההסיאן, כולל דוגמאות למינימום, מקסימום,
+    אוכף ומקרה שבו המבחן אינו מכריע (מסקנה 6.4.4 וטענה 6.4.6).
+  verified: '2026-12-05'
+- id: v-6-4-khan
+  youtubeId: NY-UOaLbhrE
+  title: Second partial derivative test
+  channel: Khan Academy
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 7
+  why: >-
+    האינטואיציה מאחורי מבחן הנגזרת השנייה בשני משתנים: הקשר בין סימן הדטרמיננטה וסימן $f_{xx}$ לבין צורת הגרף ליד נקודה
+    קריטית, והקישור לקירוב הריבועי של טיילור (משפט 6.4.3 ומסקנה 6.4.4).
+  verified: '2026-12-05'

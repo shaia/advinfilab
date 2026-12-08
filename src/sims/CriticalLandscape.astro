@@ -1,0 +1,7 @@
+---
+/** Lesson 6.2 figure: <Spread figure={CriticalLandscape} figureProps={{ preset, presets, x, y, thetaDeg, parabola, tasks }}>. */
+import CriticalLandscape, { type CriticalLandscapeProps } from './CriticalLandscape';
+type Props = CriticalLandscapeProps;
+---
+
+<CriticalLandscape client:visible {...Astro.props} />

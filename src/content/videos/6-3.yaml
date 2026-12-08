@@ -1,0 +1,25 @@
+- id: v-6-3-strang
+  youtubeId: vF7eyJ2g3kU
+  title: 'Lecture 27: Positive Definite Matrices and Minima'
+  channel: MIT OpenCourseWare
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 50
+  why: >-
+    הרצאה של גילברט סטרנג (MIT 18.06): חמש הדרכים השקולות לבדוק שמטריצה סימטרית חיובית מוגדרת — ערכים עצמיים חיוביים,
+    תבנית $x^TAx>0$, מינורים ראשיים מובילים חיוביים (קריטריון סילבסטר), צירים חיוביים בפירוק $LU$ ופירוק $A=R^TR$ — והקשר
+    לקווי הגובה האליפטיים ולמינימום של פונקציה בכמה משתנים. מתאים ישירות למשפטים 6.3.4 ו-6.3.7.
+  verified: '2026-12-05'
+- id: v-6-3-brightside
+  youtubeId: 0gADi9YZG_A
+  title: "Multivariable Calculus 17 | Taylor's Theorem — Examples & Hessian [dark version]"
+  channel: The Bright Side of Mathematics
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 11
+  why: >-
+    דוגמאות מפורשות לחישוב המטריצה ההסיאנית ולכתיבת האיבר הריבועי $\frac12 h^T H_f(a)h$ בפולינום טיילור מסדר שני, כהכנה
+    ישירה לקשר בין תבניות ריבועיות לסיווג נקודות קריטיות.
+  verified: '2026-12-05'

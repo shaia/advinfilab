@@ -1,0 +1,7 @@
+---
+/** Lesson 6.3 figure: <Spread figure={QuadraticForm} figureProps={{ preset, presets, a, b, c, theta, tasks }}>. */
+import QuadraticForm, { type QuadraticFormProps } from './QuadraticForm';
+type Props = QuadraticFormProps;
+---
+
+<QuadraticForm client:visible {...Astro.props} />

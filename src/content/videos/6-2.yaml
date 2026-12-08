@@ -1,0 +1,13 @@
+- id: v-6-2-brightside
+  youtubeId: 9MPZDoCOdaA
+  title: 'Multivariable Calculus 18 | Local Extrema [dark version]'
+  channel: 'The Bright Side of Mathematics'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 12
+  why: >-
+    הגדרת קיצון מקומי ומוחלט של פונקציה מ-$\mathbb{R}^n$ ל-$\mathbb{R}$, משפט פרמה בכמה משתנים (בנקודת קיצון מקומי
+    פנימית של פונקציה דיפרנציאבילית הגרדיאנט מתאפס), נקודות קריטיות ונקודות אוכף, כולל ההסבר מדוע התנאי הכרחי אך אינו
+    מספיק. מתאים להגדרה 6.2.1, משפט 6.2.2 והגדרות 6.2.4 ו-6.2.6.
+  verified: '2026-12-05'

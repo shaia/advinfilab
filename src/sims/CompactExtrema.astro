@@ -1,0 +1,7 @@
+---
+/** Lesson 6.5 figure: <Spread figure={CompactExtrema} figureProps={{ preset, presets, s, R, tasks }}>. */
+import CompactExtrema, { type CompactExtremaProps } from './CompactExtrema';
+type Props = CompactExtremaProps;
+---
+
+<CompactExtrema client:visible {...Astro.props} />

@@ -1,0 +1,7 @@
+---
+/** Lesson 6.1 figure: <Spread figure={TaylorSurface} figureProps={{ preset, presets, h1, h2, showP1, showP2, tasks }}>. */
+import TaylorSurface, { type TaylorSurfaceProps } from './TaylorSurface';
+type Props = TaylorSurfaceProps;
+---
+
+<TaylorSurface client:visible {...Astro.props} />
