@@ -1,0 +1,7 @@
+---
+/** Lesson 7.7 figure: <Spread figure={FuncDependence} figureProps={{ preset, presets, x, y, delta, tasks }}>. */
+import FuncDependence, { type FuncDependenceProps } from './FuncDependence';
+type Props = FuncDependenceProps;
+---
+
+<FuncDependence client:visible {...Astro.props} />

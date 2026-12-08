@@ -1,0 +1,344 @@
+lesson: '7.2'
+practice:
+  - id: W-7.2-01
+    level: basic
+    objectives: [OBJ-7.2-1]
+    prompt: >-
+      תהי $A=\begin{pmatrix}3 & 0\\ 0 & \frac12\end{pmatrix}$. חשבו את $\|A\|_{\mathrm{op}}$ ואת $\|A^{-1}\|_{\mathrm{op}}$,
+      ומצאו את הקבוע $c>0$ הגדול ביותר שעבורו $\|Av\|_2\ge c\|v\|_2$ לכל $v\in\mathbb{R}^2$.
+    answer: >-
+      $\|A\|_{\mathrm{op}}=3$, $\|A^{-1}\|_{\mathrm{op}}=2$, והקבוע הגדול ביותר הוא $c=\frac12=\|A^{-1}\|_{\mathrm{op}}^{-1}$.
+    solution:
+      - kind: idea
+        text: >-
+          למטריצה אלכסונית הנורמה האוקלידית של האופרטור היא המקסימום של ערכי האלכסון המוחלטים, והחסם התחתון בא מההופכית.
+      - kind: computation
+        text: >-
+          $A^{-1}=\operatorname{diag}(\frac13,2)$, ולכן $\|A\|_{\mathrm{op}}=3$ ו-$\|A^{-1}\|_{\mathrm{op}}=2$.
+      - kind: step
+        text: >-
+          לכל $v$, $\|v\|_2=\|A^{-1}Av\|_2\le 2\|Av\|_2\implies \|Av\|_2\ge\frac12\|v\|_2$. וב-$v=e_2$ מתקבל שוויון
+          $\|Ae_2\|_2=\frac12\|e_2\|_2$, כך ש-$\frac12$ חד.
+      - kind: result
+        text: >-
+          $\|A\|_{\mathrm{op}}=3$, $\|A^{-1}\|_{\mathrm{op}}=2$, $c=\frac12$.
+
+  - id: W-7.2-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.2-2]
+    prompt: >-
+      מדוע בהוכחת החלק "על סביבה פתוחה" של משפט הפונקציה ההפוכה מפעילים את משפט נקודת השבת של בנך על הכדור **הסגור**
+      $B[a,r]$ ולא על הכדור הפתוח $B(a,r)$? תנו דוגמה לכיווץ של קטע פתוח לתוך עצמו בלי נקודת שבת.
+    answer: >-
+      משפט בנך דורש מרחב שלם; כדור פתוח אינו סגור ולכן אינו שלם. דוגמה: $\varphi(x)=\frac{x+1}{2}$ על $(-1,1)$.
+    solution:
+      - kind: idea
+        text: >-
+          תת-קבוצה של $\mathbb{R}^n$ שלמה אם ורק אם היא סגורה (משפט 2.2.1).
+      - kind: step
+        text: >-
+          $B[a,r]$ סגור ב-$\mathbb{R}^n$ השלם, ולכן הוא מרחב מטרי שלם. $B(a,r)$ אינו סגור ולכן אינו שלם.
+      - kind: step
+        text: >-
+          דוגמה: $\varphi(x)=\frac{x+1}{2}$ על $(-1,1)$ מקיימת $|\varphi(x)-\varphi(y)|=\frac12|x-y|$ ומעבירה $(-1,1)$ לתוך
+          $(0,1)\subseteq(-1,1)$, אך נקודת השבת היחידה שלה היא $x=1\notin(-1,1)$.
+      - kind: result
+        text: >-
+          חובה לעבוד על $B[a,r]$ השלם; דוגמה נגדית: $\frac{x+1}{2}$ על $(-1,1)$.
+
+  - id: W-7.2-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.2-4]
+    prompt: >-
+      קבעו לאילו מההעתקות הבאות מתקיים שהן העתקות פתוחות על כל $\mathbb{R}^2$ (או $\mathbb{R}$), ונמקו:
+      (א) $f(x)=x^2$ על $\mathbb{R}$;
+      (ב) $F(x,y)=(e^x\cos y,\ e^x\sin y)$ על $\mathbb{R}^2$;
+      (ג) $P(x,y)=(x,0)$ על $\mathbb{R}^2$.
+    answer: >-
+      (א) לא פתוחה ($f((-1,1))=[0,1)$). (ב) פתוחה ($\det J_F=e^{2x}>0$ בכל $\mathbb{R}^2$). (ג) לא פתוחה (התמונה ציר $x$, פנים ריק).
+    solution:
+      - kind: idea
+        text: >-
+          מפעילים את מסקנה 7.2.8 (משפט ההעתקה הפתוחה) כש-$\det J\ne0$ בכל נקודה, ומראים קבוצה פתוחה שתמונתה לא פתוחה כשהדבר נכשל.
+      - kind: step
+        text: >-
+          (א) $(-1,1)$ פתוחה, אך $f((-1,1))=[0,1)$ אינה פתוחה (0 אינה נקודה פנימית).
+      - kind: theorem
+        text: >-
+          (ב) $\det J_F(x,y)=e^{2x}>0$ בכל $\mathbb{R}^2$, ולפי משפט ההעתקה הפתוחה (מסקנה 7.2.8) $F$ העתקה פתוחה.
+      - kind: step
+        text: >-
+          (ג) $P(\mathbb{R}^2)=\mathbb{R}\times\{0\}$ אינה פתוחה ב-$\mathbb{R}^2$.
+      - kind: result
+        text: >-
+          (א) לא; (ב) כן; (ג) לא.
+
+  - id: W-7.2-04
+    level: mid
+    objectives: [OBJ-7.2-1, OBJ-7.2-2]
+    prompt: >-
+      תהי $F(x,y)=(x+0.1x^2,\ y+0.1y^2)$ סביב $a=(0,0)$ עם $A=DF(0,0)=I_2$. מצאו $r>0$ שעבורו
+      $\|I-DF(x,y)\|_{\mathrm{op}}\le\frac12$ על $B[0,r]$, וכתבו את רדיוס כדור היעד המובטח בתמונה ואת חסם הליפשיץ של $F^{-1}$.
+    answer: >-
+      על $B[0,2.5]$ מתקיים $\|I-DF\|_{\mathrm{op}}\le\frac12$; התמונה מכילה $B(0,1.25)$, ו-$F^{-1}$ ליפשיצית עם קבוע $2$.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים $I-DF(x,y)=\operatorname{diag}(-0.2x,-0.2y)$ ומשתמשים בחסמי ההוכחה עם $A=I_2$.
+      - kind: computation
+        text: >-
+          $\|I-DF(x,y)\|_{\mathrm{op}}=0.2\max(|x|,|y|)\le0.2\|(x,y)\|_2$. לכן עבור $r=2.5$ מתקיים $\|I-DF\|_{\mathrm{op}}\le0.5$ על $B[0,2.5]$.
+      - kind: theorem
+        text: >-
+          מההוכחה: $\|F(p)-F(q)\|_2\ge\frac12\|p-q\|_2$ (קבוע ליפשיץ 2 ל-$F^{-1}$), ו-$F(B[0,r])\supseteq B(0,\frac{r}{2})=B(0,1.25)$.
+      - kind: result
+        text: >-
+          $r=2.5$, כדור היעד $B(0,1.25)$, קבוע ליפשיץ $2$.
+
+  - id: W-7.2-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.2-1]
+    prompt: >-
+      הסבירו מדוע אי אפשר להוכיח ש-$H(x)=x-A^{-1}F(x)$ מקיימת $\|H(x_1)-H(x_2)\|_2\le\frac12\|x_1-x_2\|_2$ על ידי
+      כתיבת "$H(x_1)-H(x_2)=DH(\xi)(x_1-x_2)$", וכיצד מתקנים את הצעד הזה בהוכחה.
+    answer: >-
+      לפונקציה וקטורית אין שוויון ערך ממוצע עם נקודה אחת $\xi$ (טענה 5.6.3); משתמשים באי-שוויון הערך הממוצע (משפט 5.6.4) על הכדור הקמור $B[a,r]$.
+    solution:
+      - kind: idea
+        text: >-
+          משווים בין משפט 5.6.2 (שוויון לפונקציה ממשית) לבין משפט 5.6.4 (אי-שוויון לפונקציה וקטורית).
+      - kind: step
+        text: >-
+          עבור $n\ge2$, הפונקציה $H:B[a,r]\to\mathbb{R}^n$ וקטורית, ואין לה נקודה אחת $\xi$ המקיימת שוויון ערך ממוצע
+          (למשל $(\cos t,\sin t)$).
+      - kind: theorem
+        text: >-
+          במקום שוויון מפעילים את אי-שוויון הערך הממוצע (משפט 5.6.4) על הכדור הקמור $B[a,r]$:
+          $\|H(x_1)-H(x_2)\|_2\le\sup_{x\in B[a,r]}\|DH(x)\|_{\mathrm{op}}\,\|x_1-x_2\|_2\le\frac12\|x_1-x_2\|_2$.
+      - kind: result
+        text: >-
+          משתמשים באי-שוויון הערך הממוצע (5.6.4) על הקבוצה הקמורה $B[a,r]$.
+
+  - id: W-7.2-06
+    level: mid
+    objectives: [OBJ-7.2-3]
+    prompt: >-
+      עבור $f(x)=\frac12 x+x^2\sin\frac1x$ ($x\ne0$) ו-$f(0)=0$: חשבו את $f'(0)$ מההגדרה, חשבו את $f'(x)$ ל-$x\ne0$,
+      והוכיחו ש-$f$ אינה חד-חד-ערכית באף סביבה של $0$.
+    answer: >-
+      $f'(0)=\frac12$; $f'(x)=\frac12+2x\sin\frac1x-\cos\frac1x$; ב-$x_k=\frac{1}{2\pi k}$ מתקיים $f'(x_k)=-\frac12<0$,
+      וב-$y_k=\frac{1}{(2k+1)\pi}$ מתקיים $f'(y_k)=\frac32>0$, ולכן $f$ עולה ויורדת אינסוף פעמים ליד $0$.
+    solution:
+      - kind: idea
+        text: >-
+          נגזרת שמשנה סימן בכל סביבה של $0$ יוצרת נקודות קיצון מקומיות השואפות ל-$0$ ושוללת מונוטוניות וחד-חד-ערכיות.
+      - kind: computation
+        text: >-
+          $f'(0)=\lim_{x\to0}(\frac12+x\sin\frac1x)=\frac12>0$. לכל $x\ne0$: $f'(x)=\frac12+2x\sin\frac1x-\cos\frac1x$.
+      - kind: step
+        text: >-
+          ב-$x_k=\frac{1}{2\pi k}$ מתקיים $f'(x_k)=\frac12-1=-\frac12<0$, וב-$y_k=\frac{1}{(2k+1)\pi}$ מתקיים
+          $f'(y_k)=\frac12+1=\frac32>0$. מאחר ש-$f'$ רציפה מחוץ ל-$0$, $f$ יורדת בקטע סביב $x_k$ ועולה בקטע סביב $y_k$.
+      - kind: step
+        text: >-
+          בכל סביבה $(-\delta,\delta)$ קיימים קטעים שבהם $f$ עולה וקטעים שבהם $f$ יורדת, ולכן לפי משפט ערך הביניים $f$
+          מקבלת ערכים זהים בשתי נקודות שונות — אינה חח"ע.
+      - kind: result
+        text: >-
+          $f'(0)=\frac12>0$, אך $f\notin C^1$ ואינה חח"ע בשום סביבה של $0$.
+
+  - id: W-7.2-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.2-2]
+    prompt: >-
+      הסבירו מדוע תנאי הליפשיץ $\|G(y_1)-G(y_2)\|_2\le 2\|A^{-1}\|_{\mathrm{op}}\|y_1-y_2\|_2$ של ההופכית $G$ אינו
+      מספיק כדי להוכיח ש-$G$ דיפרנציאבילית, ותארו בקצרה כיצד מוכיחים את הדיפרנציאביליות של $G$ בנקודה $y=F(x)$.
+    answer: >-
+      ליפשיץ גורר רציפות בלבד ($|x|$ ליפשיצית ואינה גזירה); הדיפרנציאביליות מוכחת מההגדרה בעזרת $h=G(y+k)-G(y)$ ו-$F(x+h)-F(x)=k$.
+    solution:
+      - kind: idea
+        text: >-
+          מפרידים בין רציפות (מליפשיץ) לבין הוכחת $G(y+k)-G(y)-DF(x)^{-1}k=o(\|k\|)$ ישירות מהדיפרנציאביליות של $F$.
+      - kind: step
+        text: >-
+          $x\mapsto|x|$ ליפשיצית עם קבוע 1 ואינה גזירה ב-$0$: ליפשיץ אינו נותן גזירות.
+      - kind: step
+        text: >-
+          להוכחת $DG(y)=DF(x)^{-1}$: נסמן $h=G(y+k)-G(y)$, כך ש-$k=F(x+h)-F(x)=DF(x)h+r(h)$ עם $r(h)=o(\|h\|)$. כופלים
+          ב-$DF(x)^{-1}$ ומקבלים $h-DF(x)^{-1}k=-DF(x)^{-1}r(h)$. מאחר ש-$\|h\|\le C\|k\|$ (מליפשיץ!), השארית היא
+          $o(\|h\|)=o(\|k\|)$.
+      - kind: result
+        text: >-
+          ליפשיץ משמש להחליף $o(\|h\|)$ ב-$o(\|k\|)$ בהוכחת הדיפרנציאביליות מההגדרה.
+
+  - id: W-7.2-08
+    level: exam
+    objectives: [OBJ-7.2-1, OBJ-7.2-2]
+    prompt: >-
+      תהי $F\in C^1(\mathbb{R}^n,\mathbb{R}^n)$ המקיימת $\|DF(x)-I_n\|_{\mathrm{op}}\le\frac13$ לכל $x\in\mathbb{R}^n$.
+      הוכיחו ש-$F$ היא דיפאומורפיזם גלובלי מ-$\mathbb{R}^n$ **על** כל $\mathbb{R}^n$.
+    answer: >-
+      $\|F(x_1)-F(x_2)\|_2\ge\frac23\|x_1-x_2\|_2$ נותן חח"ע; ולכל $y\in\mathbb{R}^n$, $\Phi_y(x)=x+y-F(x)$ היא כיווץ עם קבוע $\frac13$ על $\mathbb{R}^n$ השלם, ולכן על.
+    solution:
+      - kind: idea
+        text: >-
+          מפעילים בדיוק את הוכחת שיעור 7.2 על כל המרחב הקמור והשלם $\mathbb{R}^n$!
+      - kind: step
+        text: >-
+          נסמן $H(x)=x-F(x)$. אז $\|DH(x)\|_{\mathrm{op}}=\|I-DF(x)\|_{\mathrm{op}}\le\frac13$ בכל $\mathbb{R}^n$ הקמור.
+          לפי אי-שוויון הערך הממוצע (5.6.4): $\|H(x_1)-H(x_2)\|_2\le\frac13\|x_1-x_2\|_2$.
+      - kind: step
+        text: >-
+          מאי-שוויון המשולש ההפוך: $\|F(x_1)-F(x_2)\|_2\ge\|x_1-x_2\|_2-\|H(x_1)-H(x_2)\|_2\ge\frac23\|x_1-x_2\|_2$,
+          ולכן $F$ חח"ע על $\mathbb{R}^n$.
+      - kind: step
+        text: >-
+          לכל $y\in\mathbb{R}^n$, נגדיר $\Phi_y(x)=y+H(x)$. אז $\|\Phi_y(x_1)-\Phi_y(x_2)\|_2\le\frac13\|x_1-x_2\|_2$ על
+          $\mathbb{R}^n$ השלם. לפי משפט בנך (2.3.4) קיימת נקודת שבת יחידה $x$, כלומר $F(x)=y$: $F$ על $\mathbb{R}^n$.
+      - kind: step
+        text: >-
+          לכל $x$, $\|I-DF(x)\|_{\mathrm{op}}\le\frac13<1$, ולכן לפי טור נוימן (2.4) $DF(x)$ הפיכה. ממשפט 7.1.3 ההופכית
+          $F^{-1}\in C^1(\mathbb{R}^n,\mathbb{R}^n)$.
+      - kind: result
+        text: >-
+          $F:\mathbb{R}^n\to\mathbb{R}^n$ היא דיפאומורפיזם גלובלי על כל $\mathbb{R}^n$.
+
+  - id: W-7.2-09
+    level: exam
+    objectives: [OBJ-7.2-4]
+    prompt: >-
+      תהי $U\subseteq\mathbb{R}^n$ קבוצה פתוחה, $F\in C^1(U,\mathbb{R}^n)$ עם $\det J_F(x)\ne0$ לכל $x\in U$, ונניח
+      ש-$F$ חד-חד-ערכית על $U$. הוכיחו ש-$W=F(U)$ פתוחה וש-$F:U\to W$ היא דיפאומורפיזם גלובלי.
+    answer: >-
+      לפי משפט ההעתקה הפתוחה $W=F(U)$ פתוחה; ולכל $b=F(a)\in W$, $F^{-1}$ מתלכדת בסביבה פתוחה של $b$ עם ההופכית המקומית $C^1$ של משפט 7.1.3.
+    solution:
+      - kind: idea
+        text: >-
+          החד-חד-ערכיות הגלובלית מבטיחה שההופכית הגלובלית $F^{-1}$ מתלכדת מקומית עם כל הופכית מקומית $C^1$.
+      - kind: theorem
+        text: >-
+          מאחר ש-$\det J_F(x)\ne0$ לכל $x\in U$, לפי משפט ההעתקה הפתוחה (מסקנה 7.2.8) $W=F(U)$ פתוחה.
+      - kind: step
+        text: >-
+          יהי $b\in W$ ו-$a=F^{-1}(b)\in U$. לפי משפט 7.1.3 יש סביבות פתוחות $V\ni a$ (ב-$U$) ו-$W_0\ni b$ (ב-$W$)
+          והופכית מקומית $g\in C^1(W_0,V)$ כך ש-$F(g(y))=y$ לכל $y\in W_0$.
+      - kind: step
+        text: >-
+          מאחר ש-$F$ חח"ע על כל $U$, בהכרח $g(y)=F^{-1}(y)$ לכל $y\in W_0$. לכן $F^{-1}$ היא $C^1$ בסביבת כל נקודה
+          $b\in W$, כלומר $F^{-1}\in C^1(W,U)$.
+      - kind: result
+        text: >-
+          $W=F(U)$ פתוחה ו-$F:U\to W$ דיפאומורפיזם גלובלי.
+
+  - id: W-7.2-10
+    level: exam
+    objectives: [OBJ-7.2-4]
+    prompt: >-
+      תהי $U\subseteq\mathbb{R}^n$ פתוחה וחסומה, ו-$F\in C^1(\overline{U},\mathbb{R}^n)$ (כלומר $F$ מוגדרת ו-$C^1$ על
+      קבוצה פתוחה המכילה את $\overline{U}$) עם $\det J_F(x)\ne0$ לכל $x\in U$. הוכיחו שהגבול של התמונה מוכל בתמונת
+      הגבול: $\partial(F(U))\subseteq F(\partial U)$.
+    answer: >-
+      $F(\overline{U})$ קומפקטית ולכן סגורה, ו-$F(U)$ פתוחה (מסקנה 7.2.8); לכן $\partial(F(U))=\overline{F(U)}\setminus F(U)\subseteq F(\overline{U})\setminus F(U)\subseteq F(\partial U)$.
+    solution:
+      - kind: idea
+        text: >-
+          משלבים את משפט ההעתקה הפתוחה ($F(U)$ פתוחה) עם קומפקטיות של $\overline{U}$ ($F(\overline{U})$ סגורה).
+      - kind: step
+        text: >-
+          $\overline{U}$ סגורה וחסומה ולכן קומפקטית; $F$ רציפה עליה ולכן $F(\overline{U})$ קומפקטית ובפרט סגורה (משפט 3.4.1).
+          לכן $\overline{F(U)}\subseteq F(\overline{U})$.
+      - kind: theorem
+        text: >-
+          לפי משפט ההעתקה הפתוחה (מסקנה 7.2.8), $F(U)$ פתוחה, כלומר $\operatorname{int}(F(U))=F(U)$.
+      - kind: step
+        text: >-
+          לכן $\partial(F(U))=\overline{F(U)}\setminus\operatorname{int}(F(U))=\overline{F(U)}\setminus F(U)\subseteq F(\overline{U})\setminus F(U)\subseteq F(\overline{U}\setminus U)=F(\partial U)$.
+      - kind: result
+        text: >-
+          $\partial(F(U))\subseteq F(\partial U)$.
+
+challenge:
+  - id: W-7.2-c1
+    stars: 1
+    objectives: [OBJ-7.2-4]
+    prompt: >-
+      תהי $F\in C^1(\mathbb{R}^n,\mathbb{R}^n)$ המקיימת $\det J_F(x)\ne0$ לכל $x\in\mathbb{R}^n$, וכן את תנאי החסם
+      התחתון הגלובלי: קיים $c>0$ כך ש-$\|F(x_1)-F(x_2)\|_2\ge c\|x_1-x_2\|_2$ לכל $x_1,x_2\in\mathbb{R}^n$. הוכיחו ש-$F$
+      היא דיפאומורפיזם גלובלי מ-$\mathbb{R}^n$ **על** כל $\mathbb{R}^n$ (בלי להניח שהיא קרובה ל-$I_n$!).
+    answer: >-
+      מהחסם $F$ חח"ע ו-$W=F(\mathbb{R}^n)$ סגורה; ממשפט ההעתקה הפתוחה $W$ פתוחה ולא ריקה; לכן על כל קטע מ-$F(0)$
+      ל-$y$ הסופרמום $t^*=\sup\{t\in[0,1]: (1-t)F(0)+ty\in W\}$ חייב להיות $1$, ומכאן $F(\mathbb{R}^n)=\mathbb{R}^n$.
+    solution:
+      - kind: idea
+        text: >-
+          מוכיחים ש-$W=F(\mathbb{R}^n)$ לא ריקה, סגורה ופתוחה, ומסיקים ש-$W=\mathbb{R}^n$ בטיעון סופרמום אלמנטרי על
+          הקטע בין $F(0)$ לכל $y\in\mathbb{R}^n$ (שלמות $\mathbb{R}$, שיעור 0.2).
+      - kind: step
+        text: >-
+          מהחסם $\|F(x_1)-F(x_2)\|_2\ge c\|x_1-x_2\|_2$, $F$ חד-חד-ערכית על $\mathbb{R}^n$.
+      - kind: step
+        text: >-
+          נוכיח ש-$W=F(\mathbb{R}^n)$ סגורה: תהי $y_k=F(x_k)\to y$. אז $(y_k)$ סדרת קושי, ומהחסם
+          $\|x_k-x_m\|_2\le\frac1c\|y_k-y_m\|_2$, ולכן $(x_k)$ סדרת קושי ב-$\mathbb{R}^n$ השלם ומתכנסת ל-$x$. מרציפות $F$,
+          $y=\lim F(x_k)=F(x)\in W$.
+      - kind: theorem
+        text: >-
+          לפי משפט ההעתקה הפתוחה (מסקנה 7.2.8), $W=F(\mathbb{R}^n)$ גם פתוחה ולא ריקה (מכילה את $y_0=F(0)$). לכל
+          $y\in\mathbb{R}^n$, נגדיר $S=\{t\in[0,1]:\ y_0+t(y-y_0)\in W\}$. מתקיים $0\in S$ ו-$S$ חסומה מלעיל ב-$1$,
+          ולכן קיים $t^*=\sup S\in[0,1]$ (שלמות $\mathbb{R}$). כיוון ש-$W$ סגורה, הנקודה $p^*=y_0+t^*(y-y_0)$ שייכת
+          ל-$W$. אילו $t^*<1$, כיוון ש-$W$ פתוחה קיים כדור $B(p^*,\varepsilon)\subseteq W$, ולכן יש $t\in(t^*,1]$ עם
+          $y_0+t(y-y_0)\in W$, בסתירה להגדרת $t^*$. לכן $t^*=1$ ו-$y\in W$, כלומר $F(\mathbb{R}^n)=\mathbb{R}^n$, וממסקנה
+          7.2.8(ב) $F$ דיפאומורפיזם גלובלי.
+      - kind: result
+        text: >-
+          $F:\mathbb{R}^n\to\mathbb{R}^n$ היא דיפאומורפיזם גלובלי על כל $\mathbb{R}^n$.
+    source:
+      name: 'M. Spivak, Calculus on Manifolds (1965), as quoted in M. Chien, Spivak Solutions (2024)'
+      year: 1965
+      problem: 'Chapter 2, Problem 37'
+      url: 'https://maxlchien.github.io/downloads/Spivak%20Solutions%20Only.pdf'
+      verified: '2026-12-05'
+      adapted: true
+
+  - id: W-7.2-c2
+    stars: 2
+    objectives: [OBJ-7.2-1, OBJ-7.2-2]
+    prompt: >-
+      תהי $F\in C^1(\mathbb{R}^n,\mathbb{R}^n)$ כך שלכל $x,v\in\mathbb{R}^n$ מתקיים
+      $\langle DF(x)v,\ v\rangle\ge c\|v\|_2^2$ עבור קבוע $c>0$ (העתקה מונוטונית בחוזקה). הוכיחו ש-$F$ היא דיפאומורפיזם
+      גלובלי מ-$\mathbb{R}^n$ על כל $\mathbb{R}^n$.
+    answer: >-
+      לכל $x$, $\ker DF(x)=\{0\}$ ולכן $\det J_F(x)\ne0$; ועל הקטע בין $x_1$ ל-$x_2$, משפט הערך הממוצע על $\varphi(t)=\langle F(x_1+t(x_2-x_1)), x_2-x_1\rangle$ נותן $\|F(x_2)-F(x_1)\|_2\ge c\|x_2-x_1\|_2$, ואז מפעילים את W-7.2-c1.
+    solution:
+      - kind: idea
+        text: >-
+          מוכיחים ש-$\det J_F(x)\ne0$ בכל נקודה וש-$F$ מקיימת את החסם התחתון הגלובלי $\|F(x_2)-F(x_1)\|_2\ge c\|x_2-x_1\|_2$.
+      - kind: step
+        text: >-
+          אם $DF(x)v=0$, אז $0=\langle DF(x)v,v\rangle\ge c\|v\|_2^2\implies v=0$. לכן $\ker DF(x)=\{0\}$ ו-$\det J_F(x)\ne0$ לכל $x$.
+      - kind: step
+        text: >-
+          יהיו $x_1\ne x_2$, $v=x_2-x_1$, ונגדיר $\varphi(t)=\langle F(x_1+tv),v\rangle$ על $[0,1]$. לפי לגרנז' קיים $\tau\in(0,1)$
+          עם $\langle F(x_2)-F(x_1),v\rangle=\varphi(1)-\varphi(0)=\varphi'(\tau)=\langle DF(x_1+\tau v)v,v\rangle\ge c\|v\|_2^2$.
+      - kind: step
+        text: >-
+          לפי אי-שוויון קושי-שוורץ, $\|F(x_2)-F(x_1)\|_2\|v\|_2\ge\langle F(x_2)-F(x_1),v\rangle\ge c\|v\|_2^2$, ומחלוקה
+          ב-$\|v\|_2>0$ מקבלים $\|F(x_2)-F(x_1)\|_2\ge c\|x_2-x_1\|_2$.
+      - kind: theorem
+        text: >-
+          כמו ב-W-7.2-c1, התמונה $F(\mathbb{R}^n)$ לא ריקה, פתוחה (מסקנה 7.2.8) וסגורה (מהחסם התחתון ושלמות $\mathbb{R}^n$),
+          ולכן מטיעון הסופרמום על כל קטע $[F(0),y]$ מתקיים $F(\mathbb{R}^n)=\mathbb{R}^n$, ו-$F$ דיפאומורפיזם גלובלי.
+      - kind: result
+        text: >-
+          $F:\mathbb{R}^n\to\mathbb{R}^n$ היא דיפאומורפיזם גלובלי על כל $\mathbb{R}^n$.
+    source:
+      name: 'Jiří Lebl, Basic Analysis II: Introduction to Real Analysis, Volume II'
+      year: 2026
+      problem: 'Section 8.5, Problem 5'
+      url: 'https://www.jirka.org/ra/realanal.pdf'
+      verified: '2026-12-05'
+      adapted: true

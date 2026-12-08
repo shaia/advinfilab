@@ -1,0 +1,322 @@
+lesson: '7.7'
+practice:
+  - id: W-7.7-01
+    level: basic
+    objectives: [OBJ-7.7-1, OBJ-7.7-3]
+    prompt: >-
+      הוכיחו ש-$f_1(x,y)=x+y$ ו-$f_2(x,y)=e^{x+y}+x+y$ תלויות פונקציונלית על $\mathbb{R}^2$, וחשבו את $\operatorname{rank} J_f(x,y)$.
+    answer: >-
+      $F(u,v)=v-e^u-u$ מקיימת $\nabla F=(-e^u-1,1)\ne(0,0)$ בכל $\mathbb{R}^2$ ו-$F\circ f\equiv0$; $\operatorname{rank} J_f\equiv1$.
+    solution:
+      - kind: idea
+        text: >-
+          מוצאים קשר מפורש $f_2=e^{f_1}+f_1$ ובודקים $\nabla F\ne0$ על כל $\mathbb{R}^2$.
+      - kind: computation
+        text: >-
+          נגדיר $F(u,v)=v-e^u-u$ על $W=\mathbb{R}^2$. אז $\partial_v F\equiv1\ne0$, ולכן $\nabla F\ne(0,0)$ בכל $\mathbb{R}^2$,
+          ו-$F(f_1,f_2)=0$.
+      - kind: computation
+        text: >-
+          $J_f(x,y)=\begin{pmatrix}1 & 1\\ e^{x+y}+1 & e^{x+y}+1\end{pmatrix}$: שורה 2 היא כפולה של שורה 1, ושורה 1 שונה מ-$0$,
+          ולכן $\operatorname{rank} J_f(x,y)=1$ לכל $(x,y)$.
+      - kind: result
+        text: >-
+          תלויות פונקציונלית עם $F(u,v)=v-e^u-u$; $\operatorname{rank} J_f\equiv1$.
+
+  - id: W-7.7-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.7-1]
+    prompt: >-
+      מדוע בהגדרת תלות פונקציונלית (הגדרה 7.7.1) לא מספיק לדרוש "$F\not\equiv0$" אלא חובה לדרוש $\nabla F(w)\ne0$
+      בכל נקודה של קבוצה פתוחה $W\supseteq f(U)$? תנו דוגמה נגדית מפורשת.
+    answer: >-
+      אחרת גם $f(x,y)=(x,y)$ על $U=B(0,1)$ הייתה "תלויה", כי $F(u,v)=(\max\{0,u^2+v^2-1\})^2\in C^1(\mathbb{R}^2)$ אינה זהותית אפס ומתאפסת על $f(U)=B(0,1)$ (ושם $\nabla F=0$).
+    solution:
+      - kind: idea
+        text: >-
+          פונקציה חלקה יכולה להתאפס על כדור פתוח שלם ולהיות שונה מאפס מחוצה לו, אך אז הגרדיאנט שלה מתאפס על כל הכדור.
+      - kind: step
+        text: >-
+          עבור $f(x,y)=(x,y)$ על $U=B(0,1)$ מתקיים $J_f=I_2$ (דרגה $2$, בלתי תלויות).
+      - kind: step
+        text: >-
+          הפונקציה $F(u,v)=(\max\{0,u^2+v^2-1\})^2$ שייכת ל-$C^1(\mathbb{R}^2)$, מקיימת $F(2,0)=9\ne0$ ו-$F\circ f\equiv0$ על $U$,
+          אך $\nabla F(w)=0$ לכל $w\in B(0,1)$. הדרישה $\nabla F\ne0$ חוסמת זאת ומאפשרת את הוכחת משפט 7.7.2.
+      - kind: result
+        text: >-
+          בלי $\nabla F\ne0$ גם העתקת הזהות על כדור הייתה נחשבת "תלויה".
+
+  - id: W-7.7-03
+    level: basic
+    objectives: [OBJ-7.7-1]
+    prompt: >-
+      הוכיחו ש-$f_1(x,y)=x+y$ ו-$f_2(x,y)=x^2+y^2$ אינן תלויות פונקציונלית על $\mathbb{R}^2$.
+    answer: >-
+      $\det J_f(x,y)=2(y-x)\ne0$ בכל נקודה עם $x\ne y$ (למשל ב-$(1,0)$ הדטרמיננטה $-2$), ובסתירה למשפט 7.7.2.
+    solution:
+      - kind: idea
+        text: >-
+          מספיקה נקודה אחת שבה $\operatorname{rank} J_f=2$ כדי לשלול תלות פונקציונלית על כל קבוצה פתוחה המכילה אותה (משפט 7.7.2).
+      - kind: computation
+        text: >-
+          $J_f(x,y)=\begin{pmatrix}1 & 1\\ 2x & 2y\end{pmatrix}$, $\det J_f(x,y)=2(y-x)$. בנקודה $(1,0)$ מתקיים $\det J_f(1,0)=-2\ne0$.
+      - kind: theorem
+        text: >-
+          לפי משפט 7.7.2, תלות פונקציונלית הייתה מחייבת $\operatorname{rank} J_f<2$ בכל נקודה. סתירה.
+      - kind: result
+        text: >-
+          $f_1,f_2$ אינן תלויות פונקציונלית על $\mathbb{R}^2$.
+
+  - id: W-7.7-04
+    level: mid
+    objectives: [OBJ-7.7-3]
+    prompt: >-
+      בדקו אם $f_1(x,y,z)=x+y+z$, $f_2(x,y,z)=xy+yz+zx$ ו-$f_3(x,y,z)=x^2+y^2+z^2-2(x+y+z)$ תלויות פונקציונלית על
+      $\mathbb{R}^3$, ומצאו את הקשר המפורש.
+    answer: >-
+      כן: $f_3=f_1^2-2f_2-2f_1$, כלומר $F(u,v,w)=w-u^2+2v+2u$ עם $\nabla F=(-2u+2,2,1)\ne0$ בכל $\mathbb{R}^3$.
+    solution:
+      - kind: idea
+        text: >-
+          משתמשים בזהות $x^2+y^2+z^2=(x+y+z)^2-2(xy+yz+zx)$.
+      - kind: computation
+        text: >-
+          $f_3=(x+y+z)^2-2(xy+yz+zx)-2(x+y+z)=f_1^2-2f_2-2f_1$.
+      - kind: step
+        text: >-
+          עבור $F(u,v,w)=w-u^2+2v+2u$ על $W=\mathbb{R}^3$: $\partial_w F\equiv1\ne0$, לכן $\nabla F\ne0$ בכל $\mathbb{R}^3$ ו-$F\circ f\equiv0$.
+      - kind: result
+        text: >-
+          תלויות פונקציונלית עם $f_3=f_1^2-2f_2-2f_1$.
+
+  - id: W-7.7-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.7-2]
+    prompt: >-
+      בהוכחת משפט 7.7.5 (משפט הדרגה הקבועה), היכן בדיוק נדרש ש-$\operatorname{rank} J_f(x)=r$ בכל הסביבה (ולא רק בנקודה $a$),
+      והיכן נדרש לבחור תיבה פתוחה $Q\times R$?
+    answer: >-
+      דרגה $r$ בכל הסביבה נדרשת כדי ש-$\partial_{u_s}h_j(u)=0$ יתקיים בכל נקודה של $Q\times R$ (ולא רק ב-$u_0$); והתיבה $Q\times R$ מבטיחה ש-$R$ פתוחה וקשירה מסילתית, כדי שמשפט 5.6.8 יסיק ש-$h_j$ אינה תלויה ב-$u''$.
+    solution:
+      - kind: idea
+        text: >-
+          עוקבים אחרי שלבים 4 ו-5 בהוכחת משפט 7.7.5 ומצביעים על התפקיד המדויק של כל הנחה.
+      - kind: step
+        text: >-
+          בשלב 4: מהשוואת הדרגה $\operatorname{rank} J_h(u)=\operatorname{rank} J_f(x)=r$ בכל $u\in Q\times R$, מקבלים
+          שכל הבלוק $B(u)=(\partial_{u_s}h_j(u))_{j,s>r}$ הוא אפס **בכל $u\in Q\times R$** (אילו הדרגה הייתה $r$ רק ב-$a$,
+          היינו מקבלים $B(u_0)=0$ בלבד).
+      - kind: step
+        text: >-
+          בשלב 5: תיבה פתוחה $Q\times R$ מבטיחה שלכל $u'\in Q$ החתך $R$ פתוח וקשיר מסילתית (אף קמור), ולכן לפי משפט 5.6.8
+          $u''\mapsto h_j(u',u'')$ קבועה על $R$.
+      - kind: result
+        text: >-
+          דרגה קבועה בסביבה נותנת $\partial_{u_s}h_j\equiv0$ על כל $Q\times R$, והתיבה מאפשרת להפעיל את משפט 5.6.8 על $R$.
+
+  - id: W-7.7-06
+    level: mid
+    objectives: [OBJ-7.7-2, OBJ-7.7-3]
+    prompt: >-
+      עבור $f_1(x,y,z)=x+y$, $f_2(x,y,z)=z$ ו-$f_3(x,y,z)=x+y+z^2$ על $\mathbb{R}^3$:
+      (א) הוכיחו ש-$\operatorname{rank} J_f\equiv2$ על כל $\mathbb{R}^3$.
+      (ב) הראו שבראשית $(0,0,0)$ ניתן לבטא את $f_3$ כפונקציה של $(f_1,f_2)$, אך אי אפשר לבטא את $f_2$ כפונקציה של $(f_1,f_3)$ בשום סביבה של הראשית.
+    answer: >-
+      (א) $\nabla f_1=(1,1,0)$ ו-$\nabla f_2=(0,0,1)$ בת"ל בכל נקודה, ו-$f_3=f_1+f_2^2\implies\operatorname{rank}\le2$, לכן $\operatorname{rank}\equiv2$. (ב) ב-$(0,0,\pm s)$ מתקיים אותו $(f_1,f_3)=(0,s^2)$ וערכי $f_2=\pm s$ שונים.
+    solution:
+      - kind: idea
+        text: >-
+          בודקים אילו שתי שורות של $J_f(0,0,0)$ בלתי תלויות לינארית (משפט 7.7.5).
+      - kind: computation
+        text: >-
+          $J_f(x,y,z)=\begin{pmatrix}1 & 1 & 0\\ 0 & 0 & 1\\ 1 & 1 & 2z\end{pmatrix}$. שורות 1 ו-2 בת"ל בכל מקום, ושורה 3 היא
+          $R_1+2zR_2$: הדרגה היא $2$ בכל $\mathbb{R}^3$.
+      - kind: step
+        text: >-
+          ב-(ב): $f_3=f_1+f_2^2$ גלובלית. אך בראשית $\nabla f_1(0)=\nabla f_3(0)=(1,1,0)$ תלויים לינארית, ולכל $s>0$ קטן
+          הנקודות $(0,0,s)$ ו-$(0,0,-s)$ נותנות $(f_1,f_3)=(0,s^2)$ אך $f_2=\pm s$, כך שאין $f_2=G(f_1,f_3)$ ליד $(0,0,0)$.
+      - kind: result
+        text: >-
+          $\operatorname{rank}\equiv2$; $(f_1,f_2)$ קובעות את $f_3$, אך $(f_1,f_3)$ אינן קובעות את $f_2$ ליד הראשית.
+
+  - id: W-7.7-07
+    level: mid
+    objectives: [OBJ-7.7-3]
+    prompt: >-
+      תהיינה $f_1(x,y)=\frac{x}{x+y}$ ו-$f_2(x,y)=\frac{y}{x+y}$ על $U=\{(x,y):\ x+y\ne0\}$. הוכיחו ש-$\operatorname{rank} J_f\equiv1$
+      על $U$ ומצאו את הקשר הפונקציונלי ביניהן.
+    answer: >-
+      $f_1+f_2=1$ על כל $U$ (תלות אפינית, $F(u,v)=u+v-1$ עם $\nabla F=(1,1)\ne0$); $J_f=\frac{1}{(x+y)^2}\begin{pmatrix}y&-x\\ -y&x\end{pmatrix}$ מדרגה $1$ בכל $U$.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים $f_1+f_2$ ואת $J_f$ ומוודאים שהדרגה אינה יורדת ל-$0$ בשום נקודה של $U$.
+      - kind: computation
+        text: >-
+          $f_1+f_2=\frac{x+y}{x+y}=1$. ו-$J_f(x,y)=\frac{1}{(x+y)^2}\begin{pmatrix}y&-x\\ -y&x\end{pmatrix}$.
+      - kind: step
+        text: >-
+          על $U$ מתקיים $x+y\ne0\implies(x,y)\ne(0,0)$, ולכן שורה 1 אינה אפס ושורה 2 היא מינוס שורה 1: $\operatorname{rank} J_f\equiv1$.
+      - kind: result
+        text: >-
+          $\operatorname{rank} J_f\equiv1$, והקשר הוא $f_1+f_2-1=0$.
+
+  - id: W-7.7-08
+    level: exam
+    objectives: [OBJ-7.7-1, OBJ-7.7-3]
+    prompt: >-
+      עבור $f_1(x,y)=\sin x\cos y$, $f_2(x,y)=\cos x\sin y$ ו-$f_3(x,y)=\sin(x+y)$: האם שלוש הפונקציות תלויות
+      פונקציונלית על $\mathbb{R}^2$? מצאו את הקשר המפורש וחשבו את $\operatorname{rank} J_f(x,y)$ בכל נקודה.
+    answer: >-
+      כן: $f_3=f_1+f_2$ (אפילו תלות לינארית!). $\operatorname{rank} J_f(x,y)$ היא $2$ כש-$\cos(x+y)\cos(x-y)\ne0$, היא $0$ כש-$(\cos x=\sin y=0)$ או $(\sin x=\cos y=0)$ (למשל ב-$(\frac\pi2,0)$ וב-$(0,\frac\pi2)$), והיא $1$ בשאר הנקודות.
+    solution:
+      - kind: idea
+        text: >-
+          מזהות טריגונומטרית $f_3=\sin(x+y)=f_1+f_2$; הדרגה של $(f_1,f_2,f_3)$ שווה לדרגה של $(f_1,f_2)$.
+      - kind: computation
+        text: >-
+          $F(u,v,w)=w-u-v$ מקיימת $\nabla F=(-1,-1,1)\ne0$ ו-$F\circ f\equiv0$.
+      - kind: computation
+        text: >-
+          $J_{(f_1,f_2)}=\begin{pmatrix}\cos x\cos y & -\sin x\sin y\\ -\sin x\sin y & \cos x\cos y\end{pmatrix}$,
+          $\det=\cos^2x\cos^2y-\sin^2x\sin^2y=\cos(x+y)\cos(x-y)$. המטריצה מתאפסת בדיוק כאשר $\cos x\cos y=0$ וגם
+          $\sin x\sin y=0$, כלומר כאשר $(\cos x=\sin y=0)$ או $(\sin x=\cos y=0)$ (למשל ב-$(\frac\pi2,0)$ וב-$(0,\frac\pi2)$).
+      - kind: check
+        text: >-
+          בדיקה חשובה ב-$(\frac\pi2,0)$: $\cos\frac\pi2\cos0=0$ ו-$\sin\frac\pi2\sin0=0$, ולכן $J_f(\frac\pi2,0)=0$ (דרגה $0$)!
+          כלומר הדרגה היא $2$ כש-$\cos(x+y)\cos(x-y)\ne0$, $0$ כש-$(\cos x=\sin y=0)$ או $(\sin x=\cos y=0)$, ו-$1$ בשאר הנקודות.
+      - kind: result
+        text: >-
+          תלויות פונקציונלית (ולינארית) עם $f_3=f_1+f_2$; הדרגה היא $2$, $1$ או $0$ בהתאם לנקודה.
+
+  - id: W-7.7-09
+    level: exam
+    objectives: [OBJ-7.7-2]
+    prompt: >-
+      תהיינה $f_1,f_2\in C^1(\mathbb{R}^2,\mathbb{R})$ כך ש-$\nabla f_1(x,y)\ne(0,0)$ ו-$\det J_f(x,y)=0$ בכל נקודה
+      של $\mathbb{R}^2$. הוכיחו שכל קו גובה של $f_1$ הוא מקומית קו שבו $f_2$ קבועה (כלומר לכל $a\in\mathbb{R}^2$ קיימת
+      סביבה פתוחה $V\ni a$ כך שאם $x,y\in V$ ו-$f_1(x)=f_1(y)$, אז $f_2(x)=f_2(y)$).
+    answer: >-
+      מהנתונים $\operatorname{rank} J_f\equiv1$ בכל $\mathbb{R}^2$ ו-$\nabla f_1(a)\ne0$; לפי משפט 7.7.5 קיימות $V\ni a$ ו-$G\in C^1$ עם $f_2=G(f_1)$ על $V$, ולכן $f_1(x)=f_1(y)\implies f_2(x)=f_2(y)$.
+    solution:
+      - kind: idea
+        text: >-
+          זהו יישום ישיר של משפט 7.7.5 עם $r=1$ ו-$k=2$.
+      - kind: step
+        text: >-
+          לכל $p\in\mathbb{R}^2$: $\det J_f(p)=0\implies\operatorname{rank} J_f(p)\le1$, ו-$\nabla f_1(p)\ne0\implies\operatorname{rank} J_f(p)\ge1$.
+          לכן $\operatorname{rank} J_f\equiv1$ קבועה בכל $\mathbb{R}^2$.
+      - kind: theorem
+        text: >-
+          לפי משפט 7.7.5 (כי השורה הראשונה $\nabla f_1(a)\ne0$), קיימת סביבה פתוחה $V\ni a$ ופונקציה $G\in C^1$ כך
+          ש-$f_2(p)=G(f_1(p))$ לכל $p\in V$. לכן $f_1(x)=f_1(y)\implies f_2(x)=G(f_1(x))=G(f_1(y))=f_2(y)$.
+      - kind: result
+        text: >-
+          בסביבה $V$ של כל נקודה $a$, $f_2$ קבועה על כל קו גובה של $f_1$.
+
+  - id: W-7.7-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-7.7-1, OBJ-7.7-3]
+    prompt: >-
+      תהי $f(t)=(t^2,\ t^3)$ על $(-1,1)$. הוכיחו ש-$\operatorname{rank} J_f(t)\le1$ בכל $(-1,1)$, ובדקו אם קיימת
+      $F\in C^1(W,\mathbb{R})$ על סביבה פתוחה $W\ni(0,0)$ עם $\nabla F(0,0)\ne(0,0)$ ו-$F(t^2,t^3)=0$ לכל $|t|<\delta$.
+    answer: >-
+      לא קיימת! אילו $F\in C^1(W)$ עם $F(t^2,t^3)=0$, גזירה לפי $u=t^2$ נותנת $F(u,\pm u^{3/2})=0$, ובחלוקה ב-$u$ ו-$u^{3/2}$ מקבלים $\partial_u F(0,0)=0$ ו-$\partial_v F(0,0)=0$.
+    solution:
+      - kind: idea
+        text: >-
+          תמונת $f$ היא חוד $v^2=u^3$: בשלילה מראים ש-$F_u(0,0)=0$ ו-$F_v(0,0)=0$.
+      - kind: step
+        text: >-
+          $J_f(t)=\binom{2t}{3t^2}$ היא $2\times1$, ולכן דרגתה $1$ ל-$t\ne0$ ו-$0$ ב-$t=0$ (לא קבועה!).
+      - kind: step
+        text: >-
+          נניח $F\in C^1(W)$ עם $F(t^2,t^3)=0$ ל-$|t|<\delta$. לכל $t\in(0,\delta)$,
+          $0=F(t^2,t^3)-F(t^2,-t^3)=2t^3\partial_v F(t^2,\xi_t)$ (לפי לגרנז', עם $|\xi_t|<t^3$). מחלקים ב-$2t^3$ ומשאיפים
+          $t\to0^+$ (מרציפות $\partial_v F$): $\partial_v F(0,0)=0$.
+      - kind: step
+        text: >-
+          מהדיפרנציאביליות של $F$ ב-$(0,0)$ עם $\partial_v F(0,0)=0$:
+          $0=F(t^2,t^3)=F(0,0)+\partial_u F(0,0)\,t^2+0\cdot t^3+o(\sqrt{t^4+t^6})=\partial_u F(0,0)\,t^2+o(t^2)$. מחלקים
+          ב-$t^2$ ומשאיפים $t\to0$: $\partial_u F(0,0)=0$. לכן $\nabla F(0,0)=(0,0)$, בסתירה!
+      - kind: result
+        text: >-
+          אין תלות פונקציונלית ליד $t=0$ (הקשר $v^2-u^3=0$ מקיים $\nabla(v^2-u^3)(0,0)=(0,0)$).
+
+challenge:
+  - id: W-7.7-c1
+    stars: 1
+    objectives: [OBJ-7.7-2]
+    prompt: >-
+      יהיו $f_1,\dots,f_k\in C^1(U,\mathbb{R})$ על קבוצה פתוחה $U\subseteq\mathbb{R}^n$, כאשר $k>n$ (יותר פונקציות
+      ממשתנים!). הוכיחו שקיימת קבוצה פתוחה לא ריקה $V\subseteq U$ שעליה $f_1,\dots,f_k$ תלויות פונקציונלית! (רמז:
+      בחרו נקודה $a\in U$ שבה $\operatorname{rank} J_f(a)$ **מקסימלית** על $U$!)
+    answer: >-
+      יהי $r=\max_{x\in U}\operatorname{rank} J_f(x)\le n<k$, ותהי $a\in U$ עם $\operatorname{rank} J_f(a)=r$. לפי למה 7.7.4 קיימת סביבה פתוחה $V_0\ni a$ שבה $\operatorname{rank} J_f\ge r$, וממקסימליות $r$ הדרגה קבועה ושווה $r<k$ על $V_0$; אז משפט 7.7.5 (או קביעות כש-$r=0$) נותן תלות פונקציונלית על $V\subseteq V_0$.
+    solution:
+      - kind: idea
+        text: >-
+          הדרגה מקבלת רק מספר סופי של ערכים שלמים $\{0,1,\dots,n\}$, ולכן יש לה מקסימום $r\le n<k$; ובסביבת נקודת המקסימום הדרגה קבועה!
+      - kind: step
+        text: >-
+          הקבוצה $\{\operatorname{rank} J_f(x):\ x\in U\}\subseteq\{0,1,\dots,n\}$ לא ריקה וסופית, ולכן יש לה מקסימום
+          $r\le n<k$, המתקבל בנקודה $a\in U$.
+      - kind: theorem
+        text: >-
+          לפי למה 7.7.4 קיימת סביבה פתוחה $V_0\subseteq U$ של $a$ שבה $\operatorname{rank} J_f(x)\ge r$ לכל $x\in V_0$.
+          מאחר ש-$r$ מקסימלי על $U$, מתקיים $\operatorname{rank} J_f(x)=r$ לכל $x\in V_0$.
+      - kind: theorem
+        text: >-
+          אם $r=0$, אז על כדור פתוח $V\subseteq V_0$ הפונקציות קבועות, למשל $f_1(x)\equiv c$, ו-$F(w)=w_1-c$ נותנת תלות.
+          אם $1\le r<k$, משפט 7.7.5 נותן סביבה פתוחה $V\subseteq V_0$ של $a$ שעליה $f_1,\dots,f_k$ תלויות פונקציונלית.
+      - kind: result
+        text: >-
+          לכל $k>n$ פונקציות $C^1$ על $U\subseteq\mathbb{R}^n$ יש תת-קבוצה פתוחה לא ריקה שעליה הן תלויות פונקציונלית.
+    source:
+      name: 'M. Spivak, Calculus on Manifolds (1965), as quoted in M. Chien, Spivak Solutions (2024)'
+      year: 1965
+      problem: 'Chapter 2, Problem 38'
+      url: 'https://maxlchien.github.io/downloads/Spivak%20Solutions%20Only.pdf'
+      verified: '2026-12-05'
+      adapted: true
+
+  - id: W-7.7-c2
+    stars: 2
+    objectives: [OBJ-7.7-2]
+    prompt: >-
+      (משפט הדרגה הקבועה — הצורה הקנונית). תהי $f\in C^1(U,\mathbb{R}^k)$ ($U\subseteq\mathbb{R}^n$ פתוחה) עם דרגה קבועה
+      $\operatorname{rank} J_f(x)\equiv r$ לכל $x\in U$ ($1\le r\le\min\{n,k\}$). הוכיחו שלכל $a\in U$ קיימים
+      דיפאומורפיזמים מקומיים $\Phi$ סביב $a$ ו-$\Psi$ סביב $f(a)$ כך ש-
+      $(\Psi\circ f\circ\Phi^{-1})(u_1,\dots,u_n)=(u_1,\dots,u_r,\ 0,\dots,0)$.
+    answer: >-
+      בשינוי קואורדינטות $\Phi$ של משפט 7.7.5 מקבלים $h(u)=(u_1,\dots,u_r,G_{r+1}(u'),\dots,G_k(u'))$; מגדירים $\Psi(w_1,\dots,w_k)=(w_1,\dots,w_r,\ w_{r+1}-G_{r+1}(w'),\dots,w_k-G_k(w'))$, שהיא דיפאומורפיזם עם $\det J_\Psi\equiv1$ ומאפסת את הרכיבים האחרונים!
+    solution:
+      - kind: idea
+        text: >-
+          אחרי שהוכחת משפט 7.7.5 מביאה את $f$ לצורה $(u',G(u'))$, מחסרים את $G(w')$ מהרכיבים האחרונים בטווח.
+      - kind: theorem
+        text: >-
+          לפי הוכחת משפט 7.7.5 (לאחר שינוי סדר קואורדינטות אם נדרש), קיים דיפאומורפיזם מקומי $\Phi:V\to Q\times R$
+          (וכאשר $r=n$, פשוט $\Phi=(f_1,\dots,f_n):V\to Q$ בלי רכיבי $R$, וכאשר $r=k$ מסיימים ב-$\Psi=\mathrm{id}$)
+          שעבורו $h(u)=(f\circ\Phi^{-1})(u)=(u_1,\dots,u_r,\ G_{r+1}(u'),\dots,G_k(u'))$, כאשר $u'=(u_1,\dots,u_r)\in Q$.
+      - kind: step
+        text: >-
+          על $W=Q\times\mathbb{R}^{k-r}\ni f(a)$ נגדיר $\Psi(w',w'')=(w',\ w''-G(w'))$. זו העתקה $C^1$ שהיא הפיכה גלובלית
+          על $W$ עם ההופכית $\Psi^{-1}(y',y'')=(y',\ y''+G(y'))\in C^1$ (ו-$\det J_\Psi\equiv1$).
+      - kind: computation
+        text: >-
+          לכל $u=(u',u'')\in Q\times R$:
+          $(\Psi\circ f\circ\Phi^{-1})(u)=\Psi(u',G(u'))=(u',\ G(u')-G(u'))=(u_1,\dots,u_r,\ 0,\dots,0)$.
+      - kind: result
+        text: >-
+          העתקה מדרגה קבועה $r$ שקולה מקומית (עד כדי דיפאומורפיזמים בתחום ובטווח) להטלה הלינארית $(u_1,\dots,u_r,0,\dots,0)$.
+    source:
+      name: 'Jiří Lebl, Basic Analysis II: Introduction to Real Analysis, Volume II'
+      year: 2026
+      problem: 'Section 8.5, Problem 9'
+      url: 'https://www.jirka.org/ra/realanal.pdf'
+      verified: '2026-12-05'
+      adapted: true

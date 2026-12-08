@@ -1,0 +1,25 @@
+- id: v-7-1-brightside
+  youtubeId: f57wvr_dH2s
+  title: 'Multivariable Calculus 24 | Application of the Inverse Function Theorem [dark version]'
+  channel: 'The Bright Side of Mathematics'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 11
+  why: >-
+    יישום של משפט הפונקציה ההפוכה בממדים גבוהים: בדיקת תנאי הדטרמיננטה של מטריצת יעקובי, הסקת קיום הופכית מקומית,
+    וחישוב מטריצת יעקובי של ההופכית באמצעות ההופכי של מטריצת יעקובי בנקודת המקור. זהו המסלול של משפט 7.1.3 וטענה 7.1.5.
+  verified: '2026-12-05'
+- id: v-7-1-khan
+  youtubeId: Vnga_psnCAo
+  title: 'Local linearity for a multivariable function'
+  channel: 'Khan Academy'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 7
+  why: >-
+    אינטואיציה גאומטרית לקירוב הלינארי של העתקה $F:\mathbb{R}^2\to\mathbb{R}^2$ בסביבה קטנה של נקודה: מדוע רשת קטנה
+    בתחום מועתקת בקירוב על ידי מטריצת יעקובי $J_F(a)$, ומה הקשר בין הפיכות הקירוב הלינארי לבין הפיכות מקומית של $F$
+    (משפט 7.1.3 ואיור 7.1א).
+  verified: '2026-12-05'

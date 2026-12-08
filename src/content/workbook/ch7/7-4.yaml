@@ -1,0 +1,316 @@
+lesson: '7.4'
+practice:
+  - id: W-7.4-01
+    level: basic
+    objectives: [OBJ-7.4-1]
+    prompt: >-
+      תהי $F(x,y,z)=x^2+y^2-z^2$ על $\mathbb{R}^3$. מצאו את כל הערכים הרגולריים של $F$ ואת כל הערכים הקריטיים שלה.
+    answer: >-
+      הערך הקריטי היחיד הוא $c=0$ (כי $\nabla F=(2x,2y,-2z)=0\iff(x,y,z)=(0,0,0)$ ו-$F(0,0,0)=0$); כל $c\ne0$ הוא ערך רגולרי.
+    solution:
+      - kind: idea
+        text: >-
+          מוצאים את כל הנקודות שבהן $\nabla F=0$, ומחשבים את ערכי $F$ בהן; אלה הערכים הקריטיים, וכל השאר רגולריים.
+      - kind: computation
+        text: >-
+          $\nabla F(x,y,z)=(2x,2y,-2z)=(0,0,0)\iff(x,y,z)=(0,0,0)$.
+      - kind: step
+        text: >-
+          $F(0,0,0)=0$, ולכן $0$ הוא הערך הקריטי היחיד. לכל $c\ne0$, על כל נקודה של $F^{-1}(c)$ מתקיים $\nabla F\ne0$,
+          ולכן $c$ ערך רגולרי.
+      - kind: result
+        text: >-
+          ערכים רגולריים: $\mathbb{R}\setminus\{0\}$; ערך קריטי יחיד: $c=0$.
+
+  - id: W-7.4-02
+    level: basic
+    objectives: [OBJ-7.4-2]
+    prompt: >-
+      תהי $S$ הספרה $x^2+y^2+z^2=14$, והנקודה $p=(1,2,3)\in S$. מצאו:
+      (א) את המרחב המשיק $T_p S$ (תת-מרחב של $\mathbb{R}^3$);
+      (ב) את משוואת המישור המשיק האפיני $p+T_p S$;
+      (ג) בסיס למרחב הנורמלי $N_p S$.
+    answer: >-
+      (א) $T_p S=\{(v_1,v_2,v_3):\ v_1+2v_2+3v_3=0\}$; (ב) $x+2y+3z=14$; (ג) $\{(1,2,3)\}$.
+    solution:
+      - kind: idea
+        text: >-
+          $T_p S=\ker DF(p)=\nabla F(p)^\perp$ עובר בראשית, בעוד המישור האפיני הוא $p+T_p S$.
+      - kind: computation
+        text: >-
+          $F(x,y,z)=x^2+y^2+z^2-14$, $\nabla F(1,2,3)=(2,4,6)\ne(0,0,0)$.
+      - kind: step
+        text: >-
+          $T_p S=\{v\in\mathbb{R}^3:\ 2v_1+4v_2+6v_3=0\}=\{v:\ v_1+2v_2+3v_3=0\}$. המישור האפיני:
+          $1(x-1)+2(y-2)+3(z-3)=0\iff x+2y+3z=14$. והמרחב הנורמלי הוא $\operatorname{span}\{(1,2,3)\}$.
+      - kind: result
+        text: >-
+          $T_p S=\{v_1+2v_2+3v_3=0\}$, מישור אפיני $x+2y+3z=14$, נורמל $(1,2,3)$.
+
+  - id: W-7.4-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.4-1]
+    prompt: >-
+      נכון או לא נכון? הוכיחו או תנו דוגמה נגדית.
+
+      (א) אם $F(x,y)=x^2+y^2$, אז $c=-1$ הוא ערך רגולרי של $F$.
+
+      (ב) אם $c$ ערך רגולרי של $F:\mathbb{R}^3\to\mathbb{R}$, אז $F^{-1}(c)$ היא גרף גלובלי של פונקציה $z=g(x,y)$.
+    answer: >-
+      (א) נכון (באופן ריק, כי $F^{-1}(-1)=\emptyset$). (ב) לא נכון (הספרה $x^2+y^2+z^2=1$ היא קבוצת גובה של ערך רגולרי ואינה גרף גלובלי).
+    solution:
+      - kind: idea
+        text: >-
+          ערך רגולרי דורש שכל נקודה במקור תהיה רגולרית (נכון באופן ריק כשהמקור ריק); משפט הגרף המקומי הוא מקומי בלבד.
+      - kind: step
+        text: >-
+          (א) $F^{-1}(-1)=\emptyset$, ולכן התנאי "לכל $a\in F^{-1}(-1)$, $\nabla F(a)\ne0$" מתקיים באופן ריק: $-1$ ערך רגולרי.
+      - kind: step
+        text: >-
+          (ב) $1$ ערך רגולרי של $x^2+y^2+z^2$, אך בספרה $S^2$ לכל $(x,y)$ עם $x^2+y^2<1$ יש שני ערכי $z=\pm\sqrt{1-x^2-y^2}$.
+      - kind: result
+        text: >-
+          (א) נכון; (ב) לא נכון.
+
+  - id: W-7.4-04
+    level: mid
+    objectives: [OBJ-7.4-2]
+    prompt: >-
+      יהי $S\subseteq\mathbb{R}^3$ העקום המוגדר על ידי חיתוך הגליל $x^2+y^2=5$ והמישור $x+y+z=4$. מצאו את ממד המרחב
+      המשיק $T_p S$ בנקודה $p=(1,2,1)\in S$, בסיס ל-$T_p S$, ואת הישר המשיק האפיני $p+T_p S$.
+    answer: >-
+      $\dim T_p S=1$, $T_p S=\operatorname{span}\{(-2,1,1)\}$, והישר האפיני הוא $(1,2,1)+t(-2,1,1)$.
+    solution:
+      - kind: idea
+        text: >-
+          מגדירים $F:\mathbb{R}^3\to\mathbb{R}^2$, בודקים $\operatorname{rank} J_F(p)=2$, ומוצאים את הגרעין $\ker J_F(p)$.
+      - kind: computation
+        text: >-
+          $F(x,y,z)=(x^2+y^2-5,\ x+y+z-4)$. ב-$p=(1,2,1)$: $F(p)=(0,0)$ ו-$J_F(p)=\begin{pmatrix}2&4&0\\ 1&1&1\end{pmatrix}$.
+          הדרגה $2$ (כי $\det\begin{pmatrix}2&4\\ 1&1\end{pmatrix}=-2\ne0$), ולכן $\dim T_p S=3-2=1$.
+      - kind: computation
+        text: >-
+          $\ker J_F(p)$: $2v_1+4v_2=0\implies v_1=-2v_2$, ו-$v_1+v_2+v_3=0\implies v_3=v_2$. נבחר $v_2=1$: $v=(-2,1,1)$.
+      - kind: result
+        text: >-
+          $\dim T_p S=1$, $T_p S=\operatorname{span}\{(-2,1,1)\}$, ישר אפיני $(1,2,1)+t(-2,1,1)$.
+
+  - id: W-7.4-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.4-3]
+    prompt: >-
+      בדקו את העקום $F(x,y)=y^2-x^3=0$ בראשית $(0,0)$.
+      (א) הראו ש-$(0,0)$ נקודה סינגולרית של $F=0$.
+      (ב) הוכיחו ישירות כי באף סביבה של $(0,0)$ העקום אינו גרף של פונקציה $C^1$ — לא מהצורה $y=g(x)$ ולא מהצורה $x=h(y)$.
+    answer: >-
+      (א) $\nabla F(0,0)=(0,0)$. (ב) ל-$y=g(x)$ אין הגדרה ל-$x<0$ (וגם שני ערכים ל-$x>0$); ל-$x=h(y)$ הפונקציה היחידה $h(y)=|y|^{2/3}$ אינה גזירה ב-$0$.
+    solution:
+      - kind: idea
+        text: >-
+          שוללים כל אחת משתי אפשרויות הגרף בנפרד.
+      - kind: computation
+        text: >-
+          (א) $F(0,0)=0$ ו-$\nabla F(x,y)=(-3x^2,2y)$, ולכן $\nabla F(0,0)=(0,0)$.
+      - kind: step
+        text: >-
+          (ב) אין $y=g(x)$ בסביבה דו-צדדית של $x=0$, כי לכל $x<0$ אין $y\in\mathbb{R}$ עם $y^2=x^3<0$.
+      - kind: step
+        text: >-
+          ואם $x=h(y)$ בסביבת $y=0$, אז בהכרח $h(y)=y^{2/3}=|y|^{2/3}$. אך $\frac{h(y)-h(0)}{y}=y^{-1/3}\to\pm\infty$
+          כש-$y\to0^\pm$, כך ש-$h$ אינה גזירה ב-$0$.
+      - kind: result
+        text: >-
+          $(0,0)$ נקודת חוד סינגולרית שאינה גרף $C^1$ בשום כיוון.
+
+  - id: W-7.4-06
+    level: mid
+    objectives: [OBJ-7.4-1, OBJ-7.4-3]
+    prompt: >-
+      עבור הלמניסקטה $F(x,y)=(x^2+y^2)^2-(x^2-y^2)=0$: מצאו את כל הנקודות הקריטיות של $F$ במישור, והכריעו אילו מהן
+      הן נקודות סינגולריות של העקום $F=0$.
+    answer: >-
+      ל-$F$ שלוש נקודות קריטיות: $(0,0)$ ו-$(\pm\frac{1}{\sqrt2},0)$. על העקום $F=0$ נמצאת רק $(0,0)$, ולכן רק היא סינגולרית של העקום.
+    solution:
+      - kind: idea
+        text: >-
+          פותרים $\nabla F=0$ ואז מציבים כל נקודה קריטית ב-$F(x,y)$ כדי לבדוק אם היא על קבוצת הגובה $F=0$.
+      - kind: computation
+        text: >-
+          $F_x=2x(2(x^2+y^2)-1)=0$ ו-$F_y=2y(2(x^2+y^2)+1)=0$. כי $2(x^2+y^2)+1\ge1>0$, בהכרח $y=0$. אז $2x(2x^2-1)=0$,
+          ולכן $x=0$ או $x=\pm\frac{1}{\sqrt2}$.
+      - kind: step
+        text: >-
+          $F(0,0)=0$, אך $F(\pm\frac{1}{\sqrt2},0)=\frac14-\frac12=-\frac14\ne0$. לכן על הלמניסקטה $F=0$ רק $(0,0)$ סינגולרית.
+      - kind: result
+        text: >-
+          נקודה סינגולרית יחידה על $F=0$: הראשית $(0,0)$.
+
+  - id: W-7.4-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.4-3]
+    prompt: >-
+      תנו דוגמה לפונקציה $F\in C^\infty(\mathbb{R}^2,\mathbb{R})$ שבה $\nabla F(p)=0$ בכל נקודה של קבוצת הגובה
+      $S=\{F=0\}$, ובכל זאת $S$ היא ישר (או עקום חלק לחלוטין). מה המסקנה לגבי הקשר בין $\nabla F(p)=0$ לבין גאומטריה סינגולרית?
+    answer: >-
+      $F(x,y)=y^2$ (או $(y-x^2)^2$): $\nabla F=0$ בכל $S=\{y=0\}$, ובכל זאת $S$ הוא ציר $x$ החלק. $\nabla F(p)=0$ רק אומר שמשפט 7.4.2 אינו חל.
+    solution:
+      - kind: idea
+        text: >-
+          מעלים משוואה חלקה בריבוע כדי לאפס את הגרדיאנט בלי לשנות את קבוצת הפתרונות.
+      - kind: computation
+        text: >-
+          עבור $F(x,y)=y^2$: $S=\{F=0\}=\{(x,0):\ x\in\mathbb{R}\}$ הוא ציר $x$, שהוא גרף של הפונקציה החלקה $y=0$;
+          ובכל זאת $\nabla F(x,0)=(0,2\cdot0)=(0,0)$.
+      - kind: result
+        text: >-
+          התאפסות $\nabla F$ אינה מוכיחה לבדה שהקבוצה אינה חלקה — היא רק תלויה בבחירת הפונקציה המגדירה $F$.
+
+  - id: W-7.4-08
+    level: exam
+    objectives: [OBJ-7.4-1, OBJ-7.4-2]
+    prompt: >-
+      עבור $F(x,y,z)=(x^2+y^2+z^2,\ x+y+z):\mathbb{R}^3\to\mathbb{R}^2$, מצאו את כל הערכים הרגולריים $(c_1,c_2)\in\mathbb{R}^2$
+      של $F$.
+    answer: >-
+      הנקודות הקריטיות הן הישר $x=y=z$; תמונתן היא הפרבולה $\{(3t^2,3t):\ t\in\mathbb{R}\}=\{(c_1,c_2):\ 3c_1=c_2^2\}$. כל $(c_1,c_2)$ מחוץ לפרבולה זו הוא ערך רגולרי.
+    solution:
+      - kind: idea
+        text: >-
+          $\operatorname{rank} J_F<2$ אם ורק אם שני הגרדיאנטים $(2x,2y,2z)$ ו-$(1,1,1)$ תלויים לינארית.
+      - kind: computation
+        text: >-
+          $J_F(x,y,z)=\begin{pmatrix}2x & 2y & 2z\\ 1 & 1 & 1\end{pmatrix}$. השורות תלויות לינארית אם ורק אם $x=y=z$.
+      - kind: computation
+        text: >-
+          על הישר $x=y=z=t$: $F(t,t,t)=(3t^2,3t)$, כלומר $c_2=3t$ ו-$c_1=3t^2=\frac{c_2^2}{3}\iff 3c_1=c_2^2$.
+      - kind: step
+        text: >-
+          לכן הערכים הקריטיים הם הפרבולה $\{3c_1=c_2^2\}$, וכל $(c_1,c_2)$ עם $3c_1\ne c_2^2$ הוא ערך רגולרי (עבור
+          $3c_1>c_2^2$ קבוצת הגובה היא מעגל ב-$\mathbb{R}^3$; עבור $3c_1<c_2^2$ היא ריקה).
+      - kind: result
+        text: >-
+          הערכים הרגולריים הם $\{(c_1,c_2)\in\mathbb{R}^2:\ 3c_1\ne c_2^2\}$.
+
+  - id: W-7.4-09
+    level: exam
+    objectives: [OBJ-7.4-2]
+    prompt: >-
+      יהי $M=\{A\in M_2(\mathbb{R}):\ A^T A=I_2\}$ (המטריצות האורתוגונליות $O(2)$, בתוך $\mathbb{R}^4$).
+      הציגו את $M$ כקבוצת גובה $F^{-1}(c)$ של העתקה $F:\mathbb{R}^4\to\mathbb{R}^3$ (השתמשו בסימטריה של $A^TA$!),
+      הראו ש-$I_2$ נקודה רגולרית, ומצאו את המרחב המשיק $T_{I_2}O(2)$.
+    answer: >-
+      $F(A)=(A^TA)_{11,12,22}$ (3 משוואות בלתי תלויות); $\dim T_{I_2}O(2)=1$, והמרחב המשיק הוא המטריצות האנטי-סימטריות $\{H\in M_2(\mathbb{R}):\ H^T+H=0\}$.
+    solution:
+      - kind: idea
+        text: >-
+          $A^TA$ תמיד סימטרית, ולכן יש 3 משוואות ולא 4; גוזרים $\gamma(t)^T\gamma(t)=I_2$ ב-$t=0$ כדי למצוא $H^T+H=0$.
+      - kind: computation
+        text: >-
+          נכתוב $A=\begin{pmatrix}a&b\\ c&d\end{pmatrix}$ ו-$F(a,b,c,d)=(a^2+c^2-1,\ ab+cd,\ b^2+d^2-1)$. ב-$I_2=(1,0,0,1)$:
+          $J_F(I_2)=\begin{pmatrix}2&0&0&0\\ 0&1&1&0\\ 0&0&0&2\end{pmatrix}$, שדרגתה $3$ (מלאה!).
+      - kind: computation
+        text: >-
+          הגרעין $\ker J_F(I_2)$: $2h_{11}=0$, $h_{12}+h_{21}=0$, $2h_{22}=0$, כלומר $H=\begin{pmatrix}0 & \omega\\ -\omega & 0\end{pmatrix}$
+          — המטריצות האנטי-סימטריות $H^T+H=0$ (ממד $4-3=1$).
+      - kind: result
+        text: >-
+          $T_{I_2}O(2)=\{H\in M_2(\mathbb{R}):\ H^T+H=0\}$, תת-מרחב ממימד $1$.
+
+  - id: W-7.4-10
+    level: exam
+    objectives: [OBJ-7.4-1, OBJ-7.4-2]
+    prompt: >-
+      תהי $S=\{x\in\mathbb{R}^n:\ F(x)=c\}$ קבוצת גובה של ערך רגולרי של $F\in C^1(\mathbb{R}^n,\mathbb{R}^k)$ ($k<n$),
+      ותהי $f\in C^1(\mathbb{R}^n,\mathbb{R})$ הקבועה על $S$. הוכיחו ש-$\nabla f(a)\in\operatorname{span}\{\nabla F_1(a),\dots,\nabla F_k(a)\}$
+      לכל $a\in S$.
+    answer: >-
+      לכל $v\in T_a S=\ker DF(a)$, קיימת מסילה $\gamma$ ב-$S$ עם $\gamma(0)=a$ ו-$\gamma'(0)=v$; מ-$(f\circ\gamma)'(0)=0$ מקבלים $\nabla f(a)\cdot v=0$, ולכן $\nabla f(a)\in(\ker DF(a))^\perp=\operatorname{row}(J_F(a))$.
+    solution:
+      - kind: idea
+        text: >-
+          משתמשים באפיון המרחב המשיק $T_a S=\ker DF(a)$ (בעזרת מסילות ב-$S$) ובמשלים הניצב של גרעין מטריצה.
+      - kind: step
+        text: >-
+          יהי $a\in S$ ויהי $v\in T_a S=\ker DF(a)$. לפי הגדרת המרחב המשיק קיימת מסילה $C^1$ בתוך $S$, $\gamma:(-\varepsilon,\varepsilon)\to S$,
+          עם $\gamma(0)=a$ ו-$\gamma'(0)=v$.
+      - kind: step
+        text: >-
+          מאחר ש-$f$ קבועה על $S$, הפונקציה $f\circ\gamma$ קבועה, ולכן $0=(f\circ\gamma)'(0)=\nabla f(a)\cdot v$.
+      - kind: theorem
+        text: >-
+          לכן $\nabla f(a)\in(\ker J_F(a))^\perp$. מאלגברה לינארית, המשלים הניצב של גרעין מטריצה הוא מרחב השורות שלה,
+          $\operatorname{span}\{\nabla F_1(a),\dots,\nabla F_k(a)\}$.
+      - kind: result
+        text: >-
+          $\nabla f(a)\in\operatorname{span}\{\nabla F_1(a),\dots,\nabla F_k(a)\}$ לכל $a\in S$.
+
+challenge:
+  - id: W-7.4-c1
+    stars: 1
+    objectives: [OBJ-7.4-1, OBJ-7.4-2]
+    prompt: >-
+      הוכיחו כי הטורוס ב-$\mathbb{R}^3$, המוגדר על ידי $F(x,y,z)=(\sqrt{x^2+y^2}-2)^2+z^2-1=0$, הוא קבוצת גובה של ערך
+      רגולרי של $F$ על הקבוצה הפתוחה $U=\{(x,y,z):\ x^2+y^2>0\}$, ומצאו את משוואת המישור המשיק לטורוס בנקודה $(2,0,1)$.
+    answer: >-
+      על $F^{-1}(0)$ מתקיים $r=\sqrt{x^2+y^2}\ge1>0$ ו-$\|\nabla F\|_2^2=4((r-2)^2+z^2)=4\ne0$, ולכן $0$ ערך רגולרי; ב-$(2,0,1)$ המישור המשיק הוא $z=1$.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים $\|\nabla F\|_2^2$ באמצעות $r=\sqrt{x^2+y^2}$ ורואים שעל הטורוס הגרדיאנט הוא באורך קבוע 2!
+      - kind: computation
+        text: >-
+          על $U$ ($r>0$), $F\in C^\infty(U)$ ו-$\nabla F=\big(2(r-2)\frac{x}{r},\ 2(r-2)\frac{y}{r},\ 2z\big)$.
+      - kind: computation
+        text: >-
+          לכן $\|\nabla F\|_2^2=4(r-2)^2\frac{x^2+y^2}{r^2}+4z^2=4\big((r-2)^2+z^2\big)$. בכל נקודה של $F^{-1}(0)$
+          מתקיים $(r-2)^2+z^2=1$ (ובפרט $r\in[1,3]\implies r>0$, כך ש-$F^{-1}(0)\subseteq U$) ו-$\|\nabla F\|_2=2\ne0$.
+      - kind: computation
+        text: >-
+          ב-$(2,0,1)$: $r=2$, ולכן $\nabla F(2,0,1)=(0,0,2)$, והמישור המשיק האפיני הוא $2(z-1)=0\iff z=1$.
+      - kind: result
+        text: >-
+          $0$ ערך רגולרי (אורך הגרדיאנט $2$ בכל הטורוס), והמישור המשיק ב-$(2,0,1)$ הוא $z=1$.
+    source:
+      name: 'M. Spivak, Calculus on Manifolds (1965), as quoted in M. Chien, Spivak Solutions (2024)'
+      year: 1965
+      problem: 'Chapter 2, Problem 40'
+      url: 'https://maxlchien.github.io/downloads/Spivak%20Solutions%20Only.pdf'
+      verified: '2026-12-05'
+      adapted: true
+
+  - id: W-7.4-c2
+    stars: 2
+    objectives: [OBJ-7.4-2]
+    prompt: >-
+      תהי $S=\{x\in\mathbb{R}^3:\ F(x)=0\}$ משטח חלק רגולרי, ויהי $q\in\mathbb{R}^3\setminus S$. נניח ש-$p\in S$ היא
+      הנקודה הקרובה ביותר ב-$S$ אל $q$. הוכיחו שהווקטור $p-q$ ניצב למרחב המשיק $T_p S$, כלומר $p-q$ מקביל ל-$\nabla F(p)$.
+    answer: >-
+      פונקציית המרחק בריבוע $d(x)=\|x-q\|_2^2$ מקבלת מינימום מקומי על $S$ ב-$p$; לכל מסילה $\gamma$ ב-$S$ דרך $p$, $0=(d\circ\gamma)'(0)=2(p-q)\cdot\gamma'(0)$, ולכן $p-q\in(T_p S)^\perp=\operatorname{span}\{\nabla F(p)\}$.
+    solution:
+      - kind: idea
+        text: >-
+          מגזרים את פונקציית המרחק בריבוע לאורך כל מסילה ב-$S$ דרך $p$ ומשתמשים ב-$(T_p S)^\perp=\operatorname{span}\{\nabla F(p)\}$.
+      - kind: step
+        text: >-
+          נגדיר $d(x)=\|x-q\|_2^2$. לכל $v\in T_p S$, קיימת מסילה $\gamma:(-\varepsilon,\varepsilon)\to S$ מ-$C^1$ עם
+          $\gamma(0)=p$ ו-$\gamma'(0)=v$.
+      - kind: step
+        text: >-
+          הפונקציה $t\mapsto d(\gamma(t))$ מקבלת מינימום מקומי ב-$t=0$, ולכן לפי משפט פרמה במשתנה אחד
+          $0=(d\circ\gamma)'(0)=2(p-q)\cdot\gamma'(0)=2(p-q)\cdot v$.
+      - kind: theorem
+        text: >-
+          מכאן $p-q\in(T_p S)^\perp=N_p S=\operatorname{span}\{\nabla F(p)\}$ — וזו בדיוק ההקדמה הגאומטרית לכופלי לגרנז'!
+      - kind: result
+        text: >-
+          $p-q\perp T_p S$, כלומר $p-q$ כפולה של $\nabla F(p)$.
+    source:
+      name: 'J. Feldman, A. Rechnitzer, E. Yeager, CLP-3 Multivariable Calculus'
+      year: 2024
+      problem: 'Section 2.5, Problem 14'
+      url: 'https://personal.math.ubc.ca/~CLP/CLP3/clp_3_mc.pdf'
+      verified: '2026-12-05'
+      adapted: true

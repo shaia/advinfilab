@@ -1,0 +1,312 @@
+lesson: '7.5'
+practice:
+  - id: W-7.5-01
+    level: basic
+    objectives: [OBJ-7.5-2]
+    prompt: >-
+      מצאו את המקסימום והמינימום המוחלטים של $f(x,y)=xy$ על המעגל $x^2+y^2=2$.
+    answer: >-
+      מקסימום $1$ ב-$(1,1)$ ו-$(-1,-1)$; מינימום $-1$ ב-$(1,-1)$ ו-$(-1,1)$.
+    solution:
+      - kind: idea
+        text: >-
+          המעגל קומפקטי ו-$\nabla g=(2x,2y)\ne(0,0)$ בכל נקודה שלו; פותרים $\nabla f=\lambda\nabla g$ ומשווים ערכים.
+      - kind: computation
+        text: >-
+          $y=2\lambda x$, $x=2\lambda y$, $x^2+y^2=2$. אם $\lambda=0$ אז $x=y=0$ (לא על המעגל). אחרת מהצבה $y=4\lambda^2 y$;
+          כי $y\ne0$ (אחרת $x=0$), מקבלים $4\lambda^2=1\implies\lambda=\pm\frac12\implies y=\pm x$.
+      - kind: computation
+        text: >-
+          מהאילוץ $2x^2=2\implies x=\pm1$. ארבע הנקודות: $(\pm1,\pm1)$ עם $f=1$, ו-$(\pm1,\mp1)$ עם $f=-1$.
+      - kind: result
+        text: >-
+          מקסימום מוחלט $1$, מינימום מוחלט $-1$.
+
+  - id: W-7.5-02
+    level: basic
+    objectives: [OBJ-7.5-2]
+    prompt: >-
+      מצאו את המקסימום והמינימום המוחלטים של $f(x,y)=x+2y$ על האליפסה $x^2+4y^2=8$.
+    answer: >-
+      מקסימום $4$ ב-$(2,1)$; מינימום $-4$ ב-$(-2,-1)$.
+    solution:
+      - kind: idea
+        text: >-
+          האליפסה קומפקטית ו-$\nabla g=(2x,8y)\ne(0,0)$ עליה; פותרים $(1,2)=\lambda(2x,8y)$.
+      - kind: computation
+        text: >-
+          $1=2\lambda x$ ו-$2=8\lambda y\implies\lambda\ne0$, $x=\frac{1}{2\lambda}$, $y=\frac{1}{4\lambda}$.
+      - kind: computation
+        text: >-
+          הצבה באילוץ: $\frac{1}{4\lambda^2}+\frac{4}{16\lambda^2}=8\implies\frac{1}{2\lambda^2}=8\implies\lambda=\pm\frac14$.
+          מקבלים $(2,1)$ עם $f=4$ ו-$(-2,-1)$ עם $f=-4$.
+      - kind: result
+        text: >-
+          מקסימום $4$ ב-$(2,1)$, מינימום $-4$ ב-$(-2,-1)$.
+
+  - id: W-7.5-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.5-1]
+    prompt: >-
+      הסבירו גאומטרית מדוע בנקודת קיצון מקומי רגולרית $a$ של $f$ על קבוצת הגובה $S=\{g=0\}$, קו הגובה של $f$ וקו הגובה
+      של $g$ **משיקים** זה לזה — ומדוע משמעות הדבר היא $\nabla f(a)\parallel\nabla g(a)$ (ולא ניצבים!).
+    answer: >-
+      הנגזרת של $f$ לאורך כל כיוון משיק ל-$S$ מתאפסת, ולכן $\nabla f(a)\perp T_a S$; מאחר שגם $\nabla g(a)\perp T_a S$ ו-$\dim(T_a S)^\perp=1$, שני הגרדיאנטים מקבילים וקווי הגובה חולקים את אותו משיק.
+    solution:
+      - kind: idea
+        text: >-
+          כל גרדיאנט ניצב לקו הגובה שלו; שני קווים משיקים אם ורק אם הנורמלים שלהם מקבילים.
+      - kind: step
+        text: >-
+          לכל וקטור משיק $v\in T_a S$, $D_v f(a)=\nabla f(a)\cdot v=0$, ולכן $\nabla f(a)\in(T_a S)^\perp$.
+      - kind: step
+        text: >-
+          מצד שני, $T_a S=(\nabla g(a))^\perp$, ולכן $(T_a S)^\perp=\operatorname{span}\{\nabla g(a)\}$. מכאן
+          $\nabla f(a)=\lambda\nabla g(a)$: שני הנורמלים מקבילים, ולכן שני המשיקים מתלכדים!
+      - kind: result
+        text: >-
+          קווי הגובה משיקים $\iff$ הגרדיאנטים מקבילים ($\nabla f(a)=\lambda\nabla g(a)$).
+
+  - id: W-7.5-04
+    level: mid
+    objectives: [OBJ-7.5-2]
+    prompt: >-
+      מצאו את הנקודה הקרובה ביותר לראשית על המישור $x+2y+2z=9$ ב-$\mathbb{R}^3$, והוכיחו שאכן מדובר במינימום מוחלט
+      (ואין מקסימום מוחלט).
+    answer: >-
+      הנקודה $(1,2,2)$ במרחק $3$; המישור סגור ו-$f(x,y,z)=x^2+y^2+z^2$ קוארסיבית, ולכן קיים מינימום מוחלט ואין מקסימום.
+    solution:
+      - kind: idea
+        text: >-
+          ממזערים $f(x,y,z)=x^2+y^2+z^2$ תחת $g(x,y,z)=x+2y+2z-9=0$; מאחר שהמישור אינו קומפקטי, משתמשים בקוארסיביות (משפט 6.5.6).
+      - kind: computation
+        text: >-
+          $\nabla g=(1,2,2)\ne0$ בכל נקודה. $(2x,2y,2z)=\lambda(1,2,2)\implies x=\frac\lambda2, y=\lambda, z=\lambda$.
+          הצבה באילוץ: $\frac92\lambda=9\implies\lambda=2$, ומתקבלת הנקודה היחידה $(1,2,2)$ עם $f=9$ (מרחק $3$).
+      - kind: theorem
+        text: >-
+          $f(p)=\|p\|_2^2\to+\infty$ כש-$\|p\|_2\to\infty$ והמישור סגור, ולכן לפי משפט 6.5.6 קיים מינימום מוחלט — והוא
+          חייב להיות המועמד היחיד $(1,2,2)$. אין מקסימום כי $\|p\|_2^2$ אינה חסומה על המישור.
+      - kind: result
+        text: >-
+          הנקודה הקרובה ביותר $(1,2,2)$, מרחק מינימלי $3$; אין מקסימום.
+
+  - id: W-7.5-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.5-3]
+    prompt: >-
+      מצאו את המינימום המוחלט של $f(x,y)=x$ על העקום $g(x,y)=y^2-x^3=0$. בדקו אילו פתרונות נותנת מערכת כופלי לגרנז',
+      והסבירו מדוע השיטה "פספסה" את נקודת המינימום.
+    answer: >-
+      המינימום המוחלט הוא $0$ ב-$(0,0)$; למערכת $\nabla f=\lambda\nabla g$ אין אף פתרון, כי ב-$(0,0)$ תנאי הרגולריות $\nabla g(0,0)\ne0$ נכשל.
+    solution:
+      - kind: idea
+        text: >-
+          על העקום $x^3=y^2\ge0\implies x\ge0$; בודקים תמיד גם את הנקודות הסינגולריות של האילוץ $\{\nabla g=0\}$.
+      - kind: computation
+        text: >-
+          $\nabla f=(1,0)$ ו-$\nabla g=(-3x^2,2y)$. המשוואה $1=-3\lambda x^2$ ו-$0=2\lambda y$ נותנת $\lambda\ne0\implies y=0\implies x=0$,
+          אך ב-$x=0$ נקבל $1=0$ — אין פתרון!
+      - kind: step
+        text: >-
+          בנקודה הסינגולרית $(0,0)$ מתקיים $\nabla g(0,0)=(0,0)$, ולכן משפט כופלי לגרנז' אינו חל עליה. ישירות:
+          $x^3=y^2\ge0\implies x\ge0=f(0,0)$, ולכן $(0,0)$ היא המינימום המוחלט!
+      - kind: result
+        text: >-
+          מינימום מוחלט $0$ ב-$(0,0)$; הוחמץ על ידי $\nabla f=\lambda\nabla g$ כי $\nabla g(0,0)=(0,0)$.
+
+  - id: W-7.5-06
+    level: mid
+    objectives: [OBJ-7.5-2]
+    prompt: >-
+      מצאו את המקסימום והמינימום המוחלטים של $f(x,y,z)=xyz$ על הספרה $x^2+y^2+z^2=3$.
+    answer: >-
+      מקסימום $1$ (ב-$4$ נקודות $(\pm1,\pm1,\pm1)$ עם מספר זוגי של מינוסים); מינימום $-1$ (ב-$4$ נקודות עם מספר אי-זוגי של מינוסים).
+    solution:
+      - kind: idea
+        text: >-
+          הספרה קומפקטית ו-$\nabla g=(2x,2y,2z)\ne0$ עליה; מפרידים למקרים $\lambda=0$ ו-$\lambda\ne0$.
+      - kind: computation
+        text: >-
+          $yz=2\lambda x$, $xz=2\lambda y$, $xy=2\lambda z$. אם $xyz=0$, אז לפחות קואורדינטה אחת $0$ ו-$f=0$.
+      - kind: computation
+        text: >-
+          אם $xyz\ne0$, נכפול את המשוואות ב-$x,y,z$ בהתאמה: $xyz=2\lambda x^2=2\lambda y^2=2\lambda z^2$ עם $\lambda\ne0$,
+          ולכן $x^2=y^2=z^2$. מהאילוץ $3x^2=3\implies x,y,z\in\{\pm1\}$, ו-$f=\pm1$.
+      - kind: result
+        text: >-
+          מקסימום $1$, מינימום $-1$.
+
+  - id: W-7.5-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.5-1, OBJ-7.5-2]
+    prompt: >-
+      נכון או לא נכון? הוכיחו או תנו דוגמה נגדית.
+
+      (א) אם $a\in\{g=0\}$ מקיימת $\nabla f(a)=\lambda\nabla g(a)$, אז $\lambda=f(a)$.
+
+      (ב) אם $a\in\{g=0\}$ היא נקודת מקסימום מקומי של $f$ על $\{g=0\}$ ו-$\nabla g(a)\ne0$, ייתכן ש-$\lambda=0$.
+    answer: >-
+      (א) לא נכון ($\lambda$ הוא כופל קנה מידה, לא הערך $f(a)$). (ב) נכון (כש-$\nabla f(a)=0$, למשל $f(x,y)=-(x-1)^2-y^2$ על $x^2+y^2=1$ ב-$(1,0)$).
+    solution:
+      - kind: idea
+        text: >-
+          בודקים את (א) על דוגמת המעגל והאליפסה, ואת (ב) כשנקודת קיצון חופשית של $f$ נופלת על האילוץ.
+      - kind: step
+        text: >-
+          (א) ל-$f(x,y)=xy$ על $x^2+y^2=2$ ב-$(1,1)$: $f(1,1)=1$, בעוד $\lambda=\frac12\ne1$.
+      - kind: step
+        text: >-
+          (ב) ל-$f(x,y)=-(x-1)^2-y^2$ על $x^2+y^2=1$: ב-$(1,0)$ מתקיים $f(1,0)=0$ (מקסימום מוחלט על כל $\mathbb{R}^2$
+          ובפרט על המעגל), ו-$\nabla f(1,0)=(0,0)=0\cdot\nabla g(1,0)$, כלומר $\lambda=0$.
+      - kind: result
+        text: >-
+          (א) לא נכון; (ב) נכון.
+
+  - id: W-7.5-08
+    level: exam
+    objectives: [OBJ-7.5-2]
+    prompt: >-
+      מצאו את המקסימום והמינימום המוחלטים של $f(x,y)=x^2+2y^2-2x$ על עיגול היחידה הסגור $D=\{(x,y):\ x^2+y^2\le1\}$
+      (שלבו נקודות קריטיות בפנים עם כופלי לגרנז' על השפה!).
+    answer: >-
+      מקסימום מוחלט $3$ ב-$(-1,0)$; מינימום מוחלט $-1$ ב-$(1,0)$.
+    solution:
+      - kind: idea
+        text: >-
+          פנים העיגול: $\nabla f=0$. שפת העיגול $x^2+y^2=1$: כופלי לגרנז' (משפט 7.5).
+      - kind: computation
+        text: >-
+          בפנים: $\nabla f=(2x-2,4y)=(0,0)\implies(1,0)$, שנמצאת על השפה (אין נקודה קריטית בפנים).
+      - kind: computation
+        text: >-
+          על השפה $x^2+y^2=1$: $2x-2=2\lambda x$ ו-$4y=2\lambda y\iff y(2-\lambda)=0$.
+          מקרה 1: $y=0\implies x=\pm1$: $f(1,0)=-1$, $f(-1,0)=3$.
+          מקרה 2: $\lambda=2\implies 2x-2=4x\implies x=-1\implies y=0$ (שוב $(-1,0)$).
+      - kind: result
+        text: >-
+          מקסימום מוחלט $3$ ב-$(-1,0)$, מינימום מוחלט $-1$ ב-$(1,0)$.
+
+  - id: W-7.5-09
+    level: exam
+    objectives: [OBJ-7.5-2]
+    prompt: >-
+      מצאו את המקסימום והמינימום המוחלטים של $f(x,y)=x^2+y^2$ על העקום הסגור והחסום $S=\{(x,y)\in\mathbb{R}^2:\ x^4+y^4=1\}$,
+      ובדקו מראש את קומפקטיות $S$ ואת תנאי הרגולריות $\nabla g\ne0$.
+    answer: >-
+      מינימום מוחלט $1$ ב-$(\pm1,0)$ ו-$(0,\pm1)$; מקסימום מוחלט $\sqrt2$ ב-$(\pm2^{-1/4},\pm2^{-1/4})$.
+    solution:
+      - kind: idea
+        text: >-
+          $S=\{x^4+y^4=1\}$ קומפקטית ו-$\nabla g=(4x^3,4y^3)\ne0$ עליה; פותרים $(2x,2y)=\lambda(4x^3,4y^3)$.
+      - kind: computation
+        text: >-
+          $2x=4\lambda x^3\implies x(1-2\lambda x^2)=0$, ו-$y(1-2\lambda y^2)=0$.
+      - kind: computation
+        text: >-
+          מקרה 1: $x=0\implies y=\pm1$ ($f=1$); מקרה 2: $y=0\implies x=\pm1$ ($f=1$).
+          מקרה 3: $x\ne0, y\ne0\implies x^2=y^2=\frac{1}{2\lambda}$, ומהאילוץ $2x^4=1\implies x^2=y^2=\frac{1}{\sqrt2}$,
+          ולכן $f=x^2+y^2=\sqrt2$.
+      - kind: result
+        text: >-
+          מינימום מוחלט $1$, מקסימום מוחלט $\sqrt2$.
+
+  - id: W-7.5-10
+    level: exam
+    objectives: [OBJ-7.5-1, OBJ-7.5-2]
+    prompt: >-
+      מצאו את המקסימום של $f(x,y,z)=x^2+2y^2+3z^2$ על ספרת היחידה $g(x,y,z)=x^2+y^2+z^2-1=0$, והוכיחו ש-
+      $x^2+2y^2+3z^2\le 3(x^2+y^2+z^2)$ עם שוויון בדיוק על ציר $z$.
+    answer: >-
+      המועמדים הם $(\pm1,0,0)$ ($f=1$), $(0,\pm1,0)$ ($f=2$) ו-$(0,0,\pm1)$ ($f=3$); המקסימום $3$ (ומקרה פרטי של הערכים העצמיים של $\operatorname{diag}(1,2,3)$).
+    solution:
+      - kind: idea
+        text: >-
+          כופלי לגרנז' על הספרה נותנים $(2x,4y,6z)=2\lambda(x,y,z)$, כלומר משוואת ערכים עצמיים.
+      - kind: computation
+        text: >-
+          $x(1-\lambda)=0$, $y(2-\lambda)=0$, $z(3-\lambda)=0$. כי $x^2+y^2+z^2=1$, לפחות קואורדינטה אחת שונה מ-0,
+          ולכן $\lambda\in\{1,2,3\}$ וכל קואורדינטה אחרת $0$.
+      - kind: step
+        text: >-
+          מתקבלים הערכים $1, 2, 3$ בצירים בהתאמה. מההומוגניות של $f$ ו-$g$, לכל $v\ne0$ נקבל
+          $\frac{f(v)}{\|v\|_2^2}=f\big(\frac{v}{\|v\|_2}\big)\le3$, עם שוויון אם ורק אם $x=y=0$.
+      - kind: result
+        text: >-
+          מקסימום $3$ ב-$(0,0,\pm1)$ ומינימום $1$ ב-$(\pm1,0,0)$.
+
+challenge:
+  - id: W-7.5-c1
+    stars: 1
+    objectives: [OBJ-7.5-2]
+    prompt: >-
+      מצאו את נפח התיבה הגדול ביותר בעלת פאות מקבילות לצירים החסומה בתוך האליפסואיד
+      $\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1$ ($a,b,c>0$).
+    answer: >-
+      הנפח המרבי הוא $\frac{8abc}{3\sqrt3}$, ומתקבל ב-$x=\frac{a}{\sqrt3}, y=\frac{b}{\sqrt3}, z=\frac{c}{\sqrt3}$.
+    solution:
+      - kind: idea
+        text: >-
+          קודקוד ברביע החיובי $(x,y,z)$ קובע תיבה בנפח $V=8xyz$ תחת האילוץ הקומפקטי $\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1$.
+      - kind: computation
+        text: >-
+          מכופלי לגרנז': $8yz=\lambda\frac{2x}{a^2}$, $8xz=\lambda\frac{2y}{b^2}$, $8xy=\lambda\frac{2z}{c^2}$.
+      - kind: computation
+        text: >-
+          עבור $x,y,z>0$ נכפול ב-$x,y,z$: $8xyz=2\lambda\frac{x^2}{a^2}=2\lambda\frac{y^2}{b^2}=2\lambda\frac{z^2}{c^2}$,
+          ולכן $\frac{x^2}{a^2}=\frac{y^2}{b^2}=\frac{z^2}{c^2}=\frac13$.
+      - kind: step
+        text: >-
+          על שפת הרביע ($xyz=0$) הנפח $0$; בפנים מתקבל $V=8\frac{abc}{3\sqrt3}$, וזהו המקסימום המוחלט מקומפקטיות.
+      - kind: result
+        text: >-
+          הנפח המרבי הוא $\frac{8abc}{3\sqrt3}$.
+    source:
+      name: 'J. Feldman, A. Rechnitzer, E. Yeager, CLP-3 Multivariable Calculus, Section 2.10'
+      year: 2024
+      problem: 'Section 2.10, Problem 12'
+      url: 'https://personal.math.ubc.ca/~CLP/CLP3/clp_3_mc/sec_lagrange.html'
+      verified: '2026-12-05'
+      adapted: true
+
+  - id: W-7.5-c2
+    stars: 2
+    objectives: [OBJ-7.5-1, OBJ-7.5-2]
+    prompt: >-
+      יהיו $p,q>1$ עם $\frac1p+\frac1q=1$, ויהיו $a_1,\dots,a_n\ge0$ ו-$b_1,\dots,b_n\ge0$. הוכיחו בעזרת כופלי לגרנז'
+      את אי-שוויון הלדר: $\sum_{i=1}^n a_i b_i \le \left(\sum_{i=1}^n a_i^p\right)^{1/p}\left(\sum_{i=1}^n b_i^q\right)^{1/q}$.
+    answer: >-
+      ממזערים/ממקסמים את $f(x)=\sum x_i b_i$ על הקבוצה הקומפקטית $\sum |x_i|^p=1$ (עם $b\ne0$); כופלי לגרנז' נותנים $|x_i|^{p-1}\propto b_i$, כלומר $x_i^p\propto b_i^q$, והמקסימום הוא $\|b\|_q$.
+    solution:
+      - kind: idea
+        text: >-
+          אם $a=0$ או $b=0$ האי-שוויון טריוויאלי; אחרת מנרמלים ל-$\|a\|_p=1$ וממקסמים $f(x)=\sum b_i x_i$ על $\{x_i\ge0,\ \sum x_i^p=1\}$.
+      - kind: step
+        text: >-
+          נניח $b_i>0$ לכל $i$ (אחרת משמיטים אינדקסים עם $b_i=0$) ו-$\|a\|_p=1$. הקבוצה $K=\{x\in\mathbb{R}^n:\ x_i\ge0,\ \sum x_i^p=1\}$
+          קומפקטית, ו-$f(x)=\sum b_i x_i$ מקבלת עליה מקסימום ב-$x^*$.
+      - kind: step
+        text: >-
+          אם $x_k^*=0$ לאיזה $k$, אפשר להגדיל מעט $x_k$ מ-$0$ ל-$\varepsilon$ ולהקטין קואורדינטה חיובית $x_j^*$ ב-$O(\varepsilon^p)$:
+          כי $p>1$, $f$ גדלה ב-$b_k\varepsilon-O(\varepsilon^p)>0$, בסתירה למקסימום! לכן $x_i^*>0$ לכל $i$, ו-$x^*$ פנימית ברביע.
+      - kind: computation
+        text: >-
+          מכופלי לגרנז': $b_i=\lambda p (x_i^*)^{p-1}$ לכל $i$ (עם $\lambda>0$). נעלה בחזקת $q$ (תוך שימוש ב-$(p-1)q=p$):
+          $b_i^q=(\lambda p)^q (x_i^*)^p$. נסכום על $i$: $\|b\|_q^q=(\lambda p)^q\cdot 1\implies \lambda p=\|b\|_q$.
+      - kind: computation
+        text: >-
+          לכן $f(x^*)=\sum b_i x_i^*=\lambda p\sum (x_i^*)^p=\lambda p=\|b\|_q$. מהנרמול $x=a/\|a\|_p$ מקבלים
+          $\sum a_i b_i\le\|a\|_p\|b\|_q$.
+      - kind: result
+        text: >-
+          אי-שוויון הלדר הוכח באמצעות כופלי לגרנז'.
+    source:
+      name: 'M. Spivak, Calculus on Manifolds (1965), as quoted in M. Chien, Spivak Solutions (2024)'
+      year: 1965
+      problem: 'Chapter 2, Problem 41'
+      url: 'https://maxlchien.github.io/downloads/Spivak%20Solutions%20Only.pdf'
+      verified: '2026-12-05'
+      adapted: true

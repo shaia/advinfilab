@@ -1,0 +1,7 @@
+---
+/** Lesson 7.3 figure: <Spread figure={ImplicitCurve} figureProps={{ preset, presets, u, r, showOsc, tasks }}>. */
+import ImplicitCurve, { type ImplicitCurveProps } from './ImplicitCurve';
+type Props = ImplicitCurveProps;
+---
+
+<ImplicitCurve client:visible {...Astro.props} />

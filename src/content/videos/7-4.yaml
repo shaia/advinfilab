@@ -1,0 +1,13 @@
+- id: v-7-4-khan
+  youtubeId: QL6qb1h65hg
+  title: 'Computing a tangent plane'
+  channel: 'Khan Academy'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 7
+  why: >-
+    חישוב צעד-אחר-צעד של המישור המשיק למשטח גובה באמצעות הגרדיאנט כווקטור נורמלי והצבת הנקודה במשוואת המישור האפיני
+    $\nabla F(p)\cdot(x-p)=0$. שימו לב להבדל שנדגיש בשיעור: המרחב המשיק $T_pS=\ker DF(p)$ עובר בראשית, והמישור המשיק שעובר
+    בנקודה הוא ההזזה $p+T_pS$.
+  verified: '2026-12-05'

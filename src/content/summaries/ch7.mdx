@@ -1,0 +1,100 @@
+---
+chapter: 7
+title: "סיכום פרק 7: הפונקציה ההפוכה, הפונקציה הסתומה וכופלי לגרנז'"
+---
+
+## הרעיון הגדול
+
+פרק 7 הוא הלב האנליטי והגאומטרי של הקורס. הוא עונה על שלוש שאלות יסודיות על פונקציות $C^1$ בין מרחבים אוקלידיים, כשכולן נובעות ממנוע אחד: **הקירוב הלינארי (הדיפרנציאל) שולט בהתנהגות המקומית**.
+
+המשפט הראשון הוא **משפט הפונקציה ההפוכה** (שיעור 7.1): אם $f\in C^1(U,\mathbb{R}^n)$ ומטריצת יעקובי $J_f(a)$ הפיכה בנקודה $a$, אז ל-$f$ יש הופכית מקומית $C^1$ בין סביבות פתוחות $V\ni a$ ו-$W\ni f(a)$, והדיפרנציאל שלה הוא $Dg(f(a))=Df(a)^{-1}$ (הופכי של מטריצה בנקודת המקור!). ההפיכות היא **מקומית בלבד**: $(e^x\cos y,e^x\sin y)$ הפיכה מקומית בכל נקודה אך אינה חח"ע גלובלית. בשיעור 7.2 מוכיחים את המשפט במלואו בארבעה שלבים נקיים: חסם תחתון להעתקה הפיכה $\|Av\|\ge\|A^{-1}\|_{\mathrm{op}}^{-1}\|v\|$, חד-חד-ערכיות מקומית מאי-שוויון הערך הממוצע (5.6.4), הכלת כדור פתוח בתמונה ממשפט נקודת השבת של בנך (2.3.4) על **הכדור הסגור** $B[a,r]$, ודיפרנציאביליות רציפה של ההופכית — ומסיקים את **משפט ההעתקה הפתוחה** ואת נחיצות ההנחה $C^1$ ($\frac12x+x^2\sin\frac1x$).
+
+המשפט השני הוא **משפט הפונקציה הסתומה** (שיעור 7.3), המוכח בכמה שורות מתוך משפט הפונקציה ההפוכה בעזרת העתקת העזר $G(x,y)=(x,F(x,y))$: אם $F(a,b)=0$ והבלוק לפי המשתנים שמחלצים $D_y F(a,b)$ הפיך, אז במלבן פתוח $A\times B$ המשוואה $F(x,y)=0$ שקולה ל-$y=g(x)$ עם $Dg=-D_y F^{-1}D_x F$. בשיעור 7.4 המשפט הופך את קבוצות הגובה של ערכים רגולריים לגאומטריה: כל קבוצת גובה רגולרית היא מקומית גרף $C^1$, ה**מרחב המשיק** שלה הוא $T_a S=\ker DF(a)$ (תת-מרחב וקטורי ממימד $n-k$), והמרחב הנורמלי הוא מרחב השורות $\operatorname{span}\{\nabla F_1(a),\dots,\nabla F_k(a)\}$.
+
+מכאן צומחת אופטימיזציה עם אילוצים — **כופלי לגרנז'** (שיעורים 7.5 ו-7.6): בקיצון מקומי רגולרי של $f$ על $S=\{G=0\}$ מתקיים $\nabla f(a)\perp T_a S=\ker DG(a)$, כלומר $\nabla f(a)=\sum_{j=1}^m\lambda_j\nabla g_j(a)$ (לאילוץ אחד: קווי הגובה משיקים והגרדיאנטים מקבילים). תנאי הרגולריות $\operatorname{rank} J_G(a)=m$ חיוני (בלעדיו השיטה מחמיצה קיצון בחוד $y^2=x^3$), וממנה מוכיחים את **משפט מנת ריילי** לערכים עצמיים של מטריצה סימטרית ואת **אי-שוויון הממוצעים**. לסיום, שיעור ההעשרה 7.7 משתמש באותו מנוע כדי לאפיין **תלות פונקציונלית** דרך דרגה קבועה של מטריצת יעקובי.
+
+## מה חייבים לזכור
+
+### משפט הפונקציה ההפוכה (<LessonLink id="7.1">שיעור 7.1</LessonLink>)
+
+- **הגדרה 7.1.1 וטענה 7.1.2 (הופכית מקומית ותנאי הכרחי).** <LessonLink id="7.1" anchor="local-inverse-def">$f$ הפיכה מקומית $C^1$ ב-$a$</LessonLink> אם יש סביבות פתוחות $V\ni a$ ו-$W\ni f(a)$ כך ש-$f|_V:V\to W$ חח"ע ועל וההופכית $g\in C^1(W,V)$. קיום הופכית מקומית גזירה מחייב $m=n$, $\det J_f(a)\ne0$, ו-$J_g(f(a))=J_f(a)^{-1}$.
+- **משפט 7.1.3 ומסקנה 7.1.4 (משפט הפונקציה ההפוכה).** <LessonLink id="7.1" anchor="ift-statement">אם $f\in C^1(U,\mathbb{R}^n)$ ו-$\det J_f(a)\ne0$</LessonLink>, קיימות סביבות פתוחות $V\ni a$ ו-$W\ni f(a)$ שבהן $f|_V:V\to W$ דיפאומורפיזם $C^1$ (ואם $f\in C^k$ אז $g\in C^k$).
+- **טענה 7.1.5 (חישוב $J_g(b)$).** <LessonLink id="7.1" anchor="inverse-point">מוצאים קודם את המקור $a=g(b)$ המקיים $f(a)=b$</LessonLink>, ואז <LessonLink id="7.1" anchor="inverse-derivative">הופכים את המטריצה $J_f(a)$</LessonLink> (לא איבר-איבר!).
+- **טענות 7.1.6–7.1.7 (גבולות המשפט).** <LessonLink id="7.1" anchor="cube-not-iff">$f(x)=x^3$</LessonLink> הפיכה גלובלית עם הופכית רציפה אף ש-$f'(0)=0$ (אך ההופכית אינה גזירה ב-$0$). <LessonLink id="7.1" anchor="local-not-global">הפיכות מקומית בכל נקודה אינה גוררת הפיכות גלובלית:</LessonLink> $(e^x\cos y,e^x\sin y)$ ($\det=e^{2x}>0$), $(x^2-y^2,2xy)$ על $\mathbb{R}^2\setminus\{0\}$, ו-$P(r,\theta)$.
+
+<Formula tex="f\in C^1(U,\mathbb{R}^n),\ \ \det J_f(a)\ne0\ \Longrightarrow\ J_{f^{-1}}\big(f(a)\big)=\big(J_f(a)\big)^{-1}" label="משפט הפונקציה ההפוכה (משפט 7.1.3 וטענה 7.1.5)" />
+
+### הוכחת משפט הפונקציה ההפוכה (<LessonLink id="7.2">שיעור 7.2</LessonLink>)
+
+- **למה 7.2.1 (חסם תחתון).** <LessonLink id="7.2" anchor="lower-bound">לכל מטריצה הפיכה $A$:</LessonLink> $\|Av\|_2\ge\|A^{-1}\|_{\mathrm{op}}^{-1}\|v\|_2$ (מ-$\|v\|=\|A^{-1}Av\|$).
+- **למה 7.2.2 (חד-חד-ערכיות מקומית).** <LessonLink id="7.2" anchor="local-injectivity">בעזרת אי-שוויון הערך הממוצע (5.6.4)</LessonLink> על $H(x)=F(x)-Ax$ (ולכן $A^{-1}H(x)=A^{-1}F(x)-x$) על הכדור הקמור $B[a,r]$ שבו $\|I-A^{-1}DF(x)\|_{\mathrm{op}}\le\frac12$, מקבלים $\|F(x_1)-F(x_2)\|_2\ge\frac{1}{2\|A^{-1}\|_{\mathrm{op}}}\|x_1-x_2\|_2$.
+- **למה 7.2.3 (הכלת כדור פתוח בתמונה).** <LessonLink id="7.2" anchor="banach-surjectivity">לכל $y\in B(F(a),\frac{r}{2\|A^{-1}\|_{\mathrm{op}}})$</LessonLink>, ההעתקה $\Phi_y(x)=x+A^{-1}(y-F(x))$ מכווצת בקבוע $\frac12$ ומעבירה את **הכדור הסגור (השלם!) $B[a,r]$** לתוך עצמו; משפט בנך (2.3.4) נותן נקודת שבת יחידה $F(x)=y$.
+- **משפט 7.2.4 וטענה 7.2.5 (דיפרנציאביליות $G\in C^1$ וגרסה גלובלית).** <LessonLink id="7.2" anchor="inverse-c1">ליפשיץ אינו נותן גזירות לבדו</LessonLink>; מוכיחים $DG(y)=DF(x)^{-1}$ ישירות מההגדרה ורציפות מרציפות $M\mapsto M^{-1}$. <LessonLink id="7.2" anchor="global-version">אם $\|I-A^{-1}DF(x)\|_{\mathrm{op}}\le q<1$ בכל $\mathbb{R}^n$</LessonLink>, ההוכחה נותנת דיפאומורפיזם גלובלי על כל $\mathbb{R}^n$.
+- **טענה 7.2.6 ומסקנה 7.2.8 (נחיצות $C^1$ ומשפט ההעתקה הפתוחה).** <LessonLink id="7.2" anchor="c1-necessity">$f(x)=\frac12x+x^2\sin\frac1x$</LessonLink> גזירה עם $f'(0)=\frac12>0$, אך אינה $C^1$ ואינה חח"ע בשום סביבה של $0$. <LessonLink id="7.2" anchor="open-mapping">משפט ההעתקה הפתוחה:</LessonLink> $F\in C^1(U,\mathbb{R}^n)$ עם $\det J_F(x)\ne0$ בכל $U$ מעתיקה כל קבוצה פתוחה $O\subseteq U$ לקבוצה פתוחה $F(O)$ (דוגמה נגדית בלי תנאי: $x\mapsto x^2$ על $(-1,1)$).
+
+<Formula tex="\begin{gathered}\forall x\in B[a,r]:\ \|I-A^{-1}DF(x)\|_{\mathrm{op}}\le\frac12\\ \Longrightarrow\ \|F(x_1)-F(x_2)\|_2\ge\frac{\|x_1-x_2\|_2}{2\|A^{-1}\|_{\mathrm{op}}},\quad F(B[a,r])\supseteq B\!\left(F(a),\frac{r}{2\|A^{-1}\|_{\mathrm{op}}}\right)\end{gathered}" label="שני עמודי התווך של ההוכחה: אי-שוויון הערך הממוצע ובנך על הכדור הסגור (למות 7.2.2–7.2.3)" />
+
+### משפט הפונקציה הסתומה (<LessonLink id="7.3">שיעור 7.3</LessonLink>)
+
+- **משפט 7.3.1 (ניסוח והוכחה).** <LessonLink id="7.3" anchor="implicit-statement">עבור $F\in C^1(W,\mathbb{R}^m)$ ($W\subseteq\mathbb{R}^n\times\mathbb{R}^m$) עם $F(a,b)=0$</LessonLink> ו-<LessonLink id="7.3" anchor="which-partial">$\det D_y F(a,b)\ne0$ (לפי המשתנים שמחלצים!)</LessonLink>, קיים מלבן פתוח $A\times B\ni(a,b)$ ופונקציה יחידה $g\in C^1(A,B)$ (ואם $F\in C^k$ אז $g\in C^k$) עם $F(x,y)=0\iff y=g(x)$. <LessonLink id="7.3" anchor="implicit-proof">ההוכחה:</LessonLink> $G(x,y)=(x,F(x,y))$, $\det J_G(a,b)=\det D_y F(a,b)\ne0$, הופכים את $G$ ומציבים $g(x)=H(x,0)$.
+- **טענות 7.3.2–7.3.4 (גזירה סתומה מסדר ראשון ושני).** <LessonLink id="7.3" anchor="chain-formula">$Dg(x)=-D_y F(x,g(x))^{-1}D_x F(x,g(x))$</LessonLink>, ובסקלרי $g'=-F_x/F_y$ (שימו לב לסימן המינוס ול-$F_y$ במכנה). <LessonLink id="7.3" anchor="second-derivative">בגזירה שנייה</LessonLink> זוכרים ש-$y=g(x)$ תלויה ב-$x$! וכש-$F_y=0$, ייתכן שאין פונקציה (מעגל ב-$(1,0)$) או שיש ענף רציף לא גזיר ($y^3-x=0$).
+
+<Formula tex="Dg(x)=-\big(D_y F(x,g(x))\big)^{-1}D_x F(x,g(x)),\qquad g'(x)=-\frac{F_x}{F_y}" label="נוסחת הגזירה הסתומה (משפט 7.3.1 וטענה 7.3.2)" />
+
+### משטחי גובה ומרחב משיק (<LessonLink id="7.4">שיעור 7.4</LessonLink>)
+
+- **ערך רגולרי וגרף מקומי.** <LessonLink id="7.4" anchor="regular-value">$a$ נקודה רגולרית של $F:\mathbb{R}^n\to\mathbb{R}^k$</LessonLink> אם $\operatorname{rank} J_F(a)=k$; $c$ ערך רגולרי אם **כל** $a\in F^{-1}(c)$ רגולרית (ובאופן ריק אם $F^{-1}(c)=\emptyset$). <LessonLink id="7.4" anchor="local-graph">קבוצת גובה של ערך רגולרי היא מקומית גרף $C^1$</LessonLink> של $k$ משתנים כפונקציה של $n-k$ האחרים (<LessonLink id="7.4" anchor="which-variable">לא בהכרח $z=g(x,y)$</LessonLink>).
+- **מרחב משיק ומרחב נורמלי.** <LessonLink id="7.4" anchor="tangent-space">$T_a S=\ker DF(a)$</LessonLink> הוא **תת-מרחב וקטורי** ממימד $n-k$ (עובר בראשית!); <LessonLink id="7.4" anchor="affine-tangent">המישור המשיק האפיני</LessonLink> הוא $a+T_a S$. <LessonLink id="7.4" anchor="normal-space">המרחב הנורמלי</LessonLink> הוא $N_a S=(T_a S)^\perp=\operatorname{span}\{\nabla F_1(a),\dots,\nabla F_k(a)\}$ ממימד $k$.
+- **נקודות סינגולריות.** <LessonLink id="7.4" anchor="singular-points">נקודה על $F^{-1}(c)$ עם $\operatorname{rank} J_F(a)<k$</LessonLink> (חרוט, חוד $y^2=x^3$, למניסקטה); אך <LessonLink id="7.4" anchor="zero-gradient-warning">$\nabla F=0$ לבדו אינו מוכיח סינגולריות גאומטרית</LessonLink> ($F(x,y)=y^2$).
+
+<Formula tex="T_a S=\ker DF(a),\qquad \dim T_a S=n-k,\qquad N_a S=\operatorname{row}(J_F(a))" label="המרחב המשיק והמרחב הנורמלי לקבוצת גובה רגולרית (שיעור 7.4)" />
+
+### כופלי לגרנז', כמה אילוצים ושימושים (<LessonLink id="7.5">שיעור 7.5</LessonLink>, <LessonLink id="7.6">שיעור 7.6</LessonLink>)
+
+- **כופלי לגרנז' לאילוץ אחד (<LessonLink id="7.5" anchor="lagrange-theorem">שיעור 7.5</LessonLink>).** אם $a\in S=\{g=0\}$ קיצון מקומי של $f|_S$ ו-$\nabla g(a)\ne0$, אז $\nabla f(a)=\lambda\nabla g(a)$ (<LessonLink id="7.5" anchor="geometric-meaning">קווי הגובה משיקים והגרדיאנטים מקבילים</LessonLink>). <LessonLink id="7.5" anchor="necessary-and-compact">התנאי הכרחי בלבד</LessonLink>: על $S$ קומפקטית מכריעים בהשוואת ערכים, על <LessonLink id="7.5" anchor="noncompact-constraints">לא קומפקטית</LessonLink> בקוארסיביות, ואסור להשתמש בהסיאן של $f$ לבדו (<LessonLink id="7.5" anchor="hessian-trap">עקמומיות האילוץ משפיעה</LessonLink>). חובה לבדוק בנפרד נקודות עם <LessonLink id="7.5" anchor="regularity-failure">$\nabla g=0$</LessonLink> ($f=x$ על $y^2=x^3$).
+- **כמה אילוצים (<LessonLink id="7.6" anchor="multi-constraints">שיעור 7.6</LessonLink>).** עבור $G=(g_1,\dots,g_m)=0$ ($m<n$) עם <LessonLink id="7.6" anchor="rank-condition">תנאי הדרגה $\operatorname{rank} J_G(a)=m$</LessonLink> (הגרדיאנטים בת"ל יחד, לא רק כל אחד $\ne0$!), קיימים $\lambda_1,\dots,\lambda_m$ יחידים עם $\nabla f(a)=\sum_{j=1}^m\lambda_j\nabla g_j(a)$ (<LessonLink id="7.6" anchor="lagrange-proof">משפט 7.6.3</LessonLink>).
+- **שימושים.** <LessonLink id="7.6" anchor="rayleigh-quotient">משפט מנת ריילי (7.6.5):</LessonLink> למטריצה סימטרית $A$, $\max_{\|x\|_2=1}x^T A x=\lambda_{\max}(A)$ ו-$\min_{\|x\|_2=1}x^T A x=\lambda_{\min}(A)$ (למטריצה לא סימטרית מחליפים ב-$\frac12(A+A^T)$). <LessonLink id="7.6" anchor="am-gm">אי-שוויון הממוצעים (7.6.7)</LessonLink> ו-<LessonLink id="7.6" anchor="classical-inequalities">קושי-שוורץ/הלדר</LessonLink> מוכחים באופטימיזציה עם אילוץ תוך בדיקת השפה.
+
+<Formula tex="\begin{gathered}a\in S=\{G=0\},\ \ \operatorname{rank} J_G(a)=m<n\\ \Longrightarrow\ \exists!\,(\lambda_1,\dots,\lambda_m):\ \nabla f(a)=\sum_{j=1}^m\lambda_j\nabla g_j(a)\end{gathered}" label="משפט כופלי לגרנז' לאילוץ אחד ולכמה אילוצים בנקודת קיצון מקומי רגולרית (שיעורים 7.5–7.6)" />
+
+### תלות פונקציונלית — העשרה (<LessonLink id="7.7">שיעור 7.7</LessonLink>)
+
+- **הגדרה 7.7.1 ומשפט 7.7.2.** <LessonLink id="7.7" anchor="def-dependence">$f_1,\dots,f_k\in C^1(U)$ תלויות פונקציונלית</LessonLink> אם קיימת $F\in C^1(W)$ על פתוחה $W\supseteq f(U)$ עם <LessonLink id="7.7" anchor="why-grad-nonzero">$\nabla F\ne0$ בכל $W$</LessonLink> ו-$F\circ f\equiv0$. אז בהכרח $\operatorname{rank} J_f(x)<k$ לכל $x\in U$.
+- **משפט 7.7.5 (דרגה קבועה).** <LessonLink id="7.7" anchor="why-constant-rank">אם $\operatorname{rank} J_f(x)\equiv r<k$ קבועה בסביבה של $a$</LessonLink>, אז <LessonLink id="7.7" anchor="which-r-functions">$r$ פונקציות שהגרדיאנטים שלהן ב-$a$ בת"ל</LessonLink> קובעות באופן $C^1$ את כל השאר בסביבה קטנה יותר (הוכחה דרך $\Phi=(f_1,\dots,f_r,x_{r+1},\dots,x_n)$ ומשפט 5.6.8). בלי דרגה קבועה זה נכשל (<LessonLink id="7.7" anchor="v-shape">$(t^3,|t|^3)$</LessonLink>), ודרגה קבועה נותנת תלות מקומית בלבד (<LessonLink id="7.7" anchor="lemniscate">למניסקטה</LessonLink>), אך דרגה קבועה אינה הכרחית (<LessonLink id="7.7" anchor="symmetric-poly">פולינומים סימטריים</LessonLink>).
+
+## טעויות נפוצות
+
+- **הפיכות מקומית בכל נקודה נחשבת להפיכות גלובלית.** $F(x,y)=(e^x\cos y,e^x\sin y)$ מקיימת $\det J_F=e^{2x}>0$ בכל נקודה אך מחזורית ב-$y$. <LessonLink id="7.1" anchor="local-not-global">מקומית לעומת גלובלית</LessonLink>.
+- **הופכים את מטריצת יעקובי איבר-איבר או מציבים $b$ במקום $a=g(b)$.** $J_g(b)=(J_f(g(b)))^{-1}$ היא הופכית של מטריצה בנקודת המקור. <LessonLink id="7.1" anchor="inverse-derivative">הופכית של מטריצה</LessonLink> ו-<LessonLink id="7.1" anchor="inverse-point">באיזו נקודה מציבים</LessonLink>.
+- **מסתפקים בדיפרנציאביליות בלי $C^1$, או מפעילים בנך על כדור פתוח.** $\frac12x+x^2\sin\frac1x$ מפריכה את הראשון, והכדור הפתוח אינו שלם. <LessonLink id="7.2" anchor="c1-necessity">נחיצות $C^1$</LessonLink> ו-<LessonLink id="7.2" anchor="banach-surjectivity">למה כדור סגור</LessonLink>.
+- **בודקים את הנגזרת הלא נכונה בגזירה סתומה, שוכחים את הסימן מינוס, או גוזרים שנייה כאילו $y$ קבוע.** בודקים את הנגזרת לפי המשתנים **שמחלצים**, $y'=-F_x/F_y$, וב-$y''$ זוכרים ש-$y=g(x)$. <LessonLink id="7.3" anchor="which-partial">איזה בלוק הופכים</LessonLink>, <LessonLink id="7.3" anchor="chain-formula">נוסחת הגזירה</LessonLink> ו-<LessonLink id="7.3" anchor="second-derivative">נגזרת שנייה</LessonLink>.
+- **מבלבלים בין המרחב המשיק $T_a S$ (תת-מרחב דרך 0) למישור המשיק $a+T_a S$, או מחליפים בין משיק לנורמל.** $T_a S=\ker DF(a)$ ו-$N_a S=\operatorname{span}\{\nabla F_j(a)\}$. <LessonLink id="7.4" anchor="affine-tangent">מרחב מול מישור אפיני</LessonLink> ו-<LessonLink id="7.4" anchor="normal-space">משיק ונורמלי</LessonLink>.
+- **חושבים שבקיצון עם אילוץ $\nabla f=0$ או $\nabla f\perp\nabla g$, או שוכחים לבדוק $\nabla g=0$ ואי-תלות הגרדיאנטים.** הגרדיאנטים מקבילים ($\nabla f=\lambda\nabla g$), הכופל $\lambda$ אינו ערך הפונקציה, ואת הנקודות שבהן $\operatorname{rank} J_G<m$ בודקים בנפרד. <LessonLink id="7.5" anchor="geometric-meaning">הקבלה של גרדיאנטים</LessonLink>, <LessonLink id="7.5" anchor="regularity-failure">כשל רגולריות</LessonLink> ו-<LessonLink id="7.6" anchor="rank-condition">תנאי הדרגה</LessonLink>.
+- **מסווגים נקודת לגרנז' לפי ההסיאן החופשי של $f$, או מסיקים מקסימום/מינימום בלי קומפקטיות.** $f=x^2+y^2$ על $y=1-x^2$ מקבלת מקסימום מקומי ב-$(0,1)$ אף ש-$H_f=2I>0$. <LessonLink id="7.5" anchor="hessian-trap">מלכודת ההסיאן</LessonLink> ו-<LessonLink id="7.5" anchor="noncompact-constraints">אילוץ לא קומפקטי</LessonLink>.
+
+## איך פותרים
+
+### הפיכות מקומית ופונקציה סתומה
+
+- **מזהים:** "הראו ש-$F$ הפיכה מקומית וחשבו את $J_{F^{-1}}(b)$", "הראו שהמערכת מגדירה $y(x)$ / $(u,v)$ כפונקציה של $(x,y)$ וחשבו את $g'$, $g''$".
+- **המתכון:** (1) בהופכית: בדקו $F\in C^1$, מצאו את $a$ עם $F(a)=b$, בדקו $\det J_F(a)\ne0$, והפכו את **המטריצה** $J_F(a)$. (2) בסתומה: בדקו $F(a,b)=0$, בדקו שהבלוק $D_y F(a,b)$ (לפי המשתנים שמחלצים!) הפיך, וגזרו את הזהות $F(x,g(x))=0$ בכלל השרשרת (פעם אחת ל-$Dg=-D_y F^{-1}D_x F$, ופעם שנייה ל-$g''$ תוך גזירת $y=g(x)$!).
+- **המלכודת:** הצבת $b$ במקום $a$; היפוך איבר-איבר; שכחת מינוס ב-$g'=-F_x/F_y$; גזירת $y$ כקבוע ב-$g''$.
+- **דוגמאות פתורות:** <LessonLink id="7.1" anchor="ex-7-1-1">חישוב $J_G$</LessonLink>, <LessonLink id="7.2" anchor="ex-7-2-5">הפיכות גלובלית מההוכחה</LessonLink>, <LessonLink id="7.3" anchor="ex-7-3-1">עלה דקארט עד $g''$</LessonLink>, <LessonLink id="7.3" anchor="ex-7-3-3">מערכת שתי משוואות</LessonLink>.
+
+### מרחב משיק וכופלי לגרנז'
+
+- **מזהים:** "מצאו את המרחב המשיק והנורמלי ל-$S$", "מצאו את המקסימום והמינימום של $f$ תחת האילוצים $g_1=0,\dots,g_m=0$", "הוכיחו אי-שוויון בעזרת כופלי לגרנז'".
+- **המתכון:** (1) בדקו אם $S$ קומפקטית (ואם לא — קוארסיביות/התנהגות באינסוף). (2) בדקו את הנקודות שבהן תנאי הדרגה $\operatorname{rank} J_G=m$ נכשל — והכניסו אותן לרשימת המועמדים! (3) פתרו $\nabla f=\sum\lambda_j\nabla g_j$ יחד עם $G=0$ (בפירוק מסודר למקרים בלי לחלק ב-0). (4) השוו את ערכי $f$ על כל המועמדים (ובאי-שוויונות כמו ממוצעים בדקו גם את שפת הסימפלקס!).
+- **המלכודת:** לשכוח נקודות שבהן $\nabla g=0$ או $\operatorname{rank} J_G<m$; לטעות ב-$T_a S$ לעומת $a+T_a S$; להפעיל את ההסיאן החופשי של $f$; לקחת את $\lambda$ כערך הקיצון.
+- **דוגמאות פתורות:** <LessonLink id="7.4" anchor="ex-7-4-2">מרחב משיק ונורמלי</LessonLink>, <LessonLink id="7.5" anchor="ex-7-5-1">כופלי לגרנז' על קומפקטית</LessonLink>, <LessonLink id="7.6" anchor="ex-7-6-1">שני אילוצים ב-$\mathbb{R}^3$</LessonLink>, <LessonLink id="7.6" anchor="ex-7-6-3">תבנית ריבועית על ספרה</LessonLink>.
+
+## רשימת בדיקה לפני מבחן
+
+לפני המבחן, בדקו שאתם יכולים, בלי להציץ:
+
+- לנסח את משפט הפונקציה ההפוכה, לחשב $J_{f^{-1}}(b)=(J_f(a))^{-1}$ בנקודת המקור, ולהסביר בדוגמאות למה הפיכות מקומית בכל נקודה אינה הפיכות גלובלית ($(e^x\cos y,e^x\sin y)$) ולמה $\det J_f\ne0$ אינו הכרחי להופכית רציפה ($x^3$).
+- לשחזר את כל ארבעת שלבי הוכחת משפט הפונקציה ההפוכה: חסם תחתון, חד-חד-ערכיות מאי-שוויון הערך הממוצע, הכלת כדור פתוח ממשפט בנך על $B[a,r]$ הסגור, ו-$G\in C^1$; ולהסיק את משפט ההעתקה הפתוחה ולתת את הדוגמה הנגדית לנחיצות $C^1$.
+- לנסח ולהוכיח את משפט הפונקציה הסתומה מתוך משפט הפונקציה ההפוכה בעזרת $G(x,y)=(x,F(x,y))$, ולחשב נגזרות סתומות ראשונות ושניות גם במערכות.
+- להגדיר ערך רגולרי, להוכיח שקבוצת גובה של ערך רגולרי היא מקומית גרף וש-$T_a S=\ker DF(a)$, להבחין בין $T_a S$ ל-$a+T_a S$, ולזהות נקודות סינגולריות.
+- לנסח ולהוכיח את משפט כופלי לגרנז' לאילוץ אחד ולכמה אילוצים עם תנאי הדרגה, לפתור בעיות קיצון תוך בדיקת נקודות סינגולריות ושפה, ולהוכיח בעזרתו את משפט מנת ריילי ואת אי-שוויון הממוצעים.
+- להגדיר תלות פונקציונלית, להוכיח את התנאי ההכרחי $\operatorname{rank} J_f<k$, להוכיח את משפט הדרגה הקבועה בעזרת $\Phi$, ולתת דוגמה לכישלון בלי דרגה קבועה.

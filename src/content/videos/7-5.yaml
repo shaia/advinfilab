@@ -1,0 +1,24 @@
+- id: v-7-5-khan
+  youtubeId: yuqB-d5MjZA
+  title: Lagrange multipliers, using tangency to solve constrained optimization
+  channel: Khan Academy
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 10
+  why: >-
+    הסבר גאומטרי של משפט כופלי לגרנז' דרך השקה בין קווי הגובה של $f$ לבין עקום האילוץ $g=0$: למה בנקודת קיצון
+    הגרדיאנטים $\nabla f$ ו-$\nabla g$ מקבילים, ולא ניצבים. מתאים להגדרה 7.5.1, למשפט 7.5.2 ולטענה 7.5.3.
+  verified: '2026-12-05'
+- id: v-7-5-bazett
+  youtubeId: 8mjcnxGMwFo
+  title: Lagrange Multipliers | Geometric Meaning & Full Example
+  channel: Dr. Trefor Bazett
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 14
+  why: >-
+    המשמעות הגאומטרית של $\nabla f=\lambda\nabla g$ ופתרון מלא צעד-אחר-צעד של בעיית קיצון תחת אילוץ קומפקטי, כולל
+    השוואת ערכי הפונקציה בין כל המועמדים להכרעה בין מקסימום למינימום. מתאים למשפט 7.5.5 ולדוגמאות הפתורות.
+  verified: '2026-12-05'

@@ -1,0 +1,584 @@
+# Workbook of lesson 7.6 — several constraints and applications.
+# Objectives (src/course.ts):
+#   OBJ-7.6-1  state and apply the Lagrange multiplier theorem for several constraints with the rank condition
+#   OBJ-7.6-2  prove with Lagrange multipliers that the max of a quadratic form on the unit sphere is the largest eigenvalue
+#   OBJ-7.6-3  prove classical inequalities, like AM–GM, as constrained extremum problems
+lesson: '7.6'
+practice:
+  - id: W-7.6-01
+    level: basic
+    objectives: [OBJ-7.6-1]
+    prompt: >-
+      מצאו את המקסימום והמינימום המוחלטים של $f(x,y,z)=x+y+z$ על הקבוצה
+      $S=\{(x,y,z)\in\mathbb{R}^3:\ x^2+y^2=1,\ x+2z=2\}$, ואת הנקודות שבהן הם מתקבלים.
+    answer: >-
+      המקסימום $1+\frac{\sqrt5}{2}$ בנקודה $\left(\frac1{\sqrt5},\frac2{\sqrt5},1-\frac1{2\sqrt5}\right)$,
+      והמינימום $1-\frac{\sqrt5}{2}$ בנקודה $\left(-\frac1{\sqrt5},-\frac2{\sqrt5},1+\frac1{2\sqrt5}\right)$.
+    solution:
+      - kind: idea
+        text: >-
+          מוודאים ש-$S$ קומפקטית ושמתקיים תנאי הדרגה בכל נקודה של $S$ (הגדרה 7.6.1), ואז פותרים את מערכת משפט 7.6.3
+          $\nabla f=\lambda\nabla g_1+\mu\nabla g_2$.
+      - kind: step
+        text: >-
+          נסמן $g_1(x,y,z)=x^2+y^2-1$ ו-$g_2(x,y,z)=x+2z-2$. $S$ סגורה (חיתוך שתי קבוצות גובה של פונקציות רציפות)
+          וחסומה (כי $|x|,|y|\le1$ ו-$|z|=|1-\frac x2|\le\frac32$), ולכן קומפקטית ולא ריקה (למשל $(0,1,1)\in S$).
+      - kind: step
+        text: >-
+          תנאי הדרגה: $\nabla g_1=(2x,2y,0)$ ו-$\nabla g_2=(1,0,2)$. אם $\alpha(2x,2y,0)+\beta(1,0,2)=0$, מהרכיב השלישי
+          $\beta=0$, ואז $2\alpha x=2\alpha y=0$; מאחר ש-$x^2+y^2=1\ne0$, בהכרח $\alpha=0$. לכן $\operatorname{rank} J_G=2$
+          בכל נקודה של $S$.
+      - kind: computation
+        text: >-
+          לפי משפט 7.6.3: $(1,1,1)=\lambda(2x,2y,0)+\mu(1,0,2)$, כלומר $2\lambda x+\mu=1$, $2\lambda y=1$, $2\mu=1$.
+          מכאן $\mu=\frac12$, ולכן $2\lambda x=\frac12$ ו-$2\lambda y=1$. בפרט $\lambda\ne0$ ו-$y=2x$.
+      - kind: computation
+        text: >-
+          נציב $y=2x$ ב-$x^2+y^2=1$: $5x^2=1$, כלומר $x=\pm\frac1{\sqrt5}$, $y=\pm\frac2{\sqrt5}$, ו-$z=1-\frac x2=1\mp\frac1{2\sqrt5}$.
+          ב-$x=\frac1{\sqrt5}$: $f=\frac1{\sqrt5}+\frac2{\sqrt5}+1-\frac1{2\sqrt5}=1+\frac{\sqrt5}{2}$.
+          ב-$x=-\frac1{\sqrt5}$: $f=1-\frac{\sqrt5}{2}$.
+      - kind: check
+        text: >-
+          בדיקה ישירה: על $S$ מתקיים $f=1+\frac12 x+y$, ולפי קושי-שוורץ על מעגל היחידה
+          $\left|\frac12 x+y\right|\le\sqrt{\frac14+1}=\frac{\sqrt5}{2}$, בדיוק כפי שקיבלנו.
+      - kind: result
+        text: >-
+          $\max_S f=1+\frac{\sqrt5}{2}$ ב-$\left(\frac1{\sqrt5},\frac2{\sqrt5},1-\frac1{2\sqrt5}\right)$,
+          ו-$\min_S f=1-\frac{\sqrt5}{2}$ ב-$\left(-\frac1{\sqrt5},-\frac2{\sqrt5},1+\frac1{2\sqrt5}\right)$.
+
+  - id: W-7.6-02
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.6-1]
+    prompt: >-
+      נכון או לא נכון? הוכיחו או תנו דוגמה נגדית.
+
+      (א) אם $g_1,g_2\in C^1(\mathbb{R}^3,\mathbb{R})$ ו-$\nabla g_1(a)\ne0$ וגם $\nabla g_2(a)\ne0$, אז $a$ מקיימת את
+      תנאי הדרגה של משפט כופלי לגרנז' לשני אילוצים.
+
+      (ב) אם $a\in S=\{g_1=g_2=0\}$ היא נקודת קיצון מקומי רגולרית של $f|_S$, אז $\nabla f(a)$ ניצב לכל וקטור בגרעין
+      $\ker DG(a)$.
+
+      (ג) אם $a\in S=\{g_1=g_2=0\}$ מקיימת $\operatorname{rank} J_G(a)=2$ וקיימים $\lambda_1,\lambda_2$ עם
+      $\nabla f(a)=\lambda_1\nabla g_1(a)+\lambda_2\nabla g_2(a)$, אז $a$ היא נקודת קיצון מקומי של $f|_S$.
+    answer: >-
+      (א) לא נכון. (ב) נכון. (ג) לא נכון.
+    solution:
+      - kind: idea
+        text: >-
+          בודקים כל טענה מול הגדרה 7.6.1, משפט 7.6.3 וטענה 7.6.4: תנאי הדרגה הוא אי-תלות (לא אי-התאפסות), ומשפט לגרנז'
+          הוא תנאי הכרחי בלבד.
+      - kind: step
+        text: >-
+          (א) לא נכון. עבור $g_1(x,y,z)=z$ ו-$g_2(x,y,z)=z-x^2$ בראשית $a=(0,0,0)$, שני הגרדיאנטים שווים ל-$(0,0,1)\ne0$,
+          אך הם תלויים לינארית ולכן $\operatorname{rank} J_G(0)=1<2$ (טענה 7.6.4(א)).
+      - kind: theorem
+        text: >-
+          (ב) נכון. לפי משפט 7.6.3, $\nabla f(a)\in\operatorname{span}\{\nabla g_1(a),\nabla g_2(a)\}=\operatorname{row}(J_G(a))$,
+          ולפי למה 7.6.2 מתקיים $\operatorname{row}(J_G(a))=(\ker DG(a))^\perp$.
+      - kind: step
+        text: >-
+          (ג) לא נכון. ניקח $g_1(x,y,z)=y$, $g_2(x,y,z)=z$ (אז $S$ הוא ציר ה-$x$, ו-$\nabla g_1=e_2,\nabla g_2=e_3$ בלתי
+          תלויים בכל מקום), ו-$f(x,y,z)=x^3$. בראשית $a=(0,0,0)$ מתקיים $\nabla f(0)=(0,0,0)=0\cdot e_2+0\cdot e_3$, אבל
+          $f(x,0,0)=x^3$ עולה ממש סביב $x=0$ ולכן ל-$f|_S$ אין קיצון מקומי בראשית.
+      - kind: check
+        text: >-
+          סעיף (ג) מזכיר שגם בכמה אילוצים, נקודת לגרנז' עלולה להיות נקודת פיתול או אוכף על $S$.
+      - kind: result
+        text: >-
+          (א) לא נכון; (ב) נכון; (ג) לא נכון.
+
+  - id: W-7.6-03
+    level: basic
+    objectives: [OBJ-7.6-2]
+    prompt: >-
+      מצאו את המקסימום והמינימום המוחלטים של התבנית הריבועית $q(x,y)=5x^2-4xy+2y^2$ על מעגל היחידה $S^1=\{x^2+y^2=1\}$,
+      ואת כל הנקודות שבהן הם מתקבלים.
+    answer: >-
+      המקסימום $6$ בנקודות $\pm\frac1{\sqrt5}(2,-1)$, והמינימום $1$ בנקודות $\pm\frac1{\sqrt5}(1,2)$.
+    solution:
+      - kind: idea
+        text: >-
+          כותבים $q(v)=v^T A v$ עם מטריצה סימטרית $A$ ומפעילים את משפט 7.6.5 (משפט מנת ריילי).
+      - kind: step
+        text: >-
+          מחלקים את המקדם של $xy$ בשניים: $q(x,y)=(x,y)\begin{pmatrix}5&-2\\-2&2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}$,
+          כאשר $A=\begin{pmatrix}5&-2\\-2&2\end{pmatrix}$ סימטרית.
+      - kind: computation
+        text: >-
+          הפולינום האופייני: $\det(A-\lambda I)=(5-\lambda)(2-\lambda)-4=\lambda^2-7\lambda+6=(\lambda-6)(\lambda-1)=0$.
+          לכן הערכים העצמיים הם $\lambda_{\max}=6$ ו-$\lambda_{\min}=1$.
+      - kind: theorem
+        text: >-
+          לפי משפט 7.6.5, $\max_{S^1} q=6$ ו-$\min_{S^1} q=1$, והם מתקבלים בדיוק בווקטורי היחידה העצמיים המתאימים.
+      - kind: computation
+        text: >-
+          ל-$\lambda=6$: $(A-6I)v=0$ נותן $-x-2y=0$, כלומר $x=-2y$; על $S^1$ מקבלים $5y^2=1$ ו-$v=\pm\frac1{\sqrt5}(2,-1)$.
+          ל-$\lambda=1$: $(A-I)v=0$ נותן $4x-2y=0$, כלומר $y=2x$; על $S^1$ מקבלים $v=\pm\frac1{\sqrt5}(1,2)$.
+      - kind: check
+        text: >-
+          הצבה ישירה: $q\left(\frac2{\sqrt5},-\frac1{\sqrt5}\right)=\frac{20+8+2}{5}=6$ (גדול מהאיבר האלכסוני $5$),
+          ו-$q\left(\frac1{\sqrt5},\frac2{\sqrt5}\right)=\frac{5-8+8}{5}=1$ (קטן מהאיבר האלכסוני $2$).
+      - kind: result
+        text: >-
+          $\max_{S^1} q=6$ ב-$\pm\frac1{\sqrt5}(2,-1)$, ו-$\min_{S^1} q=1$ ב-$\pm\frac1{\sqrt5}(1,2)$.
+
+  - id: W-7.6-04
+    level: mid
+    objectives: [OBJ-7.6-3]
+    prompt: >-
+      תיבה מלבנית שצלעותיה מקבילות לצירים נמצאת באוקטנט הראשון ($x,y,z\ge0$), קודקוד אחד שלה בראשית והקודקוד הנגדי
+      $(x,y,z)$ נמצא על האליפסואיד $\frac{x^2}{4}+\frac{y^2}{9}+\frac{z^2}{16}=1$. מצאו את הנפח המרבי $V=xyz$ של התיבה
+      בעזרת כופלי לגרנז', תוך בדיקה מפורשת של השפה.
+    answer: >-
+      הנפח המרבי הוא $\frac{8}{\sqrt3}=\frac{8\sqrt3}{3}$, ומתקבל בנקודה $\left(\frac{2}{\sqrt3},\sqrt3,\frac{4}{\sqrt3}\right)$.
+    solution:
+      - kind: idea
+        text: >-
+          תחום הבעיה קומפקטי; על השפה (רכיב אחד $0$) הנפח $0$, ולכן המקסימום מתקבל בפנים $\{x,y,z>0\}$, שם מפעילים את
+          משפט כופלי לגרנז'.
+      - kind: step
+        text: >-
+          הקבוצה $K=\left\{(x,y,z):x,y,z\ge0,\ \frac{x^2}{4}+\frac{y^2}{9}+\frac{z^2}{16}=1\right\}$ סגורה וחסומה
+          ($0\le x\le2,\ 0\le y\le3,\ 0\le z\le4$), ולכן קומפקטית. לפונקציה הרציפה $V(x,y,z)=xyz$ יש עליה מקסימום מוחלט.
+      - kind: step
+        text: >-
+          בדיקת השפה: בכל נקודה ב-$K$ עם $x=0$ או $y=0$ או $z=0$ מתקיים $V=0$. בנקודה $\left(\frac2{\sqrt3},\sqrt3,\frac4{\sqrt3}\right)\in K$
+          מתקיים $V=\frac{8}{\sqrt3}>0$. לכן נקודת המקסימום נמצאת בקבוצה הפתוחה $U=(0,\infty)^3$.
+      - kind: step
+        text: >-
+          עבור $g(x,y,z)=\frac{x^2}{4}+\frac{y^2}{9}+\frac{z^2}{16}-1$, ב-$U$ מתקיים $\nabla g=\left(\frac x2,\frac{2y}9,\frac z8\right)\ne0$.
+          לפי משפט 7.6.3, בנקודת המקסימום $(yz,xz,xy)=\lambda\left(\frac x2,\frac{2y}9,\frac z8\right)$.
+      - kind: computation
+        text: >-
+          מכפילים את המשוואה הראשונה ב-$x$, את השנייה ב-$y$ ואת השלישית ב-$z$:
+          $xyz=\lambda\frac{x^2}{2}=\lambda\frac{2y^2}{9}=\lambda\frac{z^2}{8}$. מאחר ש-$xyz>0$, גם $\lambda>0$, ומתקיים
+          $\frac{x^2}{4}=\frac{y^2}{9}=\frac{z^2}{16}$.
+      - kind: computation
+        text: >-
+          מסכום האילוץ $\frac{x^2}{4}+\frac{y^2}{9}+\frac{z^2}{16}=1$ כל מחובר שווה ל-$\frac13$. מכאן
+          $x=\frac{2}{\sqrt3}$, $y=\frac{3}{\sqrt3}=\sqrt3$, $z=\frac{4}{\sqrt3}$, ו-$V=\frac{2\cdot3\cdot4}{3\sqrt3}=\frac{8}{\sqrt3}$.
+      - kind: check
+        text: >-
+          בדיקה באי-שוויון הממוצעים (משפט 7.6.7):
+          $\left(\frac{x^2}{4}\cdot\frac{y^2}{9}\cdot\frac{z^2}{16}\right)^{1/3}\le\frac13\left(\frac{x^2}{4}+\frac{y^2}{9}+\frac{z^2}{16}\right)=\frac13$,
+          ולכן $(xyz)^2\le\frac{576}{27}=\frac{64}{3}$, כלומר $xyz\le\frac{8}{\sqrt3}$.
+      - kind: result
+        text: >-
+          הנפח המרבי הוא $\frac{8}{\sqrt3}$, בנקודה $\left(\frac{2}{\sqrt3},\sqrt3,\frac{4}{\sqrt3}\right)$.
+
+  - id: W-7.6-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.6-2]
+    prompt: >-
+      תהי $B=\begin{pmatrix}2&6\\0&2\end{pmatrix}$ ו-$q(x)=x^T B x$ על מעגל היחידה $S^1\subseteq\mathbb{R}^2$.
+
+      (א) מצאו את הערכים העצמיים של $B$.
+
+      (ב) מצאו את $\max_{S^1} q$ ואת $\min_{S^1} q$.
+
+      (ג) הסבירו מדוע הערכים ב-(ב) אינם שווים לערכים העצמיים של $B$, ובדקו אם $\max_{S^1}|q(x)|$ שווה לנורמת האופרטור
+      $\|B\|_{\mathrm{op}}=\max_{\|x\|_2=1}\|Bx\|_2$.
+    answer: >-
+      (א) $2,2$. (ב) $\max_{S^1}q=5$ ו-$\min_{S^1}q=-1$. (ג) $B$ לא סימטרית; $\max|q|=5$, בעוד $\|B\|_{\mathrm{op}}=\sqrt{22+6\sqrt{13}}\approx6.606>5$.
+    solution:
+      - kind: idea
+        text: >-
+          מפעילים את מסקנה 7.6.6(א) להחלפת $B$ בחלקה הסימטרי $A=\frac12(B+B^T)$, ומשווים למטריצה הסימטרית $B^T B$
+          הקובעת את $\|B\|_{\mathrm{op}}$.
+      - kind: computation
+        text: >-
+          (א) $B$ משולשית עליונה, ולכן הערכים העצמיים שלה הם איברי האלכסון הראשי: $\lambda_1=\lambda_2=2$.
+      - kind: computation
+        text: >-
+          (ב) החלק הסימטרי הוא $A=\frac12(B+B^T)=\begin{pmatrix}2&3\\3&2\end{pmatrix}$. הפולינום האופייני של $A$ הוא
+          $(2-\lambda)^2-9=0$, ולכן ערכיה העצמיים $5$ ו-$-1$. לפי מסקנה 7.6.6(א), $\max_{S^1}q=5$ (ב-$\pm\frac1{\sqrt2}(1,1)$)
+          ו-$\min_{S^1}q=-1$ (ב-$\pm\frac1{\sqrt2}(1,-1)$).
+      - kind: step
+        text: >-
+          (ג) הוכחת משפט 7.6.5 משתמשת ב-$\nabla(x^T B x)=(B+B^T)x$, ששווה ל-$2Bx$ רק כשהמטריצה סימטרית; כאן $B\ne B^T$,
+          והתבנית תלויה רק ב-$A=\frac12(B+B^T)$.
+      - kind: computation
+        text: >-
+          עבור נורמת האופרטור: $\|Bx\|_2^2=x^T(B^T B)x$ עם $B^T B=\begin{pmatrix}4&12\\12&40\end{pmatrix}$ סימטרית.
+          עקבתה $44$ והדטרמיננטה $160-144=16$, ולכן הערך העצמי הגדול של $B^T B$ הוא $22+\sqrt{484-16}=22+6\sqrt{13}$.
+          לפי משפט 7.6.5, $\|B\|_{\mathrm{op}}=\sqrt{22+6\sqrt{13}}\approx6.606>5=\max_{S^1}|q|$.
+      - kind: check
+        text: >-
+          בדיקה ישירה ב-$e_2=(0,1)$: $q(e_2)=2$, אבל $Be_2=(6,2)$ ו-$\|Be_2\|_2=\sqrt{40}\approx6.325>5$. נוסחת
+          $\|A\|_{\mathrm{op}}=\max|\lambda_i(A)|$ (מסקנה 7.6.6(ג)) נכונה למטריצות סימטריות בלבד!
+      - kind: result
+        text: >-
+          (א) $2,2$; (ב) $\max_{S^1}q=5,\ \min_{S^1}q=-1$; (ג) $B$ לא סימטרית, ו-$\|B\|_{\mathrm{op}}=\sqrt{22+6\sqrt{13}}>5=\max_{S^1}|q|$.
+
+  - id: W-7.6-06
+    level: mid
+    objectives: [OBJ-7.6-1]
+    prompt: >-
+      מצאו את הנקודה הקרובה ביותר לראשית ואת הנקודה הרחוקה ביותר מהראשית על אליפסת החיתוך
+      $S=\{(x,y,z)\in\mathbb{R}^3:\ x^2+y^2=1,\ x+y+z=2\}$.
+    answer: >-
+      הקרובה ביותר $\left(\frac1{\sqrt2},\frac1{\sqrt2},2-\sqrt2\right)$ במרחק $\sqrt{7-4\sqrt2}$,
+      והרחוקה ביותר $\left(-\frac1{\sqrt2},-\frac1{\sqrt2},2+\sqrt2\right)$ במרחק $\sqrt{7+4\sqrt2}$.
+    solution:
+      - kind: idea
+        text: >-
+          מקצנים את ריבוע המרחק $f(x,y,z)=x^2+y^2+z^2$ על הקבוצה הקומפקטית $S$ בעזרת משפט 7.6.3 (שני אילוצים).
+      - kind: step
+        text: >-
+          $S$ סגורה וחסומה ($|x|,|y|\le1$, ו-$|z|=|2-x-y|\le4$), ולכן קומפקטית ולא ריקה. עבור $g_1=x^2+y^2-1$ ו-$g_2=x+y+z-2$,
+          $\nabla g_1=(2x,2y,0)$ ו-$\nabla g_2=(1,1,1)$ בלתי תלויים בכל נקודה של $S$ (כי הרכיב השלישי של $\nabla g_1$ הוא $0$
+          ו-$x^2+y^2=1\ne0$).
+      - kind: computation
+        text: >-
+          משוואת כופלי לגרנז': $(2x,2y,2z)=\lambda(2x,2y,0)+\mu(1,1,1)$, כלומר
+          $2(1-\lambda)x=\mu$, $2(1-\lambda)y=\mu$, ו-$2z=\mu$.
+      - kind: step
+        text: >-
+          על $S$ מתקיים $x+y\le\sqrt2\sqrt{x^2+y^2}=\sqrt2<2$, ולכן $z=2-(x+y)\ge2-\sqrt2>0$. מכאן $\mu=2z>0$, ולכן
+          $1-\lambda\ne0$ ו-$x=y$.
+      - kind: computation
+        text: >-
+          מהאילוץ $x^2+y^2=1$ עם $x=y$ מקבלים $x=y=\pm\frac1{\sqrt2}$.
+          ב-$p_1=\left(\frac1{\sqrt2},\frac1{\sqrt2},2-\sqrt2\right)$: $f(p_1)=1+(2-\sqrt2)^2=7-4\sqrt2$.
+          ב-$p_2=\left(-\frac1{\sqrt2},-\frac1{\sqrt2},2+\sqrt2\right)$: $f(p_2)=1+(2+\sqrt2)^2=7+4\sqrt2$.
+      - kind: check
+        text: >-
+          בדיקה: $7-4\sqrt2\approx1.343>0$, ו-$7+4\sqrt2\approx12.657$. נקודות אלו הן גם נקודות המינימום והמקסימום של $z$ על
+          אותה אליפסה (כפי שראינו באיור 7.6א), כי $x^2+y^2=1$ קבוע ולכן $f=1+z^2$ עם $z>0$.
+      - kind: result
+        text: >-
+          הקרובה ביותר $\left(\frac1{\sqrt2},\frac1{\sqrt2},2-\sqrt2\right)$ (מרחק $\sqrt{7-4\sqrt2}$),
+          והרחוקה ביותר $\left(-\frac1{\sqrt2},-\frac1{\sqrt2},2+\sqrt2\right)$ (מרחק $\sqrt{7+4\sqrt2}$).
+
+  - id: W-7.6-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.6-3]
+    prompt: >-
+      הוכיחו בעזרת כופלי לגרנז' שלכל $x,y,z>0$ המקיימים $x+y+z=1$ מתקיים $\frac1x+\frac1y+\frac1z\ge9$.
+      הסבירו במפורש מדוע התחום $U=\{(x,y,z):x,y,z>0,\ x+y+z=1\}$ אינו קומפקטי, וכיצד בכל זאת מוכיחים שהמינימום המוחלט מתקבל.
+    answer: >-
+      מצטמצמים לקבוצה הקומפקטית $K=\{x,y,z\ge\frac1{10},\ x+y+z=1\}$ (מחוץ לה $f>10>9=f(\frac13,\frac13,\frac13)$),
+      ומקבלים מלגרנז' בפנים $x=y=z=\frac13$ עם מינימום $9$.
+    solution:
+      - kind: idea
+        text: >-
+          התחום $U$ אינו סגור ולכן אינו קומפקטי; אבל כשקואורדינטה שואפת ל-$0^+$, הפונקציה שואפת ל-$\infty$, כך שניתן
+          לחתוך את השפה ולקבל תת-קבוצה קומפקטית שבה נמצא המינימום.
+      - kind: step
+        text: >-
+          $U$ אינה קומפקטית כי אינה סגורה ב-$\mathbb{R}^3$: הסדרה $\left(\frac1k,\frac12,\frac12-\frac1k\right)\in U$
+          מתכנסת ל-$\left(0,\frac12,\frac12\right)\notin U$. לכן אי-אפשר להפעיל את משפט ויירשטראס ישירות על $U$.
+      - kind: step
+        text: >-
+          נסמן $f(x,y,z)=\frac1x+\frac1y+\frac1z$. בנקודה $c=\left(\frac13,\frac13,\frac13\right)\in U$ מתקיים $f(c)=9$.
+          לכל $(x,y,z)\in U$ שמקיים $x\le\frac1{10}$ (או $y\le\frac1{10}$ או $z\le\frac1{10}$) מתקיים $f(x,y,z)>\frac1{1/10}=10>9$.
+      - kind: step
+        text: >-
+          לכן $\inf_U f = \inf_K f$, כאשר $K=\left\{(x,y,z)\in\mathbb{R}^3:\ x,y,z\ge\frac1{10},\ x+y+z=1\right\}$.
+          $K$ סגורה וחסומה (לכן קומפקטית) ו-$f$ רציפה עליה, ולכן לפי משפט ויירשטראס $f$ מקבלת מינימום מוחלט על $K$
+          בנקודה $a\in K$.
+      - kind: step
+        text: >-
+          בדיקת השפה של $K$: בכל נקודה עם רכיב $\frac1{10}$ מתקיים $f>10>9=f(c)$, ולכן $a$ נמצאת בפנים הפתוח
+          $W=\left(\frac1{10},\infty\right)^3$, ושם $\nabla g=(1,1,1)\ne0$ עבור $g=x+y+z-1$.
+      - kind: computation
+        text: >-
+          לפי משפט 7.6.3: $\left(-\frac1{x^2},-\frac1{y^2},-\frac1{z^2}\right)=\lambda(1,1,1)$. מכאן $x^2=y^2=z^2=-\frac1\lambda$,
+          ומאחר ש-$x,y,z>0$ נקבל $x=y=z$. מהאילוץ $x+y+z=1$: $a=\left(\frac13,\frac13,\frac13\right)$, והמינימום הוא $f(a)=9$.
+      - kind: check
+        text: >-
+          זוהי הגרסה לשלושה משתנים של אי-שוויון הממוצעים החשבוני-הרמוני (AM–HM): $\frac{x+y+z}{3}\ge\frac{3}{\frac1x+\frac1y+\frac1z}$.
+      - kind: result
+        text: >-
+          לכל $x,y,z>0$ עם $x+y+z=1$ מתקיים $\frac1x+\frac1y+\frac1z\ge9$, עם שוויון רק ב-$x=y=z=\frac13$.
+
+  - id: W-7.6-08
+    level: exam
+    objectives: [OBJ-7.6-1, OBJ-7.6-2]
+    prompt: >-
+      יהיו $A,B\in M_n(\mathbb{R})$ מטריצות סימטריות, ונניח ש-$B$ חיובית מוגדרת ($x^T B x>0$ לכל $x\ne0$).
+      נגדיר $S_B=\{x\in\mathbb{R}^n:\ x^T B x=1\}$.
+
+      (א) הוכיחו ש-$S_B$ קומפקטית ולא ריקה, ושתנאי הדרגה של האילוץ $g(x)=x^T B x-1=0$ מתקיים בכל נקודה של $S_B$.
+
+      (ב) הוכיחו ש-$q(x)=x^T A x$ מקבלת מקסימום מוחלט על $S_B$, ושכל נקודת קיצון $v\in S_B$ מקיימת את משוואת הערכים
+      העצמיים המוכללת $Av=\lambda Bv$ עם $\lambda=v^T A v$.
+    answer: >-
+      (א) $S_B$ סגורה, חסומה כי $x^T B x\ge\lambda_{\min}(B)\|x\|_2^2$, ו-$\nabla g(x)=2Bx\ne0$. (ב) מלגרנז' $2Av=2\lambda Bv$,
+      וכפל ב-$v^T$ נותן $\lambda=v^T Av$.
+    solution:
+      - kind: idea
+        text: >-
+          משתמשים במשפט 7.6.5 על $B$ כדי להראות ש-$S_B$ חסומה, ומפעילים את משפט 7.6.3 על $q(x)=x^T A x$ תחת $g(x)=x^T B x-1=0$.
+      - kind: step
+        text: >-
+          (א) $g(x)=x^T B x-1$ פולינום ולכן רציפה, ומכאן $S_B=g^{-1}(\{0\})$ סגורה. עבור $e_1\ne0$ מתקיים $c=e_1^T B e_1>0$,
+          ולכן $c^{-1/2}e_1\in S_B$: $S_B\ne\emptyset$.
+      - kind: theorem
+        text: >-
+          מכיוון ש-$B$ סימטרית וחיובית מוגדרת, לפי משפט 7.6.5 (או שיעור 6.3) מתקיים $\lambda_{\min}(B)=\min_{\|u\|_2=1}u^T B u>0$,
+          ולכן לכל $x\in\mathbb{R}^n$: $x^T B x\ge\lambda_{\min}(B)\|x\|_2^2$. לכל $x\in S_B$ נקבל
+          $\|x\|_2\le\lambda_{\min}(B)^{-1/2}$, כלומר $S_B$ חסומה. לפי היינה-בורל $S_B$ קומפקטית.
+      - kind: step
+        text: >-
+          תנאי הדרגה: מכיוון ש-$B^T=B$, $\nabla g(x)=2Bx$. אילו $\nabla g(x)=0$ בנקודה $x\in S_B$, אז $Bx=0$ ולכן
+          $x^T B x=0$, סתירה ל-$x^T B x=1$. לכן $\nabla g(x)\ne0$ בכל נקודה של $S_B$.
+      - kind: step
+        text: >-
+          (ב) $q(x)=x^T A x$ רציפה (וגם $C^1$) על הקבוצה הקומפקטית $S_B$, ולכן לפי משפט ויירשטראס היא מקבלת עליה מקסימום
+          (ומינימום) מוחלטים.
+      - kind: computation
+        text: >-
+          תהי $v\in S_B$ נקודת קיצון מקומי של $q|_{S_B}$. מאחר ש-$A^T=A$, $\nabla q(v)=2Av$. לפי משפט 7.6.3 קיים
+          $\lambda\in\mathbb{R}$ כך ש-$2Av=\lambda(2Bv)$, כלומר $Av=\lambda Bv$.
+      - kind: computation
+        text: >-
+          נכפיל משמאל ב-$v^T$ ונשתמש ב-$v^T B v=1$: $v^T A v = \lambda(v^T B v)=\lambda$.
+      - kind: check
+        text: >-
+          עבור $B=I_n$ מתקבל בדיוק משפט 7.6.5. שימו לב שמאחר ש-$B$ הפיכה (כי $Bx=0\implies x=0$), המשוואה שקולה ל-$B^{-1}Av=\lambda v$,
+          כלומר הערך המרבי של $\frac{x^T A x}{x^T B x}$ הוא הערך העצמי הגדול ביותר של $B^{-1}A$.
+      - kind: result
+        text: >-
+          $S_B$ קומפקטית ורגולרית בכל נקודה, וכל נקודת קיצון $v\in S_B$ של $x^T A x$ מקיימת $Av=\lambda Bv$ עם $\lambda=v^T Av$.
+
+  - id: W-7.6-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-7.6-1]
+    prompt: >-
+      תהי $S=\{(x,y,z)\in\mathbb{R}^3:\ x^2+y^2+z^2=1,\ x^2+y^2=x\}$ (עקום ויוויאני: חיתוך ספרת היחידה וגליל משיק).
+
+      (א) הראו ש-$S$ קומפקטית, ומצאו את כל הנקודות ב-$S$ שבהן תנאי הדרגה נכשל.
+
+      (ב) מצאו את המקסימום והמינימום המוחלטים של $f(x,y,z)=z$ על $S$, ואת המקסימום והמינימום המוחלטים של $h(x,y,z)=x$
+      על $S$. הסבירו מה היה קורה עבור $h$ אילו בדקתם רק את פתרונות משוואת כופלי לגרנז' בנקודות הרגולריות.
+    answer: >-
+      (א) תנאי הדרגה נכשל רק ב-$(1,0,0)$. (ב) $\max_S z=1,\ \min_S z=-1$; $\max_S x=1$ (מתקבל בנקודה הסינגולרית $(1,0,0)$!),
+      $\min_S x=0$. בדיקת נקודות רגולריות בלבד הייתה מחמיצה את $\max_S x$.
+    solution:
+      - kind: idea
+        text: >-
+          בודקים היכן $\nabla g_1\times\nabla g_2=0$ כדי למצוא את הנקודה הסינגולרית, ואז משווים את ערכי הפונקציה בנקודות
+          לגרנז' הרגולריות ובנקודה הסינגולרית.
+      - kind: step
+        text: >-
+          (א) $S$ סגורה (חיתוך שתי קבוצות גובה של פולינומים) וחסומה (מוכלת בספרה $S^2$), ולכן קומפקטית ולא ריקה (למשל $(1,0,0)\in S$).
+          נסמן $g_1=x^2+y^2+z^2-1$ ו-$g_2=x^2+y^2-x$. הגרדיאנטים הם $\nabla g_1=(2x,2y,2z)$ ו-$\nabla g_2=(2x-1,2y,0)$.
+      - kind: computation
+        text: >-
+          המכפלה הווקטורית שלהם היא $\nabla g_1\times\nabla g_2=(-4yz,\ 2z(2x-1),\ 2y)$. היא מתאפסת אם ורק אם $y=0$ וגם
+          $z(2x-1)=0$. על $S$, $y=0$ גורר $x^2=x$, כלומר $x=0$ או $x=1$.
+          עבור $x=0,y=0$: $z=\pm1$, ואז $z(2x-1)=\mp1\ne0$ (דרגה $2$).
+          עבור $x=1,y=0$: $z=0$, ואז $\nabla g_1=(2,0,0)$ ו-$\nabla g_2=(1,0,0)$ תלויים (דרגה $1$).
+          לכן הנקודה הסינגולרית היחידה ב-$S$ היא $p_0=(1,0,0)$.
+      - kind: computation
+        text: >-
+          (ב) עבור $f(x,y,z)=z$ בנקודה רגולרית: $(0,0,1)=\lambda(2x,2y,2z)+\mu(2x-1,2y,0)$. מהרכיב השלישי $2\lambda z=1$,
+          ולכן $\lambda\ne0$ ו-$z\ne0$. מהרכיב השני $2y(\lambda+\mu)=0$. אם $\mu=-\lambda$, הרכיב הראשון נותן
+          $\lambda\big(2x-(2x-1)\big)=\lambda=0$, סתירה. לכן $y=0$, ומהאילוצים (עם $z\ne0$) מקבלים $(0,0,1)$ ו-$(0,0,-1)$,
+          שבהם $z=1$ ו-$z=-1$. בנקודה הסינגולרית $(1,0,0)$ מתקיים $z=0$. לכן $\max_S z=1$ ו-$\min_S z=-1$.
+      - kind: computation
+        text: >-
+          עבור $h(x,y,z)=x$ בנקודה רגולרית: $(1,0,0)=\lambda(2x,2y,2z)+\mu(2x-1,2y,0)$. מהרכיב השלישי $2\lambda z=0$.
+          על $S$ מתקיים $z^2=1-x$, כך ש-$z=0$ נותן רק את הנקודה הסינגולרית $(1,0,0)$. לכן בכל נקודה רגולרית $z\ne0$, ומכאן
+          $\lambda=0$. נותרים עם $(1,0,0)=\mu(2x-1,2y,0)$, שנותן $y=0$ ולכן רק את הנקודות $(0,0,\pm1)$ שבהן $x=0$!
+      - kind: step
+        text: >-
+          בהשוואה עם הנקודה הסינגולרית $(1,0,0)$ שבה $h=1$, מקבלים $\max_S x=1$ ב-$(1,0,0)$ ו-$\min_S x=0$ ב-$(0,0,\pm1)$.
+          אילו לא בדקנו את נקודת כישלון הדרגה, הרשימה מהנקודות הרגולריות הייתה כוללת רק את הערך $x=0$ והייתה מחמיצה את המקסימום!
+      - kind: check
+        text: >-
+          בדיקה ישירה: מחיסור שני האילוצים $x=1-z^2$, ומ-$x^2+y^2=x$ נובע $x\ge0$ ו-$z^2=1-x\le1$, כך ש-$0\le x\le1$ ו-$-1\le z\le1$.
+      - kind: result
+        text: >-
+          (א) תנאי הדרגה נכשל רק ב-$(1,0,0)$; (ב) $\max_S z=1,\ \min_S z=-1$, ו-$\max_S x=1$ (בנקודה הסינגולרית), $\min_S x=0$.
+
+  - id: W-7.6-10
+    level: exam
+    objectives: [OBJ-7.6-3]
+    prompt: >-
+      יהי $p>1$ ממשי. הוכיחו בעזרת כופלי לגרנז' את **אי-שוויון ממוצע החזקות**: לכל $x_1,\dots,x_n\ge0$ מתקיים
+      $$\left(\frac{x_1+\dots+x_n}{n}\right)^p\le\frac{x_1^p+\dots+x_n^p}{n},$$
+      עם שוויון אם ורק אם $x_1=x_2=\dots=x_n$.
+    answer: >-
+      ממקסמים את $L(u)=\sum_{i=1}^n u_i$ על ספרת היחידה הקומפקטית $S_p=\{\sum|u_i|^p=1\}$ (שם $g\in C^1$ ו-$\nabla g\ne0$);
+      המקסימום $n^{1-1/p}$ מתקבל רק ב-$u_1=\dots=u_n=n^{-1/p}$, והומוגניות משלימה את ההוכחה.
+    solution:
+      - kind: idea
+        text: >-
+          במקום להסתבך עם השפה של $\{x_i\ge0\}$, ממקסמים את $L(u)=\sum u_i$ על כל ספרת ה-$\ell^p$ הקומפקטית
+          $S_p=\{\sum|u_i|^p=1\}$: מאחר ש-$p>1$, האילוץ $C^1$ בכל $\mathbb{R}^n$ בלי שפה, בדיוק כמו בטענה 7.6.8.
+      - kind: step
+        text: >-
+          אם $x=0$ שני האגפים הם $0$ ומתקיים שוויון. נניח $x\ne0$. נגדיר $g(u)=\sum_{i=1}^n |u_i|^p-1$ ו-$S_p=\{g=0\}$.
+          כפי שהוכחנו בטענה 7.6.8(שלב 2), מאחר ש-$p>1$ הפונקציה $g$ היא $C^1$ בכל $\mathbb{R}^n$ עם
+          $\frac{\partial g}{\partial u_i}=p|u_i|^{p-1}\operatorname{sgn}(u_i)$, ו-$S_p$ סגורה וחסומה, לכן קומפקטית.
+      - kind: step
+        text: >-
+          לכל $u\in S_p$ קיים אינדקס $j$ עם $u_j\ne0$, ולכן $\frac{\partial g}{\partial u_j}(u)\ne0$, כלומר $\nabla g(u)\ne0$
+          בכל נקודה של $S_p$.
+      - kind: computation
+        text: >-
+          לפונקציה $L(u)=\sum_{i=1}^n u_i$ קיים מקסימום מוחלט על $S_p$ בנקודה $a=(a_1,\dots,a_n)\in S_p$. לפי משפט 7.6.3,
+          קיים $\lambda\in\mathbb{R}$ כך ש-$1=\lambda p|a_i|^{p-1}\operatorname{sgn}(a_i)$ לכל $i=1,\dots,n$.
+      - kind: step
+        text: >-
+          מכאן $\lambda\ne0$ ו-$|a_i|^{p-1}\operatorname{sgn}(a_i)=\frac1{\lambda p}$ לכל $i$. הפונקציה
+          $\phi(t)=|t|^{p-1}\operatorname{sgn}(t)$ עולה ממש על $\mathbb{R}$ (כי $p-1>0$), ולכן חד-חד-ערכית. מכאן
+          $a_1=a_2=\dots=a_n=c$.
+      - kind: computation
+        text: >-
+          מהאילוץ $\sum|a_i|^p=1$: $n|c|^p=1$, כלומר $c=\pm n^{-1/p}$. ב-$c=+n^{-1/p}$ מתקיים $L(a)=n\cdot n^{-1/p}=n^{1-1/p}$,
+          וזהו המקסימום המוחלט היחיד (ב-$-n^{-1/p}$ הערך שלילי).
+      - kind: step
+        text: >-
+          לכל $x\in[0,\infty)^n\setminus\{0\}$ נציב $u=\frac{x}{\|x\|_p}\in S_p$ ונקבל
+          $\frac{\sum_{i=1}^n x_i}{\left(\sum_{i=1}^n x_i^p\right)^{1/p}}=L(u)\le n^{1-1/p}$, עם שוויון אם ורק אם
+          $u=(n^{-1/p},\dots,n^{-1/p})$, כלומר $x_1=\dots=x_n$. מחלקים ב-$n$ ומעלים בחזקת $p$:
+          $\left(\frac{\sum x_i}{n}\right)^p\le\frac{\sum x_i^p}{n}$.
+      - kind: check
+        text: >-
+          עבור $p=2$ מתקבל אי-שוויון קושי-שוורץ עם הווקטור $(1,\dots,1)$: $\left(\frac{\sum x_i}{n}\right)^2\le\frac{\sum x_i^2}{n}$.
+      - kind: result
+        text: >-
+          $\left(\frac{x_1+\dots+x_n}{n}\right)^p\le\frac{x_1^p+\dots+x_n^p}{n}$ לכל $x_i\ge0$, עם שוויון אם ורק אם $x_1=\dots=x_n$.
+
+challenge:
+  - id: W-7.6-c1
+    stars: 1
+    objectives: [OBJ-7.6-1]
+    prompt: >-
+      (א) מצאו את המקסימום והמינימום המוחלטים של $f(x,y,z)=z$ על עקום החיתוך של האליפסואיד והמישור
+      $$S=\{(x,y,z)\in\mathbb{R}^3:\ x^2+2y^2+3z^2=11,\ \ x+y+z=0\},$$
+      ואת הנקודות וכופלי לגרנז' שבהם הם מתקבלים.
+
+      (ב) הראו מהו המקסימום של $z$ על האליפסואיד לבדו (בלי המישור $x+y+z=0$), והסבירו מדוע השמטת אילוץ אחד אינה נותנת
+      את התשובה על $S$.
+    answer: >-
+      (א) $\max_S z=\sqrt3$ ב-$\left(-\frac{2}{\sqrt3},-\frac{1}{\sqrt3},\sqrt3\right)$ עם $\lambda=\frac{\sqrt3}{22},\ \mu=\frac{2}{11}$,
+      ו-$\min_S z=-\sqrt3$ ב-$\left(\frac{2}{\sqrt3},\frac{1}{\sqrt3},-\sqrt3\right)$. (ב) על האליפסואיד לבדו $\max z=\sqrt{\frac{11}{3}}>\sqrt3$.
+    solution:
+      - kind: idea
+        text: >-
+          מוודאים ש-$S$ קומפקטית ושתנאי הדרגה מתקיים בכל נקודה שלה, ופותרים את מערכת משפט 7.6.3 עם שני הכופלים $\lambda,\mu$.
+      - kind: step
+        text: >-
+          (א) $S$ סגורה (חיתוך שתי קבוצות גובה של פולינומים) וחסומה ($x^2\le11,\ y^2\le\frac{11}{2},\ z^2\le\frac{11}{3}$),
+          ולכן קומפקטית ולא ריקה (למשל $\left(\frac{2}{\sqrt3},\frac{1}{\sqrt3},-\sqrt3\right)\in S$).
+      - kind: step
+        text: >-
+          תנאי הדרגה: $g_1=x^2+2y^2+3z^2-11$ ו-$g_2=x+y+z$, לכן $\nabla g_1=(2x,4y,6z)$ ו-$\nabla g_2=(1,1,1)$.
+          הם תלויים לינארית אם ורק אם $2x=4y=6z=c$, כלומר $x=\frac c2,\ y=\frac c4,\ z=\frac c6$. מהאילוץ $x+y+z=0$
+          מקבלים $\frac{11}{12}c=0\implies c=0$, כלומר $(0,0,0)\notin S$. לכן $\operatorname{rank} J_G=2$ בכל נקודה של $S$.
+      - kind: computation
+        text: >-
+          משוואת כופלי לגרנז': $(0,0,1)=\lambda(2x,4y,6z)+\mu(1,1,1)$, כלומר
+          $2\lambda x+\mu=0$, $4\lambda y+\mu=0$, $6\lambda z+\mu=1$.
+          אם $\lambda=0$, אז מהמשוואה הראשונה $\mu=0$ ומהשלישית $0=1$, סתירה. לכן $\lambda\ne0$.
+      - kind: computation
+        text: >-
+          משתי המשוואות הראשונות $2\lambda x=4\lambda y\implies x=2y$. מהמישור $x+y+z=0$ מקבלים $z=-x-y=-3y$.
+          מציבים באליפסואיד: $(2y)^2+2y^2+3(-3y)^2=4y^2+2y^2+27y^2=33y^2=11$, כלומר $y^2=\frac13$, $y=\pm\frac{1}{\sqrt3}$.
+      - kind: computation
+        text: >-
+          שתי הנקודות הן $p_{\max}=\left(-\frac{2}{\sqrt3},-\frac{1}{\sqrt3},\sqrt3\right)$ עם $f(p_{\max})=\sqrt3$,
+          ו-$p_{\min}=\left(\frac{2}{\sqrt3},\frac{1}{\sqrt3},-\sqrt3\right)$ עם $f(p_{\min})=-\sqrt3$.
+          ב-$p_{\max}$: $\mu=-4\lambda y=\frac{4\lambda}{\sqrt3}$, ומהמשוואה השלישית
+          $6\lambda\sqrt3+\frac{4\lambda}{\sqrt3}=\frac{22\lambda}{\sqrt3}=1$, ולכן $\lambda=\frac{\sqrt3}{22}$ ו-$\mu=\frac{2}{11}$.
+      - kind: step
+        text: >-
+          (ב) על האליפסואיד לבדו, $3z^2=11-x^2-2y^2\le11$, ולכן $\max z=\sqrt{\frac{11}{3}}\approx1.915$ בנקודה
+          $\left(0,0,\sqrt{\frac{11}{3}}\right)$, שאינה מקיימת $x+y+z=0$. השמטת אילוץ מרחיבה את תחום החיפוש ונותנת נקודה
+          מחוץ ל-$S$ וערך גדול מדי ($\sqrt{\frac{11}{3}}>\sqrt3\approx1.732$).
+      - kind: check
+        text: >-
+          בדיקת משוואת לגרנז' ב-$p_{\max}$: $\frac{\sqrt3}{22}\left(-\frac4{\sqrt3},-\frac4{\sqrt3},6\sqrt3\right)+\frac{2}{11}(1,1,1)=\left(-\frac2{11},-\frac2{11},\frac9{11}\right)+\left(\frac2{11},\frac2{11},\frac2{11}\right)=(0,0,1)$.
+      - kind: result
+        text: >-
+          (א) $\max_S z=\sqrt3$ ב-$\left(-\frac2{\sqrt3},-\frac1{\sqrt3},\sqrt3\right)$ ($\lambda=\frac{\sqrt3}{22},\mu=\frac2{11}$),
+          ו-$\min_S z=-\sqrt3$ ב-$\left(\frac2{\sqrt3},\frac1{\sqrt3},-\sqrt3\right)$; (ב) על האליפסואיד לבדו $\max z=\sqrt{\frac{11}{3}}$.
+    source:
+      name: 'J. Feldman, A. Rechnitzer, E. Yeager, CLP-3 Multivariable Calculus'
+      year: 2024
+      problem: 'Section 2.10, Problem 18'
+      url: 'https://personal.math.ubc.ca/~CLP/CLP3/clp_3_mc.pdf'
+      verified: '2026-12-05'
+      adapted: true
+
+  - id: W-7.6-c2
+    stars: 2
+    objectives: [OBJ-7.6-1, OBJ-7.6-3]
+    prompt: >-
+      הוכיחו בעזרת משפט כופלי לגרנז' ל-$n$ אילוצים את **אי-שוויון הדמרד לדטרמיננטה**: לכל מטריצה $M\in M_n(\mathbb{R})$
+      ששורותיה הן $v_1,\dots,v_n\in\mathbb{R}^n$, מתקיים
+      $$|\det M|\le \|v_1\|_2\,\|v_2\|_2\cdots\|v_n\|_2,$$
+      וכאשר כל השורות שונות מאפס מתקיים שוויון אם ורק אם השורות $v_1,\dots,v_n$ אורתוגונליות בזוגות.
+    answer: >-
+      מנרמלים כל שורה לאורך $1$ וממקסמים $f(M)=\det M$ על $S=(S^{n-1})^n\subset\mathbb{R}^{n^2}$; הגרדיאנטים של $n$ האילוצים
+      יושבים בבלוקים זרים (דרגה $n$), ומשוואת לגרנז' $c_i=2\lambda_i v_i$ גוררת ש-$v_1,\dots,v_n$ אורתונורמליים ו-$\det M^*=1$.
+    solution:
+      - kind: idea
+        text: >-
+          בזכות הרב-לינאריות של הדטרמיננטה בשורות, מצמצמים את הבעיה למקסימום של $\det M$ על הקבוצה הקומפקטית של מטריצות
+          שכל שורותיהן באורך $1$ ($n$ אילוצים ב-$\mathbb{R}^{n^2}$). הנגזרת של $\det M$ לפי השורה ה-$i$ היא שורת המינורים
+          המסומנים (cofactors), וזהות המינורים מכריחה ניצבות של השורות בנקודת המקסימום.
+      - kind: step
+        text: >-
+          אם שורה כלשהי $v_i=0$, אז $\det M=0$ ואגף ימין $0$, ולכן האי-שוויון מתקיים. נניח ש-$v_i\ne0$ לכל $i$. נחלק את
+          השורה ה-$i$ ב-$\|v_i\|_2>0$ ונקבל מטריצה $\widetilde{M}$ ששורותיה $\hat{v}_i=\frac{v_i}{\|v_i\|_2}$ באורך $1$, ומתקיים
+          $\det M = \|v_1\|_2\cdots\|v_n\|_2\det\widetilde{M}$. לכן די להוכיח ש-$|\det M|\le1$ על
+          $S=\{M=(v_1,\dots,v_n)\in\mathbb{R}^{n^2}:\ g_i(M)=\|v_i\|_2^2-1=0\text{ for }i=1,\dots,n\}$, עם שוויון רק כש-$M$
+          אורתוגונלית.
+      - kind: step
+        text: >-
+          עבור $n=1$ הטענה טריוויאלית ($|\det(m_{11})|=|m_{11}|=\|v_1\|_2$, ותמיד שוויון). נניח אפוא $n\ge2$, ואז
+          $m=n<n^2$ כך שמשפט 7.6.3 חל. קומפקטיות ותנאי הדרגה: $S=(S^{n-1})^n\subset\mathbb{R}^{n^2}$ סגורה וחסומה
+          ($\sum_i\|v_i\|_2^2=n$), ולכן קומפקטית. ב-$S$ קיימת $I_n$ שבה $\det I_n=1$. לכל $i\in\{1,\dots,n\}$, הגרדיאנט
+          $\nabla g_i(M)\in\mathbb{R}^{n^2}$ שווה ל-$2v_i\ne0$ בבלוק של השורה ה-$i$, ו-$0$ בכל שאר הבלוקים. לכן
+          $\nabla g_1(M),\dots,\nabla g_n(M)$ אורתוגונליים בזוגות ושונים מאפס — כלומר $\operatorname{rank} J_G(M)=n$ בכל
+          נקודה של $S$.
+      - kind: step
+        text: >-
+          $f(M)=\det M$ היא פולינום בכניסות $M$, ולכן $C^1$ ורציפה. לפי משפט ויירשטראס, $f$ מקבלת מקסימום מוחלט על $S$
+          במטריצה $M^*$ ששורותיה $v_1^*,\dots,v_n^*$, ומתקיים $\det M^*\ge\det I_n=1>0$.
+      - kind: computation
+        text: >-
+          נחשב את $\nabla f(M)$ לפי השורה ה-$i$: מפיתוח הדטרמיננטה לפי השורה ה-$i$, $\det M=\sum_{j=1}^n m_{ij}C_{ij}$,
+          כאשר המינורים המסומנים $C_{ij}$ אינם תלויים בכניסות השורה ה-$i$. לכן $\nabla_{v_i}(\det M)=c_i=(C_{i1},\dots,C_{in})$.
+          ממשפט 7.6.3 ב-$M^*$, קיימים $\lambda_1,\dots,\lambda_n\in\mathbb{R}$ שבהם לכל $i=1,\dots,n$:
+          $c_i = 2\lambda_i v_i^*$.
+      - kind: computation
+        text: >-
+          לפי תכונות הדטרמיננטה, לכל $k,i\in\{1,\dots,n\}$ מתקיים $v_k^*\cdot c_i=\delta_{ki}\det M^*$ (עבור $k=i$ זהו
+          פיתוח הדטרמיננטה, ועבור $k\ne i$ זו דטרמיננטה של מטריצה עם שתי שורות זהות $v_k^*$). נציב $c_i=2\lambda_i v_i^*$:
+          עבור $k=i$: $\det M^* = 2\lambda_i\|v_i^*\|_2^2 = 2\lambda_i$, ולכן $2\lambda_i=\det M^*>0$ לכל $i$.
+          עבור $k\ne i$: $0 = 2\lambda_i(v_k^*\cdot v_i^*)$, ומכיוון ש-$2\lambda_i>0$ מקבלים $v_k^*\cdot v_i^*=0$ לכל $k\ne i$.
+      - kind: step
+        text: >-
+          לכן השורות $v_1^*,\dots,v_n^*$ אורתונורמליות, כלומר $M^*(M^*)^T=I_n$. לוקחים דטרמיננטה:
+          $(\det M^*)^2=\det(M^*(M^*)^T)=1$, ומאחר ש-$\det M^*>0$ מקבלים $\max_S\det=\det M^*=1$. החלפת שתי שורות משנה את
+          הסימן של $\det$ ומשאירה את $M$ ב-$S$, ולכן גם $\min_S\det=-1$, כלומר $|\det M|\le1$ לכל $M\in S$.
+      - kind: step
+        text: >-
+          תנאי השוויון: אם שורות $\widetilde{M}\in S$ אורתונורמליות, אז $\widetilde{M}\widetilde{M}^T=I_n$ ולכן $|\det\widetilde{M}|=1$.
+          להפך, אם $|\det\widetilde{M}|=1$ עבור $\widetilde{M}\in S$, אז (לאחר החלפת סימן לשורה הראשונה במקרה הצורך)
+          $\widetilde{M}$ היא נקודת מקסימום של $\det$ על $S$, ולפי שלב 6 שורותיה אורתוגונליות בזוגות.
+      - kind: check
+        text: >-
+          גאומטרית: $|\det M|$ הוא הנפח ה-$n$-ממדי של המקבילון הנפרש על ידי השורות $v_1,\dots,v_n$, והוא אינו עולה על
+          מכפלת אורכי המקצועות — עם שוויון בדיוק כשהמקבילון הוא תיבה ישרת-זווית.
+      - kind: result
+        text: >-
+          $|\det M|\le\|v_1\|_2\cdots\|v_n\|_2$ לכל $M\in M_n(\mathbb{R})$, ועבור שורות שונות מאפס מתקיים שוויון אם ורק אם
+          השורות אורתוגונליות בזוגות.
+    source:
+      name: 'I. Laba & C. Marshall, UBC Math 226/227 Lecture Notes'
+      year: 2023
+      problem: 'Chapter 7, Problem 11'
+      url: 'https://personal.math.ubc.ca/~ilaba/226-227-lecture-notes/226notes.pdf'
+      verified: '2026-12-05'
+      adapted: true

@@ -1,0 +1,7 @@
+---
+/** Lesson 7.1 figure: <Spread figure={InverseMap} figureProps={{ preset, presets, u, v, delta, showSecond, showLinear, tasks }}>. */
+import InverseMap, { type InverseMapProps } from './InverseMap';
+type Props = InverseMapProps;
+---
+
+<InverseMap client:visible {...Astro.props} />

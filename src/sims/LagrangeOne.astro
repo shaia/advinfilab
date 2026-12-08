@@ -1,0 +1,7 @@
+---
+/** Lesson 7.5 figure: <Spread figure={LagrangeOne} figureProps={{ preset, presets, t, tasks }}>. */
+import LagrangeOne, { type LagrangeOneProps } from './LagrangeOne';
+type Props = LagrangeOneProps;
+---
+
+<LagrangeOne client:visible {...Astro.props} />

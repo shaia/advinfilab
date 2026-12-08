@@ -1,0 +1,24 @@
+- id: v-7-3-oct
+  youtubeId: OBELQIPH5xY
+  title: 'Implicit Differentiation With Partial Derivatives Using The Implicit Function Theorem | Calculus 3'
+  channel: 'The Organic Chemistry Tutor'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 15
+  why: >-
+    תרגול ישיר של נוסחאות הגזירה הסתומה $y'=-F_x/F_y$ ו-$\partial_x z=-F_x/F_z$ מתוך משפט הפונקציה הסתומה (טענה
+    7.3.2), עם דגש על סימן המינוס ועל איזו נגזרת חלקית עומדת במכנה.
+  verified: '2026-12-05'
+- id: v-7-3-3b1b
+  youtubeId: qb40J4N1fa4
+  title: 'Implicit differentiation, what''s going on here? | Chapter 6, Essence of calculus'
+  channel: '3Blue1Brown'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 16
+  why: >-
+    אינטואיציה גאומטרית לגזירה סתומה: מדוע תזוזה קטנה לאורך עקום גובה $F(x,y)=0$ שומרת על $F_x\,dx+F_y\,dy=0$, ולכן
+    השיפוע הוא $-F_x/F_y$ (טענה 7.3.2 ואיור 7.3א).
+  verified: '2026-12-05'

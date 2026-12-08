@@ -1,0 +1,7 @@
+---
+/** Lesson 7.4 figure: <Spread figure={LevelTangent} figureProps={{ preset, presets, c, t, tangentView, tasks }}>. */
+import LevelTangent, { type LevelTangentProps } from './LevelTangent';
+type Props = LevelTangentProps;
+---
+
+<LevelTangent client:visible {...Astro.props} />

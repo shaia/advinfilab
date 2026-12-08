@@ -1,0 +1,26 @@
+- id: v-7-6-oct
+  youtubeId: 5-CUqogfPLY
+  title: 'Lagrange Multipliers'
+  channel: 'The Organic Chemistry Tutor'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 20
+  why: >-
+    תרגול פתרון שיטתי של מערכת כופלי לגרנז' עם אילוץ אחד ועם שני אילוצים ב-$\mathbb{R}^3$ (חיתוך של מישור ומשטח ריבועי),
+    תוך הדגשת חיפוש כל מקרי ההתאפסות של המשתנים והכופלים והשוואת ערכי הפונקציה למציאת מקסימום ומינימום מוחלטים. מתאים
+    למשפט 7.6.3 ולדוגמה 1.
+  verified: '2026-12-05'
+- id: v-7-6-brightside
+  youtubeId: i-0KhE-y3Gg
+  title: 'Multivariable Calculus 31 | Lagrangian [dark version]'
+  channel: 'The Bright Side of Mathematics'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 12
+  why: >-
+    הצגה תאורטית מרוכזת של משפט כופלי לגרנז' לכמה אילוצים דרך הגרדיאנטים הבלתי תלויים (תנאי הדרגה) והמרחב המשיק
+    $\ker DG(a)$, יחד עם הניסוח באמצעות פונקציית הלגרנז'יאן $L(x,\lambda)=f(x)-\sum\lambda_j g_j(x)$. מחזק את הגדרה 7.6.1,
+    למה 7.6.2 ומשפט 7.6.3.
+  verified: '2026-12-05'

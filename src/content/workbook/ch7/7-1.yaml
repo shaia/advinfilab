@@ -1,0 +1,307 @@
+lesson: '7.1'
+practice:
+  - id: W-7.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.1-1]
+    prompt: >-
+      נסחו במדויק את משפט הפונקציה ההפוכה (משפט 7.1.3), והסבירו את משמעות כל אחת מהמילים: "גזירה ברציפות",
+      "סביבות פתוחות $V\ni a$ ו-$W\ni f(a)$", ו-"$m=n$".
+    answer: >-
+      עבור $f\in C^1(U,\mathbb{R}^n)$ עם $\det J_f(a)\ne0$, קיימות סביבות פתוחות $V\ni a$ ו-$W\ni f(a)$ שבהן
+      $f|_V:V\to W$ חח"ע ועל, וההופכית $g\in C^1(W,V)$ עם $Dg(f(x))=Df(x)^{-1}$.
+    solution:
+      - kind: definition
+        text: >-
+          $f\in C^1(U,\mathbb{R}^n)$ פירושו שכל הנגזרות החלקיות מסדר ראשון קיימות ורציפות ב-$U$; זה מבטיח ש-$Df(x)$
+          משתנה ברציפות ונשאר הפיך בסביבה של $a$.
+      - kind: step
+        text: >-
+          $m=n$ הכרחי כדי ש-$J_f(a)$ תהיה מטריצה ריבועית שניתן להפוך (טענה 7.1.2(א)).
+      - kind: step
+        text: >-
+          שתי הסביבות $V$ ו-$W$ פתוחות: $f$ הופכת מקומית לא רק חח"ע אלא גם "על" כדור פתוח סביב $f(a)$, עם הופכית
+          $C^1$.
+      - kind: result
+        text: >-
+          הניסוח המלא: משפט 7.1.3, שבו $f\in C^1$, $m=n$, ו-$\det J_f(a)\ne0$ נותנים דיפאומורפיזם מקומי בין $V$ ל-$W$.
+
+  - id: W-7.1-02
+    level: basic
+    objectives: [OBJ-7.1-2]
+    prompt: >-
+      תהי $f(x)=x^3+2x+1$ על $\mathbb{R}$. הראו של-$f$ יש הופכית $g\in C^\infty(\mathbb{R})$ וחשבו את $g'(4)$.
+    answer: >-
+      $f'(x)=3x^2+2\ge2>0$ לכל $x$; $f(1)=4$, ולכן $g'(4)=\frac{1}{f'(1)}=\frac15$.
+    solution:
+      - kind: idea
+        text: >-
+          מוצאים קודם את המקור $a$ המקיים $f(a)=4$, ורק בו מציבים את $f'$ (טענה 7.1.5).
+      - kind: computation
+        text: >-
+          $f'(x)=3x^2+2\ge2>0$ לכל $x\in\mathbb{R}$, ולכן $f$ עולה ממש ו-$f(\mathbb{R})=\mathbb{R}$. מ-$f(1)=1+2+1=4$
+          מקבלים $g(4)=1$.
+      - kind: computation
+        text: >-
+          לפי טענה 7.1.5: $g'(4)=\frac{1}{f'(g(4))}=\frac{1}{f'(1)}=\frac{1}{3\cdot1^2+2}=\frac15$.
+      - kind: result
+        text: >-
+          $g'(4)=\frac15$.
+
+  - id: W-7.1-03
+    level: basic
+    objectives: [OBJ-7.1-2]
+    prompt: >-
+      תהי $F(x,y)=(x+2y+x^2,\ 2x+y-y^2)$. הראו ש-$F$ הפיכה מקומית בסביבת $a=(0,0)$ וחשבו את $J_{F^{-1}}(0,0)$.
+    answer: >-
+      $J_F(0,0)=\begin{pmatrix}1&2\\ 2&1\end{pmatrix}$, $\det=-3\ne0$; $J_{F^{-1}}(0,0)=\frac13\begin{pmatrix}-1&2\\ 2&-1\end{pmatrix}$.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים את $J_F(0,0)$ והופכים אותה כמטריצה (לא איבר-איבר!).
+      - kind: computation
+        text: >-
+          $J_F(x,y)=\begin{pmatrix}1+2x&2\\ 2&1-2y\end{pmatrix}$, ולכן $J_F(0,0)=\begin{pmatrix}1&2\\ 2&1\end{pmatrix}$
+          ו-$\det J_F(0,0)=1-4=-3\ne0$.
+      - kind: theorem
+        text: >-
+          לפי משפט 7.1.3 וטענה 7.1.5, $F$ הפיכה מקומית ליד $(0,0)$ (עם $F(0,0)=(0,0)$) ו-$J_{F^{-1}}(0,0)=J_F(0,0)^{-1}=\frac{1}{-3}\begin{pmatrix}1&-2\\ -2&1\end{pmatrix}=\frac13\begin{pmatrix}-1&2\\ 2&-1\end{pmatrix}$.
+      - kind: result
+        text: >-
+          $J_{F^{-1}}(0,0)=\frac13\begin{pmatrix}-1&2\\ 2&-1\end{pmatrix}$.
+
+  - id: W-7.1-04
+    level: mid
+    objectives: [OBJ-7.1-1, OBJ-7.1-2]
+    prompt: >-
+      תהי $F(x,y)=(x^2-y^2,\ 2xy)$. מצאו את כל הנקודות שבהן משפט הפונקציה ההפוכה חל, וחשבו את $J_G(0,2)$ עבור
+      ההופכית המקומית $G$ המקיימת $G(0,2)=(1,1)$.
+    answer: >-
+      המשפט חל בכל $(x,y)\ne(0,0)$; $J_G(0,2)=\frac14\begin{pmatrix}1&1\\ -1&1\end{pmatrix}$.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים $\det J_F(x,y)=4(x^2+y^2)$ והופכים את $J_F(1,1)$.
+      - kind: computation
+        text: >-
+          $J_F(x,y)=\begin{pmatrix}2x&-2y\\ 2y&2x\end{pmatrix}$, $\det J_F=4(x^2+y^2)>0\iff(x,y)\ne(0,0)$.
+      - kind: computation
+        text: >-
+          $F(1,1)=(0,2)$, $J_F(1,1)=\begin{pmatrix}2&-2\\ 2&2\end{pmatrix}$ עם $\det=8$. ההופכית:
+          $J_G(0,2)=\frac18\begin{pmatrix}2&2\\ -2&2\end{pmatrix}=\frac14\begin{pmatrix}1&1\\ -1&1\end{pmatrix}$.
+      - kind: result
+        text: >-
+          כל $\mathbb{R}^2\setminus\{(0,0)\}$; $J_G(0,2)=\frac14\begin{pmatrix}1&1\\ -1&1\end{pmatrix}$.
+
+  - id: W-7.1-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-3]
+    prompt: >-
+      נכון או לא נכון? הוכיחו או תנו דוגמה נגדית.
+
+      (א) אם $F\in C^1(\mathbb{R}^2,\mathbb{R}^2)$ מקיימת $\det J_F(x,y)>0$ בכל נקודה, אז $F$ חד-חד-ערכית על $\mathbb{R}^2$.
+
+      (ב) אם $f\in C^1(\mathbb{R},\mathbb{R})$ מקיימת $f'(x)>0$ לכל $x\in\mathbb{R}$, אז $f$ חד-חד-ערכית על $\mathbb{R}$.
+    answer: >-
+      (א) לא נכון ($F(x,y)=(e^x\cos y,e^x\sin y)$). (ב) נכון ($f$ עולה ממש).
+    solution:
+      - kind: idea
+        text: >-
+          ב-$\mathbb{R}$ סימן קבוע של $f'$ גורר מונוטוניות ממש (ערך ממוצע); ב-$\mathbb{R}^2$ העתקה יכולה להיכרך סביב עצמה.
+      - kind: step
+        text: >-
+          (א) עבור $F(x,y)=(e^x\cos y,e^x\sin y)$ מתקיים $\det J_F(x,y)=e^{2x}>0$ בכל $\mathbb{R}^2$, אך $F(0,0)=(1,0)=F(0,2\pi)$ (טענה 7.1.7(א)).
+      - kind: step
+        text: >-
+          (ב) אם $x_1<x_2$, ממשפט הערך הממוצע יש $c\in(x_1,x_2)$ עם $f(x_2)-f(x_1)=f'(c)(x_2-x_1)>0$, ולכן $f(x_1)<f(x_2)$: $f$ חח"ע.
+      - kind: result
+        text: >-
+          (א) לא נכון; (ב) נכון.
+
+  - id: W-7.1-06
+    level: mid
+    objectives: [OBJ-7.1-1, OBJ-7.1-2]
+    prompt: >-
+      עבור קואורדינטות כדוריות $S(r,\theta,\varphi)=(r\sin\varphi\cos\theta,\ r\sin\varphi\sin\theta,\ r\cos\varphi)$,
+      חשבו את $\det J_S(r,\theta,\varphi)$ וקבעו באילו נקודות $(r,\theta,\varphi)$ משפט הפונקציה ההפוכה מבטיח הופכית מקומית.
+    answer: >-
+      $\det J_S=-r^2\sin\varphi$; המשפט חל בדיוק כש-$r\ne0$ ו-$\sin\varphi\ne0$.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים את המטריצה $3\times3$ ומפתחים לפי השורה השלישית (שבה שתי כניסות בלבד שונות מאפס).
+      - kind: computation
+        text: >-
+          $J_S=\begin{pmatrix}\sin\varphi\cos\theta & -r\sin\varphi\sin\theta & r\cos\varphi\cos\theta\\ \sin\varphi\sin\theta & r\sin\varphi\cos\theta & r\cos\varphi\sin\theta\\ \cos\varphi & 0 & -r\sin\varphi\end{pmatrix}$.
+      - kind: computation
+        text: >-
+          פיתוח לפי שורה 3: $\cos\varphi(-r^2\sin\varphi\cos\varphi)-r\sin\varphi(r\sin^2\varphi)=-r^2\sin\varphi(\cos^2\varphi+\sin^2\varphi)=-r^2\sin\varphi$.
+      - kind: result
+        text: >-
+          $\det J_S=-r^2\sin\varphi$, שונה מאפס בדיוק כש-$r\ne0$ ו-$\varphi\notin\pi\mathbb{Z}$.
+
+  - id: W-7.1-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.1-1]
+    prompt: >-
+      תהי $f(x,y)=(x^3,\ y+x^2)$ על $\mathbb{R}^2$. האם $f$ חד-חד-ערכית ועל $\mathbb{R}^2$? האם ההופכית $f^{-1}$
+      דיפרנציאבילית ב-$(0,0)$?
+    answer: >-
+      $f$ חח"ע ועל $\mathbb{R}^2$ עם $f^{-1}(u,v)=(u^{1/3},\ v-u^{2/3})$, אך $f^{-1}$ אינה דיפרנציאבילית ב-$(0,0)$.
+    solution:
+      - kind: idea
+        text: >-
+          פותרים ישירות $u=x^3, v=y+x^2$ ומשתמשים בטענה 7.1.2 להראות ש-$f^{-1}$ אינה יכולה להיות דיפרנציאבילית ב-$(0,0)$.
+      - kind: computation
+        text: >-
+          לכל $(u,v)\in\mathbb{R}^2$ קיים פתרון יחיד $x=u^{1/3}$ ו-$y=v-u^{2/3}$, כך ש-$f$ הפיכה גלובלית עם הופכית רציפה.
+      - kind: theorem
+        text: >-
+          $J_f(0,0)=\begin{pmatrix}0&0\\ 0&1\end{pmatrix}$, ולכן $\det J_f(0,0)=0$. לפי טענה 7.1.2(ב), אילו $f^{-1}$
+          הייתה דיפרנציאבילית ב-$(0,0)$, היה $J_f(0,0)$ הפיך — סתירה.
+      - kind: result
+        text: >-
+          $f$ חח"ע ועל, אך $f^{-1}$ אינה דיפרנציאבילית ב-$(0,0)$.
+
+  - id: W-7.1-08
+    level: exam
+    objectives: [OBJ-7.1-1, OBJ-7.1-2]
+    prompt: >-
+      תהי $F(x,y)=(e^x\cos y+x,\ e^x\sin y+y)$. הראו ש-$F$ הפיכה מקומית בסביבת $(0,0)$, חשבו את $J_{F^{-1}}(1,0)$
+      ואת הקירוב הלינארי של $F^{-1}(1.02,-0.04)$.
+    answer: >-
+      $J_F(0,0)=\begin{pmatrix}2&0\\ 0&2\end{pmatrix}$, $J_{F^{-1}}(1,0)=\frac12 I_2$; הקירוב $(0.01,-0.02)$.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים $F(0,0)=(1,0)$ ו-$J_F(0,0)$, הופכים, ומשתמשים ב-$G(b+h)\approx G(b)+J_G(b)h$.
+      - kind: computation
+        text: >-
+          $F(0,0)=(1,0)$ ו-$J_F(x,y)=\begin{pmatrix}e^x\cos y+1 & -e^x\sin y\\ e^x\sin y & e^x\cos y+1\end{pmatrix}$,
+          ולכן $J_F(0,0)=2I_2$ עם $\det=4\ne0$.
+      - kind: computation
+        text: >-
+          לפי משפט 7.1.3 וטענה 7.1.5, $J_G(1,0)=\frac12 I_2$. ל-$h=(0.02,-0.04)$:
+          $G(1.02,-0.04)\approx(0,0)+\frac12(0.02,-0.04)=(0.01,-0.02)$.
+      - kind: result
+        text: >-
+          $J_{F^{-1}}(1,0)=\frac12 I_2$; הקירוב הלינארי $(0.01,-0.02)$.
+
+  - id: W-7.1-09
+    level: exam
+    objectives: [OBJ-7.1-1, OBJ-7.1-2]
+    prompt: >-
+      תהי $F:\mathbb{R}^2\to\mathbb{R}^2$ מ-$C^2$ עם $F(0,0)=(0,0)$ ו-$J_F(0,0)=I_2$. הוכיחו שההופכית המקומית
+      $G\in C^2$ מקיימת $\frac{\partial^2 G_1}{\partial u^2}(0,0)=-\frac{\partial^2 F_1}{\partial x^2}(0,0)$.
+    answer: >-
+      גוזרים את $G_1(F(x,y))=x$ פעמיים לפי $x$ ב-$(0,0)$ ומקבלים $\partial_{uu}G_1(0,0)+\partial_{xx}F_1(0,0)=0$.
+    solution:
+      - kind: idea
+        text: >-
+          לפי מסקנה 7.1.4 מתקיים $G\in C^2$; גוזרים פעמיים לפי $x$ את הזהות $G_1(F_1(x,y),F_2(x,y))=x$.
+      - kind: computation
+        text: >-
+          גזירה ראשונה לפי $x$: $\partial_u G_1\cdot\partial_x F_1+\partial_v G_1\cdot\partial_x F_2=1$.
+      - kind: computation
+        text: >-
+          גזירה שנייה לפי $x$ ב-$(0,0)$ (תוך הצבת $\partial_x F_1=1$, $\partial_x F_2=0$, $\partial_u G_1=1$, $\partial_v G_1=0$):
+          $\partial_{uu}G_1(0,0)\cdot1^2+1\cdot\partial_{xx}F_1(0,0)+0=0$.
+      - kind: result
+        text: >-
+          $\partial_{uu}G_1(0,0)=-\partial_{xx}F_1(0,0)$.
+
+  - id: W-7.1-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-7.1-3]
+    prompt: >-
+      תהי $F(x,y)=(x^3-3xy^2,\ 3x^2y-y^3)$ על $U=\mathbb{R}^2\setminus\{(0,0)\}$ (זהו $z\mapsto z^3$ במישור המרוכב).
+      הוכיחו ש-$F$ דיפאומורפיזם מקומי על כל $U$, ומצאו כמה מקורות יש לכל נקודה $w\in U$.
+    answer: >-
+      $\det J_F(x,y)=9(x^2+y^2)^2>0$ ב-$U$, ולכל $w\in U$ יש בדיוק 3 מקורות.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים את $J_F$ ו-$\det J_F$, ובקוטביות רואים ש-$F$ מעלה את הרדיוס בשלישית וכופלת את הזווית ב-3.
+      - kind: computation
+        text: >-
+          $J_F(x,y)=\begin{pmatrix}3(x^2-y^2) & -6xy\\ 6xy & 3(x^2-y^2)\end{pmatrix}$, ולכן
+          $\det J_F=9(x^2-y^2)^2+36x^2y^2=9(x^2+y^2)^2>0$ בכל $U$. לפי משפט 7.1.3, $F$ דיפאומורפיזם מקומי על $U$.
+      - kind: step
+        text: >-
+          בקוטביות $(r\cos\theta,r\sin\theta)\mapsto(r^3\cos 3\theta,r^3\sin 3\theta)$. לנקודה $w=(R\cos\phi,R\sin\phi)$
+          עם $R>0$ יש בדיוק 3 מקורות: $r=R^{1/3}$ ו-$\theta\in\{\frac\phi3,\ \frac{\phi+2\pi}{3},\ \frac{\phi+4\pi}{3}\}$.
+      - kind: result
+        text: >-
+          דיפאומורפיזם מקומי על $U$ שאינו חח"ע (3 מקורות לכל נקודה).
+
+challenge:
+  - id: W-7.1-c1
+    stars: 1
+    objectives: [OBJ-7.1-1, OBJ-7.1-3]
+    prompt: >-
+      תהי $F:\mathbb{R}^2\to\mathbb{R}^2$ מ-$C^1$, ונניח ש-$\det J_F(x)\ne0$ לכל $x\in\mathbb{R}^2$. הוכיחו ש-$F$
+      אינה יכולה לשלוח את כל $\mathbb{R}^2$ לתוך קטע ישר או מעגל — למעשה, התמונה $F(\mathbb{R}^2)$ היא קבוצה פתוחה
+      ולא ריקה ב-$\mathbb{R}^2$.
+    answer: >-
+      לכל $x\in\mathbb{R}^2$ משפט 7.1.3 נותן סביבה פתוחה $W_x\subseteq F(\mathbb{R}^2)$ של $F(x)$, ולכן $F(\mathbb{R}^2)=\bigcup_x W_x$ פתוחה.
+    solution:
+      - kind: idea
+        text: >-
+          מיישמים את משפט הפונקציה ההפוכה בכל נקודה ומאחדים את הסביבות הפתוחות בתמונה.
+      - kind: step
+        text: >-
+          יהי $y\in F(\mathbb{R}^2)$, ונבחר $x\in\mathbb{R}^2$ עם $F(x)=y$. כי $\det J_F(x)\ne0$, משפט 7.1.3 נותן סביבות
+          פתוחות $V_x\ni x$ ו-$W_x\ni y$ כך ש-$F(V_x)=W_x\subseteq F(\mathbb{R}^2)$.
+      - kind: step
+        text: >-
+          לכן כל $y\in F(\mathbb{R}^2)$ היא נקודה פנימית של $F(\mathbb{R}^2)$, כלומר $F(\mathbb{R}^2)$ פתוחה (ולא ריקה).
+          קטע ישר או מעגל ב-$\mathbb{R}^2$ הם בעלי פנים ריק, ולכן אינם יכולים להכיל קבוצה פתוחה לא ריקה.
+      - kind: result
+        text: >-
+          $F(\mathbb{R}^2)$ פתוחה ולא ריקה, ולכן אינה מוכלת בעקום חד-ממדי.
+    source:
+      name: 'M. Spivak, Calculus on Manifolds (1965), as quoted in M. Chien, Spivak Solutions (2024)'
+      year: 1965
+      problem: 'Chapter 2, Problem 36'
+      url: 'https://maxlchien.github.io/downloads/Spivak%20Solutions%20Only.pdf'
+      verified: '2026-12-05'
+      adapted: true
+
+  - id: W-7.1-c2
+    stars: 2
+    objectives: [OBJ-7.1-1, OBJ-7.1-2]
+    prompt: >-
+      תהי $f\in C^1(\mathbb{R}^n,\mathbb{R}^n)$ כך שלכל $x\in\mathbb{R}^n$ מתקיים $\det J_f(x)\ne0$, ובנוסף
+      $\lim_{\|x\|_2\to\infty}\|f(x)\|_2=\infty$ (העתקה נאותה). הראו שלכל $y\in\mathbb{R}^n$ הקבוצה $f^{-1}(\{y\})$ היא
+      סופית.
+    answer: >-
+      מנאותות $f^{-1}(\{y\})$ חסומה וסגורה, ולכן קומפקטית; מהפיכות מקומית כל נקודה בה מבודדת; קבוצה קומפקטית שכל נקודותיה מבודדות היא סופית.
+    solution:
+      - kind: idea
+        text: >-
+          משלבים קומפקטיות (פרק 3) עם חד-חד-ערכיות מקומית ממשפט הפונקציה ההפוכה (7.1.3).
+      - kind: step
+        text: >-
+          יהי $y\in\mathbb{R}^n$. מהרציפות של $f$, הקבוצה $K=f^{-1}(\{y\})$ סגורה (טענה 1.6.4).
+      - kind: step
+        text: >-
+          מהתנאי $\|f(x)\|_2\to\infty$, יש $R>0$ כך שלכל $\|x\|_2>R$ מתקיים $\|f(x)\|_2>\|y\|_2$, ולכן $K\subseteq B[0,R]$:
+          $K$ סגורה וחסומה, כלומר קומפקטית (משפט 3.2.11).
+      - kind: step
+        text: >-
+          לכל $a\in K$, מאחר ש-$\det J_f(a)\ne0$, משפט 7.1.3 נותן סביבה פתוחה $V_a\ni a$ שעליה $f$ חח"ע, ולכן
+          $V_a\cap K=\{a\}$. האוסף $\{V_a:\ a\in K\}$ הוא כיסוי פתוח של $K$ הקומפקטית, ולכן יש לו תת-כיסוי סופי
+          $V_{a_1},\dots,V_{a_m}$. מאחר שכל $V_{a_i}$ מכיל נקודה אחת בלבד של $K$, בהכרח $|K|\le m<\infty$.
+      - kind: result
+        text: >-
+          $f^{-1}(\{y\})$ סופית לכל $y\in\mathbb{R}^n$.
+    source:
+      name: 'Jiří Lebl, Basic Analysis II: Introduction to Real Analysis, Volume II, Section 8.5'
+      year: 2026
+      problem: 'Exercise 8.5.1'
+      url: 'https://www.jirka.org/ra/html/sec-multideriv-inverse.html'
+      verified: '2026-12-05'
+      adapted: true

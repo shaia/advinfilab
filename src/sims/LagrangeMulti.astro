@@ -1,0 +1,7 @@
+---
+/** Lesson 7.6 figure: <Spread figure={LagrangeMulti} figureProps={{ preset, presets, theta, b, sx, sy, tasks }}>. */
+import LagrangeMulti, { type LagrangeMultiProps } from './LagrangeMulti';
+type Props = LagrangeMultiProps;
+---
+
+<LagrangeMulti client:visible {...Astro.props} />

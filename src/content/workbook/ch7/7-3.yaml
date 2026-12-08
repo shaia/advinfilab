@@ -1,0 +1,325 @@
+lesson: '7.3'
+practice:
+  - id: W-7.3-01
+    level: basic
+    objectives: [OBJ-7.3-1]
+    prompt: >-
+      נתונה המשוואה $F(x,y)=x^2+4y^2-4=0$. מצאו את כל הנקודות על האליפסה שבהן משפט הפונקציה הסתומה מבטיח קיום
+      פונקציה $y=g(x)$, ואת כל הנקודות שבהן הוא מבטיח קיום $x=h(y)$.
+    answer: >-
+      $y=g(x)$ בכל נקודה עם $y\ne0$ (חוץ מ-$(\pm2,0)$); $x=h(y)$ בכל נקודה עם $x\ne0$ (חוץ מ-$(0,\pm1)$).
+    solution:
+      - kind: idea
+        text: >-
+          בודקים מתי $F_y\ne0$ (עבור $y(x)$) ומתי $F_x\ne0$ (עבור $x(y)$) על האליפסה.
+      - kind: computation
+        text: >-
+          $F_x=2x$, $F_y=8y$. על האליפסה: $F_y=0\iff y=0\iff(x,y)=(\pm2,0)$; ו-$F_x=0\iff x=0\iff(x,y)=(0,\pm1)$.
+      - kind: result
+        text: >-
+          $y=g(x)$ לכל נקודה חוץ מ-$(\pm2,0)$; $x=h(y)$ לכל נקודה חוץ מ-$(0,\pm1)$.
+
+  - id: W-7.3-02
+    level: basic
+    objectives: [OBJ-7.3-2]
+    prompt: >-
+      (א) בדקו אם משפט הפונקציה הסתומה חל על המשוואה $e^{xy}+x^2-y^2=1$ ליד הנקודה $(0,0)$ לחילוץ $y=g(x)$ או $x=h(y)$.
+
+      (ב) עבור המשוואה $e^{xy-1}+x^2-y^2=1$ ליד הנקודה $(1,1)$, הראו שניתן לחלץ מקומית $y=g(x)\in C^\infty$ וחשבו את $g'(1)$.
+    answer: >-
+      ב-$(0,0)$ מתקיים $F_x=F_y=0$ (המשפט לא חל); ל-$e^{xy-1}+x^2-y^2=1$ ב-$(1,1)$: $F_x=3, F_y=-1\ne0$, $g'(1)=3$.
+    solution:
+      - kind: idea
+        text: >-
+          בודקים $F(a,b)=0$ ו-$F_y(a,b)\ne0$ לפני שמציבים ב-$g'=-F_x/F_y$.
+      - kind: computation
+        text: >-
+          ל-$F_1=e^{xy}+x^2-y^2-1$: $F_{1,x}=ye^{xy}+2x$, $F_{1,y}=xe^{xy}-2y$, וב-$(0,0)$ שניהם $0$.
+      - kind: computation
+        text: >-
+          ל-$F_2=e^{xy-1}+x^2-y^2-1$ ב-$(1,1)$: $F_2(1,1)=0$, $F_{2,x}(1,1)=1+2=3$, $F_{2,y}(1,1)=1-2=-1\ne0$.
+          לכן $g'(1)=-\frac{3}{-1}=3$.
+      - kind: result
+        text: >-
+          ב-$(0,0)$ המשפט אינו חל; ב-$(1,1)$ קיימת $g\in C^\infty$ עם $g'(1)=3$.
+
+  - id: W-7.3-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-7.3-3]
+    prompt: >-
+      בהוכחת משפט הפונקציה הסתומה מתוך משפט הפונקציה ההפוכה מגדירים $G(x,y)=(x,F(x,y))$. מדוע מוסיפים את הרכיב
+      הראשון $x$, ומדוע $\det J_G(a,b)=\det D_y F(a,b)$?
+    answer: >-
+      הוספת $x$ הופכת את $F:\mathbb{R}^{n+m}\to\mathbb{R}^m$ להעתקה ריבועית $\mathbb{R}^{n+m}\to\mathbb{R}^{n+m}$, ו-$J_G$ משולשית תחתונה בבלוקים עם $I_n$ ו-$D_y F$ על האלכסון.
+    solution:
+      - kind: idea
+        text: >-
+          משפט הפונקציה ההפוכה דורש ממדים שווים; משולשיות בלוקית הופכת את הדטרמיננטה למכפלת הבלוקים האלכסוניים.
+      - kind: step
+        text: >-
+          ל-$F$ יש $m$ רכיבים ב-$n+m$ משתנים, ולכן $J_F$ אינה ריבועית. $G(x,y)=(x,F(x,y))$ מעתיקה מ-$\mathbb{R}^{n+m}$ ל-$\mathbb{R}^{n+m}$.
+      - kind: step
+        text: >-
+          $J_G(a,b)=\begin{pmatrix}I_n & 0\\ D_x F(a,b) & D_y F(a,b)\end{pmatrix}$, ולכן $\det J_G(a,b)=\det(I_n)\det D_y F(a,b)=\det D_y F(a,b)$.
+      - kind: result
+        text: >-
+          $G$ ריבועית ו-$\det J_G(a,b)=\det D_y F(a,b)\ne0$ מאפשרים להפעיל את משפט 7.1.3.
+
+  - id: W-7.3-04
+    level: mid
+    objectives: [OBJ-7.3-2]
+    prompt: >-
+      עבור המשוואה $x^2+xy+y^2=3$ ליד הנקודה $(1,1)$, הראו שקיימת $y=g(x)\in C^\infty$ וחשבו את $g'(1)$ ואת $g''(1)$.
+    answer: >-
+      $F_y(1,1)=3\ne0$; $g'(1)=-1$, $g''(1)=-\frac23$.
+    solution:
+      - kind: idea
+        text: >-
+          גוזרים את המשוואה פעמיים לפי $x$ תוך שמירה ש-$y=g(x)$ תלויה ב-$x$.
+      - kind: computation
+        text: >-
+          $F_x=2x+y=3$, $F_y=x+2y=3\ne0$, ולכן $g'(1)=-\frac33=-1$.
+      - kind: computation
+        text: >-
+          גזירה ראשונה: $2x+g+xg'+2gg'=0$. גזירה שנייה: $2+2g'+2(g')^2+(x+2g)g''=0$. הצבת $x=1, g=1, g'=-1$:
+          $2-2+2+3g''(1)=0\implies g''(1)=-\frac23$.
+      - kind: result
+        text: >-
+          $g'(1)=-1$, $g''(1)=-\frac23$.
+
+  - id: W-7.3-05
+    level: mid
+    objectives: [OBJ-7.3-1, OBJ-7.3-2]
+    prompt: >-
+      נתונה המשוואה $z^3+xz+y=0$ ליד הנקודה $(x,y,z)=(1,-2,1)$. הראו שניתן לחלץ מקומית $z=g(x,y)\in C^\infty$ וחשבו את
+      $g_x(1,-2)$, $g_y(1,-2)$ ו-$g_{xy}(1,-2)$.
+    answer: >-
+      $F_z(1,-2,1)=4\ne0$; $g_x=-\frac14$, $g_y=-\frac14$, $g_{xy}=-\frac{1}{32}$.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים $g_x=-F_x/F_z$, $g_y=-F_y/F_z$, וגוזרים את הזהות $(3g^2+x)g_y+1=0$ לפי $x$.
+      - kind: computation
+        text: >-
+          $F(1,-2,1)=1+1-2=0$. $F_z=3z^2+x$, ב-$(1,-2,1)$: $F_z=4\ne0$. $F_x=z=1$, $F_y=1$, ולכן $g_x=-\frac14$, $g_y=-\frac14$.
+      - kind: computation
+        text: >-
+          מהזהות $(3g^2+x)g_y=-1$, נגזור לפי $x$: $(6gg_x+1)g_y+(3g^2+x)g_{xy}=0$. נציב $g=1, x=1, g_x=g_y=-\frac14$:
+          $(-\frac64+1)(-\frac14)+4g_{xy}=0\implies \frac18+4g_{xy}=0\implies g_{xy}=-\frac{1}{32}$.
+      - kind: check
+        text: >-
+          בדיקה שלב-שלב: $6gg_x+1=6(1)(-\frac14)+1=-\frac32+1=-\frac12$; כפול $g_y=-\frac14$ נותן $+\frac18$; ולכן $4g_{xy}=-\frac18$, כלומר $g_{xy}=-\frac{1}{32}$.
+      - kind: result
+        text: >-
+          $g_x(1,-2)=-\frac14$, $g_y(1,-2)=-\frac14$, $g_{xy}(1,-2)=-\frac{1}{32}$.
+
+  - id: W-7.3-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-7.3-1]
+    prompt: >-
+      נכון או לא נכון? הוכיחו או תנו דוגמה נגדית.
+
+      (א) אם $F\in C^1(\mathbb{R}^2,\mathbb{R})$, $F(0,0)=0$ ו-$F_y(0,0)=0$, אז לא קיימת פונקציה רציפה $y=g(x)$ ליד $0$
+      עם $F(x,g(x))=0$.
+
+      (ב) אם $F\in C^3(\mathbb{R}^2,\mathbb{R})$, $F(0,0)=0$ ו-$F_y(0,0)\ne0$, אז הפונקציה הסתומה $g$ היא מ-$C^3$ בסביבת $0$.
+    answer: >-
+      (א) לא נכון ($F(x,y)=y^3-x$ עם $g(x)=x^{1/3}$, או $F(x,y)=y^2$ עם $g\equiv0$). (ב) נכון (משפט 7.3.1(ב)).
+    solution:
+      - kind: idea
+        text: >-
+          תנאי המשפט מספיק ולא הכרחי לרציפות (טענה 7.3.4); וחלקות $C^k$ עוברת מ-$F$ ל-$g$.
+      - kind: step
+        text: >-
+          (א) עבור $F(x,y)=y^3-x$, $F_y(0,0)=0$ אך $g(x)=x^{1/3}$ רציפה ויחידה לכל $x\in\mathbb{R}$.
+      - kind: theorem
+        text: >-
+          (ב) ממשפט 7.3.1(ב) ומסקנה 7.1.4: $F\in C^3\implies G\in C^3\implies G^{-1}\in C^3\implies g\in C^3$.
+      - kind: result
+        text: >-
+          (א) לא נכון; (ב) נכון.
+
+  - id: W-7.3-07
+    level: mid
+    objectives: [OBJ-7.3-1, OBJ-7.3-2]
+    prompt: >-
+      נתונה המערכת $x^2+y^2+z^2=6$ ו-$x+2y+z=5$ ליד $(1,1,2)$. הראו שניתן לחלץ מקומית $(y(x),z(x))\in C^\infty$
+      וחשבו את $(y'(1),z'(1))$.
+    answer: >-
+      $\det D_{(y,z)}F(1,1,2)=-6\ne0$; $y'(1)=-\frac13$, $z'(1)=-\frac13$.
+    solution:
+      - kind: idea
+        text: >-
+          בודקים ש-$(1,1,2)$ פתרון, מחשבים את $D_{(y,z)}F$ ומפעילים טענה 7.3.2(ג).
+      - kind: computation
+        text: >-
+          $1+1+4=6$ ו-$1+2+2=5$. $J_F(1,1,2)=\begin{pmatrix}2 & 2 & 4\\ 1 & 2 & 1\end{pmatrix}$.
+          $D_{(y,z)}F(1,1,2)=\begin{pmatrix}2 & 4\\ 2 & 1\end{pmatrix}$, $\det=2-8=-6\ne0$.
+      - kind: computation
+        text: >-
+          $\begin{pmatrix}y'(1)\\ z'(1)\end{pmatrix}=-\frac{1}{-6}\begin{pmatrix}1 & -4\\ -2 & 2\end{pmatrix}\begin{pmatrix}2\\ 1\end{pmatrix}=\frac16\begin{pmatrix}-2\\ -2\end{pmatrix}=\begin{pmatrix}-\frac13\\ -\frac13\end{pmatrix}$.
+      - kind: check
+        text: >-
+          נבדוק במערכת הגזורה: $2(1)+2y'+4z'=2-\frac23-\frac43=0$, ו-$1+2y'+z'=1-\frac23-\frac13=0$ — מדויק!
+      - kind: result
+        text: >-
+          $y'(1)=-\frac13$, $z'(1)=-\frac13$.
+
+  - id: W-7.3-08
+    level: exam
+    objectives: [OBJ-7.3-1, OBJ-7.3-2]
+    prompt: >-
+      (א) עבור המערכת $u^3+v^3=2xy$ ו-$u+v=x^2+y^2$ ליד הנקודה $(x,y,u,v)=(1,1,1,1)$, בדקו אם משפט הפונקציה הסתומה
+      מאפשר לחלץ את $(u,v)$ כפונקציה של $(x,y)$.
+
+      (ב) עבור המערכת $u^3+v^3=7x+y$ ו-$u+v=x+y$ ליד הנקודה $(x,y,u,v)=(1,0,2,-1)$, הראו שניתן לחלץ מקומית $(u,v)$
+      כפונקציה של $(x,y)$ וחשבו את $J_{(u,v)}(1,0)$.
+    answer: >-
+      ב-(א) ב-$(1,1,1,1)$ מתקיים $\det D_{(u,v)}F=0$ (המשפט לא חל); ב-(ב) ב-$(1,0,2,-1)$, $\det D_{(u,v)}F=9\ne0$ ו-$J_{(u,v)}(1,0)=\frac19\begin{pmatrix}4 & -2\\ 5 & 11\end{pmatrix}$.
+    solution:
+      - kind: idea
+        text: >-
+          בודקים סימטריה ב-$(u,v)$ (בנקודה $u=v$ היעקוביאן מתאפס!) ואז פותרים את הנקודה הא-סימטרית.
+      - kind: computation
+        text: >-
+          במערכת הראשונה, $D_{(u,v)}F(1,1,1,1)=\begin{pmatrix}3&3\\ 1&1\end{pmatrix}$, שדטרמיננטתה 0 (משום ש-$u$ ו-$v$ סימטריים ו-$u=v$).
+      - kind: computation
+        text: >-
+          במערכת השנייה: $F_1=u^3+v^3-7x-y$, $F_2=u+v-x-y$. ב-$(1,0,2,-1)$: $F=(8-1-7, 2-1-1)=(0,0)$,
+          $D_{(u,v)}F=\begin{pmatrix}12&3\\ 1&1\end{pmatrix}$ ($\det=9\ne0$), $D_{(x,y)}F=\begin{pmatrix}-7&-1\\ -1&-1\end{pmatrix}$.
+      - kind: computation
+        text: >-
+          $J_{(u,v)}(1,0)=-\frac19\begin{pmatrix}1&-3\\ -1&12\end{pmatrix}\begin{pmatrix}-7&-1\\ -1&-1\end{pmatrix}=\frac19\begin{pmatrix}4&-2\\ 5&11\end{pmatrix}$
+          (שורה 1: $-(1(-7)-3(-1))=4$ ו-$-(1(-1)-3(-1))=-2$; שורה 2: $-((-1)(-7)+12(-1))=5$ ו-$-((-1)(-1)+12(-1))=11$).
+      - kind: check
+        text: >-
+          בדיקה: $\begin{pmatrix}12&3\\ 1&1\end{pmatrix}\cdot\frac19\begin{pmatrix}4&-2\\ 5&11\end{pmatrix}=\frac19\begin{pmatrix}63&9\\ 9&9\end{pmatrix}=\begin{pmatrix}7&1\\ 1&1\end{pmatrix}=-D_{(x,y)}F$ — מדויק!
+      - kind: result
+        text: >-
+          בראשונה המשפט אינו חל; בשנייה $J_{(u,v)}(1,0)=\frac19\begin{pmatrix}4&-2\\ 5&11\end{pmatrix}$.
+
+  - id: W-7.3-09
+    level: exam
+    objectives: [OBJ-7.3-1, OBJ-7.3-2]
+    prompt: >-
+      יהי $P(x)=x^n+a_{n-1}x^{n-1}+\dots+a_0$ פולינום, ויהי $r_0\in\mathbb{R}$ שורש **פשוט** שלו (כלומר $P(r_0)=0$
+      ו-$P'(r_0)\ne0$). הוכיחו שאם משנים מעט את מקדמי הפולינום $(a_0,\dots,a_{n-1})$, אז לפולינום החדש יש שורש $r(a_0,\dots,a_{n-1})$
+      התלוי באופן $C^\infty$ במקדמים עם $r(a^0)=r_0$, ומצאו את $\frac{\partial r}{\partial a_k}(a^0)$.
+    answer: >-
+      מפעילים משפט 7.3.1 על $F(a_0,\dots,a_{n-1},x)=x^n+\sum a_j x^j$: $F_x(a^0,r_0)=P'(r_0)\ne0$, ו-$\frac{\partial r}{\partial a_k}(a^0)=-\frac{r_0^k}{P'(r_0)}$.
+    solution:
+      - kind: idea
+        text: >-
+          רואים את הפולינום כפונקציה $F:\mathbb{R}^n\times\mathbb{R}\to\mathbb{R}$ של המקדמים ושל $x$, ו-$F_x=P'(r_0)\ne0$.
+      - kind: theorem
+        text: >-
+          $F(a,x)=x^n+\sum_{j=0}^{n-1}a_j x^j\in C^\infty$, $F(a^0,r_0)=P(r_0)=0$ ו-$F_x(a^0,r_0)=P'(r_0)\ne0$. לפי משפט
+          7.3.1 קיימת פונקציה $C^\infty$ יחידה $r(a)$ בסביבת $a^0$ עם $r(a^0)=r_0$ ו-$F(a,r(a))=0$.
+      - kind: computation
+        text: >-
+          לפי טענה 7.3.2(ב): $\frac{\partial r}{\partial a_k}(a^0)=-\frac{\partial_{a_k}F(a^0,r_0)}{F_x(a^0,r_0)}=-\frac{r_0^k}{P'(r_0)}$.
+      - kind: result
+        text: >-
+          שורש פשוט תלוי באופן $C^\infty$ במקדמים, עם $\frac{\partial r}{\partial a_k}=-\frac{r_0^k}{P'(r_0)}$.
+
+  - id: W-7.3-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-7.3-3]
+    prompt: >-
+      הוכיחו כי משפט הפונקציה ההפוכה (7.1.3) נובע גם הוא ממשפט הפונקציה הסתומה (7.3.1) — כלומר שני המשפטים שקולים.
+    answer: >-
+      עבור $f\in C^1(U,\mathbb{R}^n)$ עם $\det J_f(a)\ne0$, מגדירים $F(y,x)=f(x)-y$: מתקיים $F(f(a),a)=0$ ו-$D_x F(f(a),a)=Df(a)$ הפיך, ולכן משפט 7.3.1 נותן $x=g(y)$ המקיימת $f(g(y))=y$.
+    solution:
+      - kind: idea
+        text: >-
+          פותרים את המשוואה $f(x)-y=0$ עבור $x$ כפונקציה של $y$ בעזרת משפט 7.3.1.
+      - kind: step
+        text: >-
+          נגדיר $F:\mathbb{R}^n\times U\to\mathbb{R}^n$ על ידי $F(y,x)=f(x)-y$. אז $F\in C^1$, $F(b,a)=0$ (עם $b=f(a)$),
+          ו-$D_x F(b,a)=Df(a)$ הפיך.
+      - kind: theorem
+        text: >-
+          לפי משפט 7.3.1 קיימות סביבות פתוחות $W_0\ni b$ ו-$V_0\ni a$ ו-$g\in C^1(W_0,V_0)$ כך שב-$W_0\times V_0$ מתקיים
+          $f(x)=y\iff x=g(y)$.
+      - kind: step
+        text: >-
+          נגדיר $V=V_0\cap f^{-1}(W_0)$ (פתוחה ומכילה $a$ מרציפות $f$). אז $f(V)\subseteq W_0$, לכל $x\in V$ מתקיים
+          $g(f(x))=x$ (ולכן $f|_V$ חח"ע), ולכל $y\in W_0$ מתקיים $g(y)\in V_0$ ו-$f(g(y))=y\in W_0$, כלומר $g(y)\in V$:
+          לכן $f(V)=W_0$ ו-$g=(f|_V)^{-1}\in C^1(W_0,V)$.
+      - kind: result
+        text: >-
+          משפט הפונקציה ההפוכה ומשפט הפונקציה הסתומה שקולים.
+
+challenge:
+  - id: W-7.3-c1
+    stars: 1
+    objectives: [OBJ-7.3-1, OBJ-7.3-2]
+    prompt: >-
+      יהי $F\in C^1(\mathbb{R}^3,\mathbb{R})$ כך שבנקודה $(a,b,c)$ מתקיים $F(a,b,c)=0$ וכל שלוש הנגזרות החלקיות
+      $F_x,F_y,F_z$ שונות מאפס שם. לפי משפט 7.3.1 ניתן לחלץ מקומית $z=z(x,y)$, $x=x(y,z)$ ו-$y=y(z,x)$. הוכיחו את
+      "כלל המכפלה המשולשת" מהתרמודינמיקה:
+      $\left(\frac{\partial x}{\partial y}\right)_z\left(\frac{\partial y}{\partial z}\right)_x\left(\frac{\partial z}{\partial x}\right)_y=-1$.
+    answer: >-
+      מציבים את שלוש נוסחאות טענה 7.3.2(ב): $(-\frac{F_y}{F_x})(-\frac{F_z}{F_y})(-\frac{F_x}{F_z})=-1$.
+    solution:
+      - kind: idea
+        text: >-
+          כל אחד משלושת הגורמים הוא מינוס מנה של שתי נגזרות חלקיות של $F$; המכפלה של שלושה מינוסים היא $-1$ והנגזרות מצטמצמות.
+      - kind: theorem
+        text: >-
+          לפי טענה 7.3.2(ב) בנקודה $(a,b,c)$: $\left(\frac{\partial x}{\partial y}\right)_z=-\frac{F_y}{F_x}$,
+          $\left(\frac{\partial y}{\partial z}\right)_x=-\frac{F_z}{F_y}$, ו-$\left(\frac{\partial z}{\partial x}\right)_y=-\frac{F_x}{F_z}$.
+      - kind: computation
+        text: >-
+          כופלים את שלושתם: $\left(-\frac{F_y}{F_x}\right)\left(-\frac{F_z}{F_y}\right)\left(-\frac{F_x}{F_z}\right)=(-1)^3=-1$.
+      - kind: check
+        text: >-
+          בדיקה על המישור $x+y+z=0$: כל אחת מהנגזרות היא $-1$, ומכפלתן $(-1)^3=-1$ (ולא $+1$ כמו שהיינו מצפים מצמצום תמים!).
+      - kind: result
+        text: >-
+          המכפלה שווה תמיד ל-$-1$.
+    source:
+      name: 'M. Spivak, Calculus on Manifolds (1965), as quoted in M. Chien, Spivak Solutions (2024)'
+      year: 1965
+      problem: 'Chapter 2, Problem 39'
+      url: 'https://maxlchien.github.io/downloads/Spivak%20Solutions%20Only.pdf'
+      verified: '2026-12-05'
+      adapted: true
+
+  - id: W-7.3-c2
+    stars: 2
+    objectives: [OBJ-7.3-1, OBJ-7.3-3]
+    prompt: >-
+      תהי $f\in C^1(\mathbb{R}^2,\mathbb{R})$ המקיימת $\frac{\partial f}{\partial y}(x,y)\ge c>0$ לכל $(x,y)\in\mathbb{R}^2$
+      עבור קבוע $c>0$. הוכיחו שקיימת פונקציה **גלובלית** יחידה $g\in C^1(\mathbb{R},\mathbb{R})$ כך שלכל $(x,y)\in\mathbb{R}^2$
+      מתקיים $f(x,y)=0\iff y=g(x)$.
+    answer: >-
+      לכל $x$, $y\mapsto f(x,y)$ עולה ממש ושואפת ל-$\pm\infty$ (מ-$f_y\ge c>0$), ולכן יש $g(x)$ יחיד; ומשפט 7.3.1 נותן ש-$g\in C^1$ בסביבת כל $x$.
+    solution:
+      - kind: idea
+        text: >-
+          קיום ויחידות גלובליים באים ממונוטוניות ואי-שוויון $f_y\ge c>0$; חלקות $C^1$ באה מקומית ממשפט 7.3.1.
+      - kind: step
+        text: >-
+          נקבע $x\in\mathbb{R}$ ונגדיר $\phi_x(y)=f(x,y)$. לכל $y_1<y_2$, מלגרנז' $\phi_x(y_2)-\phi_x(y_1)\ge c(y_2-y_1)>0$.
+          לכן $\phi_x$ עולה ממש (יחידות), ו-$\lim_{y\to+\infty}\phi_x(y)=+\infty$, $\lim_{y\to-\infty}\phi_x(y)=-\infty$.
+      - kind: step
+        text: >-
+          ממשפט ערך הביניים קיים לכל $x\in\mathbb{R}$ פתרון יחיד $y=g(x)$ למשוואה $f(x,y)=0$.
+      - kind: theorem
+        text: >-
+          יהי $x_0\in\mathbb{R}$ ו-$y_0=g(x_0)$. כי $f_y(x_0,y_0)\ge c>0$, משפט 7.3.1 נותן סביבה $A\times B\ni(x_0,y_0)$
+          ו-$h\in C^1(A,B)$ עם $f(x,h(x))=0$. מיחידות הפתרון לכל $x$, בהכרח $g|_A=h\in C^1(A)$. מכאן $g\in C^1(\mathbb{R})$.
+      - kind: result
+        text: >-
+          קיימת $g\in C^1(\mathbb{R},\mathbb{R})$ גלובלית ויחידה.
+    source:
+      name: 'Jiří Lebl, Basic Analysis II: Introduction to Real Analysis, Volume II'
+      year: 2026
+      problem: 'Section 8.5, Problem 7'
+      url: 'https://www.jirka.org/ra/realanal.pdf'
+      verified: '2026-12-05'
+      adapted: true
