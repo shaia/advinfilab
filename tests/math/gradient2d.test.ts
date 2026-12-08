@@ -66,12 +66,15 @@ describe('exact identities: the numbers lesson 5.4 quotes', () => {
         const n = norm2(p.grad(a[0], a[1]));
         let mx = -Infinity;
         let mn = Infinity;
+        // one expect after the loop, not 36 000 inside it: per-sample expects cost seconds on CI
+        let worst = 0;
         for (let k = 0; k < 36_000; k++) {
           const r = rate(p, a, k / 100);
           mx = Math.max(mx, r);
           mn = Math.min(mn, r);
-          expect(Math.abs(r)).toBeLessThanOrEqual(n * (1 + 1e-12));
+          worst = Math.max(worst, Math.abs(r));
         }
+        expect(worst).toBeLessThanOrEqual(n * (1 + 1e-12));
         // the grid step is 0.01°, so the grid maximum is within n(1 − cos(0.005°)) ≈ 4e-9·n of n
         expect(relativeError(mx, n)).toBeLessThan(1e-8);
         expect(relativeError(mn, -n)).toBeLessThan(1e-8);
