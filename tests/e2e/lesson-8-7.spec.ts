@@ -57,19 +57,20 @@ test.describe('lesson 8.7: continuous angle function and fundamental theorem of 
     const fig = await ready(page, 'fig-8-7b');
     const r = fig.locator('input[type=range]').first();
 
-    await expect(fig.locator('[data-readout="winding"]')).toContainText('Ind(q ∘ γ_R, 0) = 1');
+    await expect(fig.locator('[data-readout="winding"]')).toContainText('Ind(q ∘ γR, 0) = 1');
+    await expect(fig.locator('[data-readout="winding"] sub')).toHaveText('R');
     expect((await progress(page))?.tasks?.['fig-8-7b:fta-jump-cubic']).toBeFalsy();
     await slide(r, 2.0);
-    await expect(fig.locator('[data-readout="winding"]')).toContainText('Ind(q ∘ γ_R, 0) = 3');
+    await expect(fig.locator('[data-readout="winding"]')).toContainText('Ind(q ∘ γR, 0) = 3');
     await expect.poll(async () => (await progress(page))?.tasks?.['fig-8-7b:fta-jump-cubic']).toBeTruthy();
 
     await fig.getByRole('button', { name: 'z² + 3z + 1' }).click();
     await slide(r, 0.2);
-    await expect(fig.locator('[data-readout="winding"]')).toContainText('Ind(q ∘ γ_R, 0) = 0');
+    await expect(fig.locator('[data-readout="winding"]')).toContainText('Ind(q ∘ γR, 0) = 0');
     await expect.poll(async () => (await progress(page))?.tasks?.['fig-8-7b:fta-shrink-zero']).toBeTruthy();
 
     await slide(r, 3.8);
-    await expect(fig.locator('[data-readout="winding"]')).toContainText('Ind(q ∘ γ_R, 0) = 2');
+    await expect(fig.locator('[data-readout="winding"]')).toContainText('Ind(q ∘ γR, 0) = 2');
     await expect.poll(async () => (await progress(page))?.tasks?.['fig-8-7b:fta-two-jumps']).toBeTruthy();
   });
 

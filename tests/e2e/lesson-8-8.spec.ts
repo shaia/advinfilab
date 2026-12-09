@@ -56,7 +56,8 @@ test.describe('lesson 8.8: curve approximation and homotopy of continuous paths'
     expect((await progress(page))?.tasks?.['fig-8-8b:counterexample-k']).toBeFalsy();
 
     await slide(slider, 8);
-    await expect(fig.locator('[data-readout="error"]')).toContainText('2/8');
+    await expect(fig.locator('[data-readout="error"]')).toContainText('‖σ8 − γ‖∞ = 1/4');
+    await expect(fig.locator('[data-readout="error"] sub').first()).toHaveText('8');
     await expect(fig.locator('[data-readout="integral"]')).toContainText('2π');
     await expect.poll(async () => (await progress(page))?.tasks?.['fig-8-8b:counterexample-k']).toBeTruthy();
   });
