@@ -39,7 +39,7 @@ import ContinuousAngle from '~/sims/ContinuousAngle.astro';
 
 <Predict
   id="pred-8-7"
-  prompt="מזהים את $\mathbb{R}^2$ עם $\mathbb{C}$, ונסמן $q(z)=z^3-2z$ ו-$\gamma_R(t)=Re^{it}$ ($t\in[0,2\pi]$). מהם מספרי הליפוף $\operatorname{Ind}(q\circ\gamma_1,0)$ (על מעגל היחידה $R=1$) ו-$\operatorname{Ind}(q\circ\gamma_2,0)$ (על המעגל $R=2$)?"
+  prompt="מזהים את $\mathbb{R}^2$ עם $\mathbb{C}$, ונסמן $q(z)=z^3-2z$ ו-$\gamma_R(t)=Re^{it}$ ($t\in[0,2\pi]$), כאשר $e^{it}=\cos t+i\sin t$; כלומר $\gamma_R(t)=(R\cos t,R\sin t)$, המעגל ברדיוס $R$ סביב הראשית. מהם מספרי הליפוף $\operatorname{Ind}(q\circ\gamma_1,0)$ (על מעגל היחידה $R=1$) ו-$\operatorname{Ind}(q\circ\gamma_2,0)$ (על המעגל $R=2$)?"
   choices={[
     'על שני המעגלים מספר הליפוף הוא 3, כי מעלת הפולינום היא 3.',
     'על R = 1 מספר הליפוף הוא 1, ועל R = 2 מספר הליפוף הוא 3.',
@@ -312,7 +312,7 @@ $$
 \theta_\sigma(t) = \theta_\gamma(t) + \psi(1+w(t)),\qquad t\in[a,b].
 $$
 
-הפונקציה $\theta_\sigma$ רציפה (כסכום והרכבה של פונקציות רציפות). מאחר ש-$\gamma(t)-p=|\gamma(t)-p|e^{i\theta_\gamma(t)}$ ו-$1+w(t)=|1+w(t)|e^{i\psi(1+w(t))}$ (כאן $e^{i\alpha}=\cos\alpha+i\sin\alpha$), מכפל מספרים מרוכבים מתקבל
+הפונקציה $\theta_\sigma$ רציפה (כסכום והרכבה של פונקציות רציפות). מאחר ש-$\gamma(t)-p=|\gamma(t)-p|e^{i\theta_\gamma(t)}$ ו-$1+w(t)=|1+w(t)|e^{i\psi(1+w(t))}$ (כזכור, $e^{i\alpha}=\cos\alpha+i\sin\alpha$), מכפל מספרים מרוכבים מתקבל
 
 $$
 \sigma(t)-p = (\gamma(t)-p)(1+w(t)) = |\sigma(t)-p|\,e^{i(\theta_\gamma(t)+\psi(1+w(t)))} = |\sigma(t)-p|\,e^{i\theta_\sigma(t)}.
