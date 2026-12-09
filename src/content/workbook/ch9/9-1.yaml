@@ -1,0 +1,531 @@
+lesson: '9.1'
+practice:
+  - id: W-9.1-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-9.1-1]
+    prompt: >-
+      הסבירו במילים מדויקות ובדוגמה נגדית קצרה לכל סעיף:
+
+      (א) מדוע מספר תת-התיבות של חלוקה $P=(P_1,\dots,P_n)$ הוא מכפלת מספרי הקטעים ולא מכפלת מספרי הנקודות ב-$P_i$;
+
+      (ב) מדוע נפח תיבה $Q=[a_1,b_1]\times\cdots\times[a_n,b_n]$ הוא מכפלת אורכי הצלעות ולא סכומם;
+
+      (ג) מדוע הגדרת סכומי דרבו דורשת ש-$f$ תהיה חסומה על $Q$.
+    answer: >-
+      (א) $k_i+1$ נקודות יוצרות $k_i$ קטעים, ותת-תיבה היא מכפלה של קטע אחד מכל ציר ($k_1\cdots k_n$).
+      (ב) רק מכפלה נותנת $v(\lambda Q)=\lambda^n v(Q)$ ונפח $0$ לתיבה מנוונת.
+      (ג) ללא חסימות, בכל חלוקה יש תת-תיבה עם $M_S=\infty$ או $m_S=-\infty$ ואין סכום דרבו ממשי.
+    solution:
+      - kind: definition
+        text: >-
+          חלוקה $P_i=\{t_{i,0}<\dots<t_{i,k_i}\}$ של $[a_i,b_i]$ מכילה $k_i+1$ נקודות אך מחלקת את הצלע ל-$k_i$
+          תת-קטעים סגורים (הגדרה 9.1.1).
+      - kind: step
+        text: >-
+          (א) כל תת-תיבה היא מכפלה קרטזית של תת-קטע אחד מכל צלע, ולכן יש $k_1 k_2\cdots k_n$ תת-תיבות. לדוגמה,
+          בחלוקה הטריוויאלית של $[0,1]^2$ יש $2$ נקודות בכל ציר אך רק $1\cdot 1=1$ תת-תיבה (לא $2\cdot 2=4$).
+      - kind: step
+        text: >-
+          (ב) $v(Q)=\prod_{i=1}^n (b_i-a_i)$ הוא המכפלה: כך לתיבה מנוונת כמו $[0,5]\times\{0\}$ (צלע באורך $0$) יש
+          שטח $5\cdot 0=0$ (ולא $5+0=5$), ומתיחה פי $\lambda>0$ מכפילה את הנפח ב-$\lambda^n$.
+      - kind: step
+        text: >-
+          (ג) אם $f$ אינה חסומה מלעיל על $Q$ (למשל $f(x,y)=\frac1x$ ל-$x>0$ ו-$f(0,y)=0$ על $[0,1]^2$), אז בכל
+          חלוקה $P$ קיימת תת-תיבה $S$ שעליה $\sup_S f=+\infty$, ולכן $U(f,P)$ אינו מוגדר במספרים הממשיים.
+      - kind: result
+        text: >-
+          מספר תת-התיבות הוא $\prod k_i$, הנפח הוא $\prod(b_i-a_i)$, וחסימות $f$ הכרחית כדי ש-$m_S, M_S$ יהיו
+          סופיים בכל תת-תיבה.
+
+  - id: W-9.1-02
+    level: basic
+    objectives: [OBJ-9.1-1]
+    prompt: >-
+      נתונה התיבה $Q=[-2,1]\times[0,\frac12]\times[3,7]\subseteq\mathbb{R}^3$ והחלוקה $P=(P_1,P_2,P_3)$ שבה
+
+      $$P_1=\{-2,-1,0,1\},\qquad P_2=\{0,\tfrac14,\tfrac12\},\qquad P_3=\{3,4,5,6,7\}.$$
+
+      (א) חשבו את הנפח $v(Q)$.
+
+      (ב) לכמה תת-תיבות מחלקת $P$ את $Q$, ומהו הנפח של כל תת-תיבה? אמתו שסכום הנפחים שווה ל-$v(Q)$.
+    answer: '(א) $v(Q)=6$. (ב) $24$ תת-תיבות, כל אחת בנפח $\frac14$; $24\cdot\frac14=6=v(Q)$.'
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים את אורכי שלוש הצלעות וכופלים אותם לנפח, וסופרים תת-קטעים בכל ציר (נקודה פחות ממספר הנקודות).
+      - kind: computation
+        text: >-
+          (א) אורכי הצלעות הם $1-(-2)=3$, $\frac12-0=\frac12$, ו-$7-3=4$. לכן $v(Q)=3\cdot\frac12\cdot 4=6$.
+      - kind: computation
+        text: >-
+          (ב) $P_1$ יוצרת $3$ תת-קטעים באורך $1$, $P_2$ יוצרת $2$ תת-קטעים באורך $\frac14$, ו-$P_3$ יוצרת $4$
+          תת-קטעים באורך $1$. מספר תת-התיבות הוא $3\cdot 2\cdot 4=24$.
+      - kind: computation
+        text: >-
+          כל תת-תיבה היא בעלת ממדים $1\times\frac14\times 1$, ולכן נפחה $v(S)=\frac14$. סכום הנפחים הוא
+          $24\cdot\frac14=6=v(Q)$ (טענה 9.1.2).
+      - kind: result
+        text: '$v(Q)=6$; יש $24$ תת-תיבות, כל אחת בנפח $\frac14$, וסכום נפחיהן $6$.'
+
+  - id: W-9.1-03
+    level: basic
+    objectives: [OBJ-9.1-1]
+    prompt: >-
+      תהי $f(x,y)=4-x^2+y$ על התיבה $Q=[-1,1]\times[0,2]$, ותהי $P=(\{-1,0,1\},\{0,2\})$. חשבו במדויק את $L(f,P)$
+      ואת $U(f,P)$, וציינו בכל תת-תיבה היכן מתקבלים האינפימום והסופרמום.
+    answer: '$L(f,P)=12$, $U(f,P)=24$.'
+    solution:
+      - kind: idea
+        text: >-
+          $f$ מתפרקת ל-$(4-x^2)+y$. בודקים בנפרד את המינימום והמקסימום של $4-x^2$ בכל חצי-קטע (שימו לב שהמקסימום הוא
+          ב-$x=0$ ולא בקצה הימני של $[0,1]$!).
+      - kind: computation
+        text: >-
+          שתי תת-התיבות הן $S_1=[-1,0]\times[0,2]$ ו-$S_2=[0,1]\times[0,2]$, וכל אחת בשטח $v(S_i)=1\cdot 2=2$.
+      - kind: computation
+        text: >-
+          על $S_1=[-1,0]\times[0,2]$: $4-x^2$ עולה מ-$3$ (ב-$x=-1$) ל-$4$ (ב-$x=0$), ו-$y\in[0,2]$. לכן
+          $m_{S_1}=3+0=3$ (ב-$(-1,0)$) ו-$M_{S_1}=4+2=6$ (ב-$(0,2)$).
+      - kind: computation
+        text: >-
+          על $S_2=[0,1]\times[0,2]$: $4-x^2$ יורדת מ-$4$ (ב-$x=0$) ל-$3$ (ב-$x=1$), ו-$y\in[0,2]$. לכן
+          $m_{S_2}=3+0=3$ (ב-$(1,0)$) ו-$M_{S_2}=4+2=6$ (ב-$(0,2)$ — הפינה השמאלית העליונה!).
+      - kind: computation
+        text: >-
+          $L(f,P)=3\cdot 2+3\cdot 2=12$, ו-$U(f,P)=6\cdot 2+6\cdot 2=24$.
+      - kind: check
+        text: >-
+          על כל $Q$: $m_Q=3, M_Q=6, v(Q)=4$, ומכאן $12=m_Q v(Q)\le L\le U\le M_Q v(Q)=24$.
+      - kind: result
+        text: '$L(f,P)=12$ ו-$U(f,P)=24$.'
+
+  - id: W-9.1-04
+    level: mid
+    objectives: [OBJ-9.1-2]
+    prompt: >-
+      תהי $f(x,y)=x+2y^2$ על $Q=[0,1]^2$, ונתונות שתי החלוקות $P_1=(\{0,\frac12,1\},\{0,1\})$ ו-
+      $P_2=(\{0,1\},\{0,\frac12,1\})$ (אף אחת אינה מעדנת את השנייה). חשבו את $L(f,P_1)$, $U(f,P_2)$, בנו את העידון
+      המשותף $P=P_1\cup P_2$ וחשבו את $L(f,P)$ ו-$U(f,P)$. אמתו את השרשרת $L(f,P_1)\le L(f,P)\le U(f,P)\le U(f,P_2)$.
+    answer: '$L(f,P_1)=\frac14 < L(f,P)=\frac12 < U(f,P)=2 < U(f,P_2)=\frac94$.'
+    solution:
+      - kind: idea
+        text: >-
+          $f$ עולה בכל משתנה על $[0,1]^2$, ולכן על $[x_0,x_1]\times[y_0,y_1]$ מתקיים $m_S=x_0+2y_0^2$ ו-
+          $M_S=x_1+2y_1^2$.
+      - kind: computation
+        text: >-
+          עבור $P_1$: שתי תת-תיבות בשטח $\frac12$. על $[0,\frac12]\times[0,1]$: $m=0$; על $[\frac12,1]\times[0,1]$:
+          $m=\frac12$. לכן $L(f,P_1)=0\cdot\frac12+\frac12\cdot\frac12=\frac14$.
+      - kind: computation
+        text: >-
+          עבור $P_2$: שתי תת-תיבות בשטח $\frac12$. על $[0,1]\times[0,\frac12]$: $M=1+2\cdot\frac14=\frac32$; על
+          $[0,1]\times[\frac12,1]$: $M=1+2\cdot 1=3$. לכן $U(f,P_2)=\frac32\cdot\frac12+3\cdot\frac12=\frac94$.
+      - kind: computation
+        text: >-
+          העידון המשותף הוא $P=P_1\cup P_2=(\{0,\frac12,1\},\{0,\frac12,1\})$: ארבעה ריבועים בשטח $\frac14$. ערכי
+          $(m_S,M_S)$ עליהם הם $(0,1)$, $(\frac12,\frac32)$, $(\frac12,\frac52)$ ו-$(1,3)$.
+      - kind: computation
+        text: >-
+          $L(f,P)=\frac14\left(0+\frac12+\frac12+1\right)=\frac12$, ו-
+          $U(f,P)=\frac14\left(1+\frac32+\frac52+3\right)=\frac84=2$.
+      - kind: result
+        text: '$L(f,P_1)=\frac14 < L(f,P)=\frac12 < U(f,P)=2 < U(f,P_2)=\frac94$, בהתאם למסקנה 9.1.7.'
+
+  - id: W-9.1-05
+    level: mid
+    objectives: [OBJ-9.1-3]
+    prompt: >-
+      תהי $f(x,y)=x+3y$ על התיבה $Q=[0,2]\times[0,1]$. הוכיחו ישירות בעזרת קריטריון דרבו (משפט 9.1.10) ש-$f$
+      אינטגרבילית על $Q$, וחשבו את $\int_Q f$ באמצעות החלוקה האחידה $P_n$ ל-$n\times n$ תת-מלבנים.
+    answer: '$U(f,P_n)-L(f,P_n)=\frac{10}{n}\to 0$, לכן $f$ אינטגרבילית ו-$\int_Q f = 5$.'
+    solution:
+      - kind: idea
+        text: >-
+          $f$ עולה בכל משתנה, ולכן בכל תת-מלבן של $P_n$ התנודה $M_S-m_S$ קבועה ושווה $\frac2n+\frac3n=\frac5n$.
+      - kind: computation
+        text: >-
+          בחלוקה $P_n$ כל תת-מלבן הוא $S_{i,j}=[\frac{2(i-1)}{n},\frac{2i}{n}]\times[\frac{j-1}{n},\frac{j}{n}]$
+          ($1\le i,j\le n$) בשטח $v(S_{i,j})=\frac{2}{n^2}$.
+      - kind: computation
+        text: >-
+          ממונוטוניות $f$: $M_{S_{i,j}}=\frac{2i}{n}+\frac{3j}{n}$ ו-$m_{S_{i,j}}=\frac{2(i-1)}{n}+\frac{3(j-1)}{n}$.
+          לכן בכל תת-מלבן $M_{S_{i,j}}-m_{S_{i,j}}=\frac{5}{n}$.
+      - kind: computation
+        text: >-
+          מחיבוריות השטח: $U(f,P_n)-L(f,P_n)=\frac{5}{n}\sum_{i,j} v(S_{i,j})=\frac{5}{n}\cdot v(Q)=\frac{10}{n}$.
+          לכל $\varepsilon>0$, בוחרים $n>\frac{10}{\varepsilon}$ ומקבלים $U(f,P_n)-L(f,P_n)<\varepsilon$, כך שלפי
+          משפט 9.1.10 הפונקציה אינטגרבילית.
+      - kind: computation
+        text: >-
+          מחשבים את $U(f,P_n)$:
+          $U(f,P_n)=\frac{2}{n^2}\sum_{i=1}^n\sum_{j=1}^n\left(\frac{2i}{n}+\frac{3j}{n}\right)=\frac{2}{n^3}\left(2n\frac{n(n+1)}{2}+3n\frac{n(n+1)}{2}\right)=\frac{5(n+1)}{n}=5+\frac{5}{n}$,
+          ו-$L(f,P_n)=U(f,P_n)-\frac{10}{n}=5-\frac{5}{n}$.
+      - kind: step
+        text: >-
+          מאחר ש-$5-\frac{5}{n}=L(f,P_n)\le\int_Q f\le U(f,P_n)=5+\frac{5}{n}$ לכל $n$, בהשאיפה $n\to\infty$
+          מתקבל $\int_Q f=5$.
+      - kind: result
+        text: '$f$ אינטגרבילית על $Q=[0,2]\times[0,1]$ ו-$\int_Q(x+3y)=5$.'
+
+  - id: W-9.1-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.1-2, OBJ-9.1-3]
+    prompt: >-
+      תהי $f:Q\to\mathbb{R}$ חסומה על תיבה $Q\subseteq\mathbb{R}^n$ בעלת נפח חיובי $v(Q)>0$. קבעו לכל טענה אם היא
+      נכונה או לא נכונה, והוכיחו או תנו דוגמה נגדית:
+
+      (א) אם קיימת חלוקה $P_0$ של $Q$ המקיימת $U(f,P_0)=L(f,P_0)$, אז בהכרח $f$ קבועה על כל $Q$.
+
+      (ב) אם קיים $c>0$ כך שלכל חלוקה $P$ של $Q$ מתקיים $U(f,P)-L(f,P)\ge c$, אז $f$ אינה אינטגרבילית על $Q$.
+    answer: >-
+      (א) נכון! כל תת-תיבה סגורה בעלת נפח חיובי ולכן $f$ קבועה בכל תת-תיבה סגורה; תת-תיבות סמוכות חופפות על פאה
+      משותפת ולכן הקבועים שווים על כל $Q$.
+      (ב) נכון, לפי קריטריון דרבו ($\inf_P(U-L)\ge c>0$).
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) מנצלים את העובדה שתת-התיבות סגורות ושלכל אחת נפח חיובי, כך שקביעות על כל תת-תיבה עוברת משכנה לשכנה
+          דרך השפה המשותפת! ב-(ב) מפעילים ישירות את משפט 9.1.10.
+      - kind: step
+        text: >-
+          (א) **נכון.** מאחר ש-$v(Q)>0$, בכל חלוקה $P_0=(P_1,\dots,P_n)$ כל תת-קטע הוא באורך חיובי ולכן $v(S)>0$
+          לכל $S\in P_0$. מהשוויון $0=U(f,P_0)-L(f,P_0)=\sum_{S\in P_0}(M_S(f)-m_S(f))v(S)$ כאשר כל מחובר אי-שלילי,
+          נובע ש-$M_S(f)=m_S(f)$ לכל $S\in P_0$, כלומר $f$ קבועה (שווה לקבוע $c_S$) על כל תת-תיבה סגורה $S\in P_0$.
+      - kind: step
+        text: >-
+          אם שתי תת-תיבות $S,S'\in P_0$ נבדלות בצעד אחד בציר יחיד (כלומר אינדקסי התת-קטעים שלהן זהים פרט לקואורדינטה
+          אחת שבה האינדקסים עוקבים), אז $S\cap S'\ne\varnothing$ (הן חולקות פאה משותפת). נבחר $p\in S\cap S'$; אז
+          $c_S=f(p)=c_{S'}$. ניתן לעבור מכל תת-תיבה לכל תת-תיבה אחרת ברצף סופי של מעברים לתת-תיבה סמוכה (בשינוי
+          אינדקס אחד בכל צעד), ולכן כל הקבועים $c_S$ שווים לקבוע יחיד $c$, כלומר $f(x)=c$ לכל $x\in Q$.
+      - kind: step
+        text: >-
+          (ב) **נכון.** מהנתון ש-$U(f,P)-L(f,P)\ge c>0$ לכל חלוקה $P$, נובע ש-$\inf_P(U(f,P)-L(f,P))\ge c>0$,
+          ובפרט עבור $\varepsilon=c$ אין אף חלוקה $P$ עם $U(f,P)-L(f,P)<\varepsilon$. לפי משפט 9.1.10, $f$ אינה
+          אינטגרבילית על $Q$.
+      - kind: result
+        text: '(א) נכון ($f$ קבועה על $Q$, בזכות הסגירות של תת-התיבות); (ב) נכון (ישירות מקריטריון דרבו).'
+
+  - id: W-9.1-07
+    level: mid
+    objectives: [OBJ-9.1-3]
+    prompt: >-
+      על $Q=[0,1]^2$ מגדירים את הפונקציה המציינת של האלכסון: $f(x,y)=1$ אם $x=y$, ו-$f(x,y)=0$ אם $x\ne y$.
+
+      (א) עבור החלוקה האחידה $P_n$ ל-$n\times n$ ריבועים סגורים ($n\ge 2$), כמה ריבועים של $P_n$ חותכים את האלכסון
+      $x=y$? (היזהרו מפינות משותפות!) חשבו במדויק את $U(f,P_n)$ ואת $L(f,P_n)$.
+
+      (ב) הוכיחו בעזרת קריטריון דרבו ש-$f$ אינטגרבילית על $Q$ וחשבו את $\int_Q f$.
+    answer: '(א) $3n-2$ ריבועים; $U(f,P_n)=\frac{3n-2}{n^2}$ ו-$L(f,P_n)=0$. (ב) $\frac{3n-2}{n^2}<\frac{3}{n}\to 0$, לכן $\int_Q f=0$.'
+    solution:
+      - kind: idea
+        text: >-
+          בנוסף ל-$n$ הריבועים שעל האלכסון הראשי $S_{i,i}$, כל צומת $(\frac{i}{n},\frac{i}{n})$ ($1\le i\le n-1$)
+          שייך גם לשני הריבועים הסמוכים $S_{i,i+1}$ ו-$S_{i+1,i}$ כי הריבועים סגורים.
+      - kind: step
+        text: >-
+          (א) נסמן $S_{i,j}=[\frac{i-1}{n},\frac{i}{n}]\times[\frac{j-1}{n},\frac{j}{n}]$ ($1\le i,j\le n$). בכל
+          ריבוע כזה יש אינסוף נקודות עם $x\ne y$, ולכן $m_{S_{i,j}}(f)=0$ ומכאן $L(f,P_n)=0$.
+      - kind: computation
+        text: >-
+          נבדוק מתי $S_{i,j}$ מכיל נקודה עם $x=y$ (כלומר $M_{S_{i,j}}(f)=1$):
+          עבור $i=j$ ($n$ ריבועים): האלכסון חוצה את הריבוע.
+          עבור $j=i+1$ ($n-1$ ריבועים): $S_{i,i+1}$ מכיל את הפינה $(\frac{i}{n},\frac{i}{n})$.
+          עבור $i=j+1$ ($n-1$ ריבועים): $S_{j+1,j}$ מכיל את הפינה $(\frac{j}{n},\frac{j}{n})$.
+          עבור $|i-j|\ge 2$: שני הקטעים זרים לגמרי (למשל ל-$j\ge i+2$ מתקיים $x\le\frac{i}{n}<\frac{i+1}{n}\le\frac{j-1}{n}\le y$),
+          ולכן $M_{S_{i,j}}(f)=0$.
+      - kind: computation
+        text: >-
+          סך הכול יש $n+(n-1)+(n-1)=3n-2$ ריבועים עם $M_S(f)=1$, וכל אחד בשטח $\frac{1}{n^2}$. לכן
+          $U(f,P_n)=\frac{3n-2}{n^2}$ ו-$L(f,P_n)=0$.
+      - kind: step
+        text: >-
+          (ב) לכל $\varepsilon>0$ נבחר $n>\frac{3}{\varepsilon}$ ($n\ge 2$). אז
+          $U(f,P_n)-L(f,P_n)=\frac{3n-2}{n^2}<\frac{3}{n}<\varepsilon$. לפי משפט 9.1.10, $f$ אינטגרבילית על $Q$,
+          ומ-$0\le\int_Q f\le\frac{3n-2}{n^2}\to 0$ מתקבל $\int_Q f=0$.
+      - kind: result
+        text: 'יש $3n-2$ ריבועים חותכים, $U(f,P_n)=\frac{3n-2}{n^2}$, $L(f,P_n)=0$, $f$ אינטגרבילית ו-$\int_Q f=0$.'
+
+  - id: W-9.1-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-9.1-2, OBJ-9.1-3]
+    prompt: >-
+      הוכיחו ישירות מהגדרת סכומי דרבו ומקריטריון דרבו (משפט 9.1.10) את לינאריות האינטגרל על תיבה $Q\subseteq\mathbb{R}^n$:
+      אם $f,g:Q\to\mathbb{R}$ אינטגרביליות על $Q$ ו-$\alpha\in\mathbb{R}$, אז:
+
+      (א) $\alpha f$ אינטגרבילית על $Q$ ומתקיים $\int_Q(\alpha f)=\alpha\int_Q f$ (הקפידו לטפל ב-$\alpha<0$!);
+
+      (ב) $f+g$ אינטגרבילית על $Q$ ומתקיים $\int_Q(f+g)=\int_Q f+\int_Q g$.
+    answer: >-
+      (א) עבור $\alpha\ge 0$: $U(\alpha f,P)=\alpha U(f,P)$, $L(\alpha f,P)=\alpha L(f,P)$; עבור $\alpha<0$:
+      $U(\alpha f,P)=\alpha L(f,P)$ ו-$L(\alpha f,P)=\alpha U(f,P)$, ולכן $U-L=|\alpha|(U(f,P)-L(f,P))$.
+      (ב) $L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P)$, עם עידון משותף $P=P_1\cup P_2$.
+    solution:
+      - kind: idea
+        text: >-
+          כפל בסקלר שלילי מחליף בין סופרמום לאינפימום (ולכן בין $U$ ל-$L$), ואילו בחיבור הסופרמום תת-אדיטיבי
+          והאינפימום על-אדיטיבי; העידון המשותף מאפשר לכווץ את שני ההפרשים באותה חלוקה $P$.
+      - kind: step
+        text: >-
+          (א) אם $\alpha=0$, $\alpha f\equiv 0$ וברור ש-$\int_Q 0=0=0\cdot\int_Q f$.
+          אם $\alpha>0$, לכל תת-תיבה $S$ מתקיים $M_S(\alpha f)=\alpha M_S(f)$ ו-$m_S(\alpha f)=\alpha m_S(f)$,
+          ולכן $U(\alpha f,P)=\alpha U(f,P)$ ו-$L(\alpha f,P)=\alpha L(f,P)$ לכל $P$.
+      - kind: step
+        text: >-
+          אם $\alpha<0$, כפל ב-$\alpha$ הופך סדר: $M_S(\alpha f)=\sup_S(\alpha f)=\alpha\inf_S f=\alpha m_S(f)$,
+          ובדומה $m_S(\alpha f)=\alpha M_S(f)$. לכן $U(\alpha f,P)=\alpha L(f,P)$ ו-$L(\alpha f,P)=\alpha U(f,P)$.
+      - kind: computation
+        text: >-
+          בשני המקרים ($\alpha\ne 0$) מתקיים $U(\alpha f,P)-L(\alpha f,P)=|\alpha|\big(U(f,P)-L(f,P)\big)$. לכל
+          $\varepsilon>0$, מאינטגרביליות $f$ יש $P$ עם $U(f,P)-L(f,P)<\frac{\varepsilon}{|\alpha|}$, ולכן
+          $U(\alpha f,P)-L(\alpha f,P)<\varepsilon$, כלומר $\alpha f$ אינטגרבילית. כמו כן
+          $\overline{\int_Q}(\alpha f)=\inf_P(\alpha L(f,P))=\alpha\sup_P L(f,P)=\alpha\int_Q f$ ל-$\alpha<0$ (ובדומה
+          ל-$\alpha>0$).
+      - kind: step
+        text: >-
+          (ב) לכל חלוקה $P$ ולכל $S\in P$ מתקיים לכל $x\in S$:
+          $m_S(f)+m_S(g)\le f(x)+g(x)\le M_S(f)+M_S(g)$, ומכאן
+          $m_S(f)+m_S(g)\le m_S(f+g)\le M_S(f+g)\le M_S(f)+M_S(g)$. בסיכום משוקלל ב-$v(S)$:
+          $L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P)$.
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$. מאינטגרביליות $f,g$ (משפט 9.1.10) קיימות חלוקות $P_1,P_2$ עם
+          $U(f,P_1)-L(f,P_1)<\frac{\varepsilon}{2}$ ו-$U(g,P_2)-L(g,P_2)<\frac{\varepsilon}{2}$. ניקח את העידון
+          המשותף $P=P_1\cup P_2$. לפי למה 9.1.6:
+          $U(f+g,P)-L(f+g,P)\le\big(U(f,P)-L(f,P)\big)+\big(U(g,P)-L(g,P)\big)<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon$.
+          לכן $f+g$ אינטגרבילית.
+      - kind: step
+        text: >-
+          בנוסף, לכל $P$ מתקיים $\int_Q f+\int_Q g\in[L(f,P)+L(g,P),\,U(f,P)+U(g,P)]$ וגם
+          $\int_Q(f+g)$ באותו קטע שאורכו קטן מ-$\varepsilon$, ולכן $\left|\int_Q(f+g)-(\int_Q f+\int_Q g)\right|<\varepsilon$
+          לכל $\varepsilon>0$, ומכאן $\int_Q(f+g)=\int_Q f+\int_Q g$.
+      - kind: result
+        text: '$\alpha f$ ו-$f+g$ אינטגרביליות על $Q$, עם $\int_Q(\alpha f)=\alpha\int_Q f$ ו-$\int_Q(f+g)=\int_Q f+\int_Q g$.'
+
+  - id: W-9.1-09
+    level: exam
+    objectives: [OBJ-9.1-3]
+    prompt: >-
+      תהי $f:Q\to\mathbb{R}$ אינטגרבילית על תיבה $Q\subseteq\mathbb{R}^n$.
+
+      (א) הוכיחו ש-$|f|$ אינטגרבילית על $Q$ ומתקיים $\left|\int_Q f\right|\le\int_Q |f|$.
+
+      (ב) תנו דוגמה נגדית שמראה שהכיוון ההפוך אינו נכון: ייתכן ש-$|f|$ אינטגרבילית על $Q$ אך $f$ אינה אינטגרבילית.
+    answer: >-
+      (א) בכל תת-תיבה $M_S(|f|)-m_S(|f|)\le M_S(f)-m_S(f)$ (מאי-שוויון המשולש ההפוך), ולכן $U(|f|,P)-L(|f|,P)\le U(f,P)-L(f,P)$;
+      מ-$-|f|\le f\le |f|$ ומונוטוניות מקבלים $|\int_Q f|\le\int_Q|f|$.
+      (ב) $f=2\chi_{\mathbb{Q}^2}-1$ על $[0,1]^2$: $|f|\equiv 1$ אינטגרבילית, אך $U(f,P)=1$ ו-$L(f,P)=-1$ לכל $P$.
+    solution:
+      - kind: idea
+        text: >-
+          מאפיינים את התנודה כ-$M_S(h)-m_S(h)=\sup_{x,y\in S}|h(x)-h(y)|$ ומפעילים את אי-שוויון המשולש ההפוך.
+      - kind: step
+        text: >-
+          (א) לכל תת-תיבה $S\subseteq Q$ ולכל $x,y\in S$, מאי-שוויון המשולש ההפוך מתקיים:
+          $|f(x)|-|f(y)|\le\big||f(x)|-|f(y)|\big|\le|f(x)-f(y)|\le M_S(f)-m_S(f)$.
+      - kind: step
+        text: >-
+          לכן לכל $x,y\in S$ מתקיים $|f(x)|\le|f(y)|+(M_S(f)-m_S(f))$. לוקחים סופרמום על $x\in S$ (כש-$y$ קבוע):
+          $M_S(|f|)\le|f(y)|+(M_S(f)-m_S(f))$, ואז לוקחים אינפימום על $y\in S$:
+          $M_S(|f|)-m_S(|f|)\le M_S(f)-m_S(f)$.
+      - kind: computation
+        text: >-
+          בסיכום משוקלל ב-$v(S)$ על כל תת-תיבה $S\in P$:
+          $U(|f|,P)-L(|f|,P)\le U(f,P)-L(f,P)$. מאינטגרביליות $f$ (משפט 9.1.10), לכל $\varepsilon>0$ יש $P$ שבה
+          אגף ימין קטן מ-$\varepsilon$, ולכן גם אגף שמאל קטן מ-$\varepsilon$, ומכאן $|f|$ אינטגרבילית על $Q$.
+      - kind: step
+        text: >-
+          מאחר ש-$-|f|(x)\le f(x)\le |f|(x)$ לכל $x\in Q$, ממונוטוניות האינטגרל (דוגמה 9.1.6(א)) ולינאריות
+          (W-9.1-08) נקבל $-\int_Q|f|\le\int_Q f\le\int_Q|f|$, כלומר $\left|\int_Q f\right|\le\int_Q|f|$.
+      - kind: step
+        text: >-
+          (ב) דוגמה נגדית על $Q=[0,1]^2$: $f(x,y)=1$ כש-$(x,y)\in\mathbb{Q}^2$ ו-$f(x,y)=-1$ אחרת. אז $|f(x,y)|=1$
+          לכל $(x,y)\in Q$, ולכן $|f|$ קבועה ואינטגרבילית ($\int_Q|f|=1$). לעומת זאת, בכל תת-תיבה $S$ בנפח חיובי
+          מתקיים $M_S(f)=1$ ו-$m_S(f)=-1$, ולכן $U(f,P)=1$ ו-$L(f,P)=-1$ לכל חלוקה $P$, כלומר $f$ אינה אינטגרבילית.
+      - kind: result
+        text: '$|f|$ אינטגרבילית ו-$|\int_Q f|\le\int_Q|f|$; הכיוון ההפוך נכשל עבור $f=2\chi_{\mathbb{Q}^2}-1$.'
+
+  - id: W-9.1-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-9.1-3]
+    prompt: >-
+      תהי $Q\subseteq\mathbb{R}^n$ תיבה סגורה, תהי $f:Q\to\mathbb{R}$ אינטגרבילית על $Q$, ותהי $R\subseteq Q$ תיבה
+      סגורה המוכלת ב-$Q$. הוכיחו ישירות מקריטריון דרבו (משפט 9.1.10) כי הצמצום $f|_R$ אינטגרבילי על $R$.
+    answer: >-
+      לכל $\varepsilon>0$ בוחרים חלוקה $P$ של $Q$ עם $U(f,P)-L(f,P)<\varepsilon$, מעדנים אותה כך שתכיל את קצות הצלעות
+      של $R$, ומצמצמים לחלוקה $\widetilde{P}$ של $R$; השמטת תת-תיבות שמחוץ ל-$R$ רק מקטינה את סכום התנודות האי-שלילי.
+    solution:
+      - kind: idea
+        text: >-
+          מעדנים חלוקה טובה של $Q$ על ידי הוספת קצות הצלעות של $R$ בכל ציר, כך ש-$R$ היא איחוד מדויק של חלק מתת-התיבות;
+          התרומה של שאר תת-התיבות ל-$U-L$ היא אי-שלילית ואפשר להשמיט אותה.
+      - kind: step
+        text: >-
+          נכתוב $R=[c_1,d_1]\times\cdots\times[c_n,d_n]\subseteq Q=[a_1,b_1]\times\cdots\times[a_n,b_n]$. יהי
+          $\varepsilon>0$. מאינטגרביליות $f$ על $Q$ (משפט 9.1.10), קיימת חלוקה $P=(P_1,\dots,P_n)$ של $Q$ המקיימת
+          $U(f,P)-L(f,P)<\varepsilon$.
+      - kind: step
+        text: >-
+          נגדיר עידון $P'=(P'_1,\dots,P'_n)$ של $P$ על ידי הוספת קצות $R$ לכל ציר: $P'_i = P_i\cup\{c_i,d_i\}$
+          ($i=1,\dots,n$). לפי למה 9.1.6, $U(f,P')-L(f,P')\le U(f,P)-L(f,P)<\varepsilon$.
+      - kind: step
+        text: >-
+          נגדיר כעת חלוקה $\widetilde{P}=(\widetilde{P}_1,\dots,\widetilde{P}_n)$ של $R$ על ידי
+          $\widetilde{P}_i = P'_i\cap[c_i,d_i]$. מאחר ש-$c_i,d_i\in P'_i$, כל תת-תיבה של $\widetilde{P}$ היא בדיוק
+          אחת מתת-התיבות של $P'$ (אלו המוכלות ב-$R$).
+      - kind: computation
+        text: >-
+          מאחר שעל כל תת-תיבה $S\in P'$ מתקיים $(M_S(f)-m_S(f))v(S)\ge 0$, השמטת תת-התיבות של $P'$ שאינן ב-$\widetilde{P}$
+          נותנת:
+          $U(f|_R,\widetilde{P})-L(f|_R,\widetilde{P}) = \sum_{S\in\widetilde{P}}(M_S(f)-m_S(f))v(S) \le \sum_{S\in P'}(M_S(f)-m_S(f))v(S) = U(f,P')-L(f,P') < \varepsilon$.
+      - kind: result
+        text: 'לכל $\varepsilon>0$ קיימת חלוקה $\widetilde{P}$ של $R$ עם $U(f|_R,\widetilde{P})-L(f|_R,\widetilde{P})<\varepsilon$, ולכן $f|_R$ אינטגרבילית על $R$.'
+
+challenge:
+  - id: W-9.1-c1
+    stars: 1
+    objectives: [OBJ-9.1-1, OBJ-9.1-3]
+    prompt: >-
+      תהיינה $R\subseteq S\subseteq\mathbb{R}^n$ שתי תיבות סגורות, ותהי $h:S\to\mathbb{R}$ פונקציה חסומה המתאפסת
+      מחוץ לשפה של $R$ (כלומר $h(x)=0$ לכל $x\in S\setminus\partial R$).
+
+      (א) הוכיחו תחילה את טענת הפאה הבודדת: אם $F\subseteq S$ היא תיבה סגורה מנוונת שלפחות אחת מצלעותיה באורך $0$
+      (למשל $x_k=c$), ו-$g:S\to\mathbb{R}$ חסומה ומתאפסת ב-$S\setminus F$, אז $g$ אינטגרבילית על $S$ ו-$\int_S g=0$.
+
+      (ב) הסיקו (בעזרת פירוק $h$ לסכום של $2n$ פונקציות כבסעיף (א)) ש-$h$ אינטגרבילית על $S$ ומתקיים $\int_S h=0$.
+    answer: >-
+      (א) כולאים את הפאה $F$ ברצועה $[c-\delta,c+\delta]$ דקה בציר ה-$k$-י שבה סכום הנפחים קטן מ-$\frac{\varepsilon}{2M}$,
+      ומחוצה לה $g\equiv 0$.
+      (ב) $\partial R=\bigcup_{r=1}^{2n} F_r$ איחוד של $2n$ פאות מנוונות; מפרקים $h=\sum_{r=1}^{2n} h_r$ על קבוצות
+      זרות $E_r\subseteq F_r$ ומפעילים לינאריות.
+    solution:
+      - kind: idea
+        text: >-
+          פאה מנוונת $F$ מוכלת ב"פרוסה" דקה כרצוננו בציר המנוון שלה, ולכן אפשר לכלוא את כל התנודה של $g$ בנפח קטן
+          כרצוננו. שפת התיבה $R$ היא איחוד של $2n$ פאות כאלה, ופירוק $h$ לפונקציות התמוכות בכל פאה מסיים בעזרת
+          לינאריות.
+      - kind: step
+        text: >-
+          (א) אם $v(S)=0$ או $g\equiv 0$, הטענה מידית. נניח $S=[a_1,b_1]\times\cdots\times[a_n,b_n]$ עם $v(S)>0$,
+          וקיים $M>0$ כך ש-$|g(x)|\le M$ לכל $x\in S$. בהגבלת כלליות הפאה $F\subseteq S$ מקיימת $x_k=c\in[a_k,b_k]$.
+          נסמן $A=\prod_{j\ne k}(b_j-a_j)>0$.
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$. נבחר $\delta>0$ כך ש-$4MA\delta<\varepsilon$. נגדיר $u=\max(a_k,c-\delta)$ ו-
+          $w=\min(b_k,c+\delta)$ (כך $a_k\le u\le c\le w\le b_k$ ו-$w-u\le 2\delta$). ניקח חלוקה $P$ של $S$
+          שבה $P_j=\{a_j,b_j\}$ לכל $j\ne k$, ו-$P_k=\{a_k,u,w,b_k\}$ (ללא חזרות אם $u=a_k$ או $w=b_k$).
+      - kind: computation
+        text: >-
+          תת-התיבות של $P$ הן לכל היותר שלוש: זו עם ציר $k$ בקטע $[u,w]$ (נפחה $(w-u)A\le 2\delta A$), ושתי
+          תת-תיבות חיצוניות (אם קיימות) עם $x_k\in[a_k,u]$ או $[w,b_k]$. אם $u<c<w$, בתת-התיבות החיצוניות $x_k\ne c$,
+          לכן $g\equiv 0$ ושם $m_T=M_T=0$. (אם $c=a_k$ או $c=b_k$, אז $u=a_k$ או $w=b_k$, ובתת-התיבה החיצונית היחידה
+          גם כן $x_k\ne c$ — כי ב-$w>c$ או $u<c$ אין שיתוף עם $c$!) לכן רק תת-התיבה $T_0$ של $[u,w]$ תורמת, ועליה
+          $-M\le m_{T_0}(g)\le M_{T_0}(g)\le M$.
+      - kind: computation
+        text: >-
+          מכאן $U(g,P)-L(g,P)=(M_{T_0}-m_{T_0})v(T_0)\le 2M\cdot 2\delta A=4MA\delta<\varepsilon$, וגם
+          $|L(g,P)|,|U(g,P)|\le M\cdot 2\delta A<\frac{\varepsilon}{2}$. לפי משפט 9.1.10, $g$ אינטגרבילית על $S$,
+          ומ-$-\frac{\varepsilon}{2}<L(g,P)\le\int_S g\le U(g,P)<\frac{\varepsilon}{2}$ לכל $\varepsilon>0$ נובע
+          $\int_S g=0$.
+      - kind: step
+        text: >-
+          (ב) נכתוב $R=[c_1,d_1]\times\cdots\times[c_n,d_n]$. שפת $R$ היא איחוד של $2n$ הפאות המנוונות
+          $F_1,\dots,F_{2n}\subseteq S$, שכל אחת מהן מתקבלת מקיבוע קואורדינטה $x_k=c_k$ או $x_k=d_k$.
+      - kind: step
+        text: >-
+          נגדיר פירוק זר של $\partial R$: $E_1=F_1$, ו-$E_r=F_r\setminus\bigcup_{j=1}^{r-1}F_j$ עבור $r=2,\dots,2n$.
+          נגדיר $h_r(x)=h(x)$ אם $x\in E_r$ ו-$h_r(x)=0$ אחרת. אז $h(x)=\sum_{r=1}^{2n} h_r(x)$ לכל $x\in S$, וכל
+          $h_r$ חסומה ומתאפסת מחוץ לפאה המנוונת $F_r$.
+      - kind: step
+        text: >-
+          לפי סעיף (א), כל $h_r$ אינטגרבילית על $S$ ו-$\int_S h_r=0$. לפי לינאריות האינטגרל (W-9.1-08),
+          $h=\sum_{r=1}^{2n} h_r$ אינטגרבילית על $S$ ו-$\int_S h=\sum_{r=1}^{2n}\int_S h_r=0$.
+      - kind: result
+        text: '$h$ אינטגרבילית על $S$ ו-$\int_S h = 0$.'
+    source:
+      name: 'Jiří Lebl, Basic Analysis II, Section 10.1'
+      year: 2026
+      problem: 'Exercise 10.1.6'
+      url: 'https://www.jirka.org/ra/html/sec_rirect.html#ex-10-1-6'
+      verified: '2026-12-09'
+      adapted: true
+
+  - id: W-9.1-c2
+    stars: 1
+    objectives: [OBJ-9.1-2, OBJ-9.1-3]
+    prompt: >-
+      תהיינה $R'\subseteq R\subseteq\mathbb{R}^n$ שתי תיבות סגורות, ותהי $f:R\to\mathbb{R}$ פונקציה כך ש-$f|_{R'}$
+      אינטגרבילית על $R'$ ו-$f(x)=0$ לכל $x\in R\setminus R'$. הוכיחו כי $f$ אינטגרבילית על $R$ ומתקיים
+      $\int_R f = \int_{R'} f$, בשלושת השלבים הבאים:
+
+      (א) הוכיחו תחילה את הטענה תחת ההנחה המחמירה ש-$f(x)=0$ גם לכל $x\in\overline{R\setminus R'}$ (כך שתת-תיבות
+      שמחוץ ל-$R'$ אינן "מזדהמות" בערכי $f$ על שפת $R'$).
+
+      (ב) במקרה הכללי, פרקו $f=g+h$ כך ש-$g(x)=0$ לכל $x\in\overline{R\setminus R'}$ ו-$h$ מתאפסת מחוץ ל-$\partial R'$,
+      והוכיחו (בעזרת W-9.1-c1) ש-$\int_R h = \int_{R'} h = 0$.
+
+      (ג) הסיקו ש-$f$ אינטגרבילית על $R$ וש-$\int_R f = \int_{R'} f$.
+    answer: >-
+      (א) מרחיבים חלוקה $P'$ של $R'$ לחלוקה $P$ של $R$; כל תת-תיבה שמחוץ ל-$R'$ מוכלת ב-$\overline{R\setminus R'}$
+      ושם $f\equiv 0$, לכן $L(f,P)=L(f|_{R'},P')$ ו-$U(f,P)=U(f|_{R'},P')$.
+      (ב) $h=f\chi_{\partial R'}$, $g=f-h$; מ-W-9.1-c1 מתקיים $\int_R h=\int_{R'} h=0$.
+      (ג) מ-(א) ולינאריות: $\int_R f=\int_R g+\int_R h=\int_{R'} g=\int_{R'} f$.
+    solution:
+      - kind: idea
+        text: >-
+          ההרחבה באפס עלולה ליצור קפיצה לאורך $\partial R'$, שמשפיעה על תת-תיבות סגורות מבחוץ. לכן מפרידים את
+          הערכים שעל $\partial R'$ לתוך $h$ (שאינטגרלה $0$ לפי W-9.1-c1), ואילו עבור $g=f-h$ הרחבת חלוקה שומרת על
+          סכומי דרבו בדיוק!
+      - kind: step
+        text: >-
+          אם $v(R)=0$, אז גם $v(R')=0$ ו-$f$ אינטגרבילית על שתי התיבות עם אינטגרל $0$. נניח אפוא $v(R)>0$.
+      - kind: step
+        text: >-
+          (א) נניח בנוסף ש-$f(x)=0$ לכל $x\in\overline{R\setminus R'}$. יהי $\varepsilon>0$. מאינטגרביליות $f|_{R'}$
+          (משפט 9.1.10), קיימת חלוקה $P'=(P'_1,\dots,P'_n)$ של $R'$ המקיימת $U(f|_{R'},P')-L(f|_{R'},P')<\varepsilon$.
+      - kind: step
+        text: >-
+          נרחיב את $P'$ לחלוקה $P=(P_1,\dots,P_n)$ של $R=[a_1,b_1]\times\cdots\times[a_n,b_n]$ על ידי הוספת הקצוות
+          $a_i,b_i$ לכל ציר: $P_i=P'_i\cup\{a_i,b_i\}$. תת-התיבות של $P$ מתחלקות לתת-התיבות של $P'$ (המוכלות ב-$R'$),
+          ולשאר תת-התיבות $S\in P\setminus P'$.
+      - kind: step
+        text: >-
+          לכל $S\in P\setminus P'$, הפנים $\operatorname{int}(S)$ אינו ריק (כי $v(R)>0$) וזר ל-$R'$, ולכן
+          $\operatorname{int}(S)\subseteq R\setminus R'$. מאחר ש-$S=\overline{\operatorname{int}(S)}$, מתקיים
+          $S\subseteq\overline{R\setminus R'}$, ומכאן $f\equiv 0$ על $S$, כלומר $m_S(f)=M_S(f)=0$.
+      - kind: computation
+        text: >-
+          לכן $L(f,P)=L(f|_{R'},P')$ ו-$U(f,P)=U(f|_{R'},P')$, ובפרט $U(f,P)-L(f,P)<\varepsilon$. לפי משפט 9.1.10,
+          $f$ אינטגרבילית על $R$. יתר על כן, $L(f|_{R'},P')\le\int_R f\le U(f|_{R'},P')$ וגם
+          $L(f|_{R'},P')\le\int_{R'} f\le U(f|_{R'},P')$, ולכן $\left|\int_R f-\int_{R'} f\right|<\varepsilon$ לכל
+          $\varepsilon>0$, ומכאן $\int_R f=\int_{R'} f$.
+      - kind: step
+        text: >-
+          (ב) במקרה הכללי, נגדיר $h(x)=f(x)$ עבור $x\in\partial R'$ ו-$h(x)=0$ אחרת, ונגדיר $g=f-h$. מאחר ש-$f|_{R'}$
+          אינטגרבילית היא חסומה, ולכן גם $h$ ו-$g$ חסומות. מתקיים $g(x)=0$ לכל $x\in(R\setminus R')\cup\partial R'$;
+          מאחר ש-$\overline{R\setminus R'}\subseteq (R\setminus R')\cup\partial R'$ (נקודה שאינה ב-$R\setminus R'$
+          וגם לא ב-$\partial R'$ היא נקודת פנים של $R'$ ולכן מרוחקת מ-$R\setminus R'$), מתקיים $g(x)=0$ לכל
+          $x\in\overline{R\setminus R'}$.
+      - kind: step
+        text: >-
+          מפעילים את W-9.1-c1 פעמיים — פעם אחת על הזוג $R'\subseteq R$ ופעם שנייה על הזוג $R'\subseteq R'$ —
+          ומקבלים ש-$h$ אינטגרבילית הן על $R$ והן על $R'$ עם $\int_R h = 0$ ו-$\int_{R'} h = 0$.
+      - kind: step
+        text: >-
+          (ג) מלינאריות האינטגרל (W-9.1-08) על $R'$, הפונקציה $g|_{R'}=f|_{R'}-h|_{R'}$ אינטגרבילית על $R'$ עם
+          $\int_{R'} g=\int_{R'} f-\int_{R'} h=\int_{R'} f$. לפי סעיף (א) החל על $g$, $g$ אינטגרבילית על $R$ עם
+          $\int_R g=\int_{R'} g=\int_{R'} f$. לבסוף, שוב מלינאריות על $R$, $f=g+h$ אינטגרבילית על $R$ ו-
+          $\int_R f=\int_R g+\int_R h=\int_{R'} f+0=\int_{R'} f$.
+      - kind: result
+        text: >-
+          $f$ אינטגרבילית על $R$ ומתקיים $\int_R f = \int_{R'} f$.
+    source:
+      name: 'Jiří Lebl, Basic Analysis II, Section 10.1'
+      year: 2026
+      problem: 'Exercise 10.1.7'
+      url: 'https://www.jirka.org/ra/html/sec_rirect.html#ex-10-1-7'
+      verified: '2026-12-09'
+      adapted: true

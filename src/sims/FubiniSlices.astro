@@ -1,0 +1,7 @@
+---
+/** Lesson 9.5 figure: <Spread figure={FubiniSlices} figureProps={{ mode, preset, presets, order, s, edgePreset, edgePresets, delta, tasks }}>. */
+import FubiniSlices, { type FubiniSlicesProps } from './FubiniSlices';
+type Props = FubiniSlicesProps;
+---
+
+<FubiniSlices client:visible {...Astro.props} />

@@ -1,0 +1,24 @@
+- id: v-9-5-technion
+  youtubeId: nRjrU5Bv0_8
+  title: 'חדו"א 2 - הרצאה 29 - אינטגרלים כפולים - חישוב'
+  channel: 'הטכניון - מכון טכנולוגי לישראל'
+  lang: he
+  captions: [he]
+  start: 0
+  minutes: 45
+  why: >-
+    הרצאה בעברית על חישוב אינטגרלים כפולים בעזרת משפט פוביני: פירוק למכפלת תיבות, אינטגרציה על תחומים שבין גרפים,
+    החלפת סדר האינטגרציה ודוגמאות חישוב מפורטות.
+  verified: '2026-12-09'
+- id: v-9-5-maultsby
+  youtubeId: BCpgxXvP4tE
+  title: "Fubini's Theorem, Multivariable Calculus Unit 4 Lecture 2"
+  channel: 'Dr. Bevin Maultsby'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 23
+  why: >-
+    הסבר ממוקד של משפט פוביני: מעבר מאינטגרל כפול לאינטגרלים נשנים, פירוש גאומטרי באמצעות שטח חתך, ותנאי ההחלפה בין
+    סדרי האינטגרציה.
+  verified: '2026-12-09'

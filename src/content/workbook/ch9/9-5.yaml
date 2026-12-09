@@ -1,0 +1,488 @@
+lesson: '9.5'
+practice:
+  - id: W-9.5-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-9.5-1]
+    prompt: >-
+      נסחו במדויק את משפט פוביני לפונקציה אינטגרבילית $f:A\times B\to\mathbb{R}$ על מכפלה של שתי תיבות
+      $A\subseteq\mathbb{R}^p$ ו-$B\subseteq\mathbb{R}^q$, והסבירו:
+
+      (א) מדוע הפונקציות $\mathcal{L}(x)=\underline{\int_B}f(x,y)\,dy$ ו-$\mathcal{U}(x)=\overline{\int_B}f(x,y)\,dy$
+      מוגדרות היטב לכל $x\in A$, גם אם $y\mapsto f(x,y)$ אינה אינטגרבילית;
+
+      (ב) מדוע הניסוח אינו יכול להסתפק באינטגרל הפנימי הרגיל $\int_B f(x,y)\,dy$ לכל $x\in A$.
+    answer: >-
+      אם $f$ אינטגרבילית על $A\times B$, אז $\mathcal{L},\mathcal{U}$ אינטגרביליות על $A$ ו-$\int_{A\times B}f=\int_A\mathcal{L}=\int_A\mathcal{U}$.
+      $f$ חסומה ולכן לכל $x$ החתך $y\mapsto f(x,y)$ חסום, כך שהאינטגרל התחתון והעליון תמיד קיימים; לעומת זאת, האינטגרל
+      הפנימי עלול שלא להתקיים על קבוצה ממידה אפס של ערכי $x$ (למשל $f(\frac12,y)=\chi_{\mathbb{Q}}(y)$ ו-$0$ אחרת).
+    solution:
+      - kind: theorem
+        text: >-
+          משפט פוביני: תהיינה $A\subseteq\mathbb{R}^p$ ו-$B\subseteq\mathbb{R}^q$ תיבות ותהי $f:A\times B\to\mathbb{R}$
+          אינטגרבילית. לכל $x\in A$ מגדירים $\mathcal{L}(x)=\underline{\int_B}f(x,y)\,dy$ ו-$\mathcal{U}(x)=\overline{\int_B}f(x,y)\,dy$.
+          אז $\mathcal{L}$ ו-$\mathcal{U}$ אינטגרביליות על $A$, ומתקיים
+          $\int_{A\times B}f=\int_A\mathcal{L}=\int_A\mathcal{U}$.
+      - kind: step
+        text: >-
+          (א) כל פונקציה אינטגרבילית לפי רימן על תיבה היא בפרט חסומה: קיים $M>0$ כך ש-$|f(x,y)|\le M$ לכל
+          $(x,y)\in A\times B$. לכן לכל $x\in A$ קבוע, פונקציית החתך $f_x(y)=f(x,y)$ חסומה על התיבה $B$. לפי הגדרת
+          האינטגרלים התחתון והעליון (שיעור 9.1), לכל פונקציה חסומה על תיבה קיימים סופרמום סכומי דרבו התחתונים ואינפימום
+          סכומי דרבו העליונים, ולכן $\mathcal{L}(x)$ ו-$\mathcal{U}(x)$ מוגדרות וסופיות לכל $x\in A$.
+      - kind: step
+        text: >-
+          (ב) ייתכן ש-$f$ אינטגרבילית על $A\times B$ אך קיימים ערכי $x\in A$ שבהם $f_x$ אינה אינטגרבילית על $B$.
+          לדוגמה, על $[0,1]^2$ נגדיר $f(\frac12,y)=1$ ל-$y\in\mathbb{Q}$ ו-$0$ אחרת: היא אינה רציפה רק על הקטע
+          $\{\frac12\}\times[0,1]$ (ממידה אפס), לכן אינטגרבילית עם אינטגרל $0$, אך ב-$x=\frac12$ החתך הוא פונקציית
+          דיריכלה ($\mathcal{L}(\frac12)=0<1=\mathcal{U}(\frac12)$). הניסוח עם $\mathcal{L}$ ו-$\mathcal{U}$ עוקף מכשול
+          זה ומבטיח שהשוויון $\int_A\mathcal{L}=\int_A\mathcal{U}=\int_{A\times B}f$ מתקיים תמיד.
+      - kind: result
+        text: >-
+          $\mathcal{L},\mathcal{U}$ תמיד מוגדרות בזכות החסימות של $f$, ומחליפות את האינטגרל הפנימי העלול להיכשל על
+          קבוצה ממידה אפס של חתכים.
+
+  - id: W-9.5-02
+    level: basic
+    objectives: [OBJ-9.5-2]
+    prompt: >-
+      חשבו את האינטגרל הכפול $\iint_R (2x+y^2)\,dA$ על המלבן $R=[1,2]\times[0,3]$ בשני סדרי האינטגרציה, והסבירו
+      מדוע מותר להפעיל את משפט פוביני.
+    answer: '$18$.'
+    solution:
+      - kind: theorem
+        text: >-
+          הפונקציה $f(x,y)=2x+y^2$ רציפה על התיבה $R=[1,2]\times[0,3]$, ולכן אינטגרבילית על $R$, וכל חתך חד-ממדי שלה
+          רציף ואינטגרבילי. לפי משפט פוביני שני האינטגרלים הנשנים שווים ל-$\iint_R f\,dA$.
+      - kind: computation
+        text: >-
+          סדר $dy\,dx$: לכל $x\in[1,2]$, $\int_0^3(2x+y^2)\,dy=\left[2xy+\frac{y^3}{3}\right]_0^3=6x+9$. כעת לפי $x$:
+          $\int_1^2(6x+9)\,dx=\left[3x^2+9x\right]_1^2=(12+18)-(3+9)=30-12=18$.
+      - kind: computation
+        text: >-
+          סדר $dx\,dy$: לכל $y\in[0,3]$, $\int_1^2(2x+y^2)\,dx=\left[x^2+xy^2\right]_1^2=(4+2y^2)-(1+y^2)=3+y^2$. כעת
+          לפי $y$: $\int_0^3(3+y^2)\,dy=\left[3y+\frac{y^3}{3}\right]_0^3=9+9=18$.
+      - kind: check
+        text: >-
+          שני הסדרים נותנים $18$. גם מלינאריות ומפירוק מכפלה: $2\cdot(\frac32\cdot 3)+(1\cdot 9)=9+9=18$.
+      - kind: result
+        text: '$\iint_{[1,2]\times[0,3]}(2x+y^2)\,dA=18$.'
+
+  - id: W-9.5-03
+    level: basic
+    objectives: [OBJ-9.5-2]
+    prompt: >-
+      יהי $D=\{(x,y)\in\mathbb{R}^2: 0\le x\le 2,\ 0\le y\le 2-x\}$. הסבירו מדוע $\iint_D y\,dA$ קיים, וחשבו אותו
+      כאינטגרל נשנה.
+    answer: '$\frac{4}{3}$.'
+    solution:
+      - kind: idea
+        text: >-
+          מנמקים שהפונקציה $y\chi_D$ אינטגרבילית על התיבה $[0,2]^2$ בעזרת משפט לבג (שפת המשולש היא איחוד של שלושה
+          קטעים, ולכן ממידה אפס), ואז מפעילים את משפט פוביני.
+      - kind: theorem
+        text: >-
+          הפונקציה $g(x,y)=y\chi_D(x,y)$ חסומה על $Q=[0,2]^2$ ואינה רציפה לכל היותר על $\partial D$, שהוא איחוד שלושה
+          קטעים (בעל תכולה אפס ולכן ממידה אפס). לפי משפט לבג (שיעור 9.3), $g$ אינטגרבילית על $Q$, ולכל $x\in[0,2]$
+          החתך $y\mapsto g(x,y)$ רציף פרט לנקודה אחת ולכן אינטגרבילי.
+      - kind: computation
+        text: >-
+          לפי פוביני:
+          $\iint_D y\,dA=\int_0^2\left(\int_0^{2-x}y\,dy\right)dx=\int_0^2\frac{(2-x)^2}{2}\,dx=\left[-\frac{(2-x)^3}{6}\right]_0^2=0-\left(-\frac{8}{6}\right)=\frac{4}{3}$.
+      - kind: check
+        text: >-
+          בסדר ההפוך ($0\le y\le 2$, $0\le x\le 2-y$):
+          $\int_0^2 y\left(\int_0^{2-y}dx\right)dy=\int_0^2(2y-y^2)\,dy=\left[y^2-\frac{y^3}{3}\right]_0^2=4-\frac83=\frac43$.
+      - kind: result
+        text: '$\iint_D y\,dA=\frac{4}{3}$.'
+
+  - id: W-9.5-04
+    level: mid
+    objectives: [OBJ-9.5-2]
+    prompt: >-
+      חשבו את האינטגרל הנשנה $\int_0^2\left(\int_{y/2}^{1}\cos(x^2)\,dx\right)dy$ על ידי תיאור תחום האינטגרציה והחלפת
+      סדר האינטגרציה.
+    answer: '$\sin 1$.'
+    solution:
+      - kind: idea
+        text: >-
+          ל-$\cos(x^2)$ אין קדומה אלמנטרית, ולכן מתארים את התחום כקבוצה, מחליפים לסדר $dy\,dx$, והאינטגרל הפנימי יוצר
+          את הגורם $2x$ ההופך את האינטגרנד החיצוני לנגזרת של $\sin(x^2)$.
+      - kind: step
+        text: >-
+          תחום האינטגרציה הוא $T=\{(x,y): 0\le y\le 2,\ \frac{y}{2}\le x\le 1\}$. אי-השוויונים שקולים ל-$0\le x\le 1$
+          ול-$0\le y\le 2x$ (המשולש שקודקודיו $(0,0)$, $(1,0)$, $(1,2)$).
+      - kind: theorem
+        text: >-
+          הפונקציה $\cos(x^2)\chi_T(x,y)$ חסומה על $[0,1]\times[0,2]$ ונקודות אי-הרציפות שלה מוכלות ב-$\partial T$
+          (שלושה קטעים, ממידה אפס), ולכן היא אינטגרבילית לפי לבג, וכל חתך רציף למקוטעין. לפי משפט פוביני מותר להחליף
+          את סדר האינטגרציה.
+      - kind: computation
+        text: >-
+          $\int_0^2\left(\int_{y/2}^1\cos(x^2)\,dx\right)dy=\int_0^1\left(\int_0^{2x}\cos(x^2)\,dy\right)dx=\int_0^1 2x\cos(x^2)\,dx=\left[\sin(x^2)\right]_0^1=\sin 1$.
+      - kind: check
+        text: >-
+          שטח המשולש הוא $\frac12\cdot 1\cdot 2=1$, ועל $T$ מתקיים $\cos 1\le\cos(x^2)\le 1$ ($\approx 0.54\dots 1$),
+          ואכן $\sin 1\approx 0.8415$ נמצא בתוך הטווח.
+      - kind: result
+        text: '$\int_0^2\left(\int_{y/2}^{1}\cos(x^2)\,dx\right)dy=\sin 1$.'
+
+  - id: W-9.5-05
+    level: mid
+    objectives: [OBJ-9.5-2]
+    prompt: >-
+      חשבו באמצעות משפט פוביני (בשיטת החתכים) את הנפח של הגוף $K=\{(x,y,z)\in\mathbb{R}^3: x^2+y^2\le 4z,\ 0\le z\le 2\}$.
+    answer: '$v(K)=8\pi$.'
+    solution:
+      - kind: idea
+        text: >-
+          חותכים את $K$ במישורים אופקיים $z$ קבוע: כל חתך הוא עיגול $x^2+y^2\le\rho(z)^2$, ומזהים בקפידה את $\rho(z)=2\sqrt{z}$
+          (ולא $4z$!) לפני חישוב שטח העיגול $\pi\rho(z)^2$.
+      - kind: theorem
+        text: >-
+          $K$ מוכל בתיבה $Q=[-2\sqrt{2},2\sqrt{2}]^2\times[0,2]$, ושפתו מורכבת מחלק הפרבולואיד $z=\frac{x^2+y^2}{4}$
+          (גרף של פונקציה רציפה, בעל תכולה אפס לפי שיעור 9.2) ומעיגול הגג $z=2$ (בעל תכולה אפס ב-$\mathbb{R}^3$). לכן
+          ל-$K$ יש נפח, ו-$v(K)=\iiint_Q\chi_K$.
+      - kind: step
+        text: >-
+          לכל $z\in[0,2]$ קבוע, החתך $K_z=\{(x,y): x^2+y^2\le 4z\}$ הוא עיגול ברדיוס $\rho(z)=\sqrt{4z}=2\sqrt{z}$,
+          ולכן שטחו הוא $A(z)=\iint_{[-2\sqrt2,2\sqrt2]^2}\chi_K(x,y,z)\,dx\,dy=\pi\big(2\sqrt{z}\big)^2=4\pi z$.
+      - kind: computation
+        text: >-
+          לפי משפט פוביני (פיצול $\mathbb{R}^3=\mathbb{R}^2\times\mathbb{R}$):
+          $v(K)=\int_0^2 A(z)\,dz=\int_0^2 4\pi z\,dz=\left[2\pi z^2\right]_0^2=8\pi$.
+      - kind: check
+        text: >-
+          לגליל החוסם את $K$ יש רדיוס בסיס $2\sqrt{2}$ (שטח $8\pi$) וגובה $2$, כלומר נפח $16\pi$; נפח הפרבולואיד הוא
+          בדיוק מחצית מנפח הגליל, $8\pi$.
+      - kind: result
+        text: '$v(K)=8\pi$.'
+
+  - id: W-9.5-06
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.5-1, OBJ-9.5-3]
+    prompt: >-
+      קבעו לכל טענה אם היא נכונה או לא נכונה, והוכיחו או תנו דוגמה נגדית:
+
+      (א) אם $f:[0,1]^2\to\mathbb{R}$ חסומה ולכל $x\in[0,1]$ האינטגרל הפנימי $\int_0^1 f(x,y)\,dy$ קיים ושווה ל-$0$,
+      אז $f$ אינטגרבילית על $[0,1]^2$.
+
+      (ב) אם $f:[0,1]^2\to\mathbb{R}$ אינטגרבילית ו-$\int_{[0,1]^2}f=0$, אז לכל $x\in[0,1]$ שבו החתך $y\mapsto f(x,y)$
+      אינטגרבילי מתקיים $\int_0^1 f(x,y)\,dy=0$.
+    answer: >-
+      (א) לא נכון — דוגמת נגד $f(x,y)=\chi_{\mathbb{Q}}(x)\cdot(2y-1)$. (ב) לא נכון — דוגמת נגד $f(x,y)=2x-1$.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) כופלים פונקציית דיריכלה במשתנה $x$ בפונקציה רציפה של $y$ שהאינטגרל שלה $0$: כל חתך אנכי נותן $0$, אך
+          הפונקציה אינה רציפה כמעט בכל מקום. ב-(ב) בוחרים פונקציה רציפה שממוצעה $0$ אך חתכיה האנכיים קבועים שאינם $0$.
+      - kind: step
+        text: >-
+          (א) **לא נכון.** נגדיר $f:[0,1]^2\to\mathbb{R}$ על ידי $f(x,y)=\chi_{\mathbb{Q}\cap[0,1]}(x)\cdot(2y-1)$.
+          הפונקציה חסומה ($|f|\le 1$). לכל $x\in[0,1]$ קבוע: אם $x\notin\mathbb{Q}$ אז $f(x,y)\equiv 0$ ואינטגרלו $0$;
+          אם $x\in\mathbb{Q}$ אז $f(x,y)=2y-1$ רציפה ו-$\int_0^1(2y-1)\,dy=\left[y^2-y\right]_0^1=0$.
+      - kind: step
+        text: >-
+          אולם לכל נקודה $(x,y)\in[0,1]^2$ עם $y\ne\frac12$, בכל כדור סביב $(x,y)$ יש נקודות עם $x'\in\mathbb{Q}$
+          (שבהן $f\approx 2y-1\ne 0$) ונקודות עם $x''\notin\mathbb{Q}$ (שבהן $f=0$), ולכן התנודה היא $|2y-1|>0$.
+          קבוצת נקודות אי-הרציפות היא $[0,1]^2\setminus([0,1]\times\{\frac12\})$, שאינה ממידה אפס, ולפי משפט לבג $f$
+          אינה אינטגרבילית על $[0,1]^2$.
+      - kind: step
+        text: >-
+          (ב) **לא נכון.** נגדיר $f(x,y)=2x-1$ על $[0,1]^2$. היא רציפה ולכן אינטגרבילית, ו-
+          $\int_{[0,1]^2}(2x-1)=\int_0^1(2x-1)\,dx=\left[x^2-x\right]_0^1=0$. אולם לכל $x\in[0,1]$ קבוע מתקיים
+          $\int_0^1 f(x,y)\,dy=2x-1$, ששונה מ-$0$ לכל $x\ne\frac12$.
+      - kind: result
+        text: >-
+          (א) לא נכון (דוגמת נגד $\chi_{\mathbb{Q}}(x)(2y-1)$); (ב) לא נכון (דוגמת נגד $2x-1$).
+
+  - id: W-9.5-07
+    level: mid
+    objectives: [OBJ-9.5-2]
+    prompt: >-
+      יהי $B=\{(x,y,z)\in\mathbb{R}^3: 0\le x\le 1,\ 0\le y\le x,\ 0\le z\le xy\}$. חשבו את האינטגרל המשולש
+      $\iiint_B xyz\,dV$ באמצעות משפט פוביני.
+    answer: '$\frac{1}{64}$.'
+    solution:
+      - kind: idea
+        text: >-
+          מפעילים את משפט פוביני פעמיים על $xyz\chi_B$ ב-$[0,1]^3$: תחילה אינטגרציה לפי $z$, אחר כך לפי $y$, ולבסוף
+          לפי $x$.
+      - kind: theorem
+        text: >-
+          $B\subseteq[0,1]^3$, ושפתו מורכבת מחלקי משטחים רציפים ($z=0$, $z=xy$, $y=0$, $y=x$, $x=1$) שכל אחד מהם בעל
+          תכולה אפס (שיעור 9.2). לכן $xyz\chi_B$ אינטגרבילית על $[0,1]^3$ לפי לבג, וכל החתכים החד-ממדיים והדו-ממדיים
+          אינטגרביליים.
+      - kind: computation
+        text: >-
+          אינטגרל פנימי לפי $z$: לכל $(x,y)$ עם $0\le y\le x\le 1$,
+          $\int_0^{xy}xyz\,dz=xy\left[\frac{z^2}{2}\right]_0^{xy}=\frac12 x^3y^3$.
+      - kind: computation
+        text: >-
+          אינטגרל אמצעי לפי $y$: לכל $x\in[0,1]$,
+          $\int_0^x\frac12 x^3y^3\,dy=\frac12 x^3\left[\frac{y^4}{4}\right]_0^x=\frac18 x^7$.
+      - kind: computation
+        text: >-
+          אינטגרל חיצוני לפי $x$:
+          $\int_0^1\frac18 x^7\,dx=\frac18\left[\frac{x^8}{8}\right]_0^1=\frac{1}{64}$.
+      - kind: check
+        text: >-
+          בדיקה בהחלפת סדר $(x,y)$ ($0\le y\le 1$, $y\le x\le 1$):
+          $\int_0^1\left(\int_y^1\frac12 x^3y^3\,dx\right)dy=\frac18\int_0^1 y^3(1-y^4)\,dy=\frac18(\frac14-\frac18)=\frac{1}{64}$.
+      - kind: result
+        text: '$\iiint_B xyz\,dV=\frac{1}{64}$.'
+
+  - id: W-9.5-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-9.5-3]
+    prompt: >-
+      תהי $f(x,y)=\frac{x-y}{(x+y)^3}$ על $(0,1]^2$.
+
+      (א) היעזרו בנגזרת החלקית $\frac{\partial}{\partial y}\!\left(\frac{y}{(x+y)^2}\right)=f(x,y)$ כדי לחשב את שני
+      האינטגרלים הנשנים $\int_0^1\left(\int_0^1 f(x,y)\,dy\right)dx$ ו-$\int_0^1\left(\int_0^1 f(x,y)\,dx\right)dy$.
+
+      (ב) הצביעו במדויק על ההנחה של משפט פוביני שנכשלת כאן והוכיחו זאת בחישוב מפורש.
+    answer: >-
+      (א) $\int_0^1(\int_0^1 f\,dy)\,dx=\frac12$ ו-$\int_0^1(\int_0^1 f\,dx)\,dy=-\frac12$. (ב) $f$ אינה חסומה ליד
+      הראשית (למשל $f(x,\frac{x}{2})=\frac{4}{27x^2}\to\infty$), ולכן אינה אינטגרבילית לפי רימן על $[0,1]^2$.
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים את האינטגרל הפנימי לפי $y$ בעזרת הקדומה הנתונה, מקבלים את הסדר ההפוך מאנטי-סימטריה $f(y,x)=-f(x,y)$,
+          ומראים לאורך ישר דרך הראשית ש-$f$ אינה חסומה.
+      - kind: computation
+        text: >-
+          (א) נאמת תחילה את הקדומה:
+          $\frac{\partial}{\partial y}\frac{y}{(x+y)^2}=\frac{(x+y)^2-2y(x+y)}{(x+y)^4}=\frac{x-y}{(x+y)^3}=f(x,y)$.
+          לכן לכל $x\in(0,1]$ קבוע:
+          $\int_0^1 f(x,y)\,dy=\left[\frac{y}{(x+y)^2}\right]_{y=0}^{y=1}=\frac{1}{(x+1)^2}$.
+      - kind: computation
+        text: >-
+          באינטגרציה החיצונית לפי $x$:
+          $\int_0^1\frac{1}{(x+1)^2}\,dx=\left[-\frac{1}{x+1}\right]_0^1=-\frac12-(-1)=\frac12$.
+      - kind: step
+        text: >-
+          מאחר ש-$f(y,x)=\frac{y-x}{(y+x)^3}=-f(x,y)$, החלפת שמות המשתנים נותנת מיד
+          $\int_0^1\left(\int_0^1 f(x,y)\,dx\right)dy=-\int_0^1\left(\int_0^1 f(x,y)\,dy\right)dx=-\frac12$.
+      - kind: step
+        text: >-
+          (ב) ההנחה שנכשלת היא **אינטגרביליות (ובפרט חסימות)** של $f$ על התיבה $[0,1]^2$. אכן, לכל $x\in(0,1]$
+          הנקודה $(x,\frac{x}{2})$ שייכת ל-$(0,1]^2$ ומקיימת
+          $f(x,\frac{x}{2})=\frac{x/2}{(3x/2)^3}=\frac{4}{27x^2}\xrightarrow{x\to 0^+}\infty$. לכן $f$ אינה חסומה בכל
+          הרחבה ל-$[0,1]^2$, ואינה אינטגרבילית לפי רימן (שיעור 9.1).
+      - kind: result
+        text: >-
+          שני האינטגרלים הנשנים הם $\frac12$ ו-$-\frac12$; אין סתירה לפוביני כי $f$ אינה חסומה ליד $(0,0)$.
+
+  - id: W-9.5-09
+    level: exam
+    objectives: [OBJ-9.5-2]
+    prompt: >-
+      חשבו במדויק את האינטגרל $\int_0^1\left(\int_{\sqrt{y}}^{1}\sqrt{x^3+1}\,dx\right)dy$ תוך הנמקה מלאה של החלפת
+      סדר האינטגרציה.
+    answer: '$\frac{2}{9}(2\sqrt{2}-1)$.'
+    solution:
+      - kind: idea
+        text: >-
+          מתארים את התחום כקבוצה, רושמים אותו בסדר $dy\,dx$ ($0\le x\le 1$, $0\le y\le x^2$), כך שהאינטגרל הפנימי יוצר
+          גורם $x^2$ המאפשר הצבה $u=x^3+1$.
+      - kind: step
+        text: >-
+          תחום האינטגרציה הוא $D=\{(x,y): 0\le y\le 1,\ \sqrt{y}\le x\le 1\}$. עבור $x,y\ge 0$, התנאי $\sqrt{y}\le x$
+          שקול ל-$y\le x^2$, ולכן $D=\{(x,y): 0\le x\le 1,\ 0\le y\le x^2\}$.
+      - kind: theorem
+        text: >-
+          הפונקציה $h(x,y)=\sqrt{x^3+1}\,\chi_D(x,y)$ חסומה על $[0,1]^2$ (ערכיה בין $0$ ל-$\sqrt{2}$), ונקודות
+          אי-הרציפות שלה מוכלות בשפת $D$, המורכבת מהקטעים $y=0$, $x=1$ ומהגרף הרציף $y=x^2$ — איחוד סופי של קבוצות
+          בעלות תכולה אפס (שיעור 9.2). לכן $h$ אינטגרבילית לפי לבג, וכל חתך רציף פרט לנקודה אחת, כך שמשפט פוביני מתיר
+          להחליף את סדר האינטגרציה.
+      - kind: computation
+        text: >-
+          $\int_0^1\left(\int_{\sqrt{y}}^1\sqrt{x^3+1}\,dx\right)dy=\int_0^1\left(\int_0^{x^2}\sqrt{x^3+1}\,dy\right)dx=\int_0^1 x^2\sqrt{x^3+1}\,dx$.
+      - kind: computation
+        text: >-
+          נציב $u=x^3+1$, $du=3x^2\,dx$ (כש-$x$ רץ מ-$0$ ל-$1$, $u$ רץ מ-$1$ ל-$2$):
+          $\frac13\int_1^2 u^{1/2}\,du=\frac13\cdot\frac23\left[u^{3/2}\right]_1^2=\frac29(2\sqrt{2}-1)$.
+      - kind: check
+        text: >-
+          שטח $D$ הוא $\int_0^1 x^2\,dx=\frac13$, ועל $D$ מתקיים $1\le\sqrt{x^3+1}\le\sqrt{2}$, ולכן האינטגרל בין
+          $\frac13\approx 0.333$ ל-$\frac{\sqrt2}{3}\approx 0.471$; ואכן $\frac29(2\sqrt2-1)\approx 0.406$.
+      - kind: result
+        text: '$\int_0^1\left(\int_{\sqrt{y}}^{1}\sqrt{x^3+1}\,dx\right)dy=\frac{2}{9}(2\sqrt{2}-1)$.'
+
+  - id: W-9.5-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-9.5-1]
+    prompt: >-
+      תהיינה $A\subseteq\mathbb{R}^p$ ו-$B\subseteq\mathbb{R}^q$ תיבות, תהי $f:A\times B\to\mathbb{R}$ חסומה, ונגדיר
+      $\mathcal{U}(x)=\overline{\int_B}f(x,y)\,dy$ לכל $x\in A$.
+
+      (א) הוכיחו שלכל חלוקת מכפלה $P=(P_A,P_B)$ של $A\times B$ מתקיים $U(\mathcal{U},P_A)\le U(f,P)$.
+
+      (ב) בהנחה שכבר הוכחתם ש-$L(f,P)\le L(\mathcal{L},P_A)$ (כאשר $\mathcal{L}(x)=\underline{\int_B}f(x,y)\,dy$)
+      וש-$f$ אינטגרבילית על $A\times B$, הסיקו במלוא הדיוק ש-$\mathcal{U}$ אינטגרבילית על $A$ ומתקיים
+      $\int_A\mathcal{U}=\int_{A\times B}f$.
+    answer: >-
+      (א) לכל $x\in S_A$ מתקיים $\mathcal{U}(x)\le U(f(x,\cdot),P_B)\le\sum_{S_B}M_{S_A\times S_B}(f)\,v(S_B)$; לוקחים
+      סופרמום על $x\in S_A$, כופלים ב-$v(S_A)$ ומסכמים. (ב) מ-$L(f,P)\le L(\mathcal{L},P_A)\le L(\mathcal{U},P_A)\le U(\mathcal{U},P_A)\le U(f,P)$
+      מתקבל $U(\mathcal{U},P_A)-L(\mathcal{U},P_A)\le U(f,P)-L(f,P)<\varepsilon$ והאינטגרלים נכלאים לשוויון.
+    solution:
+      - kind: given
+        text: >-
+          $A\subseteq\mathbb{R}^p$, $B\subseteq\mathbb{R}^q$ תיבות, $f:A\times B\to\mathbb{R}$ חסומה, ו-$P=(P_A,P_B)$
+          חלוקה של $A\times B$ שתת-תיבותיה הן $S_A\times S_B$.
+      - kind: idea
+        text: >-
+          משווים נקודתית בין הסופרמום על חתך לסופרמום על תת-התיבה המלאה, עוברים לסופרמום על $S_A$ ומסכמים; ב-(ב)
+          כולאים את סכומי דרבו של $\mathcal{U}$ בין $L(f,P)$ ל-$U(f,P)$.
+      - kind: step
+        text: >-
+          (א) תהי $S_A$ תת-תיבה של $P_A$ ויהי $x\in S_A$. לכל תת-תיבה $S_B$ של $P_B$ מתקיים
+          $\{f(x,y):y\in S_B\}\subseteq\{f(x',y):(x',y)\in S_A\times S_B\}$, ולכן
+          $M_{S_B}(f(x,\cdot))\le M_{S_A\times S_B}(f)$.
+      - kind: computation
+        text: >-
+          מכפילים ב-$v(S_B)\ge 0$ ומסכמים על כל תת-התיבות $S_B$ של $P_B$:
+          $\mathcal{U}(x)=\overline{\int_B}f(x,y)\,dy\le U(f(x,\cdot),P_B)=\sum_{S_B}M_{S_B}(f(x,\cdot))\,v(S_B)\le\sum_{S_B}M_{S_A\times S_B}(f)\,v(S_B)$.
+      - kind: step
+        text: >-
+          אגף ימין אינו תלוי ב-$x\in S_A$, ולכן הוא חסם מלעיל של $\mathcal{U}$ על $S_A$. מכאן
+          $M_{S_A}(\mathcal{U})=\sup_{x\in S_A}\mathcal{U}(x)\le\sum_{S_B}M_{S_A\times S_B}(f)\,v(S_B)$.
+      - kind: computation
+        text: >-
+          מכפילים ב-$v(S_A)$ ומסכמים על כל תת-התיבות $S_A$ של $P_A$ (בעזרת $v(S_A\times S_B)=v(S_A)v(S_B)$):
+          $U(\mathcal{U},P_A)=\sum_{S_A}M_{S_A}(\mathcal{U})\,v(S_A)\le\sum_{S_A}\sum_{S_B}M_{S_A\times S_B}(f)\,v(S_A\times S_B)=U(f,P)$.
+      - kind: step
+        text: >-
+          (ב) לכל $x\in A$ מתקיים $\mathcal{L}(x)\le\mathcal{U}(x)$, ולכן $L(\mathcal{L},P_A)\le L(\mathcal{U},P_A)$.
+          בצירוף ההנחה ו-(א) נקבל לכל חלוקה $P=(P_A,P_B)$:
+          $L(f,P)\le L(\mathcal{L},P_A)\le L(\mathcal{U},P_A)\le U(\mathcal{U},P_A)\le U(f,P)$.
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$. מאחר ש-$f$ אינטגרבילית על $A\times B$, קיימת חלוקה $P=(P_A,P_B)$ עם
+          $U(f,P)-L(f,P)<\varepsilon$. מהשרשרת לעיל נובע $U(\mathcal{U},P_A)-L(\mathcal{U},P_A)<\varepsilon$, ולכן
+          $\mathcal{U}$ אינטגרבילית על $A$. בנוסף, לכל חלוקה $P$ שני המספרים $\int_A\mathcal{U}$ ו-$\int_{A\times B}f$
+          שוכנים בקטע $[L(f,P),U(f,P)]$ שאורכו קטן מ-$\varepsilon$, ולכן $|\int_A\mathcal{U}-\int_{A\times B}f|<\varepsilon$
+          לכל $\varepsilon>0$, ומכאן $\int_A\mathcal{U}=\int_{A\times B}f$.
+      - kind: result
+        text: >-
+          $U(\mathcal{U},P_A)\le U(f,P)$ לכל $P=(P_A,P_B)$, וכאשר $f$ אינטגרבילית גם $\mathcal{U}$ אינטגרבילית ו-$\int_A\mathcal{U}=\int_{A\times B}f$.
+
+challenge:
+  - id: W-9.5-c1
+    stars: 1
+    objectives: [OBJ-9.5-1, OBJ-9.5-3]
+    prompt: >-
+      נגדיר $f:[-2,2]\times[0,1]\to\mathbb{R}$ על ידי
+      $$f(x,y)=\begin{cases} x, & y\in\mathbb{Q}, \\ 0, & y\notin\mathbb{Q}. \end{cases}$$
+
+      (א) הוכיחו שהאינטגרל הנשנה $\int_0^1\left(\int_{-2}^{2}f(x,y)\,dx\right)dy$ קיים ושווה ל-$0$, ואילו האינטגרל
+      הנשנה $\int_{-2}^{2}\left(\int_0^1 f(x,y)\,dy\right)dx$ אינו מוגדר (האינטגרל הפנימי אינו קיים לכל $x\ne 0$).
+
+      (ב) חשבו במדויק את $\int_{-2}^{2}\left(\underline{\int_0^1}f(x,y)\,dy\right)dx$ ואת
+      $\int_{-2}^{2}\left(\overline{\int_0^1}f(x,y)\,dy\right)dx$.
+
+      (ג) הסיקו באמצעות משפט פוביני ש-$f$ אינה אינטגרבילית לפי רימן על $[-2,2]\times[0,1]$.
+    answer: >-
+      (א) לכל $y$, $\int_{-2}^2 f(x,y)\,dx=0$, ולכן $\int_0^1(\int_{-2}^2 f\,dx)\,dy=0$; לכל $x\ne 0$, החתך לפי $y$
+      הוא $x\chi_{\mathbb{Q}}$, שאינו אינטגרבילי. (ב) $\int_{-2}^2\mathcal{L}=-2$ ו-$\int_{-2}^2\mathcal{U}=2$. (ג)
+      אילו $f$ הייתה אינטגרבילית, לפי פוביני היה $\int\mathcal{L}=\int\mathcal{U}$, בסתירה ל-$-2\ne 2$.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) בודקים כל חתך אופקי (אי-זוגי או אפס) וכל חתך אנכי (כפולה של דיריכלה). ב-(ב) נזהרים מסימן $x$: עבור
+          $x<0$ מתהפכים האינפימום והסופרמום של $\{0,x\}$! ב-(ג) מפעילים שלילה של מסקנת משפט פוביני.
+      - kind: step
+        text: >-
+          (א) לכל $y\in[0,1]$ קבוע: אם $y\notin\mathbb{Q}$ אז $f(x,y)\equiv 0$ ו-$\int_{-2}^2 f(x,y)\,dx=0$; אם
+          $y\in\mathbb{Q}$ אז $f(x,y)=x$ רציפה ואי-זוגית על $[-2,2]$, ולכן $\int_{-2}^2 x\,dx=\left[\frac{x^2}{2}\right]_{-2}^2=0$.
+          מכאן $\int_0^1\left(\int_{-2}^2 f(x,y)\,dx\right)dy=\int_0^1 0\,dy=0$.
+      - kind: step
+        text: >-
+          לעומת זאת, לכל $x\in[-2,2]\setminus\{0\}$ קבוע, הפונקציה $y\mapsto f(x,y)$ מקבלת את הערך $x$ ברציונליים ואת
+          $0$ באירציונליים. בכל תת-קטע של $[0,1]$ האינפימום הוא $\min(0,x)$ והסופרמום הוא $\max(0,x)$, ולכן לכל חלוקה
+          $P$ של $[0,1]$ מתקיים $L(f(x,\cdot),P)=\min(0,x)$ ו-$U(f(x,\cdot),P)=\max(0,x)$. מאחר ש-$x\ne 0$, הם שונים
+          והאינטגרל הפנימי $\int_0^1 f(x,y)\,dy$ אינו קיים.
+      - kind: computation
+        text: >-
+          (ב) מהחישוב לעיל מקבלים לכל $x\in[-2,2]$:
+          $\mathcal{L}(x)=\underline{\int_0^1}f(x,y)\,dy=\min(0,x)$ (כלומר $x$ עבור $x<0$ ו-$0$ עבור $x\ge 0$),
+          ו-$\mathcal{U}(x)=\overline{\int_0^1}f(x,y)\,dy=\max(0,x)$ (כלומר $0$ עבור $x\le 0$ ו-$x$ עבור $x>0$).
+          שתיהן רציפות על $[-2,2]$, ולכן:
+          $\int_{-2}^2\mathcal{L}(x)\,dx=\int_{-2}^0 x\,dx=\left[\frac{x^2}{2}\right]_{-2}^0=-2$,
+          ו-$\int_{-2}^2\mathcal{U}(x)\,dx=\int_0^2 x\,dx=\left[\frac{x^2}{2}\right]_0^2=2$.
+      - kind: theorem
+        text: >-
+          (ג) אילו $f$ הייתה אינטגרבילית על $[-2,2]\times[0,1]$, משפט פוביני היה מחייב
+          $\int_{-2}^2\mathcal{L}=\int_{-2}^2\mathcal{U}=\int_{[-2,2]\times[0,1]}f$. מאחר ש-$-2\ne 2$, $f$ אינה
+          אינטגרבילית על $[-2,2]\times[0,1]$.
+      - kind: result
+        text: >-
+          $\int_0^1(\int_{-2}^2 f\,dx)\,dy=0$, הסדר ההפוך אינו מוגדר, $\int_{-2}^2\mathcal{L}=-2\ne 2=\int_{-2}^2\mathcal{U}$,
+          ולפי פוביני $f$ אינה אינטגרבילית.
+    source:
+      name: 'Jiří Lebl, Basic Analysis II, Section 10.2'
+      year: 2026
+      problem: 'Exercise 10.2.8'
+      url: 'https://www.jirka.org/ra/html/sec_iteratedints.html#ex-10-2-8'
+      verified: '2026-12-09'
+      adapted: true
+
+  - id: W-9.5-c2
+    stars: 1
+    objectives: [OBJ-9.5-1, OBJ-9.5-3]
+    prompt: >-
+      יהי $R=[a,b]\times[c,d]$ מלבן סגור, ותהי $f:R\to\mathbb{R}$ פונקציה המקיימת: לכל $y\in[c,d]$ קבוע, הקבוצה
+      $\{x\in[a,b]: f(x,y)\ne 0\}$ היא **סופית**.
+
+      (א) הוכיחו שאם $f$ אינטגרבילית על $R$, אז $\int_R f=0$.
+
+      (ב) הוכיחו בדוגמה נגדית שלא ניתן לוותר ב-(א) על ההנחה ש-$f$ אינטגרבילית על $R$ (גם אם מניחים ש-$f$ חסומה).
+    answer: >-
+      (א) לכל $y$, $x\mapsto f(x,y)$ אינטגרבילית עם אינטגרל $0$ (שונה מ-$0$ במספר סופי של נקודות), ולכן לפי פוביני
+      $\int_R f=\int_c^d 0\,dy=0$. (ב) $\chi_S$ לקבוצה הדיאדית $S$ של הנקודות $(\frac{k}{2^m},\frac{l}{2^m})$ עם $k,l$ אי-זוגיים
+      על $[0,1]^2$: חסומה, כל חתך אופקי פוגש את $S$ במספר סופי של נקודות, אך אינה אינטגרבילית.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) מראים שכל חתך אופקי אינטגרבילי עם אינטגרל $0$ ומפעילים את משפט פוביני. ב-(ב) משתמשים בקבוצה הדיאדית
+          הצפופה שכל ישר אופקי (ואנכי) חותך במספר סופי של נקודות.
+      - kind: step
+        text: >-
+          (א) מאחר ש-$f$ אינטגרבילית על $R$, היא חסומה על $R$. יהי $y\in[c,d]$ קבוע, ונסמן $f^y(x)=f(x,y)$ על $[a,b]$.
+          לפי ההנחה, $f^y(x)=0$ פרט לקבוצה סופית $F_y\subseteq[a,b]$. מכאן ש-$f^y$ רציפה בכל $[a,b]\setminus F_y$,
+          וקבוצת נקודות אי-הרציפות שלה מוכלת ב-$F_y$ (קבוצה סופית, לכן ממידה אפס).
+      - kind: step
+        text: >-
+          לפי משפט לבג (או ישירות בסכומי דרבו, על ידי כיסוי $F_y$ בתת-קטעים שסכום אורכיהם קטן כרצוננו), $f^y$
+          אינטגרבילית על $[a,b]$ ומתקיים $\int_a^b f(x,y)\,dx=0$. לכן $\underline{\int_a^b}f(x,y)\,dx=\overline{\int_a^b}f(x,y)\,dx=0$
+          לכל $y\in[c,d]$.
+      - kind: theorem
+        text: >-
+          מאחר ש-$f$ אינטגרבילית על $R=[a,b]\times[c,d]$, משפט פוביני (בסדר שבו $x$ פנימי ו-$y$ חיצוני) נותן
+          $\int_R f=\int_c^d\left(\int_a^b f(x,y)\,dx\right)dy=\int_c^d 0\,dy=0$.
+      - kind: step
+        text: >-
+          (ב) ניקח $R=[0,1]^2$ ו-$f=\chi_S$, כאשר $S$ היא קבוצת הנקודות
+          $\left(\frac{k}{2^m},\frac{l}{2^m}\right)$ עם $m\in\mathbb{N}$ ו-$1\le k,l<2^m$ אי-זוגיים.
+          אז $0\le f\le 1$ חסומה. לכל $y\in[0,1]$ קבוע: אם $y$ אינו מהצורה $\frac{l}{2^m}$ ($l$ אי-זוגי), החתך ריק;
+          ואם $y=\frac{l}{2^m}$ (הצגה מצומצמת יחידה), המכנה $2^m$ קבוע, ולכן יש לכל היותר $2^{m-1}$ ערכי $x$ (מספר
+          סופי!) עם $(x,y)\in S$.
+      - kind: step
+        text: >-
+          אולם $S$ צפופה ב-$[0,1]^2$ (בכל מלבן פתוח יש נקודה עם מכנה $2^m$ גדול מספיק ומונים אי-זוגיים) וגם משלימה
+          צפופה, ולכן לכל חלוקה $P$ של $[0,1]^2$ מתקיים $L(\chi_S,P)=0$ ו-$U(\chi_S,P)=1$. מכאן ש-$\chi_S$ אינה
+          אינטגרבילית על $[0,1]^2$, והאינטגרל $\int_R f$ אינו קיים כלל.
+      - kind: result
+        text: >-
+          אם $f$ אינטגרבילית וכל חתך אופקי שונה מ-$0$ במספר סופי של נקודות אז $\int_R f=0$; ללא הנחת האינטגרביליות,
+          $\chi_S$ לקבוצה הדיאדית $S$ היא דוגמה נגדית חסומה.
+    source:
+      name: 'Jiří Lebl, Basic Analysis II, Section 10.2'
+      year: 2026
+      problem: 'Exercise 10.2.4'
+      url: 'https://www.jirka.org/ra/html/sec_iteratedints.html#ex-10-2-4'
+      verified: '2026-12-09'
+      adapted: true

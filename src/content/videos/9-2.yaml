@@ -1,0 +1,24 @@
+- id: v-9-2-cantor
+  youtubeId: c4oKdtUtJOk
+  title: 'The Topology of the Cantor Set'
+  channel: 'Abide By Reason'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 9
+  why: >-
+    המחשה חזותית ומסודרת של בניית קבוצת קנטור $C=\bigcap C_k$, סגירותה וקומפקטיותה, סכום האורכים $(\frac23)^k\to0$,
+    והפיתוח בבסיס 3 המוכיח שאינה בת מנייה.
+  verified: '2026-12-09'
+- id: v-9-2-measure
+  youtubeId: _uu6MIYUUvY
+  title: 'Measure theory: Cantor set has measure zero but uncountable part 1'
+  channel: 'Pooja Gupta Maths'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 6
+  why: >-
+    הוכחה מפורטת לכך שקבוצת קנטור היא ממידה אפס (ואף בעלת תכולה אפס) אף שאינה בת מנייה — מחדדת את ההפרדה בין
+    בנות מנייה לבין מידה אפס.
+  verified: '2026-12-09'

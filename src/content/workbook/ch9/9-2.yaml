@@ -1,0 +1,556 @@
+lesson: '9.2'
+practice:
+  - id: W-9.2-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-9.2-1]
+    prompt: >-
+      נסחו במדויק את ההבדל בין הגדרת **קבוצה ממידה אפס** לבין הגדרת **קבוצה בעלת תכולה אפס** ב-$\mathbb{R}^n$,
+      והסבירו:
+
+      (א) מדוע הדרישה "$v(Q_k)<\varepsilon$ לכל $k$" אינה שקולה ל-$\sum_k v(Q_k)<\varepsilon$;
+
+      (ב) מדוע הקטע $[0,1]$ אינו ממידה אפס ב-$\mathbb{R}$, ואילו $[0,1]\times\{0\}$ הוא בעל תכולה אפס ב-$\mathbb{R}^2$.
+    answer: >-
+      מידה אפס מתירה כיסוי בן מנייה בתיבות שסכום נפחיהן קטן מ-$\varepsilon$, ותכולה אפס דורשת כיסוי סופי.
+      (א) גם את $[0,1]^2$ אפשר לחלק לריבועים שכל אחד מהם קטן מ-$\varepsilon$, אך סכום שטחיהם נשאר 1.
+      (ב) ב-$\mathbb{R}$ הנפח הוא אורך (ולכל כיסוי של $[0,1]$ סכום האורכים $\ge 1$), ואילו ב-$\mathbb{R}^2$
+      המלבן $[0,1]\times[-\frac\varepsilon4,\frac\varepsilon4]$ מכסה את הקטע בשטח $\frac\varepsilon2<\varepsilon$.
+    solution:
+      - kind: definition
+        text: >-
+          $A\subseteq\mathbb{R}^n$ ממידה אפס אם לכל $\varepsilon>0$ קיימות תיבות $Q_1,Q_2,\dots$ (מספר בן מנייה)
+          עם $A\subseteq\bigcup_k Q_k$ ו-$\sum_k v(Q_k)<\varepsilon$; היא בעלת תכולה אפס אם קיים כיסוי **סופי**
+          כזה (הגדרה 9.2.1).
+      - kind: step
+        text: >-
+          (א) לכל $\varepsilon>0$ אפשר לחלק את הריבוע $[0,1]^2$ ל-$N^2$ ריבועים בשטח $\frac{1}{N^2}<\varepsilon$
+          (ל-$N>\frac{1}{\sqrt{\varepsilon}}$). כל תיבה בודדת קטנה מ-$\varepsilon$, אך סכום השטחים הוא $1$, ולפי
+          טענה 9.2.3 הריבוע אינו ממידה אפס. לכן ההגדרה חייבת להגביל את **סכום** הנפחים.
+      - kind: step
+        text: >-
+          (ב) ב-$\mathbb{R}$, הנפח של $[0,1]$ הוא $1>0$, ולכן לפי טענה 9.2.3 כל כיסוי שלו בקטעים נותן סכום אורכים
+          לפחות $1$. ב-$\mathbb{R}^2$, הנפח הוא שטח דו-ממדי: לכל $\varepsilon>0$ המלבן היחיד
+          $R=[0,1]\times[-\frac\varepsilon4,\frac\varepsilon4]$ מכסה את $[0,1]\times\{0\}$ ושטחו
+          $1\cdot\frac\varepsilon2=\frac\varepsilon2<\varepsilon$, ולכן הוא בעל תכולה אפס ב-$\mathbb{R}^2$.
+      - kind: result
+        text: >-
+          מידה אפס = כיסוי בן מנייה, תכולה אפס = כיסוי סופי; ההגדרה מגבילה את סכום הנפחים ולא כל תיבה בנפרד,
+          ותלויה בממד המרחב שבו הקבוצה משוכנת.
+
+  - id: W-9.2-02
+    level: basic
+    objectives: [OBJ-9.2-1]
+    prompt: >-
+      מכסים את האלכסון התלת-ממדי $\Delta_3=\{(t,t,t): 0\le t\le 1\}\subseteq\mathbb{R}^3$ ב-$n$ הקוביות
+      $Q_k=\left[\frac{k-1}{n},\frac kn\right]^3$ ($k=1,\dots,n$).
+
+      (א) חשבו את סכום הנפחים $\sum_{k=1}^n v(Q_k)$ כפונקציה של $n$, והסיקו ש-$\Delta_3$ בעלת תכולה אפס ב-$\mathbb{R}^3$.
+
+      (ב) מהו ה-$n$ הקטן ביותר שעבורו סכום הנפחים קטן מ-$0.001$?
+    answer: '(א) $\sum_{k=1}^n v(Q_k)=\frac{1}{n^2}\to 0$; (ב) $n=32$.'
+    solution:
+      - kind: idea
+        text: >-
+          מחשבים את נפח כל קובייה ב-$\mathbb{R}^3$, סוכמים על $n$ קוביות, ופותרים את אי-השוויון החזק
+          $\frac{1}{n^2}<\frac{1}{1000}$.
+      - kind: computation
+        text: >-
+          כל קובייה $Q_k$ היא בעלת צלע $\frac1n$, ולכן נפחה ב-$\mathbb{R}^3$ הוא $v(Q_k)=\left(\frac1n\right)^3=\frac{1}{n^3}$.
+          לכל $t\in[0,1]$ קיים $k$ עם $t\in[\frac{k-1}{n},\frac kn]$, ולכן $(t,t,t)\in Q_k$; כך ש-$Q_1,\dots,Q_n$
+          מכסות את $\Delta_3$.
+      - kind: computation
+        text: >-
+          סכום הנפחים הוא $\sum_{k=1}^n \frac{1}{n^3} = n\cdot\frac{1}{n^3} = \frac{1}{n^2}$. לכל $\varepsilon>0$
+          קיים $n$ עם $\frac{1}{n^2}<\varepsilon$, וזהו כיסוי **סופי**, ולכן $\Delta_3$ בעלת תכולה אפס ב-$\mathbb{R}^3$.
+      - kind: computation
+        text: >-
+          (ב) נדרוש $\frac{1}{n^2}<0.001=\frac{1}{1000}\iff n^2>1000$. מאחר ש-$31^2=961\le 1000$ ו-$32^2=1024>1000$,
+          ה-$n$ הקטן ביותר הוא $n=32$.
+      - kind: check
+        text: >-
+          שימו לב להבדל מממד $2$: במישור סכום שטחי $n$ הריבועים על האלכסון היה $\frac1n$, ואילו במרחב $n$ הקוביות
+          נותנות $\frac{1}{n^2}$ ולכן מספיק $n=32$ במקום $n=1001$.
+      - kind: result
+        text: 'סכום הנפחים הוא $\frac{1}{n^2}$ (ולכן $\Delta_3$ בעלת תכולה אפס), וה-$n$ הקטן ביותר הוא $32$.'
+
+  - id: W-9.2-03
+    level: basic
+    objectives: [OBJ-9.2-1]
+    prompt: >-
+      בונים קבוצת קנטור מוכללת $E\subseteq[0,1]$ על ידי מחיקת ה**חמישית** הפתוחה האמצעית מכל קטע סגור בכל שלב
+      (בכל שלב כל קטע באורך $\ell$ מתפצל לשני קטעים סגורים בקצותיו, שאורך כל אחד מהם $\frac25\ell$).
+
+      (א) מצאו את מספר הקטעים ואת סכום אורכיהם בשלב $k$, והוכיחו ש-$E$ בעלת תכולה אפס.
+
+      (ב) מהו השלב $k$ הקטן ביותר שבו סכום האורכים קטן מ-$0.1$?
+    answer: '(א) $2^k$ קטעים שסכום אורכיהם $(\frac45)^k\to 0$; (ב) $k=11$.'
+    solution:
+      - kind: idea
+        text: >-
+          בכל שלב מספר הקטעים מוכפל ב-$2$ ואורך כל קטע מוכפל ב-$\frac25$, כך שסכום האורכים מוכפל ב-$\frac45<1$.
+      - kind: computation
+        text: >-
+          באינדוקציה על $k$: בשלב $k=0$ יש $1$ קטע באורך $1$. בשלב $k$, יש $2^k$ קטעים סגורים זרים שאורך כל אחד מהם
+          $(\frac25)^k$, ולכן סכום האורכים הוא $L_k = 2^k\cdot\left(\frac25\right)^k = \left(\frac45\right)^k$.
+      - kind: step
+        text: >-
+          מאחר ש-$0<\frac45<1$, מתקיים $\left(\frac45\right)^k\to 0$ כש-$k\to\infty$. לכל $\varepsilon>0$ קיים $k$
+          עם $(\frac45)^k<\varepsilon$, והקבוצה $E\subseteq E_k$ מכוסה ב-$2^k$ הקטעים הסגורים של $E_k$ (כיסוי סופי),
+          ולכן $E$ בעלת תכולה אפס.
+      - kind: computation
+        text: >-
+          (ב) מחפשים $k$ מינימלי עם $(0.8)^k<0.1$, כלומר $k>\frac{\ln(0.1)}{\ln(0.8)}=\frac{\ln 10}{\ln(5/4)}\approx\frac{2.3026}{0.2231}\approx 10.32$.
+          בדיקה ישירה: $(0.8)^{10}\approx 0.1074>0.1$, ואילו $(0.8)^{11}\approx 0.0859<0.1$. לכן $k=11$.
+      - kind: result
+        text: 'בשלב $k$ יש $2^k$ קטעים בסכום אורכים $(\frac45)^k$, $E$ בעלת תכולה אפס, וה-$k$ הקטן ביותר הוא $11$.'
+
+  - id: W-9.2-04
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.2-1, OBJ-9.2-2]
+    prompt: >-
+      קבעו לכל אחת מארבע תת-הקבוצות הבאות של $\mathbb{R}^2$ האם היא ממידה אפס והאם היא בעלת תכולה אפס, ונמקו:
+
+      (א) רשת הישרים האנכיים $A_1=\mathbb{Z}\times\mathbb{R}$;
+
+      (ב) הקשת $A_2=\{(x,x^3): 0\le x\le 1\}$;
+
+      (ג) הנקודות האירציונליות בריבוע $A_3=([0,1]\setminus\mathbb{Q})^2$;
+
+      (ד) המכפלה $A_4=C\times[0,1]$, כאשר $C\subseteq[0,1]$ היא קבוצת קנטור הקלאסית.
+    answer: >-
+      (א) ממידה אפס, לא תכולה אפס; (ב) בעלת תכולה אפס (וגם ממידה אפס); (ג) אינה ממידה אפס (ולכן לא תכולה אפס);
+      (ד) בעלת תכולה אפס (וגם ממידה אפס).
+    solution:
+      - kind: idea
+        text: >-
+          מפעילים איחוד בן מנייה וחסימות ב-(א), משפט הגרף ב-(ב), הוכחה בשלילה דרך איחוד ממידה אפס ב-(ג), וכיסוי
+          סופי במלבנים $I_j\times[0,1]$ בשלב $k$ של קנטור ב-(ד).
+      - kind: step
+        text: >-
+          (א) **ממידה אפס, לא תכולה אפס.** $A_1=\bigcup_{m\in\mathbb{Z}}\bigcup_{r\in\mathbb{Z}}(\{m\}\times[r,r+1])$
+          הוא איחוד בן מנייה של קטעים אנכיים (שכל אחד מהם ממידה אפס ב-$\mathbb{R}^2$), ולכן לפי משפט 9.2.4 הוא
+          ממידה אפס. הוא אינו חסום, ולכן אינו בעל תכולה אפס.
+      - kind: step
+        text: >-
+          (ב) **בעלת תכולה אפס (וממידה אפס).** $A_2$ הוא הגרף של הפונקציה הרציפה $g(x)=x^3$ על התיבה $[0,1]$, ולכן
+          בעל תכולה אפס לפי משפט 9.2.7.
+      - kind: step
+        text: >-
+          (ג) **אינה ממידה אפס (ולכן לא תכולה אפס).** נסמן $B_1=(\mathbb{Q}\cap[0,1])\times[0,1]$ ו-$B_2=[0,1]\times(\mathbb{Q}\cap[0,1])$.
+          כל אחת מ-$B_1,B_2$ היא איחוד בן מנייה של קטעים ב-$\mathbb{R}^2$, ולכן ממידה אפס (משפט 9.2.4). מתקיים
+          $[0,1]^2=A_3\cup B_1\cup B_2$. אילו $A_3$ הייתה ממידה אפס, אז לפי משפט 9.2.4 גם $[0,1]^2$ הייתה ממידה
+          אפס — בסתירה לטענה 9.2.3 (כי $v([0,1]^2)=1>0$).
+      - kind: step
+        text: >-
+          (ד) **בעלת תכולה אפס (וממידה אפס).** בשלב $k$ של בניית קנטור, $C\subseteq\bigcup_{j=1}^{2^k} I_j$ (קטעים
+          באורך $3^{-k}$). אז $A_4=C\times[0,1]\subseteq\bigcup_{j=1}^{2^k}(I_j\times[0,1])$, כיסוי סופי במלבנים
+          שסכום שטחיהם $2^k\cdot 3^{-k}\cdot 1=(\frac23)^k\to 0$. לכן $A_4$ בעלת תכולה אפס.
+      - kind: result
+        text: >-
+          (א) ממידה אפס בלבד; (ב) תכולה אפס; (ג) אינה ממידה אפס; (ד) תכולה אפס.
+
+  - id: W-9.2-05
+    level: mid
+    objectives: [OBJ-9.2-2]
+    prompt: >-
+      תהי $A\subseteq\mathbb{R}^n$ ותהי $B\subseteq\mathbb{R}^m$.
+
+      (א) הוכיחו שאם $A$ בעלת תכולה אפס ב-$\mathbb{R}^n$ ו-$B$ **חסומה** ב-$\mathbb{R}^m$, אז $A\times B$ בעלת
+      תכולה אפס ב-$\mathbb{R}^{n+m}$.
+
+      (ב) הוכיחו שאם $A$ ממידה אפס ב-$\mathbb{R}^n$, אז $A\times\mathbb{R}^m$ ממידה אפס ב-$\mathbb{R}^{n+m}$ (גם
+      ללא חסימות של $\mathbb{R}^m$!).
+    answer: >-
+      (א) $B\subseteq R$ לתיבה סגורה $R$ בנפח $M>0$; מכסים את $A$ במספר סופי של תיבות $Q_j$ בסכום $<\frac\varepsilon M$,
+      ואז $Q_j\times R$ מכסות את $A\times B$ בסכום $<\varepsilon$. (ב) כותבים
+      $A\times\mathbb{R}^m=\bigcup_{k=1}^\infty (A\times[-k,k]^m)$ ומפעילים את משפט 9.2.4.
+    solution:
+      - kind: idea
+        text: >-
+          נפח של מכפלת תיבות הוא מכפלת הנפחים: $v(Q\times R)=v(Q)\cdot v(R)$. ב-(א) כולאים את $B$ בתיבה $R$ אחת,
+          וב-(ב) מפרקים את $\mathbb{R}^m$ לאיחוד בן מנייה של קוביות $[-k,k]^m$.
+      - kind: step
+        text: >-
+          (א) מאחר ש-$B$ חסומה ב-$\mathbb{R}^m$, קיים $L>0$ כך ש-$B\subseteq R=[-L,L]^m$. נפח התיבה $R$ הוא
+          $v(R)=(2L)^m>0$.
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$. מאחר ש-$A$ בעלת תכולה אפס ב-$\mathbb{R}^n$, קיים מספר סופי של תיבות $Q_1,\dots,Q_r\subseteq\mathbb{R}^n$
+          עם $A\subseteq\bigcup_{j=1}^r Q_j$ ו-$\sum_{j=1}^r v(Q_j)<\frac{\varepsilon}{(2L)^m}$.
+      - kind: computation
+        text: >-
+          התיבות $Q_j\times R\subseteq\mathbb{R}^{n+m}$ ($j=1,\dots,r$) הן מספר סופי של תיבות המכסות את $A\times B$,
+          וסכום נפחיהן הוא $\sum_{j=1}^r v(Q_j\times R) = (2L)^m\sum_{j=1}^r v(Q_j) < \varepsilon$. לכן $A\times B$
+          בעלת תכולה אפס.
+      - kind: step
+        text: >-
+          (ב) תחילה, לכל $k\in\mathbb{N}$, נשים $R_k=[-k,k]^m$ (בנפח $(2k)^m>0$). מאחר ש-$A$ ממידה אפס, לכל $\varepsilon>0$
+          יש סדרה $Q_1,Q_2,\dots$ המכסה את $A$ עם $\sum_j v(Q_j)<\frac{\varepsilon}{(2k)^m}$. אז התיבות $Q_j\times R_k$
+          מכסות את $A\times R_k$ בסכום נפחים $<\varepsilon$, ולכן $A\times[-k,k]^m$ ממידה אפס.
+      - kind: step
+        text: >-
+          לבסוף, $A\times\mathbb{R}^m = \bigcup_{k=1}^\infty (A\times[-k,k]^m)$ הוא איחוד בן מנייה של קבוצות ממידה
+          אפס, ולכן לפי משפט 9.2.4 הוא ממידה אפס ב-$\mathbb{R}^{n+m}$.
+      - kind: result
+        text: >-
+          $A$ בעלת תכולה אפס ו-$B$ חסומה גורר $A\times B$ בעלת תכולה אפס; $A$ ממידה אפס גורר $A\times\mathbb{R}^m$
+          ממידה אפס.
+
+  - id: W-9.2-06
+    level: mid
+    objectives: [OBJ-9.2-3]
+    prompt: >-
+      תהי $g:[a,b]\to\mathbb{R}$ פונקציה **מונוטונית** (לאו דווקא רציפה!). נחלק את $[a,b]$ ל-$n$ קטעים שווים
+      $I_k=\left[a+\frac{k-1}{n}(b-a),\, a+\frac{k}{n}(b-a)\right]$ ($k=1,\dots,n$) ונכסה את הגרף $\Gamma_g$ במלבנים
+      $R_k=I_k\times[m_k,M_k]$, כאשר $m_k=\inf_{I_k}g$ ו-$M_k=\sup_{I_k}g$.
+
+      (א) הוכיחו שסכום שטחי המלבנים הוא בדיוק $\frac{(b-a)\,|g(b)-g(a)|}{n}$ (ולכן הגרף של כל פונקציה מונוטונית
+      על $[a,b]$ הוא בעל תכולה אפס, אפילו אם יש לה אינסוף נקודות קפיצה!).
+
+      (ב) עבור $g(x)=x^3$ על $[0,2]$, מצאו את ה-$n$ הקטן ביותר שעבורו סכום השטחים קטן מ-$0.05$.
+    answer: '(א) סכום טלסקופי נותן $\frac{(b-a)|g(b)-g(a)|}{n}\to 0$; (ב) $n=321$.'
+    solution:
+      - kind: idea
+        text: >-
+          בפונקציה מונוטונית, הקצוות של כל תת-קטע $I_k$ נותנים את האינפימום והסופרמום עליו, ולכן סכום הגבהים
+          $M_k-m_k$ הוא סכום טלסקופי השווה ל-$|g(b)-g(a)|$.
+      - kind: step
+        text: >-
+          (א) נניח בלי הגבלת הכלליות ש-$g$ עולה חלש (המקרה היורד זהה עם מינוס). נסמן $x_k=a+\frac{k}{n}(b-a)$.
+          על $I_k=[x_{k-1},x_k]$, מאחר ש-$g$ עולה חלש, מתקיים $m_k=g(x_{k-1})$ ו-$M_k=g(x_k)$, ולכן הגרף מעל $I_k$
+          מוכל ב-$R_k=I_k\times[g(x_{k-1}),g(x_k)]$.
+      - kind: computation
+        text: >-
+          רוחב כל מלבן הוא $\frac{b-a}{n}$, ולכן סכום השטחים טלסקופי:
+          $\sum_{k=1}^n v(R_k) = \frac{b-a}{n}\sum_{k=1}^n \big(g(x_k)-g(x_{k-1})\big) = \frac{b-a}{n}\big(g(b)-g(a)\big) = \frac{(b-a)|g(b)-g(a)|}{n}$.
+          כיוון שהביטוי שואף ל-$0$ כש-$n\to\infty$, לכל $\varepsilon>0$ קיים כיסוי סופי בסכום שטחים $<\varepsilon$,
+          כלומר $\Gamma_g$ בעלת תכולה אפס.
+      - kind: computation
+        text: >-
+          (ב) עבור $g(x)=x^3$ על $[0,2]$: $g$ עולה, $b-a=2$ ו-$g(2)-g(0)=8-0=8$, ולכן סכום השטחים הוא $\frac{16}{n}$.
+          נדרוש $\frac{16}{n}<0.05=\frac{1}{20}\iff n>320$. לכן ה-$n$ הקטן ביותר הוא $n=321$.
+      - kind: result
+        text: 'סכום השטחים הוא $\frac{(b-a)|g(b)-g(a)|}{n}$ (כך ש-$\Gamma_g$ בעלת תכולה אפס), ועבור $x^3$ על $[0,2]$ ה-$n$ המינימלי הוא $321$.'
+
+  - id: W-9.2-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.2-1, OBJ-9.2-2]
+    prompt: >-
+      קבעו לכל אחת מהטענות הבאות האם היא נכונה או לא נכונה, והוכיחו או תנו דוגמה נגדית:
+
+      (א) אם $A\subseteq\mathbb{R}$ היא קבוצה ממידה אפס, אז המשלים $\mathbb{R}\setminus A$ צפוף ב-$\mathbb{R}$.
+
+      (ב) אם $A\subseteq[0,1]$ היא קבוצה בעלת פנים ריק ($\operatorname{int}(A)=\emptyset$), אז $A$ ממידה אפס.
+    answer: >-
+      (א) נכון — כל קטע פתוח $(a,b)$ אינו ממידה אפס ולכן מכיל נקודה מחוץ ל-$A$.
+      (ב) לא נכון — קבוצת האי-רציונליים $[0,1]\setminus\mathbb{Q}$ בעלת פנים ריק ואינה ממידה אפס.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) מראים שכל קטע פתוח לא ריק פוגש את $\mathbb{R}\setminus A$ בעזרת טענה 9.2.3. ב-(ב) קבוצת
+          האי-רציונליים ב-$[0,1]$ אינה מכילה אף קטע פתוח, אך משלימה ב-$[0,1]$ ממידה אפס ולכן היא עצמה אינה יכולה
+          להיות ממידה אפס.
+      - kind: step
+        text: >-
+          (א) **נכון.** כדי להראות ש-$\mathbb{R}\setminus A$ צפופה ב-$\mathbb{R}$, יהי $(a,b)$ קטע פתוח לא ריק
+          כלשהו ($a<b$). נבחר $a<c<d<b$; אז $[c,d]\subseteq(a,b)$ היא תיבה סגורה בעלת אורך חיובי $d-c>0$, ולכן
+          לפי טענה 9.2.3 הקטע $[c,d]$ אינו ממידה אפס.
+      - kind: step
+        text: >-
+          אילו היה $(a,b)\subseteq A$, אז $[c,d]\subseteq A$, וממונוטוניות הייתה $[c,d]$ ממידה אפס — סתירה. לכן
+          קיימת נקודה $x\in(a,b)\cap(\mathbb{R}\setminus A)$, כלומר $\mathbb{R}\setminus A$ צפופה ב-$\mathbb{R}$.
+      - kind: step
+        text: >-
+          (ב) **לא נכון.** ניקח $A=[0,1]\setminus\mathbb{Q}$. מאחר ש-$\mathbb{Q}$ צפופה ב-$\mathbb{R}$, כל קטע פתוח
+          לא ריק מכיל מספר רציונלי, ולכן אינו מוכל ב-$A$; מכאן $\operatorname{int}(A)=\emptyset$.
+      - kind: step
+        text: >-
+          מאידך, $[0,1]=A\cup(\mathbb{Q}\cap[0,1])$, ו-$\mathbb{Q}\cap[0,1]$ ממידה אפס (מסקנה 9.2.5(א)). אילו $A$
+          הייתה ממידה אפס, אז לפי משפט 9.2.4 גם $[0,1]$ הייתה ממידה אפס — בסתירה לטענה 9.2.3. לכן $A$ אינה ממידה אפס.
+      - kind: result
+        text: '(א) נכון; (ב) לא נכון (דוגמה נגדית: $[0,1]\setminus\mathbb{Q}$).'
+
+  - id: W-9.2-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-9.2-1, OBJ-9.2-2]
+    prompt: >-
+      בבניית **קבוצת קנטור שמנה** $F\subseteq[0,1]$, מתחילים מ-$F_0=[0,1]$, ובשלב $k\ge 1$ מוחקים ממרכז כל אחד
+      מ-$2^{k-1}$ הקטעים הסגורים של $F_{k-1}$ קטע פתוח באורך $4^{-k}$. מגדירים $F=\bigcap_{k=0}^\infty F_k$.
+
+      (א) חשבו את סכום אורכי כל הקטעים הפתוחים שנמחקו בכל השלבים, וכן את סכום אורכי הקטעים הסגורים ב-$F_k$.
+
+      (ב) הוכיחו ש-$F$ היא קבוצה **קומפקטית** בעלת **פנים ריק**, ובכל זאת **$F$ אינה ממידה אפס**!
+    answer: >-
+      (א) סכום האורכים שנמחקו הוא $\sum_{k=1}^\infty 2^{k-1}\cdot 4^{-k}=\frac12$, וסכום האורכים ב-$F_k$ הוא
+      $\frac12+2^{-k-1}$. (ב) $F$ סגורה וחסומה (קומפקטית), אינה מכילה קטע פתוח (אורך כל רכיב שואף ל-0), ואינה ממידה
+      אפס כי אילו הייתה ממידה אפס היה $[0,1]=F\cup\bigcup J_m$ מכוסה בסכום אורכים $<\frac34<1$, סתירה לטענה 9.2.3.
+    solution:
+      - kind: idea
+        text: >-
+          סוכמים טור גאומטרי של הקטעים שנמחקו כדי לקבל סך $\frac12$. כדי להראות ש-$F$ אינה ממידה אפס, מכסים את
+          המשלים $[0,1]\setminus F$ בדיוק בקטעים שנמחקו (שסכום אורכיהם $\frac12$), ומשתמשים בטענה 9.2.3 על $[0,1]$.
+      - kind: computation
+        text: >-
+          (א) בשלב $k$ נמחקים $2^{k-1}$ קטעים פתוחים זרים, כל אחד באורך $4^{-k}$, ולכן סך האורך שנמחק בשלב $k$ הוא
+          $2^{k-1}\cdot 4^{-k}=\frac{1}{2^{k+1}}$. סכום האורכים שנמחקו בשלבים $1,\dots,k$ הוא
+          $\sum_{j=1}^k \frac{1}{2^{j+1}}=\frac12\left(1-\frac{1}{2^k}\right)=\frac12-\frac{1}{2^{k+1}}$, ולכן סכום
+          אורכי $2^k$ הקטעים ב-$F_k$ הוא $1-\left(\frac12-\frac{1}{2^{k+1}}\right)=\frac12+\frac{1}{2^{k+1}}$.
+          סך כל האורכים שנמחקו בכל השלבים הוא $\sum_{k=1}^\infty \frac{1}{2^{k+1}}=\frac12$.
+      - kind: step
+        text: >-
+          (ב) **קומפקטיות:** כל $F_k$ היא איחוד סופי של קטעים סגורים ולכן סגורה, ולכן $F=\bigcap_{k=0}^\infty F_k$
+          סגורה ומוכלת ב-$[0,1]$ (חסומה), כלומר קומפקטית לפי משפט היינה-בורל (שיעור 3.2).
+      - kind: step
+        text: >-
+          **פנים ריק:** אורך כל אחד מ-$2^k$ הקטעים הסגורים ב-$F_k$ הוא $\ell_k=\frac{\frac12+2^{-k-1}}{2^k}\le\frac{1}{2^k}\to 0$.
+          לכן $F$ אינה יכולה להכיל אף קטע פתוח $(a,b)$ עם $b-a>0$ (נבחר $k$ עם $\ell_k<b-a$, ונקבל ש-$(a,b)$ אינו
+          מוכל באף רכיב של $F_k$, אך הרכיבים זרים ו-$(a,b)$ קשיר — סתירה). מכאן $\operatorname{int}(F)=\emptyset$.
+      - kind: step
+        text: >-
+          **אינה ממידה אפס:** נניח בשלילה ש-$F$ ממידה אפס. אז עבור $\varepsilon=\frac14$ קיימת סדרה של קטעים
+          $Q_1,Q_2,\dots$ המכסה את $F$ עם $\sum_{r=1}^\infty v(Q_r)<\frac14$. נמנה את כל הקטעים הפתוחים שנמחקו בכל
+          השלבים כסדרה $J_1,J_2,\dots$ (איחוד בן מנייה של משפחות סופיות); לפי (א) מתקיים $\sum_{m=1}^\infty v(J_m)=\frac12$.
+      - kind: computation
+        text: >-
+          מאחר ש-$[0,1]=F\cup\bigcup_{m=1}^\infty J_m\subseteq\left(\bigcup_{r=1}^\infty Q_r\right)\cup\left(\bigcup_{m=1}^\infty \overline{J_m}\right)$,
+          קיבלנו כיסוי בן מנייה של $[0,1]$ בקטעים שסכום אורכיהם הוא
+          $\sum_r v(Q_r)+\sum_m v(\overline{J_m})<\frac14+\frac12=\frac34<1=v([0,1])$, בסתירה לטענה 9.2.3!
+      - kind: result
+        text: >-
+          סכום האורכים שנמחקו הוא $\frac12$, סכום האורכים ב-$F_k$ הוא $\frac12+2^{-k-1}$, ו-$F$ קומפקטית, בעלת
+          פנים ריק, ואינה ממידה אפס.
+
+  - id: W-9.2-09
+    level: exam
+    objectives: [OBJ-9.2-3, OBJ-9.2-2]
+    prompt: >-
+      הוכיחו שספירת היחידה $S^2=\{(x,y,z)\in\mathbb{R}^3: x^2+y^2+z^2=1\}$ היא קבוצה בעלת **תכולה אפס** ב-$\mathbb{R}^3$.
+
+      *רמז:* משפט 9.2.7 נוסח עבור פונקציה רציפה המוגדרת על **תיבה**, ואילו עיגול היחידה אינו תיבה; הרחיבו את
+      $z=\pm\sqrt{1-x^2-y^2}$ ברציפות לריבוע $[-1,1]^2$.
+    answer: >-
+      מגדירים $g_\pm(x,y)=\pm\sqrt{\max(0,1-x^2-y^2)}$ על התיבה $Q=[-1,1]^2$; הן רציפות על $Q$, ולכן לפי משפט
+      9.2.7 הגרפים $\Gamma_{g_\pm}$ בעלי תכולה אפס ב-$\mathbb{R}^3$, ו-$S^2\subseteq\Gamma_{g_+}\cup\Gamma_{g_-}$.
+    solution:
+      - kind: idea
+        text: >-
+          משכנים את החצי העליון והתחתון של הספירה בתוך גרפים של שתי פונקציות רציפות על התיבה $Q=[-1,1]^2$ בעזרת
+          $\max(0,1-x^2-y^2)$, מפעילים את משפט 9.2.7, ומשתמשים במונוטוניות ובאיחוד סופי.
+      - kind: step
+        text: >-
+          נגדיר על התיבה הסגורה $Q=[-1,1]^2\subseteq\mathbb{R}^2$ שתי פונקציות $g_+,g_-:Q\to\mathbb{R}$ על ידי
+          $g_+(x,y)=\sqrt{\max(0,1-x^2-y^2)}$ ו-$g_-(x,y)=-\sqrt{\max(0,1-x^2-y^2)}$.
+      - kind: step
+        text: >-
+          הפונקציה $(x,y)\mapsto 1-x^2-y^2$ רציפה על $Q$, וכן $t\mapsto\max(0,t)$ ו-$s\mapsto\sqrt{s}$ רציפות על
+          $\mathbb{R}$ ועל $[0,\infty)$ בהתאמה. כהרכבה של פונקציות רציפות, $g_+$ ו-$g_-$ רציפות על כל התיבה $Q$.
+      - kind: step
+        text: >-
+          לפי משפט 9.2.7, הגרפים $\Gamma_{g_+}$ ו-$\Gamma_{g_-}$ הם בעלי תכולה אפס ב-$\mathbb{R}^3$. לכן גם איחודם
+          הסופי $\Gamma_{g_+}\cup\Gamma_{g_-}$ הוא בעל תכולה אפס ב-$\mathbb{R}^3$ (תקציב $\frac\varepsilon2$ לכל אחד).
+      - kind: step
+        text: >-
+          לכל $(x,y,z)\in S^2$ מתקיים $x^2+y^2\le x^2+y^2+z^2=1$, ולכן $(x,y)\in[-1,1]^2=Q$ ו-$z=\pm\sqrt{1-x^2-y^2}=g_\pm(x,y)$.
+          כלומר $S^2\subseteq\Gamma_{g_+}\cup\Gamma_{g_-}$. ממונוטוניות תכולה אפס ביחס להכלה, $S^2$ בעלת תכולה אפס ב-$\mathbb{R}^3$.
+      - kind: result
+        text: '$S^2\subseteq\Gamma_{g_+}\cup\Gamma_{g_-}$ ולכן ספירת היחידה $S^2$ בעלת תכולה אפס ב-$\mathbb{R}^3$.'
+
+  - id: W-9.2-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-9.2-2, OBJ-9.2-3]
+    prompt: >-
+      תהי $g:(0,1]\to\mathbb{R}$ פונקציה רציפה, ויהי $\Gamma_g=\{(x,g(x)): 0<x\le 1\}\subseteq\mathbb{R}^2$ הגרף שלה.
+
+      (א) הוכיחו כי אם $g$ **חסומה** ב-$(0,1]$, אז $\Gamma_g$ בעלת **תכולה אפס** ב-$\mathbb{R}^2$.
+
+      (ב) הדגימו בעזרת פונקציה מפורשת כי ללא הנחת החסימות של $g$, הגרף $\Gamma_g$ עדיין **ממידה אפס**, אך
+      אינו חייב להיות בעל תכולה אפס.
+    answer: >-
+      (א) אם $|g|\le M$, לכל $\varepsilon>0$ מכסים את $(0,\delta]$ בפס $[0,\delta]\times[-M,M]$ בשטח $2M\delta<\frac\varepsilon2$
+      ואת $[\delta,1]$ בעזרת משפט 9.2.7 בשטח $<\frac\varepsilon2$. (ב) $g(x)=\frac1x$: $\Gamma_g=\bigcup_{k=1}^\infty\Gamma_g|_{[1/k,1]}$
+      ממידה אפס (משפטים 9.2.7 ו-9.2.4), אך אינה חסומה ולכן אינה בעלת תכולה אפס.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) מכלילים את טענה 9.2.8(ב) לכל פונקציה רציפה חסומה בעזרת פס שמאלי $[0,\delta]\times[-M,M]$ ומשפט
+          9.2.7 על $[\delta,1]$. ב-(ב) $g(x)=\frac1x$ נותנת גרף לא חסום שהוא איחוד בן מנייה של גרפים על קטעים סגורים.
+      - kind: step
+        text: >-
+          (א) נניח שקיים $M>0$ כך ש-$|g(x)|\le M$ לכל $x\in(0,1]$, ויהי $\varepsilon>0$. נבחר
+          $\delta=\min\left(\frac12,\frac{\varepsilon}{5M}\right)>0$.
+      - kind: step
+        text: >-
+          לכל $x\in(0,\delta]$ מתקיים $(x,g(x))\in R_0=[0,\delta]\times[-M,M]$, ושטח המלבן $R_0$ הוא
+          $v(R_0)=\delta\cdot 2M \le \frac{2\varepsilon}{5} < \frac\varepsilon2$.
+      - kind: step
+        text: >-
+          על הקטע הסגור $[\delta,1]$ הפונקציה $g$ רציפה, ולכן לפי משפט 9.2.7 קיים מספר סופי של מלבנים
+          $R_1,\dots,R_m$ המכסים את $\Gamma_g|_{[\delta,1]}$ עם $\sum_{j=1}^m v(R_j)<\frac\varepsilon2$.
+      - kind: computation
+        text: >-
+          ביחד, $R_0,R_1,\dots,R_m$ (מספר סופי!) מכסים את כל $\Gamma_g$ ושטחם הכולל קטן מ-$\frac\varepsilon2+\frac\varepsilon2=\varepsilon$.
+          לכן $\Gamma_g$ בעלת תכולה אפס ב-$\mathbb{R}^2$.
+      - kind: step
+        text: >-
+          (ב) ניקח $g(x)=\frac1x$ על $(0,1]$. הגרף $\Gamma_g$ אינו חסום (שכן $g(\frac1k)=k\to\infty$), ולכן אינו
+          בעל תכולה אפס. מאידך, $\Gamma_g=\bigcup_{k=1}^\infty \{(x,\frac1x): x\in[\frac1k,1]\}$ הוא איחוד בן מנייה
+          של גרפים של פונקציה רציפה על קטעים סגורים $[\frac1k,1]$ (שכל אחד מהם בעל תכולה אפס לפי משפט 9.2.7),
+          ולכן לפי משפט 9.2.4, $\Gamma_g$ ממידה אפס.
+      - kind: result
+        text: >-
+          אם $g:(0,1]\to\mathbb{R}$ רציפה וחסומה אז $\Gamma_g$ בעלת תכולה אפס; ללא חסימות ($g(x)=\frac1x$),
+          $\Gamma_g$ ממידה אפס אך לא בעלת תכולה אפס.
+
+challenge:
+  - id: W-9.2-c1
+    stars: 1
+    objectives: [OBJ-9.2-1, OBJ-9.2-2]
+    prompt: >-
+      הוכיחו כי בהגדרת קבוצה ממידה אפס ב-$\mathbb{R}^n$ ניתן להחליף תיבות ב**כדורים פתוחים** (קטנים כרצוננו):
+
+      (א) הוכיחו שקבוצה $E\subseteq\mathbb{R}^n$ היא ממידה אפס אם ורק אם לכל $\varepsilon>0$ ולכל $\delta>0$ קיימת
+      סדרה של כדורים פתוחים $B(x_k,r_k)$ ברדיוסים $r_k<\delta$ המכסה את $E$ ומקיימת $\sum_{k=1}^\infty r_k^n < \varepsilon$.
+
+      (ב) הסיקו שאם $K\subseteq\mathbb{R}^n$ היא קבוצה **קומפקטית** וממידה אפס, אז לכל $\varepsilon>0$ ולכל
+      $\delta>0$ קיים מספר **סופי** של כדורים פתוחים $B_1,\dots,B_\ell$ ברדיוסים $r_j<\delta$ המכסים את $K$
+      ומקיימים $\sum_{j=1}^\ell r_j^n < \varepsilon$.
+    answer: >-
+      (א) כיוון $\Leftarrow$: כל כדור ברדיוס $r_k$ מוכל בקובייה בצלע $2r_k$ ונפחה $2^n r_k^n$. כיוון $\Rightarrow$:
+      מרצפים כל תיבה $R_j$ בקוביות בצלע $s_j$ קטנה מספיק (עם $2\sqrt{n}\,s_j<\delta$) בנפח כולל $\le 2^n v(R_j)$
+      ומכסים כל קובייה בכדור ברדיוס $2\sqrt{n}\,s_j$. (ב) מפעילים קומפקטיות של $K$ על הכיסוי הפתוח מ-(א).
+    solution:
+      - kind: idea
+        text: >-
+          כדור ברדיוס $r$ נכנס בקובייה בצלע $2r$, ובכיוון ההפוך כל תיבה מתכסה בקוביות שוות בצלע $s$ קטנה כרצוננו
+          עם גידול נפח של לכל היותר $2^n$, וכל קובייה בצלע $s$ מוכלת בכדור ברדיוס $\sqrt{n}\,s$ (למשל $2\sqrt{n}\,s$).
+          ב-(ב) שולפים תת-כיסוי סופי מקומפקטיות $K$.
+      - kind: step
+        text: >-
+          (א) **כיוון $\Leftarrow$.** נניח שהתנאי בכדורים מתקיים, ויהי $\varepsilon>0$. נבחר $\delta=1$ ונפעיל את
+          התנאי עם $\frac{\varepsilon}{2^n}$: קיימים כדורים $B(x_k,r_k)$ המכסים את $E$ עם
+          $\sum_{k=1}^\infty r_k^n < \frac{\varepsilon}{2^n}$. כל כדור $B(x_k,r_k)$ מוכל בקובייה הסגורה
+          $Q_k=\prod_{i=1}^n[x_{k,i}-r_k,x_{k,i}+r_k]$ שנפחה $v(Q_k)=(2r_k)^n=2^n r_k^n$. לכן $E\subseteq\bigcup_k Q_k$
+          ו-$\sum_{k=1}^\infty v(Q_k)=2^n\sum_{k=1}^\infty r_k^n<\varepsilon$, כלומר $E$ ממידה אפס.
+      - kind: step
+        text: >-
+          (א) **כיוון $\Rightarrow$ (פירוק תיבה לקוביות קטנות).** תהי $R=\prod_{i=1}^n[a_i,b_i]$ תיבה בעלת נפח חיובי.
+          נבחר $s>0$ קטן מאורך הצלע הקצרה ביותר של $R$ וכן $2\sqrt{n}\,s<\delta$. לכל צלע $L_i=b_i-a_i>s$ נכתוב
+          $L_i=(\ell_i+\alpha_i)s$ עם $\ell_i\in\mathbb{N}$ ($\ell_i\ge 1$) ו-$0\le\alpha_i<1$. מאחר ש-$\ell_i\ge 1$,
+          מתקיים $L_i<(\ell_i+1)s\le 2\ell_i s$. נרחיב כל צלע לכפולה שלמה $2\ell_i s$ ונחלק לקוביות סגורות בצלע $s$:
+          קיבלנו מספר סופי של קוביות $C_1,\dots,C_m$ המכסות את $R$ עם
+          $\sum_{r=1}^m v(C_r)=\prod_{i=1}^n(2\ell_i s)\le 2^n\prod_{i=1}^n L_i = 2^n v(R)$.
+      - kind: step
+        text: >-
+          יהיו $\varepsilon>0$ ו-$\delta>0$. מאחר ש-$E$ ממידה אפס, לפי טענה 9.2.2 קיימת סדרה של תיבות פתוחות
+          $R_1,R_2,\dots$ (כולן בעלות נפח חיובי) המכסות את $E$ עם $\sum_{j=1}^\infty v(R_j)<\eta$, כאשר
+          $\eta=\frac{\varepsilon}{(4\sqrt{n})^n}$. נכסה כל $\overline{R_j}$ לפי השלב הקודם בקוביות סגורות בצלעות
+          קטנות מ-$\frac{\delta}{2\sqrt{n}}$, ונאסוף את כל הקוביות למשפחה בת מנייה $\{C_k\}_{k=1}^\infty$ בעלות צלעות
+          $s_k$ כך ש-$\sum_{k=1}^\infty s_k^n = \sum_{k=1}^\infty v(C_k) \le 2^n\sum_{j=1}^\infty v(R_j) < 2^n\eta$.
+      - kind: computation
+        text: >-
+          כל קובייה $C_k$ בצלע $s_k$ מוכלת בכדור פתוח $B_k$ סביב מרכזה ברדיוס $r_k=2\sqrt{n}\,s_k<\delta$ (שכן המרחק
+          מהמרכז לפינה הוא $\frac{\sqrt{n}}{2}s_k<2\sqrt{n}\,s_k$). הכדורים $\{B_k\}$ מכסים את $E$, ומתקיים
+          $\sum_{k=1}^\infty r_k^n = (2\sqrt{n})^n\sum_{k=1}^\infty s_k^n < (2\sqrt{n})^n\cdot 2^n\eta = (4\sqrt{n})^n\eta = \varepsilon$.
+      - kind: step
+        text: >-
+          (ב) תהי $K\subseteq\mathbb{R}^n$ קומפקטית וממידה אפס, ויהיו $\varepsilon>0$ ו-$\delta>0$. לפי (א), קיימת
+          סדרה של כדורים פתוחים $\{B_k\}_{k=1}^\infty$ ברדיוסים $r_k<\delta$ המכסה את $K$ עם $\sum_{k=1}^\infty r_k^n<\varepsilon$.
+          זהו כיסוי פתוח של $K$; מקומפקטיות $K$ (שיעור 3.2) יש לו תת-כיסוי סופי $B_{k_1},\dots,B_{k_\ell}$,
+          ומאי-שליליות המחוברים $\sum_{j=1}^\ell r_{k_j}^n \le \sum_{k=1}^\infty r_k^n < \varepsilon$.
+      - kind: result
+        text: >-
+          מידה אפס ב-$\mathbb{R}^n$ שקולה לקיום כיסויים בני מנייה בכדורים פתוחים ברדיוסים $<\delta$ עם
+          $\sum r_k^n<\varepsilon$, ולקבוצה קומפקטית ממידה אפס קיים תת-כיסוי סופי כזה.
+    source:
+      name: 'Jiří Lebl, Basic Analysis II, Section 10.3'
+      year: 2026
+      problem: 'Exercise 10.3.1'
+      url: 'https://www.jirka.org/ra/html/sec_outermeasure.html#ex-10-3-1'
+      verified: '2026-12-09'
+      adapted: true
+
+  - id: W-9.2-c2
+    stars: 1
+    objectives: [OBJ-9.2-2]
+    prompt: >-
+      תהי $U\subseteq\mathbb{R}^n$ קבוצה פתוחה ותהי $f:U\to\mathbb{R}^n$ פונקציה גזירה ברציפות ($C^1$). נשתמש
+      בתכונה הבאה של $f$: על כל כדור פתוח $B(y,r)\subseteq U$ שעליו $\|Df(x)\|\le M$, מתקיים
+      $\|f(x)-f(y)\|\le M\|x-y\|$, ולכן $f(B(y,r))\subseteq B(f(y),Mr)$.
+
+      הוכיחו כי לכל קבוצה $E\subseteq U$ ממידה אפס (לאו דווקא קומפקטית!), התמונה $f(E)$ היא ממידה אפס ב-$\mathbb{R}^n$,
+      בשני שלבים:
+
+      (א) הוכיחו את הטענה במקרה שבו $E\subseteq K\subseteq U$ עבור קבוצה **קומפקטית** $K\subseteq U$ (זהירות:
+      $\overline{E}$ לא בהכרח ממידה אפס, ולכן אי-אפשר להניח ש-$E$ קומפקטית — השתמשו בכיסוי בן מנייה בכדורים קטנים
+      מתרגיל `W-9.2-c1`).
+
+      (ב) הוכיחו שלכל $m\in\mathbb{N}$, הקבוצה
+      $K_m=\left\{x\in U: \|x\|\le m,\ \|x-y\|\ge\frac1m\ \forall y\notin U\right\}$
+      היא קומפקטית ומקיימת $U=\bigcup_{m=1}^\infty K_m$, והסיקו ש-$f(E)$ ממידה אפס לכל קבוצה ממידה אפס $E\subseteq U$.
+    answer: >-
+      (א) מקומפקטיות $K\subset U$ קיים מרחק חיובי $\delta_0=\operatorname{dist}(K,\mathbb{R}^n\setminus U)>0$
+      וקיים $M$ כך ש-$\|Df\|\le M$ על סביבה קומפקטית של $K$; מכסים את $E$ בכדורים $B(x_k,r_k)$ עם
+      $r_k<\frac{\delta_0}{4}$ ו-$\sum r_k^n<\frac{\varepsilon}{M^n}$, ואז $f(B_k)\subseteq B(f(x_k),Mr_k)$.
+      (ב) $K_m$ סגורה וחסומה (ולכן קומפקטית), $U=\bigcup_m K_m$, ולכן $f(E)=\bigcup_m f(E\cap K_m)$ ממידה אפס לפי (א) ומשפט 9.2.4.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) משתמשים בקומפקטיות של $K$ (ולא של $E$!) כדי לקבל מרחק חיובי משפת $U$ וחסם $M$ על $\|Df\|$ סביב $K$;
+          אז כיסוי בן מנייה של $E$ בכדורים קטנים מועתק לכדורים שסכום חזקות-$n$ של רדיוסיהם גדל רק פי $M^n$.
+          ב-(ב) «ממצים» את $U$ בסדרה עולה של קומפקטיות $K_m$ ומפעילים איחוד בן מנייה (משפט 9.2.4).
+      - kind: step
+        text: >-
+          (א) נניח $E\subseteq K\subseteq U$ כאשר $K$ קומפקטית. אם $U=\mathbb{R}^n$, ניקח סביבה קומפקטית
+          $L=\{x: \operatorname{dist}(x,K)\le 1\}$ ו-$\delta_0=1$. אחרת $F=\mathbb{R}^n\setminus U$ סגורה ולא ריקה
+          וזרה ל-$K$, ולכן לפי טענה 3.4.10 המרחק $\delta_0=\operatorname{dist}(K,F)>0$. נגדיר
+          $L=\{x\in\mathbb{R}^n: \operatorname{dist}(x,K)\le\frac{\delta_0}{2}\}$.
+      - kind: step
+        text: >-
+          הקבוצה $L$ סגורה (רציפות $\operatorname{dist}(\cdot,K)$) וחסומה (כי $K$ חסומה), ולכן קומפקטית (היינה-בורל),
+          ומוכלת ב-$U$ (כי כל נקודה של $L$ במרחק $\ge\frac{\delta_0}{2}>0$ מ-$F$). מאחר ש-$f\in C^1(U)$, הפונקציה
+          הרציפה $x\mapsto\|Df(x)\|$ חסומה על $L$ הקומפקטית: קיים $M\ge 1$ כך ש-$\|Df(x)\|\le M$ לכל $x\in L$.
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$. לפי תרגיל `W-9.2-c1`(א), מאחר ש-$E$ ממידה אפס, קיימת סדרה של כדורים פתוחים
+          $B_k=B(x_k,r_k)$ עם $r_k<\frac{\delta_0}{4}$ המכסה את $E$ ומקיימת $\sum_{k=1}^\infty r_k^n < \frac{\varepsilon}{M^n}$.
+          נשמיט כל כדור שזר ל-$E$; עבור כל כדור שנשאר יש $z_k\in B_k\cap E\subseteq K$, ולכן לכל $x\in B_k$
+          מתקיים $\|x-z_k\|\le\|x-x_k\|+\|x_k-z_k\|<2r_k<\frac{\delta_0}{2}$, כלומר $B_k\subseteq L\subseteq U$!
+      - kind: computation
+        text: >-
+          בכל כדור $B_k\subseteq L$ מתקיים $\|Df\|\le M$, ולכן $f(B_k)\subseteq B_k'=B(f(x_k),Mr_k)$. מכאן
+          $f(E)\subseteq\bigcup_k f(B_k)\subseteq\bigcup_k B_k'$, ומתקיים
+          $\sum_k (Mr_k)^n = M^n\sum_k r_k^n < M^n\cdot\frac{\varepsilon}{M^n} = \varepsilon$.
+          מהתאמת הכדורים בתרגיל `W-9.2-c1`(א), $f(E)$ ממידה אפס.
+      - kind: step
+        text: >-
+          (ב) לכל $m\in\mathbb{N}$, $K_m$ חסומה בבירור ($\|x\|\le m$). נראה שהיא סגורה ב-$\mathbb{R}^n$: תהי
+          $(x_j)$ סדרה ב-$K_m$ המתכנסת ל-$x\in\mathbb{R}^n$. במעבר לגבול, $\|x\|\le m$, ולכל $y\notin U$ מתקיים
+          $\|x-y\|=\lim_j\|x_j-y\|\ge\frac1m$. בפרט $x$ אינה יכולה להיות מחוץ ל-$U$ (אחרת היינו בוחרים $y=x$
+          ומקבלים $0\ge\frac1m$, סתירה!), ולכן $x\in U$ ומכאן $x\in K_m$. כך ש-$K_m$ סגורה וחסומה, ולכן קומפקטית
+          (היינה-בורל).
+      - kind: step
+        text: >-
+          לכל $x\in U$, מאחר ש-$U$ פתוחה קיים $r>0$ עם $B(x,r)\subseteq U$, כלומר $\|x-y\|\ge r$ לכל $y\notin U$.
+          נבחר $m\in\mathbb{N}$ עם $m\ge\|x\|$ ו-$\frac1m\le r$; אז $x\in K_m$. מכאן $U=\bigcup_{m=1}^\infty K_m$.
+      - kind: step
+        text: >-
+          לבסוף, לכל קבוצה ממידה אפס $E\subseteq U$, נגדיר $E_m=E\cap K_m\subseteq K_m\subseteq U$. כל $E_m$ ממידה
+          אפס (תת-קבוצה של $E$) ומוכלת בקומפקטית $K_m\subseteq U$, ולכן לפי (א) התמונה $f(E_m)$ ממידה אפס. מאחר ש-
+          $f(E)=f\left(\bigcup_{m=1}^\infty E_m\right)=\bigcup_{m=1}^\infty f(E_m)$, לפי משפט 9.2.4 התמונה $f(E)$
+          ממידה אפס ב-$\mathbb{R}^n$.
+      - kind: result
+        text: >-
+          לכל $U\subseteq\mathbb{R}^n$ פתוחה, $f\in C^1(U,\mathbb{R}^n)$ וקבוצה ממידה אפס $E\subseteq U$, התמונה
+          $f(E)$ היא קבוצה ממידה אפס ב-$\mathbb{R}^n$.
+    source:
+      name: 'Jiří Lebl, Basic Analysis II, Section 10.3'
+      year: 2026
+      problem: 'Exercise 10.3.6'
+      url: 'https://www.jirka.org/ra/html/sec_outermeasure.html#ex-10-3-6'
+      verified: '2026-12-09'
+      adapted: true

@@ -1,0 +1,451 @@
+lesson: '9.6'
+practice:
+  - id: W-9.6-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-9.6-1]
+    prompt: >-
+      נסחו במדויק את משפט החלפת המשתנים ב-$\mathbb{R}^n$, והסבירו:
+
+      (א) מדוע מופיע בנוסחה הערך המוחלט $|\det J_g|$ ולא $\det J_g$ (הדגימו באמצעות העתקה לינארית מפורשת);
+
+      (ב) מדוע מותר להפעיל קואורדינטות קוטביות על עיגול סגור $\overline{B(0,R)}$ אף שההעתקה אינה חד-חד-ערכית על
+      השפה ו-$\det J_g=0$ בראשית.
+    answer: >-
+      אם $A\subseteq\mathbb{R}^n$ פתוחה, $g:A\to\mathbb{R}^n$ חד-חד-ערכית ו-$C^1$ עם $\det J_g\ne0$ על $A$, ו-$f$
+      אינטגרבילית על $g(A)$, אז $\int_{g(A)}f=\int_A (f\circ g)|\det J_g|$. (א) הדטרמיננטה מודדת נפח מכוון
+      והשליליות מציינת רק היפוך כיוון (כמו $T(u,v)=(v,u)$ שבה $\det T=-1$ ושטח ריבוע היחידה נשאר $1$). (ב) מפעילים
+      את המשפט על $(0,R)\times(0,2\pi)$, והשפות החסרות משני הצדדים בעלות תכולה אפס ולכן אינן משנות אף אינטגרל.
+    solution:
+      - kind: theorem
+        text: >-
+          משפט החלפת המשתנים (משפט 9.6.2): תהי $A\subseteq\mathbb{R}^n$ פתוחה, $g:A\to\mathbb{R}^n$ העתקה $C^1$
+          חד-חד-ערכית עם $\det J_g(x)\ne0$ לכל $x\in A$, ו-$f$ אינטגרבילית על $g(A)$. אז
+          $\int_{g(A)}f(y)\,dy=\int_A f(g(x))\,|\det J_g(x)|\,dx$.
+      - kind: step
+        text: >-
+          (א) נפח של קבוצה ואינטגרל של פונקציה חיובית על קבוצה הם תמיד אי-שליליים. הסימן של $\det J_g$ מציין רק אם
+          הדיפרנציאל משמר כיוון ($+$) או הופך כיוון ($-$). למשל לשיקוף $T(u,v)=(v,u)$ מתקיים $\det T=-1$, אך
+          $T([0,1]^2)=[0,1]^2$ ושטחו $1=|-1|\cdot 1$, לא $-1$.
+      - kind: step
+        text: >-
+          (ב) בוחרים את המלבן הפתוח $A=(0,R)\times(0,2\pi)\subseteq K=[0,R]\times[0,2\pi]$. על $A$ ההעתקה הקוטבית
+          $g(r,\theta)=(r\cos\theta,r\sin\theta)$ היא $C^1$, חד-חד-ערכית ובעלת $\det J_g=r>0$.
+      - kind: step
+        text: >-
+          ההפרש $K\setminus A$ (ארבע צלעות המלבן) וההפרש $\overline{B(0,R)}\setminus g(A)$ (הרדיוס $[0,R]\times\{0\}$
+          והמעגל ברדיוס $R$) הם קבוצות בעלות תכולה אפס ב-$\mathbb{R}^2$. לפי טענה 9.6.3, הוספתן אינה משנה את אף אחד
+          משני האינטגרלים.
+      - kind: result
+        text: >-
+          $\int_{g(A)}f=\int_A(f\circ g)|\det J_g|$; הערך המוחלט נדרש כי נפח אי-שלילי (היפוך כיוון אינו הופך שטח
+          לשלילי), והחריגות בקוטביות מרוכזות על קבוצה בעלת תכולה אפס.
+
+  - id: W-9.6-02
+    level: basic
+    objectives: [OBJ-9.6-1]
+    prompt: >-
+      תהי $T(u,v)=(3u-v,\ u+2v)$ העתקה לינארית מ-$\mathbb{R}^2$ ל-$\mathbb{R}^2$.
+
+      (א) חשבו את השטח של המקבילית $T([0,2]\times[0,3])$.
+
+      (ב) חשבו את האינטגרל $\iint_{T([0,1]^2)}(x+y)\,dA$.
+    answer: >-
+      (א) $42$. (ב) $\frac{35}{2}$.
+    solution:
+      - kind: idea
+        text: >-
+          $T$ העתקה לינארית הפיכה, ולכן לפי משפט 9.6.1 היא מכפילה כל שטח ב-$|\det T|$, ומעבירה אינטגרל על $T(R)$
+          לאינטגרל על המלבן $R$ כפול $|\det T|$.
+      - kind: computation
+        text: >-
+          מטריצת $T$ היא $\begin{pmatrix}3&-1\\1&2\end{pmatrix}$, ולכן $\det T = 3\cdot 2 - (-1)\cdot 1 = 7$, ומכאן
+          $|\det T|=7$.
+      - kind: computation
+        text: >-
+          (א) שטח המלבן $[0,2]\times[0,3]$ הוא $2\cdot 3=6$, ולכן לפי משפט 9.6.1(א):
+          $v\big(T([0,2]\times[0,3])\big) = 7\cdot 6 = 42$.
+      - kind: computation
+        text: >-
+          (ב) נציב $x=3u-v$ ו-$y=u+2v$, ונקבל $x+y=4u+v$. לפי משפט 9.6.1(ב) ופוביני:
+          $\iint_{T([0,1]^2)}(x+y)\,dA = 7\int_0^1\int_0^1(4u+v)\,du\,dv = 7\left(\left[2u^2\right]_0^1 + \left[\frac{v^2}{2}\right]_0^1\right) = 7\left(2+\frac12\right)=\frac{35}{2}$.
+      - kind: check
+        text: >-
+          על $[0,1]^2$ הערך הממוצע של $4u+v$ הוא $4\cdot\frac12+\frac12=\frac52$, ושטח $T([0,1]^2)$ הוא $7$, ולכן
+          $7\cdot\frac52=\frac{35}{2}$.
+      - kind: result
+        text: '(א) $42$; (ב) $\frac{35}{2}$.'
+
+  - id: W-9.6-03
+    level: basic
+    objectives: [OBJ-9.6-2]
+    prompt: >-
+      חשבו בקואורדינטות קוטביות את האינטגרל
+      $\iint_D (x^2+y^2)^{3/2}\,dA$, כאשר $D=\{(x,y)\in\mathbb{R}^2: 1\le x^2+y^2\le 4,\ x\ge0,\ y\ge0\}$ היא רבע
+      הטבעת ברביע הראשון.
+    answer: '$\frac{31\pi}{10}$.'
+    solution:
+      - kind: idea
+        text: >-
+          רבע הטבעת $D$ הופכת בקואורדינטות קוטביות למלבן $[1,2]\times[0,\frac\pi2]$, והאינטגרנד $(x^2+y^2)^{3/2}$ הופך
+          ל-$r^3$ (ומוכפל ביעקוביאן $r$).
+      - kind: step
+        text: >-
+          במעבר ל-$x=r\cos\theta$, $y=r\sin\theta$ עם $|\det J|=r$: התחום הוא $1\le r\le 2$ ו-$0\le\theta\le\frac\pi2$
+          (עד כדי השפה בעלת התכולה אפס, טענה 9.6.3).
+      - kind: computation
+        text: >-
+          $\iint_D (x^2+y^2)^{3/2}\,dA = \int_0^{\pi/2}\int_1^2 r^3\cdot r\,dr\,d\theta = \frac\pi2\left[\frac{r^5}{5}\right]_1^2 = \frac\pi2\cdot\frac{32-1}{5}=\frac{31\pi}{10}$.
+      - kind: check
+        text: >-
+          שטח $D$ הוא $\frac14\pi(4-1)=\frac{3\pi}{4}$, ועל $D$ מתקיים $1\le r^3\le 8$, ולכן האינטגרל חייב להיות בין
+          $0.75\pi$ ל-$6\pi$; אכן $3.1\pi$ נמצא בתחום זה.
+      - kind: result
+        text: '$\iint_D (x^2+y^2)^{3/2}\,dA = \frac{31\pi}{10}$.'
+
+  - id: W-9.6-04
+    level: mid
+    objectives: [OBJ-9.6-2, OBJ-9.6-3]
+    prompt: >-
+      חשבו בקואורדינטות גליליות את נפח הגוף הכלוא בין שני הפרבולואידים $z=2(x^2+y^2)$ ו-$z=18-(x^2+y^2)$.
+    answer: '$54\pi$.'
+    solution:
+      - kind: idea
+        text: >-
+          מוצאים את מעגל החיתוך של שני הפרבולואידים כדי לקבוע את טווח $r$, ואז מחשבים את האינטגרל המשולש בגליליות
+          עם $dV=r\,dr\,d\theta\,dz$.
+      - kind: computation
+        text: >-
+          בגליליות שני המשטחים הם $z=2r^2$ ו-$z=18-r^2$. הם נחתכים כאשר $2r^2=18-r^2\iff 3r^2=18\iff r^2=6$, כלומר
+          $r=\sqrt{6}$. לכן התחום הוא $0\le\theta\le 2\pi$, $0\le r\le\sqrt{6}$, $2r^2\le z\le 18-r^2$.
+      - kind: computation
+        text: >-
+          $V = \int_0^{2\pi}\int_0^{\sqrt{6}}\left(\int_{2r^2}^{18-r^2}dz\right)r\,dr\,d\theta = 2\pi\int_0^{\sqrt{6}}(18-3r^2)r\,dr = 2\pi\left[9r^2-\frac34 r^4\right]_0^{\sqrt{6}}$.
+      - kind: computation
+        text: >-
+          נציב $r^2=6$ ו-$r^4=36$: $V = 2\pi\left(9\cdot 6 - \frac34\cdot 36\right) = 2\pi(54-27) = 54\pi$.
+      - kind: check
+        text: >-
+          גובה הגוף הכולל הוא $18$ ושטח בסיס החיתוך הוא $\pi(\sqrt{6})^2=6\pi$; נפח הגליל החוסם הוא $18\cdot 6\pi=108\pi$,
+          ונפח הגוף בין שני פרבולואידים הוא בדיוק מחצית מנפח הגליל החוסם, $54\pi$!
+      - kind: result
+        text: 'נפח הגוף הוא $54\pi$.'
+
+  - id: W-9.6-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.6-1, OBJ-9.6-2]
+    prompt: >-
+      קבעו לכל טענה אם היא נכונה או לא נכונה, והוכיחו או תנו דוגמה נגדית:
+
+      (א) אם $A\subseteq\mathbb{R}^2$ פתוחה ו-$g:A\to\mathbb{R}^2$ היא $C^1$ עם $\det J_g(x)\ne0$ לכל $x\in A$, אז
+      מתקיים $v(g(A))=\int_A|\det J_g|$ גם בלי להניח ש-$g$ חד-חד-ערכית.
+
+      (ב) ההעתקה $g(u,v)=(u^2-v^2,\ 2uv)$ על הריבוע הפתוח $A=(0,1)\times(0,1)$ מקיימת את כל הנחות משפט החלפת
+      המשתנים (משפט 9.6.2).
+    answer: >-
+      (א) לא נכון: $g(r,\theta)=(r\cos\theta,r\sin\theta)$ על $(0,1)\times(0,4\pi)$ מכסה את העיגול פעמיים, ולכן
+      $\int_A|\det J_g|=2\pi\ne\pi=v(g(A))$. (ב) נכון: $g\in C^1$, $\det J_g=4(u^2+v^2)>0$, ו-$g$ חד-חד-ערכית על
+      הרביע הראשון הפתוח.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) בונים העתקה חלקה עם יעקוביאן חיובי המכסה את אותה תמונה פעמיים. ב-(ב) בודקים את שלוש ההנחות של משפט
+          9.6.2 — חלקות, אי-התאפסות היעקוביאן וחד-חד-ערכיות על $(0,1)^2$.
+      - kind: step
+        text: >-
+          (א) **לא נכון.** נבחר $A=(0,1)\times(0,4\pi)$ ו-$g(r,\theta)=(r\cos\theta,r\sin\theta)$. אז $g\in C^1(A)$
+          ו-$\det J_g(r,\theta)=r>0$ לכל $(r,\theta)\in A$. התמונה היא העיגול המנוקב $g(A)=B(0,1)\setminus\{(0,0)\}$
+          ששטחו $v(g(A))=\pi$, אך $\int_A|\det J_g|=\int_0^{4\pi}\int_0^1 r\,dr\,d\theta = 4\pi\cdot\frac12 = 2\pi\ne\pi$.
+      - kind: step
+        text: >-
+          (ב) **נכון.** רכיבי $g(u,v)=(u^2-v^2,2uv)$ הם פולינומים, ולכן $g\in C^1(A)$. מטריצת יעקובי היא
+          $J_g(u,v)=\begin{pmatrix}2u&-2v\\2v&2u\end{pmatrix}$, ולכן $\det J_g(u,v)=4(u^2+v^2)>0$ לכל $(u,v)\in A$.
+      - kind: step
+        text: >-
+          נבדוק חד-חד-ערכיות על $A=(0,1)^2$: נניח $g(u,v)=(x,y)$. אז $x^2+y^2=(u^2-v^2)^2+4u^2v^2=(u^2+v^2)^2$, ולכן
+          $u^2+v^2=\sqrt{x^2+y^2}$. בחיבור ובחיסור עם $u^2-v^2=x$ נקבל $u^2=\frac{\sqrt{x^2+y^2}+x}{2}$ ו-$v^2=\frac{\sqrt{x^2+y^2}-x}{2}$.
+          מאחר ש-$u>0$ ו-$v>0$ על $A$, הזוג $(u,v)$ נקבע ביחידות, כלומר $g$ חד-חד-ערכית על $A$.
+      - kind: result
+        text: '(א) לא נכון (דוגמת נגד קוטבית על $(0,1)\times(0,4\pi)$); (ב) נכון.'
+
+  - id: W-9.6-06
+    level: mid
+    objectives: [OBJ-9.6-2, OBJ-9.6-3]
+    prompt: >-
+      יהי $B_R=\{(x,y,z)\in\mathbb{R}^3: x^2+y^2+z^2\le R^2\}$ הכדור ברדיוס $R>0$. חשבו את
+      $\iiint_{B_R} z^2\,dV$ בשתי דרכים:
+
+      (א) ישירות בקואורדינטות כדוריות;
+
+      (ב) באמצעות סימטריה של הכדור מתוך חישוב $\iiint_{B_R}(x^2+y^2+z^2)\,dV$.
+    answer: '$\frac{4\pi R^5}{15}$.'
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) מציבים $z=r\cos\varphi$ ו-$dV=r^2\sin\varphi\,dr\,d\varphi\,d\theta$ ומפרידים משתנים. ב-(ב) מנצלים את
+          הסימטריה $\iiint_{B_R}x^2=\iiint_{B_R}y^2=\iiint_{B_R}z^2$ ומחלקים את $\iiint_{B_R}r^2\,dV$ ב-$3$.
+      - kind: computation
+        text: >-
+          (א) בכדוריות: $\iiint_{B_R}z^2\,dV = \int_0^{2\pi}\int_0^\pi\int_0^R (r\cos\varphi)^2 r^2\sin\varphi\,dr\,d\varphi\,d\theta = \left(\int_0^{2\pi}d\theta\right)\left(\int_0^\pi\cos^2\varphi\sin\varphi\,d\varphi\right)\left(\int_0^R r^4\,dr\right)$.
+      - kind: computation
+        text: >-
+          $\int_0^\pi\cos^2\varphi\sin\varphi\,d\varphi = \left[-\frac{\cos^3\varphi}{3}\right]_0^\pi = \frac13 - \left(-\frac13\right)=\frac23$,
+          ולכן התוצאה היא $2\pi\cdot\frac23\cdot\frac{R^5}{5}=\frac{4\pi R^5}{15}$.
+      - kind: computation
+        text: >-
+          (ב) מהחלפת משתנים לינארית (החלפת צירים, $|\det|=1$), האינטגרלים של $x^2$, $y^2$ ו-$z^2$ על $B_R$ שווים, ולכן
+          $\iiint_{B_R}z^2\,dV = \frac13\iiint_{B_R}(x^2+y^2+z^2)\,dV = \frac13\int_0^{2\pi}\int_0^\pi\int_0^R r^4\sin\varphi\,dr\,d\varphi\,d\theta = \frac13\cdot 2\pi\cdot 2\cdot\frac{R^5}{5}=\frac{4\pi R^5}{15}$.
+      - kind: result
+        text: 'בשתי הדרכים מתקבל $\iiint_{B_R}z^2\,dV=\frac{4\pi R^5}{15}$.'
+
+  - id: W-9.6-07
+    level: mid
+    objectives: [OBJ-9.6-1]
+    prompt: >-
+      חשבו את האינטגרל
+      $\iint_T \cos\left(\frac{y-x}{y+x}\right)dA$, כאשר $T$ הוא הטרפז שקודקודיו $(1,0)$, $(2,0)$, $(0,2)$ ו-$(0,1)$.
+    answer: '$\frac32\sin(1)$.'
+    solution:
+      - kind: idea
+        text: >-
+          הביטוי בתוך הקוסינוס ושתי הצלעות המקבילות $x+y=1$, $x+y=2$ מציעים את ההחלפה הלינארית $u=y-x$, $v=y+x$.
+      - kind: step
+        text: >-
+          נציב $u=y-x$ ו-$v=y+x$. בחילוץ המשתנים הישנים נקבל $g(u,v)=(x,y)=\left(\frac{v-u}{2},\frac{v+u}{2}\right)$,
+          עם $\det J_g = \det\begin{pmatrix}-\frac12&\frac12\\\frac12&\frac12\end{pmatrix}=-\frac12$, ולכן $|\det J_g|=\frac12$.
+      - kind: step
+        text: >-
+          נמצא את התחום החדש $S=g^{-1}(T)$: התנאים $1\le x+y\le 2$, $x\ge0$, $y\ge0$ הופכים ל-$1\le v\le 2$, $v-u\ge0$
+          ו-$v+u\ge0$, כלומר $1\le v\le 2$ ו-$-v\le u\le v$.
+      - kind: computation
+        text: >-
+          לפי משפט 9.6.1 ופוביני:
+          $\iint_T\cos\left(\frac{y-x}{y+x}\right)dA = \int_1^2\left(\int_{-v}^v \cos\left(\frac{u}{v}\right)\cdot\frac12\,du\right)dv = \frac12\int_1^2\left[v\sin\left(\frac{u}{v}\right)\right]_{-v}^v dv$.
+      - kind: computation
+        text: >-
+          האינטגרל הפנימי נותן $v(\sin 1 - \sin(-1)) = 2v\sin 1$, ולכן
+          $\frac12\int_1^2 2v\sin(1)\,dv = \sin(1)\left[\frac{v^2}{2}\right]_1^2 = \frac32\sin(1)$.
+      - kind: check
+        text: >-
+          שטח הטרפז $T$ הוא $\frac12(2^2-1^2)=\frac32$, ועל $T$ מתקיים $\cos 1\le\cos\frac{u}{v}\le 1$, ולכן האינטגרל
+          בין $\frac32\cos 1\approx 0.81$ ל-$\frac32=1.5$; אכן $\frac32\sin 1\approx 1.262$.
+      - kind: result
+        text: '$\iint_T \cos\left(\frac{y-x}{y+x}\right)dA = \frac32\sin(1)$.'
+
+  - id: W-9.6-08
+    level: exam
+    qualitative: true
+    objectives: [OBJ-9.6-1, OBJ-9.6-3]
+    prompt: >-
+      (א) הוכיחו בעזרת החלפת משתנים לינארית (משפט 9.6.1) את הנוסחה לשטח האליפסה
+      $D_{a,b}=\left\{(x,y): \frac{x^2}{a^2}+\frac{y^2}{b^2}\le 1\right\}$ ($a,b>0$).
+
+      (ב) השתמשו באותו עיקרון כדי לחשב את נפח הפירמידה (הסימפלקס התלת-ממדי)
+      $\Delta_{a,b,c}=\left\{(x,y,z)\in\mathbb{R}^3: x,y,z\ge 0,\ \frac{x}{a}+\frac{y}{b}+\frac{z}{c}\le 1\right\}$
+      ($a,b,c>0$).
+    answer: >-
+      (א) $v(D_{a,b})=\pi ab$. (ב) $v(\Delta_{a,b,c})=\frac{abc}{6}$.
+    solution:
+      - kind: idea
+        text: >-
+          מתיחה לינארית לאורך הצירים מחזירה את שני התחומים לצורות יחידה קנוניות (עיגול היחידה וסימפלקס היחידה),
+          וכופלת את השטח/הנפח ב-$|\det T|$.
+      - kind: step
+        text: >-
+          (א) נגדיר $T(u,v)=(au,bv)$. זו העתקה לינארית הפיכה עם $|\det T|=ab>0$, והיא מעתיקה את עיגול היחידה
+          $B_1=\{u^2+v^2\le 1\}$ על האליפסה $D_{a,b}$. לפי משפט 9.6.1(א): $v(D_{a,b})=ab\,v(B_1)=\pi ab$.
+      - kind: step
+        text: >-
+          (ב) נגדיר $S(u,v,w)=(au,bv,cw)$, עם $|\det S|=abc>0$. תחת $S$ הסימפלקס הסטנדרטי
+          $\Delta_1=\{(u,v,w): u,v,w\ge0,\ u+v+w\le 1\}$ עובר על $\Delta_{a,b,c}$, ולכן $v(\Delta_{a,b,c})=abc\,v(\Delta_1)$.
+      - kind: computation
+        text: >-
+          נחשב את $v(\Delta_1)$ לפי משפט פוביני:
+          $v(\Delta_1)=\int_0^1\int_0^{1-u}\left(\int_0^{1-u-v}dw\right)dv\,du = \int_0^1\int_0^{1-u}(1-u-v)\,dv\,du = \int_0^1\frac{(1-u)^2}{2}\,du = \left[-\frac{(1-u)^3}{6}\right]_0^1 = \frac16$.
+      - kind: check
+        text: >-
+          לפירמידה משולשת שבסיסה משולש ישר-זווית בשטח $B=\frac12 ab$ וגובהה $h=c$, הנוסחה הגאומטרית $\frac13 Bh$
+          נותנת $\frac13\cdot\frac12 ab\cdot c=\frac{abc}{6}$ — התאמה מלאה.
+      - kind: result
+        text: '(א) $v(D_{a,b})=\pi ab$; (ב) $v(\Delta_{a,b,c})=\frac{abc}{6}$.'
+
+  - id: W-9.6-09
+    level: exam
+    objectives: [OBJ-9.6-2, OBJ-9.6-3]
+    prompt: >-
+      יהי $K$ הגוף הכלוא בתוך הכדור $x^2+y^2+z^2\le 2z$ ומעל החרוט $z=\sqrt{x^2+y^2}$.
+
+      (א) בטאו את נפח $K$ כאינטגרל משולש בקואורדינטות כדוריות וחשבו אותו.
+
+      (ב) בדקו את התוצאה באמצעות חישוב עצמאי בקואורדינטות גליליות.
+    answer: '$v(K)=\pi$.'
+    solution:
+      - kind: idea
+        text: >-
+          הכדור $x^2+y^2+(z-1)^2\le 1$ עובר דרך הראשית, ולכן בכדוריות משוואתו פשוטה במיוחד ($r\le 2\cos\varphi$) והחרוט
+          הוא $\varphi\le\frac\pi4$; בגליליות החיתוך מתקבל ב-$r=1$.
+      - kind: step
+        text: >-
+          (א) בכדוריות: $x^2+y^2+z^2\le 2z \iff r^2\le 2r\cos\varphi \iff 0\le r\le 2\cos\varphi$, והחרוט
+          $z\ge\sqrt{x^2+y^2}$ הוא $\cos\varphi\ge\sin\varphi \iff 0\le\varphi\le\frac\pi4$ (כאשר $0\le\theta\le 2\pi$).
+      - kind: computation
+        text: >-
+          $v(K)=\int_0^{2\pi}\int_0^{\pi/4}\int_0^{2\cos\varphi}r^2\sin\varphi\,dr\,d\varphi\,d\theta = 2\pi\int_0^{\pi/4}\frac{8\cos^3\varphi}{3}\sin\varphi\,d\varphi = \frac{16\pi}{3}\left[-\frac{\cos^4\varphi}{4}\right]_0^{\pi/4} = \frac{4\pi}{3}\left(1-\frac14\right)=\pi$.
+      - kind: step
+        text: >-
+          (ב) בגליליות: הכדור הוא $r^2+(z-1)^2\le 1$ והחרוט הוא $z=r$. הם נחתכים כאשר $r^2+(r-1)^2=1\iff 2r^2-2r=0$,
+          כלומר $r=1$ (בגובה $z=1$). לכן $0\le r\le 1$ ו-$r\le z\le 1+\sqrt{1-r^2}$.
+      - kind: computation
+        text: >-
+          $v(K)=\int_0^{2\pi}\int_0^1\left(1+\sqrt{1-r^2}-r\right)r\,dr\,d\theta = 2\pi\left(\left[\frac{r^2}{2}\right]_0^1 + \left[-\frac13(1-r^2)^{3/2}\right]_0^1 - \left[\frac{r^3}{3}\right]_0^1\right) = 2\pi\left(\frac12+\frac13-\frac13\right)=\pi$.
+      - kind: result
+        text: 'שתי השיטות נותנות $v(K)=\pi$.'
+
+  - id: W-9.6-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-9.6-1, OBJ-9.6-2]
+    prompt: >-
+      יהי $D=\{(x,y)\in\mathbb{R}^2: x\ge 0,\ y\ge 0,\ \sqrt{x}+\sqrt{y}\le 1\}$ המשולש העקום ברביע הראשון.
+
+      (א) בעזרת ההחלפה הלא-לינארית $g(u,v)=(u^2,v^2)$, הסבירו בקפידה מדוע מותר להפעיל את משפט החלפת המשתנים על אף
+      ש-$\det J_g$ מתאפס על הצירים $u=0$ ו-$v=0$.
+
+      (ב) חשבו את שטח התחום $D$ באמצעות ההחלפה הזו, ובדקו את התוצאה ישירות במשפט פוביני.
+    answer: >-
+      (א) מפעילים את משפט 9.6.2 על המשולש הפתוח $A=\{u>0,v>0,u+v<1\}$ שבו $g$ היא $C^1$, חד-חד-ערכית ו-$\det J_g=4uv>0$;
+      השפות משני הצדדים בעלות תכולה אפס (טענה 9.6.3). (ב) $v(D)=\frac16$.
+    solution:
+      - kind: idea
+        text: >-
+          $g(u,v)=(u^2,v^2)$ הופכת את העקומה $\sqrt{x}+\sqrt{y}=1$ לישר $u+v=1$, ומעבירה את המשולש הפתוח
+          $A=\{u>0,v>0,u+v<1\}$ דיפאומורפית על פנים $D$.
+      - kind: step
+        text: >-
+          (א) על המשולש הפתוח $A=\{(u,v): u>0,\ v>0,\ u+v<1\}$: ההעתקה $g(u,v)=(u^2,v^2)$ היא $C^1$, חד-חד-ערכית (כי
+          $u,v>0$ ולכן ההופכית $u=\sqrt{x},v=\sqrt{y}$ יחידה), ומטריצת יעקובי שלה היא $\operatorname{diag}(2u,2v)$
+          שדטרמיננטתה $\det J_g(u,v)=4uv>0$ בכל נקודה ב-$A$.
+      - kind: step
+        text: >-
+          שפת המשולש $\partial A$ ושפת התחום $\partial D$ (שני קטעים וגרף הפונקציה הרציפה $y=(1-\sqrt{x})^2$) הן קבוצות
+          בעלות תכולה אפס. לפי טענה 9.6.3, הוצאת הצירים שבהם $\det J_g=0$ אינה משנה את אף אחד מהאינטגרלים.
+      - kind: computation
+        text: >-
+          (ב) $v(D)=\iint_A 4uv\,du\,dv = \int_0^1 4u\left(\int_0^{1-u}v\,dv\right)du = \int_0^1 2u(1-u)^2\,du = 2\int_0^1(u-2u^2+u^3)\,du = 2\left(\frac12-\frac23+\frac14\right)=\frac16$.
+      - kind: check
+        text: >-
+          בדיקה ישירה לפי פוביני: $v(D)=\int_0^1(1-\sqrt{x})^2\,dx = \int_0^1(1-2x^{1/2}+x)\,dx = 1-\frac43+\frac12=\frac16$.
+      - kind: result
+        text: 'ההנחות מתקיימות על $A$ והשפה בעלת תכולה אפס; $v(D)=\frac16$.'
+
+challenge:
+  - id: W-9.6-c1
+    stars: 1
+    objectives: [OBJ-9.6-1]
+    prompt: >-
+      נניח שמשפט החלפת המשתנים כבר ידוע על כל קבוצה קומפקטית בעלת נפח $K\subseteq S$, כלומר
+      $\int_{g(K)}f=\int_K(f\circ g)|\det J_g|$. תהי $S\subseteq\mathbb{R}^n$ קבוצה **פתוחה**, חסומה ובעלת נפח,
+      ותהי $g:S\to\mathbb{R}^n$ העתקה $C^1$, חד-חד-ערכית עם $\det J_g(x)\ne0$ על $S$ ו-$|\det J_g|$ חסומה על $S$, כך
+      ש-$g(S)$ חסומה ובעלת נפח. הוכיחו שלכל פונקציה אינטגרבילית $f:g(S)\to\mathbb{R}$ מתקיים
+      $\int_{g(S)}f=\int_S(f\circ g)|\det J_g|$.
+    answer: >-
+      בונים סדרה עולה של קבוצות קומפקטיות בעלות נפח $K_m\uparrow S$ (איחודי קוביות שריג דיאדיות המוכלות ב-$S$),
+      מוכיחים ש-$v(S\setminus K_m)\to 0$ ו-$v(g(S)\setminus g(K_m))\to 0$ מתוך כך ש-$\partial S$ ו-$\partial g(S)$
+      בעלות תכולה אפס, ועוברים לגבול $m\to\infty$ בשוויון $\int_{g(K_m)}f=\int_{K_m}(f\circ g)|\det J_g|$.
+    solution:
+      - kind: idea
+        text: >-
+          "ממלאים" את הקבוצה הפתוחה $S$ מבפנים בסדרה עולה של איחודים סופיים של קוביות סגורות $K_m\subseteq S$,
+          משתמשים בכך ששפות $S$ ו-$g(S)$ הן קומפקטיות ממידה אפס (לכן בעלות תכולה אפס), ומעבירים את השוויון לגבול.
+      - kind: step
+        text: >-
+          לכל $m\in\mathbb{N}$ נחלק את $\mathbb{R}^n$ לקוביות סגורות שצלען $2^{-m}$ (שריג דיאדי), ונגדיר $K_m$ כאיחוד
+          כל הקוביות הסגורות בשריג ה-$m$-י המוכלות במלואן בתוך $S$. מאחר ש-$S$ חסומה, $K_m$ היא איחוד סופי של תיבות
+          ולכן קומפקטית ובעלת נפח, $K_1\subseteq K_2\subseteq\dots\subseteq S$, וכל נקודה $x\in S$ נמצאת בפנים של
+          $K_m$ עבור $m$ גדול מספיק (כי $S$ פתוחה), כך ש-$\bigcup_{m=1}^\infty K_m^\circ = S$.
+      - kind: step
+        text: >-
+          נראה ש-$v(S\setminus K_m)\to 0$: מאחר ש-$S$ חסומה ובעלת נפח, $\partial S$ קומפקטית וממידה אפס ולכן בעלת תכולה
+          אפס (שיעור 9.2). לכל $\varepsilon>0$ קיימות תיבות פתוחות $U_1,\dots,U_r$ המכסות את $\partial S$ עם
+          $\sum v(U_j)<\varepsilon$. הקבוצה $F=\overline{S}\setminus\bigcup U_j\subseteq S$ קומפקטית וזרה ל-$\partial S$,
+          ולכן המרחק $\delta=\operatorname{dist}(F,\partial S)$ חיובי. כאשר קוטר קוביית שריג $\sqrt{n}\,2^{-m}<\delta$,
+          כל קובייה שחותכת את $F$ מוכלת ב-$S$ ולכן ב-$K_m$, ומכאן $S\setminus K_m\subseteq\bigcup U_j$ ו-$v(S\setminus K_m)<\varepsilon$.
+      - kind: step
+        text: >-
+          נראה ש-$v(g(S)\setminus g(K_m))\to 0$: לפי משפט הפונקציה ההפוכה (שיעור 7.1), $g(S)$ פתוחה ו-$g$ הומיאומורפיזם
+          מ-$S$ על $g(S)$. בדומה לשלב הקודם, לכל $\varepsilon>0$ קיימת קבוצה קומפקטית בעלת נפח $L\subseteq g(S)$ עם
+          $v(g(S)\setminus L)<\varepsilon$. הקבוצה $g^{-1}(L)\subseteq S$ קומפקטית ומכוסה על ידי הכיסוי הפתוח העולה
+          $\{K_m^\circ\}$, ולכן מקומפקטיות קיים $m_0$ כך שלכל $m\ge m_0$ מתקיים $g^{-1}(L)\subseteq K_m$, כלומר
+          $L\subseteq g(K_m)\subseteq g(S)$, ומכאן $v(g(S)\setminus g(K_m))\le v(g(S)\setminus L)<\varepsilon$.
+      - kind: computation
+        text: >-
+          יהיו $M=\sup_{g(S)}|f|<\infty$ ו-$C=\sup_S|\det J_g|<\infty$. לכל $m$ מתקיים לפי ההנחה
+          $\int_{g(K_m)}f=\int_{K_m}(f\circ g)|\det J_g|$. בנוסף,
+          $\left|\int_{g(S)}f-\int_{g(K_m)}f\right|\le M\,v(g(S)\setminus g(K_m))\to 0$,
+          ו-$\left|\int_S(f\circ g)|\det J_g|-\int_{K_m}(f\circ g)|\det J_g|\right|\le MC\,v(S\setminus K_m)\to 0$
+          (אינטגרביליות $(f\circ g)|\det J_g|$ על $S$ נובעת ממשפט לבג, כי $g$ ו-$g^{-1}$ מעתיקות קבוצות ממידה אפס
+          לקבוצות ממידה אפס).
+      - kind: result
+        text: >-
+          במעבר לגבול $m\to\infty$ שני הצדדים שואפים לאותו גבול, ולכן $\int_{g(S)}f=\int_S(f\circ g)|\det J_g|$.
+    source:
+      name: 'J. Lebl, Basic Analysis II, Section 10.7'
+      year: 2026
+      problem: 'Exercise 10.7.6'
+      url: 'https://www.jirka.org/ra/html/sec_mvchangeofvars.html#ex-10-7-6'
+      verified: '2026-12-09'
+      adapted: true
+
+  - id: W-9.6-c2
+    stars: 1
+    objectives: [OBJ-9.6-2, OBJ-9.6-3]
+    prompt: >-
+      התבוננו במשטח המוגדר בקואורדינטות כדוריות על ידי המשוואה $r = 8\sin\varphi$ ($0\le\varphi\le\pi$,
+      $0\le\theta\le 2\pi$).
+
+      (א) זהו ותארו גאומטרית את הגוף $E$ הכלוא בתוך המשטח הזה (היעזרו במעבר לקואורדינטות גליליות $(\rho,z)$ בחתך
+      בזווית $\theta$ קבועה).
+
+      (ב) חשבו בקואורדינטות כדוריות את נפח הגוף $v(E)$ (אפשר להשתמש בזהות
+      $\sin^4\varphi=\frac38-\frac12\cos 2\varphi+\frac18\cos 4\varphi$).
+    answer: >-
+      (א) טורוס ללא חור מרכזי ("טורוס קרני") הנוצר מסיבוב עיגול ברדיוס $4$ שמרכזו במרחק $4$ מציר $z$ סביב ציר $z$.
+      (ב) $v(E)=128\pi^2$.
+    solution:
+      - kind: idea
+        text: >-
+          ב-(א) כופלים את $r=8\sin\varphi$ ב-$r$ כדי לעבור ל-$\rho^2+z^2=8\rho$ ולהשלים לריבוע. ב-(ב) מציבים את הגבול
+          $0\le r\le 8\sin\varphi$ באינטגרל הכדורי $\iiint r^2\sin\varphi\,dr\,d\varphi\,d\theta$.
+      - kind: step
+        text: >-
+          (א) נסמן $\rho=\sqrt{x^2+y^2}=r\sin\varphi$ (המרחק מציר $z$). מאחר ש-$r^2=\rho^2+z^2$, הכפלת $r=8\sin\varphi$
+          ב-$r$ נותנת $\rho^2+z^2=8\rho$, ובהשלמה לריבוע: $(\rho-4)^2+z^2=16$.
+      - kind: step
+        text: >-
+          בחצי-מישור $\theta$ קבוע זהו מעגל ברדיוס $4$ שמרכזו ב-$(\rho,z)=(4,0)$ והוא משיק לציר $z$ בראשית. סיבוב
+          העיגול הזה סביב ציר $z$ ($0\le\theta\le 2\pi$) יוצר טורוס שסגור בראשית ("טורוס קרני").
+      - kind: computation
+        text: >-
+          (ב) בכדוריות הגוף $E$ הוא $0\le\theta\le 2\pi$, $0\le\varphi\le\pi$, $0\le r\le 8\sin\varphi$:
+          $v(E)=\int_0^{2\pi}\int_0^\pi\int_0^{8\sin\varphi}r^2\sin\varphi\,dr\,d\varphi\,d\theta = 2\pi\int_0^\pi\frac{(8\sin\varphi)^3}{3}\sin\varphi\,d\varphi = \frac{1024\pi}{3}\int_0^\pi\sin^4\varphi\,d\varphi$.
+      - kind: computation
+        text: >-
+          מהזהות $\sin^4\varphi=\frac38-\frac12\cos 2\varphi+\frac18\cos 4\varphi$:
+          $\int_0^\pi\sin^4\varphi\,d\varphi = \left[\frac38\varphi-\frac14\sin 2\varphi+\frac{1}{32}\sin 4\varphi\right]_0^\pi = \frac{3\pi}{8}$.
+      - kind: computation
+        text: >-
+          נכפיל: $v(E)=\frac{1024\pi}{3}\cdot\frac{3\pi}{8} = 128\pi^2$.
+      - kind: check
+        text: >-
+          בדיקה עצמאית (משפט פאפוס): העיגול המסתובב בעל שטח $\pi\cdot 4^2=16\pi$, ומרכזו עובר מעגל שאורכו
+          $2\pi\cdot 4=8\pi$; המכפלה $16\pi\cdot 8\pi=128\pi^2$ מתאימה במדויק!
+      - kind: result
+        text: 'הגוף הוא טורוס קרני ברדיוס צינור $4$, ונפחו $v(E)=128\pi^2$.'
+    source:
+      name: 'J. Feldman, A. Rechnitzer & E. Yeager, CLP-3 Multivariable Calculus, Section 3.7'
+      year: 2023
+      problem: 'Exercise 26'
+      url: 'https://personal.math.ubc.ca/~CLP/CLP3/clp_3_mc/sec_spherical.html#ex-26'
+      verified: '2026-12-09'
+      adapted: true

@@ -1,0 +1,7 @@
+---
+/** Lesson 9.4 figure: <Spread figure={JordanVolume} figureProps={{ mode, preset, presets, n, boxSize, dx, tasks }}>. */
+import JordanVolume, { type JordanVolumeProps } from './JordanVolume';
+type Props = JordanVolumeProps;
+---
+
+<JordanVolume client:visible {...Astro.props} />

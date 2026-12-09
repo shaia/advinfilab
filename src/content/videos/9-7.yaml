@@ -1,0 +1,24 @@
+- id: v-9-7-sard
+  youtubeId: H8no5s_GEks
+  title: "What is zero Jordan measure? Explained with integrals, rectangular coverings, and Sard's theorem"
+  channel: 'Calculus with Fruits'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 16
+  why: >-
+    המחשה גאומטרית של מידת ז׳ורדן אפס, כיסויים במלבנים ורעיון ההוכחה של משפט סארד במימדים שווים — כיצד הדיפרנציאל
+    המנוון מועך קובייה קטנה לפרוסה דקה שהנפח שלה קטן ביחס ל-$s^n$.
+  verified: '2026-12-09'
+- id: v-9-7-pou
+  youtubeId: PXLiANxb48w
+  title: 'Basic Topology 14 | Partition of Unity'
+  channel: 'The Bright Side of Mathematics'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 18
+  why: >-
+    הגדרה ברורה ובנייה מודרכת של חלוקת יחידה הכפופה לכיסוי פתוח, תוך הדגשת ההבדל בין התומך (הסגור) לבין קבוצת
+    אי-ההתאפסות, משמעות הסופיות המקומית והחלוקה בסכום הבליטות.
+  verified: '2026-12-09'

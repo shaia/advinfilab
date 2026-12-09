@@ -1,0 +1,24 @@
+- id: v-9-6-technion
+  youtubeId: TsUb-1RDiv0
+  title: 'חדו"א 2 - הרצאה 32 - אינטגרלים כפולים, החלפת משתנים'
+  channel: 'הטכניון - מכון טכנולוגי לישראל'
+  lang: he
+  captions: [he]
+  start: 0
+  minutes: 44
+  why: >-
+    הרצאה מלאה בעברית על משפט החלפת המשתנים באינטגרלים כפולים: משמעות היעקוביאן כגורם שינוי שטח, מעבר לקואורדינטות
+    קוטביות וחישובי אינטגרלים ונפחים — מקביל לניסוח המשפט ולדוגמאות השיעור.
+  verified: '2026-12-09'
+- id: v-9-6-bazett
+  youtubeId: wUF-lyyWpUc
+  title: 'Change of Variables & The Jacobian | Multi-variable Integration'
+  channel: 'Dr. Trefor Bazett'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 10
+  why: >-
+    הסבר חזותי תמציתי של מטריצת יעקובי והערך המוחלט של הדטרמיננטה כגורם שינוי השטח של תא קטן תחת העתקה לא-לינארית —
+    משלים ישירות את איור 9.6א ואת הגזירה הגאומטרית של המשפט.
+  verified: '2026-12-09'

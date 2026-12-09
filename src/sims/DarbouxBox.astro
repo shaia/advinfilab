@@ -1,0 +1,7 @@
+---
+/** Lesson 9.1 figure: <Spread figure={DarbouxBox} figureProps={{ mode, preset, presets, nx, ny, n1, m1, n2, m2, tasks }}>. */
+import DarbouxBox, { type DarbouxBoxProps } from './DarbouxBox';
+type Props = DarbouxBoxProps;
+---
+
+<DarbouxBox client:visible {...Astro.props} />

@@ -1,0 +1,7 @@
+---
+/** Lesson 9.7 figure: <Spread figure={SardUnity} figureProps={{ mode, preset, presets, s, atCritical, pouPreset, pouPresets, showCorner, x0, tasks }}>. */
+import SardUnity, { type SardUnityProps } from './SardUnity';
+type Props = SardUnityProps;
+---
+
+<SardUnity client:visible {...Astro.props} />

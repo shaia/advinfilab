@@ -1,0 +1,24 @@
+- id: v-9-4-jordan
+  youtubeId: 3qjMLsNKrJ8
+  title: 'Connecting the Jordan measure with the Riemann integral - Part 1'
+  channel: 'Ch-35: IIT Madras: Metallurgical and Others'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 21
+  why: >-
+    קשר ישיר בין מידת ז׳ורדן (נפח של קבוצה חסומה) לבין אינטגרל רימן של הפונקציה המציינת $\chi_C$, כולל פרשנות
+    סכומי דרבו דרך תת-תיבות פנים ותת-תיבות שפה והקריטריון על שפה ממידה אפס — מקביל להגדרות 9.4.1 ו-9.4.3 ולמשפט 9.4.4.
+  verified: '2026-12-09'
+- id: v-9-4-props
+  youtubeId: XaMXjrUxgsk
+  title: "Riemann Integral Properties from Lebesgue's Criterion, Real Analysis II"
+  channel: 'Dr. Bevin Maultsby'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 44
+  why: >-
+    שימוש במשפט לבג על אינטגרביליות להוכחת תכונות האינטגרל (לינאריות, מונוטוניות, סגירות למכפלות ולאיחודים) והמעבר
+    לאינטגרציה על קבוצות בעלות נפח — מקביל למשפטים 9.4.5–9.4.7.
+  verified: '2026-12-09'

@@ -1,0 +1,24 @@
+- id: v-9-3-anderson
+  youtubeId: Iv4XxGLzCp0
+  title: 'The Lebesgue Criterion for Riemann Integrability'
+  channel: 'Joel Anderson'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 25
+  why: >-
+    הצגה מדויקת ומסודרת של הגדרת התנודה בנקודה $o(f,a)$, הקומפקטיות של $B_\varepsilon$, ושני כיווני ההוכחה של משפט
+    לבג על אינטגרביליות לפי רימן — מקביל להגדרת 9.3.1 ולמשפט 9.3.3.
+  verified: '2026-12-09'
+- id: v-9-3-maultsby
+  youtubeId: bryxW6Px6W8
+  title: "Lebesgue's Criterion for Riemann Integrability, Real Analysis II"
+  channel: 'Dr. Bevin Maultsby'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 35
+  why: >-
+    הרצאה מעמיקה על קריטריון לבג: פירוק קבוצת האי-רציפות $D_f=\bigcup_k B_{1/k}$, מעבר ממידה אפס לתכולה אפס בעזרת
+    קומפקטיות, ויישומים לפונקציות אינטגרביליות ולא אינטגרביליות.
+  verified: '2026-12-09'

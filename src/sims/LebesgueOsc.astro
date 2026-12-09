@@ -1,0 +1,7 @@
+---
+/** Lesson 9.3 figure: <Spread figure={LebesgueOsc} figureProps={{ mode, preset, presets, ax, ay, delta, n, eps, tasks }}>. */
+import LebesgueOsc, { type LebesgueOscProps } from './LebesgueOsc';
+type Props = LebesgueOscProps;
+---
+
+<LebesgueOsc client:visible {...Astro.props} />

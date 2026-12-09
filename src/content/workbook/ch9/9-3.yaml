@@ -1,0 +1,501 @@
+lesson: '9.3'
+practice:
+  - id: W-9.3-01
+    level: basic
+    qualitative: true
+    objectives: [OBJ-9.3-1]
+    prompt: >-
+      תהי $f:[-1,1]^2\to\mathbb{R}$ מוגדרת על ידי $f(x,y)=x^2+y^2$ כש-$(x,y)\ne(0,0)$ ו-$f(0,0)=2$.
+
+      (א) חשבו את התנודה $o\bigl(f,(0,0)\bigr)$ ואת התנודה $o\bigl(f,(\tfrac12,0)\bigr)$.
+
+      (ב) הסבירו מדוע חישוב התנודה על הכדור המנוקב $B\bigl((0,0),\delta\bigr)\setminus\{(0,0)\}$ היה נותן תוצאה שגויה
+      בהקשר של רציפות.
+    answer: >-
+      (א) $o\bigl(f,(0,0)\bigr)=2$, ו-$o\bigl(f,(\tfrac12,0)\bigr)=0$. (ב) על הכדור המנוקב ההפרש שואף ל-$0$ כי
+      $\lim_{(x,y)\to(0,0)}(x^2+y^2)=0$, אך $f$ אינה רציפה בראשית כי $f(0,0)=2\ne 0$.
+    solution:
+      - kind: definition
+        text: >-
+          לפי הגדרה 9.3.1, $\omega(f,a,\delta)=\sup_{B(a,\delta)\cap Q}f-\inf_{B(a,\delta)\cap Q}f$, ו-$o(f,a)=\lim_{\delta\to 0^+}\omega(f,a,\delta)$.
+          הכדור $B(a,\delta)$ כולל את הנקודה $a$ עצמה.
+      - kind: computation
+        text: >-
+          בנקודה $(0,0)$, לכל $\delta\in(0,1)$: על הכדור $B\bigl((0,0),\delta\bigr)$ מתקיים $f(0,0)=2$ ולכל נקודה אחרת
+          $0<f(x,y)=x^2+y^2<\delta^2<2$. לכן $\sup f=2$ ו-$\inf f=0$, ומכאן $\omega\bigl(f,(0,0),\delta\bigr)=2$ לכל
+          $\delta\in(0,1)$, ו-$o\bigl(f,(0,0)\bigr)=2$.
+      - kind: step
+        text: >-
+          בנקודה $(\frac12,0)$, הפונקציה שווה לפולינום $x^2+y^2$ בסביבה $B\bigl((\frac12,0),\frac14\bigr)$ ולכן רציפה שם;
+          לפי טענה 9.3.2(א), $o\bigl(f,(\tfrac12,0)\bigr)=0$.
+      - kind: step
+        text: >-
+          (ב) אילו הוצאנו את $(0,0)$ מהכדור, הסופרמום על $B\bigl((0,0),\delta\bigr)\setminus\{(0,0)\}$ היה $\delta^2$
+          והאינפימום $0$, כך שההפרש $\delta^2\to 0$. תוצאה כזו הייתה סותרת את השקילות $f$ רציפה ב-$a \iff o(f,a)=0$,
+          כי ל-$f$ יש אי-רציפות סליקה בראשית.
+      - kind: result
+        text: >-
+          $o\bigl(f,(0,0)\bigr)=2$, $o\bigl(f,(\tfrac12,0)\bigr)=0$; הכדור חייב לכלול את $a$ כדי ש-$o(f,a)$ תרגיש את $f(a)$.
+
+  - id: W-9.3-02
+    level: basic
+    objectives: [OBJ-9.3-1]
+    prompt: >-
+      על התיבה $Q=[-2,2]^2$ נגדיר: $f(x,y)=5$ כש-$x>0$ וגם $y>0$, $f(x,y)=-2$ כש-$x<0$, $f(0,0)=7$, ו-$f(x,y)=1$ בכל
+      נקודה אחרת של $Q$.
+
+      חשבו את התנודה של $f$ בכל אחת מהנקודות: (א) $(0,0)$; (ב) $(0,1)$; (ג) $(1,0)$; (ד) $(-1,1)$.
+    answer: >-
+      (א) $o\bigl(f,(0,0)\bigr)=9$; (ב) $o\bigl(f,(0,1)\bigr)=7$; (ג) $o\bigl(f,(1,0)\bigr)=4$; (ד) $o\bigl(f,(-1,1)\bigr)=0$.
+    solution:
+      - kind: idea
+        text: >-
+          לכל נקודה $a$ מוצאים בדיוק אילו מהערכים $\{-2,1,5,7\}$ מופיעים בכל כדור קטן $B(a,\delta)\cap Q$, ומחשבים
+          $\max-\min$.
+      - kind: computation
+        text: >-
+          (א) ב-$a=(0,0)$: כל כדור קטן מכיל את $(0,0)$ (ערך $7$), נקודות ברביע הראשון (ערך $5$), נקודות עם $x<0$ (ערך $-2$)
+          ונקודות עם $x>0,y<0$ (ערך $1$). לכן $\sup=7$, $\inf=-2$, ו-$o\bigl(f,(0,0)\bigr)=7-(-2)=9$.
+      - kind: computation
+        text: >-
+          (ב) ב-$a=(0,1)$: לכל $\delta\in(0,\frac12)$, בכדור $B(a,\delta)$ מתקיים $y>0$ ואין את $(0,0)$. הערכים המופיעים הם
+          $5$ ($x>0$), $-2$ ($x<0$), ו-$1$ ($x=0,y>0$). לכן $\sup=5$, $\inf=-2$, ו-$o\bigl(f,(0,1)\bigr)=5-(-2)=7$.
+      - kind: computation
+        text: >-
+          (ג) ב-$a=(1,0)$: לכל $\delta\in(0,\frac12)$, בכדור מתקיים $x>0$. הערכים הם $5$ ($y>0$) ו-$1$ ($y\le 0$). לכן
+          $o\bigl(f,(1,0)\bigr)=5-1=4$.
+      - kind: computation
+        text: >-
+          (ד) ב-$a=(-1,1)$: בכדור $B(a,\frac12)$ מתקיים $x<0$, ולכן $f\equiv -2$ קבועה שם, ומכאן $o\bigl(f,(-1,1)\bigr)=0$.
+      - kind: result
+        text: >-
+          $o\bigl(f,(0,0)\bigr)=9$, $o\bigl(f,(0,1)\bigr)=7$, $o\bigl(f,(1,0)\bigr)=4$, $o\bigl(f,(-1,1)\bigr)=0$.
+
+  - id: W-9.3-03
+    level: basic
+    qualitative: true
+    objectives: [OBJ-9.3-2, OBJ-9.3-3]
+    prompt: >-
+      קבעו לכל אחת משלוש הפונקציות הבאות על $Q=[0,1]^2$ האם היא אינטגרבילית לפי רימן, ונמקו בעזרת משפט לבג:
+
+      (א) $f_1(x,y)=1$ כש-$x^2+y^2\le\frac14$, ו-$f_1(x,y)=0$ אחרת;
+
+      (ב) $f_2(x,y)=\frac{1}{x+y}$ כש-$(x,y)\ne(0,0)$, ו-$f_2(0,0)=0$;
+
+      (ג) $f_3(x,y)=1$ כש-$y\in\mathbb{Q}$, ו-$f_3(x,y)=0$ כש-$y\notin\mathbb{Q}$.
+    answer: >-
+      (א) אינטגרבילית ($D_{f_1}$ היא רבע המעגל, גרף של פונקציה רציפה — תכולה אפס). (ב) לא אינטגרבילית (אינה חסומה).
+      (ג) לא אינטגרבילית ($D_{f_3}=Q$ אינה ממידה אפס).
+    solution:
+      - kind: step
+        text: >-
+          (א) $f_1$ חסומה ($0\le f_1\le 1$). קבוצת נקודות האי-רציפות שלה היא רבע המעגל
+          $C=\{(x,\sqrt{\frac14-x^2}):\ 0\le x\le\frac12\}$, שהוא גרף של פונקציה רציפה על קטע סגור ולכן בעל תכולה אפס
+          ומידה אפס (שיעור 9.2). לפי משפט לבג (משפט 9.3.3), $f_1$ אינטגרבילית.
+      - kind: step
+        text: >-
+          (ב) עבור $x=y=\frac1n\in(0,1]$ מתקיים $f_2(\frac1n,\frac1n)=\frac{n}{2}\to\infty$, ולכן $f_2$ **אינה חסומה** על
+          $Q$. אינטגרל רימן מוגדר רק לפונקציות חסומות, ולכן $f_2$ אינה אינטגרבילית (משפט לבג דורש חסימות!).
+      - kind: step
+        text: >-
+          (ג) $f_3$ חסומה, אך לכל $a\in Q$ ולכל $\delta>0$ הכדור $B(a,\delta)\cap Q$ מכיל נקודות עם $y$ רציונלי (ערך $1$)
+          ונקודות עם $y$ אי-רציונלי (ערך $0$), ולכן $o(f_3,a)=1$ בכל $a\in Q$. מכאן $D_{f_3}=Q$, שאינה ממידה אפס, ולפי
+          משפט לבג $f_3$ אינה אינטגרבילית.
+      - kind: result
+        text: >-
+          (א) אינטגרבילית; (ב) לא אינטגרבילית (לא חסומה); (ג) לא אינטגרבילית ($D_{f_3}=Q$).
+
+  - id: W-9.3-04
+    level: mid
+    objectives: [OBJ-9.3-1, OBJ-9.3-3]
+    prompt: >-
+      על התיבה $Q=[-1,1]^2$ נגדיר
+
+      $$
+      f(x,y) = \begin{cases} \dfrac{xy}{x^2+y^2}, & (x,y)\ne(0,0), \\ 0, & (x,y)=(0,0). \end{cases}
+      $$
+
+      (א) הוכיחו ש-$f$ חסומה על $Q$ ומצאו את הערך המדויק של $o\bigl(f,(x,y)\bigr)$ לכל $(x,y)\in Q$.
+
+      (ב) הסיקו ש-$f$ אינטגרבילית לפי רימן על $Q$.
+    answer: >-
+      (א) $|f(x,y)|\le\frac12$; $o\bigl(f,(0,0)\bigr)=1$, ו-$o\bigl(f,(x,y)\bigr)=0$ לכל $(x,y)\ne(0,0)$. (ב) $f$ חסומה
+      ו-$D_f=\{(0,0)\}$ ממידה אפס, לכן אינטגרבילית לפי משפט לבג.
+    solution:
+      - kind: idea
+        text: >-
+          משתמשים באי-שוויון $|xy|\le\frac12(x^2+y^2)$ לחסימה, ומציבים $y=\pm x$ כדי להראות שהערכים $\pm\frac12$ מתקבלים
+          בכל כדור סביב הראשית.
+      - kind: computation
+        text: >-
+          (א) לכל $(x,y)\ne(0,0)$, מ-$(|x|-|y|)^2\ge 0$ נובע $|xy|\le\frac12(x^2+y^2)$, ולכן $-\frac12\le f(x,y)\le\frac12$
+          (וגם $f(0,0)=0\in[-\frac12,\frac12]$). לכן $f$ חסומה על $Q$.
+      - kind: step
+        text: >-
+          מחוץ לראשית, $x^2+y^2>0$ ולכן $f$ רציפה כמנה של פולינומים; לפי טענה 9.3.2(א), $o\bigl(f,(x,y)\bigr)=0$ לכל
+          $(x,y)\ne(0,0)$.
+      - kind: computation
+        text: >-
+          בראשית: לכל $\delta\in(0,1)$, הנקודה $p_+=(\frac{\delta}{2},\frac{\delta}{2})\in B\bigl((0,0),\delta\bigr)\cap Q$
+          מקיימת $f(p_+)=\frac12$, והנקודה $p_-=(\frac{\delta}{2},-\frac{\delta}{2})\in B\bigl((0,0),\delta\bigr)\cap Q$
+          מקיימת $f(p_-)=-\frac12$. מאחר ש-$-\frac12\le f\le\frac12$ בכל $Q$, נקבל $\sup=\frac12$, $\inf=-\frac12$,
+          ו-$\omega\bigl(f,(0,0),\delta\bigr)=\frac12-(-\frac12)=1$ לכל $\delta\in(0,1)$. מכאן $o\bigl(f,(0,0)\bigr)=1$.
+      - kind: step
+        text: >-
+          (ב) $f$ חסומה וקבוצת נקודות האי-רציפות שלה היא $D_f=\{(0,0)\}$ — קבוצה בת נקודה אחת, ולכן ממידה אפס. לפי משפט
+          לבג (משפט 9.3.3), $f$ אינטגרבילית על $Q$.
+      - kind: result
+        text: >-
+          $o\bigl(f,(0,0)\bigr)=1$ ו-$o\bigl(f,(x,y)\bigr)=0$ לכל $(x,y)\ne(0,0)$; $f$ אינטגרבילית על $[-1,1]^2$.
+
+  - id: W-9.3-05
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.3-1, OBJ-9.3-2]
+    prompt: >-
+      תהי $f:Q\to\mathbb{R}$ פונקציה חסומה על תיבה $Q\subseteq\mathbb{R}^n$.
+
+      (א) הוכיחו ישירות מהגדרת התנודה שלכל $\varepsilon>0$ הקבוצה $B_\varepsilon=\{x\in Q:\ o(f,x)\ge\varepsilon\}$ היא
+      קבוצה סגורה.
+
+      (ב) תנו דוגמה לפונקציה חסומה $f:[0,1]^2\to\mathbb{R}$ שבה $D_f=\bigcup_{k=1}^\infty B_{1/k}$ **אינה** סגורה,
+      והסבירו בקצרה למה בכל זאת העובדה שכל $B_\varepsilon$ סגורה מספיקה להוכחת משפט לבג.
+    answer: >-
+      (א) מראים שהמשלים $U_\varepsilon=\{x\in Q:o(f,x)<\varepsilon\}$ פתוח ב-$Q$ על ידי הכדור $B(w,\delta-\|w-x\|)\subseteq B(x,\delta)$.
+      (ב) פונקציית רימן $g(x,y)=t(x)$: $D_g=(\mathbb{Q}\cap[0,1])\times[0,1]$ אינה סגורה, אך לכל $\varepsilon$ הקבוצה
+      $B_\varepsilon$ קומפקטית ובעלת תכולה אפס, וזה בדיוק מה שנדרש לחלוקה סופית אחת.
+    solution:
+      - kind: step
+        text: >-
+          (א) נראה ש-$U_\varepsilon=Q\setminus B_\varepsilon=\{x\in Q:\ o(f,x)<\varepsilon\}$ פתוחה ב-$Q$. תהי $x\in U_\varepsilon$.
+          מאחר ש-$o(f,x)=\inf_{\delta>0}\omega(f,x,\delta)<\varepsilon$, קיים $\delta>0$ כך ש-$\omega(f,x,\delta)<\varepsilon$.
+      - kind: step
+        text: >-
+          לכל $w\in B(x,\delta)\cap Q$, נגדיר $r=\delta-\|w-x\|>0$. מאי-שוויון המשולש $B(w,r)\subseteq B(x,\delta)$, ולכן
+          $o(f,w)\le\omega(f,w,r)\le\omega(f,x,\delta)<\varepsilon$, כלומר $w\in U_\varepsilon$. לכן $B(x,\delta)\cap Q\subseteq U_\varepsilon$.
+      - kind: step
+        text: >-
+          מכאן ש-$U_\varepsilon$ פתוחה ב-$Q$, ולכן המשלים $B_\varepsilon=Q\setminus U_\varepsilon$ סגור ב-$Q$, ומכיוון ש-$Q$
+          סגורה ב-$\mathbb{R}^n$, $B_\varepsilon$ סגורה ב-$\mathbb{R}^n$.
+      - kind: step
+        text: >-
+          (ב) דוגמה: $g(x,y)=t(x)$ על $[0,1]^2$. אז $D_g=(\mathbb{Q}\cap[0,1])\times[0,1]$ אינה סגורה כי הסגור שלה הוא כל
+          $[0,1]^2$. אולם בהוכחת משפט לבג אין צורך לכסות את כל $D_f$ במספר סופי של תיבות — מספיק לכסות כך רק את $B_\eta$
+          הקומפקטית (בעלת תכולה אפס!), ובשאר $Q$ התנודה כבר קטנה מ-$\eta$.
+      - kind: result
+        text: >-
+          $B_\varepsilon$ סגורה (לכן קומפקטית) לכל $\varepsilon>0$; ל-$g(x,y)=t(x)$ הקבוצה $D_g$ אינה סגורה, והסגירות של
+          $B_\eta$ היא שמאפשרת כיסוי סופי וחלוקה אחת.
+
+  - id: W-9.3-06
+    level: mid
+    objectives: [OBJ-9.3-1, OBJ-9.3-3]
+    prompt: >-
+      על $Q=[0,1]^2$ נגדיר את פונקציית הפופקורן הדו-ממדית: $f(x,y)=\frac{1}{q_1 q_2}$ כאשר $x=\frac{p_1}{q_1}\in\mathbb{Q}\cap[0,1]$
+      וגם $y=\frac{p_2}{q_2}\in\mathbb{Q}\cap[0,1]$ בשברים מצומצמים ($q_1,q_2\ge 1$), ו-$f(x,y)=0$ בכל נקודה אחרת של $Q$.
+
+      (א) חשבו את $o\bigl(f,(\tfrac12,\tfrac13)\bigr)$ ואת $o\bigl(f,(x,y)\bigr)$ לכל $(x,y)\in Q$.
+
+      (ב) הוכיחו ש-$f$ אינטגרבילית לפי רימן על $Q$ וחשבו את $\int_Q f$.
+    answer: >-
+      (א) $o\bigl(f,(\tfrac12,\tfrac13)\bigr)=\frac16$; ובאופן כללי $o\bigl(f,(x,y)\bigr)=f(x,y)$ לכל $(x,y)\in Q$.
+      (ב) $D_f=(\mathbb{Q}\cap[0,1])^2$ בת מנייה ולכן ממידה אפס; $f$ חסומה, לכן אינטגרבילית ו-$\int_Q f=0$.
+    solution:
+      - kind: idea
+        text: >-
+          כמו בדוגמה 9.3.4, לכל $\varepsilon>0$ יש רק מספר סופי של זוגות $(p_1/q_1, p_2/q_2)\in[0,1]^2$ עם $q_1 q_2\le\frac1\varepsilon$!
+      - kind: step
+        text: >-
+          (א) תהי $a=(x_0,y_0)\in Q$. בכל כדור $B(a,\delta)\cap Q$ יש נקודות עם קואורדינטה אי-רציונלית שבהן $f=0$; מאחר
+          ש-$f\ge 0$, מתקיים $\inf_{B(a,\delta)\cap Q} f=0$ לכל $\delta>0$.
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$. הקבוצה $F_\varepsilon=\{(x,y)\in Q:\ f(x,y)\ge\varepsilon\}$ מורכבת מזוגות שברים מצומצמים
+          עם $q_1 q_2\le\frac1\varepsilon$ (בפרט $q_1,q_2\le\frac1\varepsilon$), ולכן היא קבוצה **סופית**. לכן קיים
+          $\delta_0>0$ כך שבכדור $B(a,\delta_0)\cap Q$ אין אף נקודה של $F_\varepsilon\setminus\{a\}$.
+      - kind: computation
+        text: >-
+          בכדור $B(a,\delta_0)\cap Q$ כל נקודה $u\ne a$ מקיימת $f(u)<\varepsilon$, וב-$a$ הערך הוא $f(a)$. לכן
+          $f(a)\le o(f,a)\le\omega(f,a,\delta_0)\le\max(f(a),\varepsilon)$. בהשאיפה $\varepsilon\to 0^+$ נקבל
+          $o\bigl(f,(x_0,y_0)\bigr)=f(x_0,y_0)$. בפרט $o\bigl(f,(\tfrac12,\tfrac13)\bigr)=\frac{1}{2\cdot 3}=\frac16$.
+      - kind: step
+        text: >-
+          (ב) $0\le f\le 1$ (חסומה). לפי (א) וטענה 9.3.2(א), $D_f=\{a\in Q:\ f(a)>0\}=(\mathbb{Q}\cap[0,1])^2$, שהיא קבוצה
+          בת מנייה ולכן ממידה אפס (שיעור 9.2). לפי משפט לבג (משפט 9.3.3), $f$ אינטגרבילית על $Q$.
+      - kind: computation
+        text: >-
+          לכל חלוקה $P$ ולכל תת-תיבה $S$, יש ב-$S$ נקודה עם $x$ אי-רציונלי שבה $f=0$, ולכן $m_S(f)=0$ ו-$L(f,P)=0$. מכאן
+          $\int_Q f=\underline{\int_Q} f=0$.
+      - kind: result
+        text: >-
+          $o\bigl(f,(\tfrac12,\tfrac13)\bigr)=\frac16$, $o(f,a)=f(a)$ לכל $a\in Q$, ו-$f$ אינטגרבילית על $Q$ עם $\int_Q f=0$.
+
+  - id: W-9.3-07
+    level: mid
+    qualitative: true
+    objectives: [OBJ-9.3-3]
+    prompt: >-
+      קבעו לכל טענה אם היא נכונה או לא נכונה, והוכיחו או תנו דוגמה נגדית:
+
+      (א) אם $f:Q\to\mathbb{R}$ אינטגרבילית ו-$g$ מתקבלת משינוי ערכי $f$ במספר **סופי** של נקודות, אז $g$ אינטגרבילית.
+
+      (ב) אם $f:Q\to\mathbb{R}$ אינטגרבילית ו-$g$ חסומה ומתקבלת משינוי ערכי $f$ בקבוצה **בת מנייה** של נקודות, אז $g$ אינטגרבילית.
+
+      (ג) אם $f:Q\to\mathbb{R}$ אינטגרבילית, אז $\sin\bigl(f(x)\bigr)$ אינטגרבילית על $Q$.
+    answer: >-
+      (א) נכון ($D_g\subseteq D_f\cup F$ ממידה אפס, כש-$F$ קבוצת השינוי הסופית). (ב) לא נכון ($f\equiv 0$ ו-$g=\chi_{\mathbb{Q}^n\cap Q}$).
+      (ג) נכון (מסקנה 9.3.4(ב), כי $\sin$ רציפה על $\mathbb{R}$).
+    solution:
+      - kind: step
+        text: >-
+          (א) **נכון.** נסמן ב-$F=\{x\in Q:\ g(x)\ne f(x)\}$ את קבוצת השינוי הסופית. מאחר ש-$f$ חסומה ו-$F$ סופית, גם $g$
+          חסומה. לכל $a\in Q\setminus(D_f\cup F)$, מאחר ש-$F$ סופית קיים $\delta>0$ כך ש-$B(a,\delta)\cap F=\emptyset$,
+          ועל הכדור הזה $g=f$; מרציפות $f$ ב-$a$ נובע ש-$g$ רציפה ב-$a$. לכן $D_g\subseteq D_f\cup F$, איחוד של שתי
+          קבוצות ממידה אפס (מידה אפס), ולפי משפט לבג $g$ אינטגרבילית.
+      - kind: step
+        text: >-
+          (ב) **לא נכון.** דוגמת נגד על $Q=[0,1]^2$: ניקח $f\equiv 0$ (אינטגרבילית) ו-$g=\chi_{\mathbb{Q}^2\cap Q}$.
+          הקבוצה שבה $g\ne f$ היא $\mathbb{Q}^2\cap Q$ (בת מנייה), אך $D_g=Q$ שאינה ממידה אפס, ולכן $g$ אינה אינטגרבילית.
+      - kind: step
+        text: >-
+          (ג) **נכון.** הפונקציה $\varphi(t)=\sin t$ רציפה על כל $\mathbb{R}$, ולכן לפי מסקנה 9.3.4(ב) ההרכבה $\sin\circ f$
+          אינטגרבילית על $Q$ (ובפרט $D_{\sin\circ f}\subseteq D_f$ ממידה אפס ו-$|\sin(f)|\le 1$).
+      - kind: result
+        text: >-
+          (א) נכון; (ב) לא נכון (דוגמת נגד $g=\chi_{\mathbb{Q}^2\cap Q}$); (ג) נכון.
+
+  - id: W-9.3-08
+    level: exam
+    objectives: [OBJ-9.3-1, OBJ-9.3-3]
+    prompt: >-
+      על התיבה $Q=[0,1]^2$ נגדיר
+
+      $$
+      f(x,y) = \begin{cases} x^2+y^2, & (x,y)\in\mathbb{Q}^2\cap Q, \\ 0, & (x,y)\in Q\setminus\mathbb{Q}^2. \end{cases}
+      $$
+
+      (א) חשבו במפורש את התנודה $o\bigl(f,(x_0,y_0)\bigr)$ בכל נקודה $(x_0,y_0)\in Q$.
+
+      (ב) קבעו את קבוצת נקודות האי-רציפות $D_f$, והכריעו האם $f$ אינטגרבילית לפי רימן על $Q$.
+    answer: >-
+      (א) $o\bigl(f,(x_0,y_0)\bigr)=x_0^2+y_0^2$ לכל $(x_0,y_0)\in Q$ (בפרט $0$ בראשית). (ב) $D_f=Q\setminus\{(0,0)\}$,
+      שאינה ממידה אפס, ולכן $f$ אינה אינטגרבילית.
+    solution:
+      - kind: idea
+        text: >-
+          בכל כדור סביב $(x_0,y_0)$ יש נקודות לא-רציונליות (ערך $0$) ונקודות רציונליות הקרובות כרצוננו ל-$(x_0,y_0)$
+          שבהן $f(x,y)=x^2+y^2\approx x_0^2+y_0^2$. לכן $f$ רציפה **רק** בראשית!
+      - kind: step
+        text: >-
+          (א) תהי $a=(x_0,y_0)\in Q$. לכל $\delta>0$, בכדור $B(a,\delta)\cap Q$ יש נקודה שאינה ב-$\mathbb{Q}^2$, שבה $f=0$;
+          מאחר ש-$f\ge 0$, מתקיים $\inf_{B(a,\delta)\cap Q} f=0$.
+      - kind: computation
+        text: >-
+          לסופרמום: לכל $(x,y)\in B(a,\delta)\cap Q$ מתקיים $f(x,y)\le x^2+y^2$. מאחר ש-$\mathbb{Q}^2\cap Q$ צפופה ב-$Q$
+          והפונקציה $h(x,y)=x^2+y^2$ רציפה, מתקיים $\sup_{B(a,\delta)\cap Q} f = \sup_{B(a,\delta)\cap Q}(x^2+y^2)$.
+          כש-$\delta\to 0^+$, מרציפות $x^2+y^2$ ב-$a$ נקבל $\lim_{\delta\to 0^+}\sup_{B(a,\delta)\cap Q}(x^2+y^2)=x_0^2+y_0^2$.
+      - kind: step
+        text: >-
+          לכן לכל $(x_0,y_0)\in Q$ מתקיים $o\bigl(f,(x_0,y_0)\bigr)=x_0^2+y_0^2-0=x_0^2+y_0^2$.
+      - kind: step
+        text: >-
+          (ב) לפי טענה 9.3.2(א), $f$ רציפה ב-$(x_0,y_0)\iff x_0^2+y_0^2=0\iff (x_0,y_0)=(0,0)$. מכאן
+          $D_f=Q\setminus\{(0,0)\}$. אילו $D_f$ הייתה ממידה אפס, אז גם $Q=D_f\cup\{(0,0)\}$ הייתה ממידה אפס (איחוד שתי
+          קבוצות ממידה אפס), בסתירה לכך ש-$v(Q)=1>0$ (שיעור 9.2).
+      - kind: step
+        text: >-
+          לפי משפט לבג (משפט 9.3.3), מאחר ש-$f$ חסומה ($0\le f\le 2$) ו-$D_f$ אינה ממידה אפס, $f$ **אינה** אינטגרבילית
+          על $Q$.
+      - kind: result
+        text: >-
+          $o\bigl(f,(x_0,y_0)\bigr)=x_0^2+y_0^2$, $D_f=Q\setminus\{(0,0)\}$, ו-$f$ אינה אינטגרבילית על $[0,1]^2$.
+
+  - id: W-9.3-09
+    level: exam
+    qualitative: true
+    objectives: [OBJ-9.3-2, OBJ-9.3-3]
+    prompt: >-
+      תהי $f:Q\to\mathbb{R}$ פונקציה חסומה על תיבה $Q\subseteq\mathbb{R}^n$.
+
+      (א) הוכיחו: אם קיימת קבוצה **סגורה** $E\subseteq Q$ ממידה אפס כך שהצמצום $f|_{Q\setminus E}$ רציף על $Q\setminus E$,
+      אז $f$ אינטגרבילית על $Q$.
+
+      (ב) הראו בדוגמה נגדית שהטענה ב-(א) נכשלת אם מוותרים על הדרישה ש-$E$ תהיה **סגורה** (ודורשים רק ש-$E$ ממידה אפס
+      ו-$f|_{Q\setminus E}$ רציפה על $Q\setminus E$).
+    answer: >-
+      (א) כי $E$ סגורה, המשלים $Q\setminus E$ פתוח ב-$Q$, ולכן רציפות $f|_{Q\setminus E}$ גוררת ש-$f$ רציפה בכל נקודה של
+      $Q\setminus E$, מכאן $D_f\subseteq E$ ממידה אפס. (ב) $E=\mathbb{Q}^n\cap Q$ ו-$f=\chi_E$: $f|_{Q\setminus E}\equiv 0$
+      רציפה על $Q\setminus E$, אך $f$ אינה אינטגרבילית.
+    solution:
+      - kind: idea
+        text: >-
+          סגירות של $E$ הופכת את $Q\setminus E$ לסביבה (ב-$Q$) של כל נקודה בו, ולכן רציפות הצמצום שווה לרציפות הפונקציה
+          המלאה $f$! בלי סגירות, רציפות הצמצום מתעלמת מערכי $f$ על $E$.
+      - kind: step
+        text: >-
+          (א) תהי $a\in Q\setminus E$. מאחר ש-$E$ **סגורה**, הקבוצה $\mathbb{R}^n\setminus E$ פתוחה, ולכן קיים $r>0$ כך
+          ש-$B(a,r)\cap E=\emptyset$, כלומר $B(a,r)\cap Q\subseteq Q\setminus E$.
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$. מרציפות הצמצום $f|_{Q\setminus E}$ ב-$a$, קיים $\delta\in(0,r)$ כך שלכל
+          $x\in B(a,\delta)\cap(Q\setminus E)$ מתקיים $|f(x)-f(a)|<\varepsilon$. אך כי $\delta<r$, מתקיים
+          $B(a,\delta)\cap(Q\setminus E)=B(a,\delta)\cap Q$, ולכן $f$ עצמה רציפה ב-$a$!
+      - kind: step
+        text: >-
+          הסקנו ש-$D_f\subseteq E$. מאחר ש-$E$ ממידה אפס, גם $D_f$ ממידה אפס; ו-$f$ חסומה, ולכן לפי משפט לבג (משפט 9.3.3)
+          $f$ אינטגרבילית על $Q$.
+      - kind: step
+        text: >-
+          (ב) ניקח $Q=[0,1]^2$, $E=\mathbb{Q}^2\cap Q$ (בת מנייה ולכן ממידה אפס, אך אינה סגורה), ו-$f=\chi_E$. על המשלים
+          $Q\setminus E$ מתקיים $f|_{Q\setminus E}\equiv 0$, שהיא פונקציה קבועה ולכן רציפה על $Q\setminus E$. אף על פי כן
+          $f$ היא פונקציית דיריכלה שאינה רציפה באף נקודה של $Q$ ואינה אינטגרבילית.
+      - kind: result
+        text: >-
+          (א) $D_f\subseteq E$ ממידה אפס ולכן $f$ אינטגרבילית; (ב) ללא סגירות, $E=\mathbb{Q}^2\cap[0,1]^2$ ו-$f=\chi_E$
+          מהוות דוגמה נגדית.
+
+  - id: W-9.3-10
+    level: exam
+    qualitative: true
+    objectives: [OBJ-9.3-2, OBJ-9.3-3]
+    prompt: >-
+      תהי $f:Q\to\mathbb{R}$ אינטגרבילית על תיבה $Q\subseteq\mathbb{R}^n$ כך ש-$f(x)\ge 0$ לכל $x\in Q$ ו-$\int_Q f=0$.
+
+      (א) הוכיחו שקבוצת האפסים $Z=\{x\in Q:\ f(x)=0\}$ **צפופה** ב-$Q$.
+
+      (ב) תנו דוגמה לפונקציה כזו על $Q=[0,1]^2$ שבה גם המשלים $Q\setminus Z=\{x\in Q:\ f(x)>0\}$ הוא קבוצה **צפופה** ב-$Q$!
+    answer: >-
+      (א) לכל כדור פתוח $B\cap Q$ יש נפח חיובי ולכן אינו ממידה אפס, ומאחר ש-$Q\setminus Z\subseteq D_f$ ממידה אפס (טענה
+      9.3.5), בכל כדור יש נקודה של $Z$. (ב) פונקציית רימן $f(x,y)=t(x)$: אינטגרבילית עם $\int_Q f=0$, ו-$\{f>0\}=(\mathbb{Q}\cap[0,1])\times[0,1]$ צפופה ב-$Q$.
+    solution:
+      - kind: theorem
+        text: >-
+          לפי טענה 9.3.5, מאחר ש-$f\ge 0$ אינטגרבילית ו-$\int_Q f=0$, מתקיים $f(a)=0$ בכל נקודת רציפות $a\in Q\setminus D_f$,
+          ולכן $Q\setminus Z=\{x\in Q:\ f(x)>0\}\subseteq D_f$, שהיא ממידה אפס (משפט לבג).
+      - kind: step
+        text: >-
+          (א) יהיו $a\in Q$ ו-$\delta>0$. בכדור $B(a,\delta)\cap Q$ מוכלת תיבה לא מנוונת $R\subseteq B(a,\delta)\cap Q$
+          בעלת נפח חיובי $v(R)>0$. לפי שיעור 9.2, $R$ אינה ממידה אפס, ולכן $R$ אינה מוכלת ב-$Q\setminus Z$ (שהיא ממידה
+          אפס). מכאן שקיימת נקודה $z\in R\cap Z\subseteq B(a,\delta)\cap Z$. כלומר $Z$ צפופה ב-$Q$.
+      - kind: step
+        text: >-
+          (ב) ניקח על $Q=[0,1]^2$ את פונקציית רימן $f(x,y)=t(x)$. בדוגמה 9.3.4 הוכחנו ש-$f\ge 0$ אינטגרבילית על $Q$
+          ו-$\int_Q f=0$. כאן $Q\setminus Z=\{f>0\}=(\mathbb{Q}\cap[0,1])\times[0,1]$, שהיא צפופה בכל הריבוע $[0,1]^2$!
+      - kind: result
+        text: >-
+          (א) $Z$ צפופה ב-$Q$ (כי המשלים שלה ממידה אפס); (ב) עבור $f(x,y)=t(x)$ גם $\{f=0\}$ וגם $\{f>0\}$ צפופות ב-$[0,1]^2$.
+
+challenge:
+  - id: W-9.3-c1
+    stars: 1
+    objectives: [OBJ-9.3-2, OBJ-9.3-3]
+    prompt: >-
+      תהי $Q\subseteq\mathbb{R}^n$ תיבה סגורה, ונסמן ב-$\mathcal{R}(Q)$ את אוסף כל הפונקציות האינטגרביליות לפי רימן על $Q$.
+
+      (א) הוכיחו בעזרת משפט לבג ש-$\mathcal{R}(Q)$ היא אלגברה מעל $\mathbb{R}$: אם $f,g\in\mathcal{R}(Q)$ ו-$a\in\mathbb{R}$,
+      אז $af\in\mathcal{R}(Q)$, $f+g\in\mathcal{R}(Q)$ ו-$fg\in\mathcal{R}(Q)$.
+
+      (ב) הוכיחו שאם $f\in\mathcal{R}(Q)$ וקיים קבוע $c>0$ כך ש-$|f(x)|\ge c$ לכל $x\in Q$, אז $\frac{1}{f}\in\mathcal{R}(Q)$;
+      ותנו דוגמה נגדית המראה שלא ניתן להחליש את התנאי ל-"$f(x)\ne 0$ לכל $x\in Q$".
+    answer: >-
+      (א) $af, f+g, fg$ חסומות ונקודות האי-רציפות שלהן מוכלות ב-$D_f\cup D_g$ (מידה אפס), ולכן לפי משפט לבג הן ב-$\mathcal{R}(Q)$.
+      (ב) $|\frac1f|\le\frac1c$ ו-$D_{1/f}\subseteq D_f$ (מידה אפס); דוגמה נגדית ללא חסם תחתון: $f(x,y)=x+y$ מחוץ לראשית ו-$f(0,0)=1$ על $[0,1]^2$.
+    solution:
+      - kind: idea
+        text: >-
+          משפט לבג מצמצם כל הוכחת סגירות לשתי בדיקות פשוטות: חסימות הפונקציה החדשה, והכלת קבוצת נקודות האי-רציפות שלה
+          באיחוד $D_f\cup D_g$ (שהוא ממידה אפס).
+      - kind: step
+        text: >-
+          (א) מאחר ש-$f,g\in\mathcal{R}(Q)$, שתיהן חסומות (נניח $|f|,|g|\le M$), ולפי משפט לבג (משפט 9.3.3) קבוצות
+          האי-רציפות $D_f$ ו-$D_g$ ממידה אפס.
+      - kind: step
+        text: >-
+          הפונקציות $af$, $f+g$ ו-$fg$ חסומות על $Q$ על ידי $|a|M$, $2M$ ו-$M^2$ בהתאמה. לפי אריתמטיקה של פונקציות רציפות
+          (שיעור 1.6), בכל נקודה שבה $f$ ו-$g$ רציפות, גם $af$, $f+g$ ו-$fg$ רציפות. לכן $D_{af}\subseteq D_f$,
+          $D_{f+g}\subseteq D_f\cup D_g$ ו-$D_{fg}\subseteq D_f\cup D_g$.
+      - kind: step
+        text: >-
+          איחוד של שתי קבוצות ממידה אפס הוא ממידה אפס (שיעור 9.2), וכל תת-קבוצה של קבוצה ממידה אפס היא ממידה אפס.
+          לכן לפי משפט לבג, $af,f+g,fg\in\mathcal{R}(Q)$, כלומר $\mathcal{R}(Q)$ אלגברה ממשית.
+      - kind: step
+        text: >-
+          (ב) אם $|f(x)|\ge c>0$ לכל $x\in Q$, אז $\left|\frac{1}{f(x)}\right|\le\frac1c$ (חסומה), ובכל נקודת רציפות של
+          $f$ גם $\frac1f$ רציפה (כי $f(x)\ne 0$). מכאן $D_{1/f}\subseteq D_f$ ממידה אפס, ולפי משפט לבג $\frac1f\in\mathcal{R}(Q)$.
+      - kind: step
+        text: >-
+          דוגמה נגדית ללא חסם תחתון חיובי: על $Q=[0,1]^2$ נגדיר $f(x,y)=x+y$ כש-$(x,y)\ne(0,0)$ ו-$f(0,0)=1$. אז $f(x,y)>0$
+          לכל $(x,y)\in Q$, $f$ חסומה ו-$D_f=\{(0,0)\}$ ממידה אפס, ולכן $f\in\mathcal{R}(Q)$. אולם $\frac{1}{f(x,y)}=\frac{1}{x+y}$
+          אינה חסומה ליד הראשית, ולכן $\frac1f\notin\mathcal{R}(Q)$.
+      - kind: result
+        text: >-
+          $\mathcal{R}(Q)$ אלגברה ממשית; $\frac1f\in\mathcal{R}(Q)$ כש-$|f|\ge c>0$, ולא בהכרח כש-$f\ne 0$ בלבד.
+    source:
+      name: 'Jiří Lebl, Basic Analysis II, Section 10.4'
+      year: 2026
+      problem: 'Exercise 10.4.2'
+      url: 'https://www.jirka.org/ra/html/sec_riemannlebesgue.html#ex-10-4-2'
+      verified: '2026-12-09'
+      adapted: true
+
+  - id: W-9.3-c2
+    stars: 1
+    objectives: [OBJ-9.3-2, OBJ-9.3-3]
+    prompt: >-
+      תהי $Q\subseteq\mathbb{R}^n$ תיבה סגורה, ותהיינה $f,g:Q\to\mathbb{R}$ שתי פונקציות אינטגרביליות לפי רימן על $Q$.
+      נניח שקיימת קבוצה **סגורה** $E\subseteq Q$ ממידה אפס כך ש-$f(x)=g(x)$ לכל $x\in Q\setminus E$. הוכיחו כי
+
+      $$
+      \int_Q f = \int_Q g.
+      $$
+    answer: >-
+      $E$ קומפקטית וממידה אפס ולכן בעלת תכולה אפס; מכסים את $E$ במספר סופי של תיבות פתוחות בנפח כולל קטן מ-$\frac{\varepsilon}{6M+1}$,
+      לוקחים עידון משותף $P$ המכיל את דפנותיהן ומראים $|U(f,P)-U(g,P)|<\frac{\varepsilon}{3}$ ומכאן $|\int_Q f-\int_Q g|<\varepsilon$.
+    solution:
+      - kind: given
+        text: >-
+          $f,g:Q\to\mathbb{R}$ אינטגרביליות (לכן חסומות: נבחר $M>0$ עם $|f(x)|,|g(x)|\le M$ לכל $x\in Q$), ו-$E\subseteq Q$
+          סגורה ממידה אפס ש-$f=g$ על $Q\setminus E$.
+      - kind: idea
+        text: >-
+          כי $E$ סגורה וחסומה, היא קומפקטית ולכן בעלת **תכולה אפס** (שיעור 9.2). מכסים את $E$ במספר סופי של תיבות פתוחות
+          בעלות נפח כולל זעיר, ובונים עידון משותף $P$: על כל תת-תיבה מחוץ לכיסוי מתקיים $f\equiv g$ במדויק, ואילו תת-התיבות
+          המכסות את $E$ תורמות הפרש זעיר ל-$U(f,P)-U(g,P)$.
+      - kind: step
+        text: >-
+          יהי $\varepsilon>0$. מאחר ש-$E\subseteq Q$ סגורה וחסומה, היא קומפקטית (משפט היינה-בורל, שיעור 3.2), ומאחר שהיא
+          ממידה אפס, היא בעלת תכולה אפס (שיעור 9.2). לכן (בהרחבה קלה של תיבות סגורות לתיבות פתוחות, כמו בצעד 8 של הוכחת
+          משפט לבג) קיימות תיבות פתוחות $U_1,\dots,U_k$ המכסות את $E$ כך ש-$\sum_{j=1}^k v(U_j)<\frac{\varepsilon}{6M+1}$.
+      - kind: step
+        text: >-
+          מאינטגרביליות $f$ ו-$g$ (שיעור 9.1), קיימות חלוקות $P_f$ ו-$P_g$ של $Q$ כך ש-$U(f,P_f)-L(f,P_f)<\frac{\varepsilon}{3}$
+          ו-$U(g,P_g)-L(g,P_g)<\frac{\varepsilon}{3}$. נבנה עידון משותף $P$ של $P_f$, של $P_g$, ושל כל קצות התיבות
+          $U_1,\dots,U_k$ הנופלים ב-$Q$ (בכל ציר).
+      - kind: step
+        text: >-
+          נסווג כל תת-תיבה $S$ של $P$: נסמן ב-$\mathcal{S}_1$ את תת-התיבות $S$ המוכלות ב-$\overline{U_j}$ עבור $j$ כלשהו
+          ("רעות"), וב-$\mathcal{S}_2$ את שאר תת-התיבות ("טובות"). נראה שכל $S\in\mathcal{S}_2$ זרה לחלוטין ל-$E$: אילו
+          הייתה $x\in S\cap E$, אז $x\in U_j$ ל-$j$ כלשהו; כי $U_j$ פתוחה ו-$S=\overline{S^\circ}$, הכדור סביב $x$ שבתוך
+          $U_j$ פוגש ב-$S^\circ$; מאחר שכל דפנות $U_j$ נכנסו לחלוקה $P$, נובע ש-$S^\circ\subseteq U_j$ ומכאן
+          $S\subseteq\overline{U_j}$, בסתירה לכך ש-$S\in\mathcal{S}_2$!
+      - kind: computation
+        text: >-
+          לכן על כל $S\in\mathcal{S}_2$ מתקיים $f(x)=g(x)$ לכל $x\in S$, ומכאן $M_S(f)=M_S(g)$. על כל $S\in\mathcal{S}_1$
+          מתקיים $|M_S(f)-M_S(g)|\le 2M$, וסכום נפחי התת-תיבות ב-$\mathcal{S}_1$ הוא לכל היותר
+          $\sum_{j=1}^k v(U_j)<\frac{\varepsilon}{6M+1}$. מכאן
+          $|U(f,P)-U(g,P)| \le \sum_{S\in\mathcal{S}_1} |M_S(f)-M_S(g)|\,v(S) < 2M\cdot\frac{\varepsilon}{6M+1} < \frac{\varepsilon}{3}$.
+      - kind: computation
+        text: >-
+          מאחר ש-$P$ מעדנת את $P_f$ ואת $P_g$ (שיעור 9.1), מתקיים $0\le U(f,P)-\int_Q f \le U(f,P)-L(f,P)\le U(f,P_f)-L(f,P_f)<\frac{\varepsilon}{3}$,
+          ובדומה $0\le U(g,P)-\int_Q g<\frac{\varepsilon}{3}$. מאי-שוויון המשולש:
+          $\left|\int_Q f-\int_Q g\right| \le \left|\int_Q f-U(f,P)\right| + |U(f,P)-U(g,P)| + \left|U(g,P)-\int_Q g\right| < \frac{\varepsilon}{3}+\frac{\varepsilon}{3}+\frac{\varepsilon}{3}=\varepsilon$.
+      - kind: result
+        text: >-
+          מאחר ש-$\varepsilon>0$ שרירותי, מתקיים $\int_Q f=\int_Q g$.
+    source:
+      name: 'Jiří Lebl, Basic Analysis II, Section 10.4'
+      year: 2026
+      problem: 'Exercise 10.4.4'
+      url: 'https://www.jirka.org/ra/html/sec_riemannlebesgue.html#ex-10-4-4'
+      verified: '2026-12-09'
+      adapted: true

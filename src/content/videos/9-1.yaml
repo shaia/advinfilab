@@ -1,0 +1,24 @@
+- id: v-9-1-brightside
+  youtubeId: joXBmJ1KInU
+  title: 'Real Analysis 48 | Riemann Integral - Partitions'
+  channel: 'The Bright Side of Mathematics'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 11
+  why: >-
+    הצגה מדויקת של חלוקות, עידונים, סכומי דרבו העליון והתחתון והוכחת אי-השוויונות הבסיסיים תחת עידון — אותם רעיונות
+    בדיוק העוברים מקטע ב-$\mathbb{R}$ אל תיבה $Q\subseteq\mathbb{R}^n$.
+  verified: '2026-12-09'
+- id: v-9-1-peyam
+  youtubeId: BstJYwNmOyI
+  title: 'The Darboux Integral'
+  channel: 'Dr Peyam'
+  lang: en
+  captions: [en]
+  start: 0
+  minutes: 21
+  why: >-
+    פיתוח מלא של האינטגרל העליון והתחתון, הוכחת $\underline{\int}f\le\overline{\int}f$ באמצעות העידון המשותף,
+    וקריטריון האינטגרביליות של דרבו עם דוגמאות מפורשות (כולל פונקציית דיריכלה).
+  verified: '2026-12-09'

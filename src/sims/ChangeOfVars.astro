@@ -1,0 +1,7 @@
+---
+/** Lesson 9.6 figure: <Spread figure={ChangeOfVars} figureProps={{ mode, preset, presets, u0, h, coordMode, r, phi, tasks }}>. */
+import ChangeOfVars, { type ChangeOfVarsProps } from './ChangeOfVars';
+type Props = ChangeOfVarsProps;
+---
+
+<ChangeOfVars client:visible {...Astro.props} />

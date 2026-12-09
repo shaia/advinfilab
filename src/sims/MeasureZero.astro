@@ -1,0 +1,7 @@
+---
+/** Lesson 9.2 figure: <Spread figure={MeasureZero} figureProps={{ mode, preset, presets, eps, count, k, showFiniteCover, showLine, n, delta, tasks }}>. */
+import MeasureZero, { type MeasureZeroProps } from './MeasureZero';
+type Props = MeasureZeroProps;
+---
+
+<MeasureZero client:visible {...Astro.props} />
