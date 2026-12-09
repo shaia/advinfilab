@@ -9,6 +9,7 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { scripted } from './core/scripted';
 import {
   PRESETS,
   dot2,
@@ -77,7 +78,7 @@ function fresh(p: LineIntegralProps): State {
 
 const Q = (p: { children: string }) => (
   <b class="q">
-    <bdi dir="ltr">{p.children}</bdi>
+    <bdi dir="ltr">{scripted(p.children)}</bdi>
   </b>
 );
 

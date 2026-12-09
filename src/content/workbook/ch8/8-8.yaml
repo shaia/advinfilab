@@ -1,7 +1,7 @@
 lesson: '8.8'
 practice:
   - id: W-8.8-01
-    level: basic
+    level: mid
     qualitative: true
     objectives: [OBJ-8.8-2]
     prompt: >-
@@ -456,7 +456,7 @@ challenge:
       adapted: true
 
   - id: W-8.8-c2
-    stars: 2
+    stars: 1
     objectives: [OBJ-8.8-3]
     prompt: >-
       **משפט בורסוק-אולם הדו-ממדי:** תהי $S^2=\{(x,y,z)\in\mathbb{R}^3:x^2+y^2+z^2=1\}$ ספרת היחידה ב-$\mathbb{R}^3$,

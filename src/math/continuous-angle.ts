@@ -20,6 +20,9 @@
  *        maxLeashRatio = max_{t ∈ [a, b]} ‖σ(t) − γ(t)‖ / ‖γ(t) − p‖.
  *      When maxLeashRatio < 1, σ avoids p and Ind(σ, p) = Ind(γ, p).
  *      Presets:
+ *        Sampled maxima (maxLeashRatio, domRatio) are lower bounds on the true maximum; when the maximiser is a smooth
+ *        interior maximum that falls between nodes the sampling error is O(h²), h = (b − a)/samples, and when it falls
+ *        on a node (e.g. samples divisible by 4 for the epicycle) the value is exact.
  *        - 'epicycle':      γ(t) = (2 cos t, sin t), σ(t) = (2 cos t + 0.5 cos 5t, sin t + 0.5 sin 5t)
  *                           on [0, 2π]. ‖σ − γ‖ = 0.5, min ‖γ‖ = 1 ⇒ maxLeashRatio = 0.5 < 1, Ind(γ) = Ind(σ) = 1.
  *        - 'broken-leash':  γ(t) = (cos t, sin t), σ(t) = (0.5, 0) on [0, 2π].

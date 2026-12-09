@@ -16,6 +16,7 @@
  */
 
 import { useEffect, useState } from 'preact/hooks';
+import { scripted } from './core/scripted';
 import {
   PRESETS,
   PRESET_IDS,
@@ -44,7 +45,7 @@ const TASK_LABEL: Record<string, string> = {
   'refine-circle': `במעגל היחידה: הגדילו את ${ltr('N')} ל-${ltr('24')} לפחות וראו שאורך הקו השבור מתקרב ל-${ltr('2π')} מלמטה.`,
   'compare-l1': `במעגל היחידה: עברו למדידה בנורמה ${ltr('‖·‖₁')} וראו שהאורך מתקרב ל-${ltr('8')} ולא ל-${ltr('2π')}.`,
   'nonrect-diverge': `עברו למסילה הלא ברת-מדידה ${ltr('(t, t sin(π/2t))')} והגדילו את ${ltr('N')} ל-${ltr('20')} לפחות; שימו לב שהאורך ממשיך לגדול בלי חסם.`,
-  'arclength-dots': `בציקלואידה או בגרף ${ltr('(x, x^{3/2})')}: עברו לנקודות במרווחי אורך קשת ${ltr('s')} שווים והשוו לפיזור לפי ${ltr('t')} אחיד.`,
+  'arclength-dots': `בציקלואידה או בגרף ${ltr('(x, x√x)')}: עברו לנקודות במרווחי אורך קשת ${ltr('s')} שווים והשוו לפיזור לפי ${ltr('t')} אחיד.`,
   'cusp-zero': `עברו למסילת החוד ${ltr('(t², t³)')} וראו את נקודת החוד בראשית שבה ${ltr("γ'(0) = 0")}.`,
 };
 
@@ -82,7 +83,7 @@ function fresh(p: ArcLengthProps): State {
 
 const Q = (p: { children: string }) => (
   <b class="q">
-    <bdi dir="ltr">{p.children}</bdi>
+    <bdi dir="ltr">{scripted(p.children)}</bdi>
   </b>
 );
 

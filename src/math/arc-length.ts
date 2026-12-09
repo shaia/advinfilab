@@ -13,6 +13,10 @@
  *                Refining P never decreases ℓ_p(γ, P) by the triangle inequality; sup_P ℓ_p(γ, P) = L_p(γ).
  * Arc-length:    for rectifiable presets, closed-form s(t) = ∫_a^t ‖γ'(u)‖₂ du and exact inverse t(s) give
  *                γ̃(s) = γ(t(s)) on [0, L₂(γ)] with unit speed ‖γ̃'(s)‖₂ = 1 wherever γ'(t(s)) ≠ 0.
+ * Rate:         for a C² regular curve and a uniform partition of mesh h, L₂(γ) − ℓ₂(γ, P) = O(h²) (chord vs arc:
+ *                each piece loses ≈ κ² ‖γ'‖³ h³ / 24). On the circle with n pieces the loss is exactly
+ *                2π − 2n sin(π/n) ≈ π³/(3n²). Presets with γ' = 0 or a non-C² endpoint (cycloid, cusp, graph) converge more
+ *                slowly or irregularly, so no rate is claimed for them.
  * Ignored:       IEEE 754 rounding (relative ~1e-15). For `nonrect`, any finite partition produces a finite
  *                polygon length that underestimates L = ∞; divergence is proved via the extrema partition
  *                t_k = 1/(2k+1) and the harmonic series, not by finite sampling alone.

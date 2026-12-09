@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { relativeError } from '~/math/analysis';
 import {
+  gaussLegendre,
   FIELD_PRESETS,
   bezierCrossesSlitRay,
   bezierMinDistToOrigin,
@@ -10,6 +11,12 @@ import {
   slitPlanePotential,
   type Vec2,
 } from '~/math/conservative-field';
+
+/** |got − want| < tol: relative where want ≠ 0; where the exact value is 0, an absolute bound of the same size. */
+function expectClose(got: number, want: number, tol: number): void {
+  if (want === 0) expect(Math.abs(got)).toBeLessThan(tol);
+  else expect(relativeError(got, want)).toBeLessThan(tol);
+}
 
 describe('conservative field: exact identities & FTC', () => {
   const pr = FIELD_PRESETS.conservative;
@@ -27,8 +34,9 @@ describe('conservative field: exact identities & FTC', () => {
       const [fx, fy] = pr.evalField(x, y);
       const gx = (pr.potential!(x + h, y) - pr.potential!(x - h, y)) / (2 * h);
       const gy = (pr.potential!(x, y + h) - pr.potential!(x, y - h)) / (2 * h);
-      expect(Math.abs(gx - fx)).toBeLessThan(1e-8);
-      expect(Math.abs(gy - fy)).toBeLessThan(1e-8);
+      // central difference with h = 1e-6: truncation ~h², rounding ~1e-16/h, so 1e-8 holds; exact 0 gets an absolute 1e-8
+      expectClose(gx, fx, 1e-8);
+      expectClose(gy, fy, 1e-8);
     }
   });
 
@@ -75,7 +83,7 @@ describe('rotational field (−y, x): path dependence & non-zero curl', () => {
 
   it('depends on the path between (−1, −1) and (1, 1) and gives 2πr² on circles', () => {
     const two = evaluateTwoPaths('rotational', [-1, -1], [1.2, -1.2], [-1.2, 1.2], [1, 1]);
-    expect(two.i1).not.toBeCloseTo(two.i2, 3);
+    expect(relativeError(two.i1, two.i2)).toBeGreaterThan(1e-3);
     // Signed area enclosed by the symmetric lens of the two Bézier curves is positive, so diff > 0
     expect(two.diff).toBeGreaterThan(3);
 
@@ -139,6 +147,7 @@ describe('angle field ω = (−y, x)/(x² + y²) on ℝ² \\ {0}', () => {
   it('flags paths hitting the origin as undefined (NaN)', () => {
     const p: Vec2 = [-1, -1];
     const q: Vec2 = [1, 1];
+    // exact distance 0 (the control point is the origin and the Bézier passes through it): absolute bound from sampling
     expect(bezierMinDistToOrigin(p, [0, 0], q)).toBeLessThan(1e-6);
     const hit = evaluateTwoPaths('angle', p, [1.2, -1.2], [0, 0], q);
     expect(hit.hitsOrigin1).toBe(false);
@@ -164,8 +173,9 @@ describe('angle field ω = (−y, x)/(x² + y²) on ℝ² \\ {0}', () => {
       const gx = (slitPlanePotential(x + h, y) - slitPlanePotential(x - h, y)) / (2 * h);
       const gy = (slitPlanePotential(x, y + h) - slitPlanePotential(x, y - h)) / (2 * h);
       const [wx, wy] = pr.evalField(x, y);
-      expect(Math.abs(gx - wx)).toBeLessThan(1e-8);
-      expect(Math.abs(gy - wy)).toBeLessThan(1e-8);
+      // central difference with h = 1e-6: truncation ~h², rounding ~1e-16/h, so 1e-8 holds; exact 0 gets an absolute 1e-8
+      expectClose(gx, wx, 1e-8);
+      expectClose(gy, wy, 1e-8);
     }
 
     const p: Vec2 = [-1, -1];
@@ -178,5 +188,24 @@ describe('angle field ω = (−y, x)/(x² + y²) on ℝ² \\ {0}', () => {
 
     // Above-left path crosses the negative x-axis
     expect(bezierCrossesSlitRay(p, [-1.2, 1.2], q)).toBe(true);
+  });
+});
+
+describe('convergence: composite 8-point Gauss–Legendre error shrinks at order 16 in the subinterval width', () => {
+  // ∫_0^40 sin x dx = 1 − cos 40; n = 2, 4, 8 give relative errors ~5e-2, 6e-7, 1e-11, far above rounding (~1e-15)
+  const exact = 1 - Math.cos(40);
+  const ns = [2, 4, 8];
+  const errs = ns.map((n) => relativeError(gaussLegendre(Math.sin, 0, 40, n), exact));
+
+  it('errors decrease at every doubling and stay above the rounding floor', () => {
+    expect(errs[0]).toBeGreaterThan(errs[1]);
+    expect(errs[1]).toBeGreaterThan(errs[2]);
+    expect(errs[2]).toBeGreaterThan(1e-13);
+  });
+
+  it('the observed order log₂(e_n / e_{2n}) is at least 16 − 0.3 at every doubling', () => {
+    for (let i = 0; i + 1 < errs.length; i++) {
+      expect(Math.log2(errs[i] / errs[i + 1])).toBeGreaterThan(15.7);
+    }
   });
 });

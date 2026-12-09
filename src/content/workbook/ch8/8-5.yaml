@@ -279,7 +279,7 @@ practice:
           $\varphi(x,y)=\arctan\frac{x}{y}+x^3+y^2+C$, ו-$\int_\gamma F\cdot ds=\frac\pi2+2$.
 
   - id: W-8.5-08
-    level: exam
+    level: mid
     objectives: [OBJ-8.5-2]
     prompt: >-
       לכל $k\in\mathbb{Z}$, נגדיר ב-$U=\mathbb{R}^2\setminus\{0\}$ את המסילה הסגורה $\gamma_k(t)=(\cos kt,\ \sin kt)$,

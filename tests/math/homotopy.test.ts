@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { relativeError } from '~/math/analysis';
 import {
+  gaussLegendre,
   angleField,
   angleFieldIntegral,
   curveInDomain,
@@ -20,7 +21,7 @@ describe('homotopy invariance of ∫ ω · ds in U = ℝ² \\ {0}', () => {
     expect(globalMinDistToOrigin('circle-to-square')).toBe(1);
     for (const s of sSamples) {
       expect(curveInDomain('circle-to-square', s)).toBe(true);
-      expect(minDistToOrigin('circle-to-square', s)).toBeCloseTo(1 + s, 12);
+      expect(relativeError(minDistToOrigin('circle-to-square', s), 1 + s)).toBeLessThan(1e-12);
       const val = angleFieldIntegral('circle-to-square', s);
       expect(relativeError(val, 2 * Math.PI)).toBeLessThan(1e-11);
     }
@@ -38,7 +39,7 @@ describe('homotopy invariance of ∫ ω · ds in U = ℝ² \\ {0}', () => {
     expect(globalMinDistToOrigin('circle-radii')).toBe(1);
     for (const s of sSamples) {
       expect(curveInDomain('circle-radii', s)).toBe(true);
-      expect(minDistToOrigin('circle-radii', s)).toBeCloseTo(1 + s, 12);
+      expect(relativeError(minDistToOrigin('circle-radii', s), 1 + s)).toBeLessThan(1e-12);
       const val = angleFieldIntegral('circle-radii', s);
       expect(relativeError(val, 2 * Math.PI)).toBeLessThan(1e-12);
     }
@@ -48,7 +49,7 @@ describe('homotopy invariance of ∫ ω · ds in U = ℝ² \\ {0}', () => {
     expect(globalMinDistToOrigin('off-origin-contract')).toBe(1.5);
     for (const s of sSamples) {
       expect(curveInDomain('off-origin-contract', s)).toBe(true);
-      expect(minDistToOrigin('off-origin-contract', s)).toBeCloseTo(1.5 + s, 12);
+      expect(relativeError(minDistToOrigin('off-origin-contract', s), 1.5 + s)).toBeLessThan(1e-12);
       const val = angleFieldIntegral('off-origin-contract', s);
       // Exact 0: absolute tolerance from Gauss–Legendre cancellation
       expect(Math.abs(val)).toBeLessThan(1e-11);
@@ -65,7 +66,7 @@ describe('homotopy invariance of ∫ ω · ds in U = ℝ² \\ {0}', () => {
     expect(globalMinDistToOrigin('illegal-shrink')).toBe(0);
     for (const s of [0, 0.25, 0.5, 0.9]) {
       expect(curveInDomain('illegal-shrink', s)).toBe(true);
-      expect(minDistToOrigin('illegal-shrink', s)).toBeCloseTo(1 - s, 12);
+      expect(relativeError(minDistToOrigin('illegal-shrink', s), 1 - s)).toBeLessThan(1e-12);
       const val = angleFieldIntegral('illegal-shrink', s);
       expect(relativeError(val, 2 * Math.PI)).toBeLessThan(1e-12);
     }
@@ -79,6 +80,7 @@ describe('homotopy invariance of ∫ ω · ds in U = ℝ² \\ {0}', () => {
       for (const s of [0, 0.37, 1]) {
         const a = evalHomotopy(preset, s, 0);
         const b = evalHomotopy(preset, s, 2 * Math.PI);
+        // exact distance 0 (H(s, 0) = H(s, 2π)): absolute bound at the rounding level of cos 2π, sin 2π (~2e-16)
         expect(Math.hypot(a[0] - b[0], a[1] - b[1])).toBeLessThan(1e-14);
       }
     }
@@ -154,6 +156,25 @@ describe('Poincaré lemma on a ball (Theorem 8.5.2): exact potential constructio
       const gy = (poincarePotentialOnBall(P, Q, x0, y0, x, y + h) - poincarePotentialOnBall(P, Q, x0, y0, x, y - h)) / (2 * h);
       expect(relativeError(gx, P(x, y))).toBeLessThan(1e-8);
       expect(relativeError(gy, Q(x, y))).toBeLessThan(1e-8);
+    }
+  });
+});
+
+describe('convergence: composite 8-point Gauss–Legendre error shrinks at order 16 in the subinterval width', () => {
+  // ∫_0^40 sin x dx = 1 − cos 40; n = 2, 4, 8 give relative errors ~5e-2, 6e-7, 1e-11, far above rounding (~1e-15)
+  const exact = 1 - Math.cos(40);
+  const ns = [2, 4, 8];
+  const errs = ns.map((n) => relativeError(gaussLegendre(Math.sin, 0, 40, n), exact));
+
+  it('errors decrease at every doubling and stay above the rounding floor', () => {
+    expect(errs[0]).toBeGreaterThan(errs[1]);
+    expect(errs[1]).toBeGreaterThan(errs[2]);
+    expect(errs[2]).toBeGreaterThan(1e-13);
+  });
+
+  it('the observed order log₂(e_n / e_{2n}) is at least 16 − 0.3 at every doubling', () => {
+    for (let i = 0; i + 1 < errs.length; i++) {
+      expect(Math.log2(errs[i] / errs[i + 1])).toBeGreaterThan(15.7);
     }
   });
 });

@@ -24,12 +24,12 @@ describe('exact analytical values', () => {
     const pr = PRESETS.sin;
     expect(pr.exactVariation).toBe(4);
     expect(pr.g(0)).toBe(0);
-    expect(pr.g(Math.PI / 2)).toBeCloseTo(1, 14);
-    expect(pr.g((3 * Math.PI) / 2)).toBeCloseTo(3, 14);
-    expect(pr.g(TWO_PI)).toBeCloseTo(4, 14);
+    expect(relativeError(pr.g(Math.PI / 2), 1)).toBeLessThan(1e-14);
+    expect(relativeError(pr.g((3 * Math.PI) / 2), 3)).toBeLessThan(1e-14);
+    expect(relativeError(pr.g(TWO_PI), 4)).toBeLessThan(1e-14);
     // Uniform n = 4 hits {0, π/2, π, 3π/2, 2π}
     expect(relativeError(variationSum(pr.f, uniformPartition(0, TWO_PI, 4)), 4)).toBeLessThan(1e-14);
-    // Trivial partition gives 0 = |sin(2π) - sin(0)|
+    // Trivial partition gives 0 = |sin(2π) - sin(0)|; absolute bound because the exact value is 0 and sin(2π) = -2.4e-16
     expect(Math.abs(variationSum(pr.f, [0, TWO_PI]))).toBeLessThan(1e-14);
   });
 
@@ -82,7 +82,8 @@ describe('exact analytical values', () => {
     for (let i = 0; i <= 200; i++) {
       const x = (TWO_PI * i) / 200;
       const { f, g, h } = jordanCos(x);
-      expect(Math.abs(g - h - f)).toBeLessThan(1e-14);
+      // g = h + f compared relatively against g (f alone may be a rounding-level 1e-16 where cos = 0)
+      expect(relativeError(g, h + f)).toBeLessThan(1e-14);
       expect(g).toBeGreaterThanOrEqual(prevG - 1e-14);
       expect(h).toBeGreaterThanOrEqual(prevH - 1e-14);
       prevG = g;
@@ -146,7 +147,8 @@ describe('Jordan decomposition: g and h are non-decreasing and f = g − h', () 
       for (let i = 0; i <= N; i++) {
         const x = pr.a + ((pr.b - pr.a) * i) / N;
         const { f, g, h } = jordanPair(id, x);
-        expect(Math.abs(g - h - f)).toBeLessThan(1e-13);
+        // g = h + f compared relatively against g (f alone may vanish)
+        expect(relativeError(g, h + f)).toBeLessThan(1e-13);
         expect(g).toBeGreaterThanOrEqual(prevG - 1e-12);
         expect(h).toBeGreaterThanOrEqual(prevH - 1e-12);
         prevG = g;
@@ -161,7 +163,8 @@ describe('Jordan decomposition: g and h are non-decreasing and f = g − h', () 
       const P = id === 'xsin' ? peakPartitionXSin(30) : uniformPartition(pr.a, pr.b, 40);
       const { fs, gs, hs } = partitionCumulative(pr.f, P);
       for (let i = 0; i < fs.length; i++) {
-        expect(Math.abs(gs[i] - hs[i] - fs[i])).toBeLessThan(1e-13);
+        // g = h + f compared relatively against g (f alone may vanish)
+        expect(relativeError(gs[i], hs[i] + fs[i])).toBeLessThan(1e-13);
         if (i > 0) {
           expect(gs[i]).toBeGreaterThanOrEqual(gs[i - 1] - 1e-13);
           expect(hs[i]).toBeGreaterThanOrEqual(hs[i - 1] - 1e-13);
@@ -210,5 +213,30 @@ describe('convergence and divergence: x sin(π/(2x)) is not of bounded variation
       expect(v100).toBeLessThanOrEqual(pr.exactVariation + 1e-12);
       expect(relativeError(v100, pr.exactVariation)).toBeLessThan(0.01);
     }
+  });
+});
+
+describe('convergence: V(f, P_n) → V_a^b(f) at rate O(h²) for a C² function whose extrema miss the partition', () => {
+  // sin on [0, 2π] with n ≡ 2 (mod 4): both extrema π/2 and 3π/2 sit half a step from a node, so each loses
+  // 2(1 − cos(h/2)) and V_a^b − V(f, P_n) = 4(1 − cos(π/n)) ≈ 2π²/n² exactly. n = 6, 18, 54 keeps that offset.
+  const ns = [6, 18, 54];
+  const errs = ns.map((n) => PRESETS.sin.exactVariation - variationSum(PRESETS.sin.f, uniformPartition(0, TWO_PI, n)));
+
+  it('the partition error equals the closed form 4(1 − cos(π/n))', () => {
+    ns.forEach((n, i) => {
+      expect(relativeError(errs[i], 4 * (1 - Math.cos(Math.PI / n)))).toBeLessThan(1e-9);
+    });
+  });
+
+  it('the observed order log₃(e_n / e_{3n}) is 2 (error shrinks by 9 when h is divided by 3)', () => {
+    for (let i = 0; i + 1 < ns.length; i++) {
+      const order = Math.log(errs[i] / errs[i + 1]) / Math.log(3);
+      expect(order).toBeGreaterThan(1.9);
+      expect(order).toBeLessThan(2.1);
+    }
+  });
+
+  it('refinement from below: every error is positive (V(f, P) ≤ V_a^b(f))', () => {
+    for (const e of errs) expect(e).toBeGreaterThan(0);
   });
 });

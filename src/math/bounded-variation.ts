@@ -23,6 +23,9 @@
  *                For xsin, V_0^x(f) = ∞ for every x > 0 (and 0 at x = 0). On the peak partition
  *                P_m = {0, 1/(2m−1), …, 1/3, 1}, f(1/(2k+1)) = (−1)^k/(2k+1), giving
  *                  V(f, P_m) = 1 + 2 Σ_{k=1}^{m-1} 1/(2k+1) → ∞.
+ * Rate:         for f ∈ C² and a uniform partition P_n, V_a^b(f) − V(f, P_n) = O(h²), h = (b − a)/n: each interior
+ *                extremum missed by a node costs ≈ |f''| (h/2)². For sin with n ≡ 2 (mod 4) the loss is exactly
+ *                4(1 − cos(π/n)) ≈ 2π²/n². Only a node set containing every turning point gives V(f, P) = V exactly.
  * Ignored:       IEEE 754 rounding (relative ~1e-15); for x2sin, oscillations below x_K ≈ 1.59e-4 are replaced by their
  *                asymptotic variation (2/π)x. Numerical probes gather evidence; proofs live in the lesson.
  * Valid when:    x ∈ [a, b], integer n ≥ 1, partitions strictly increasing from a to b.

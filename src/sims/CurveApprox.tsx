@@ -18,6 +18,7 @@
  */
 
 import { useEffect, useState } from 'preact/hooks';
+import { scripted } from './core/scripted';
 import {
   APPROX_PRESETS,
   continuousIntegralAngle,
@@ -43,13 +44,20 @@ import SimShell, { Slider, Toggle, type TaskDef } from './core/SimShell';
 
 export type CurveApproxMode = 'approx' | 'counterexample';
 
+/** n/k in lowest terms, as text: 2/2 → "1", 2/4 → "1/2", 2/3 → "2/3". */
+function unitFrac(n: number, k: number): string {
+  const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+  const g = gcd(n, k);
+  return k / g === 1 ? String(n / g) : `${n / g}/${k / g}`;
+}
+
 const ltr = (s: string) => `⁦${s.replace(/ /g, '\u00a0')}⁩`;
 
 const TASK_LABEL: Record<string, string> = {
   'refine-cover': `הגדילו את מספר החלוקות ${ltr('k')} עד שכל תת-קשת מוכלת בכדור לבג ב-${ltr('U')} והסכום המקומי מתייצב על ${ltr('2π')}.`,
-  'show-c2-speed': `הפעילו את פרופיל המהירות ${ltr('C²')} וראו ש-${ltr("σ'(t_j) = 0")} בכל קודקוד של הקו השבור.`,
+  'show-c2-speed': `הפעילו את פרופיל המהירות ${ltr('C²')} וראו ש-${ltr("σ'(tⱼ) = 0")} בכל קודקוד של הקו השבור.`,
   'try-spiral': `עברו לספירלה הפתוחה על ${ltr('[0, 5π/2]')} ובדקו שהסכום המקומי שווה ל-${ltr('5π/2')}.`,
-  'counterexample-k': `הגדילו את ${ltr('k ≥ 6')} וראו ש-${ltr('‖σ_k − γ‖_∞ = 2/k')} קטן, האורך ${ltr('L(σ_k)')} מזנק, והאינטגרל נשאר ${ltr('2π')}.`,
+  'counterexample-k': `הגדילו את ${ltr('k ≥ 6')} וראו ש-${ltr('‖σₖ − γ‖∞ = 2/k')} קטן, האורך ${ltr('L(σₖ)')} מזנק, והאינטגרל נשאר ${ltr('2π')}.`,
 };
 
 interface State {
@@ -91,7 +99,7 @@ function fresh(p: CurveApproxProps): State {
 
 const Q = (p: { children: string }) => (
   <b class="q">
-    <bdi dir="ltr">{p.children}</bdi>
+    <bdi dir="ltr">{scripted(p.children)}</bdi>
   </b>
 );
 
@@ -614,7 +622,7 @@ export default function CurveApprox(props: CurveApproxProps) {
     ctx.textAlign = 'left';
     ctx.textBaseline = 'bottom';
     ctx.fillStyle = p.eps;
-    ctx.fillText(`|y| ≤ 1/${s.ceK}  (‖σₖ − γ‖∞ = 2/${s.ceK})`, px(0.15), py(amp) - 4);
+    ctx.fillText(`|y| ≤ ${unitFrac(1, s.ceK)}  (‖σₖ − γ‖∞ = ${unitFrac(2, s.ceK)})`, px(0.15), py(amp) - 4);
     ctx.fillStyle = p.limit;
     ctx.textBaseline = 'top';
     ctx.fillText('γ(t) = (t, 0)', px(Math.PI - 0.5), py(-amp) + 6);
@@ -682,15 +690,15 @@ export default function CurveApprox(props: CurveApproxProps) {
         </span>
         <span data-readout="error">
           מרחק במידה שווה:{' '}
-          <Q>{`‖σ_${s.ceK} − γ‖_∞ = 2/${s.ceK} ≈ ${fmtNum(ceUnif, 3)}`}</Q>
-          {' · '}אורך המסילה: <Q>{`L(σ_${s.ceK}) ≈ ${fmtNum(ceLength, 2)}`}</Q>
+          <Q>{`‖σ_{${s.ceK}} − γ‖_∞ = ${unitFrac(2, s.ceK)}${2 % s.ceK === 0 ? "" : ` ≈ ${fmtNum(ceUnif, 3)}`}`}</Q>
+          {' · '}אורך המסילה: <Q>{`L(σ_{${s.ceK}}) ≈ ${fmtNum(ceLength, 2)}`}</Q>
           {' (לעומת '}
           <Q>{'L(γ) = 2π ≈ 6.28'}</Q>
           {')'}
         </span>
         <span data-readout="integral">
           אינטגרל קווי:{' '}
-          <Q>{`∫_{σ_${s.ceK}} F·ds = ${fmtMaybeHalfPi(ceIntegral)}`}</Q>
+          <Q>{`∫_{σ_{${s.ceK}}} F·ds = ${fmtMaybeHalfPi(ceIntegral)}`}</Q>
           {' ≠ '}
           <Q>{'0 = ∫_γ F·ds'}</Q>
           {' · '}

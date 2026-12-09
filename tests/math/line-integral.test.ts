@@ -13,6 +13,7 @@ import {
   TWO_PI,
   cumulativeWork,
   curveLength,
+  gaussLegendre,
   lineIntegral,
   mlBound,
   normalizeCurve,
@@ -218,5 +219,24 @@ describe('ML bound and equality characterization (Theorem 8.3.4)', () => {
     expect(relativeError(res.bound, 8 * Math.PI)).toBeLessThan(1e-12);
     expect(relativeError(res.integral, -16 / 3)).toBeLessThan(1e-13);
     expect(res.absIntegral).toBeLessThan(res.bound);
+  });
+});
+
+describe('convergence: composite 5-point Gauss–Legendre error shrinks at order 10 in the panel width', () => {
+  // ∫_0^12 sin x dx = 1 − cos 12; panels 2, 4, 8 give relative errors ~4e-4, 3e-8, 2e-11, far above rounding (~1e-15)
+  const exact = 1 - Math.cos(12);
+  const panels = [2, 4, 8];
+  const errs = panels.map((p) => relativeError(gaussLegendre(Math.sin, 0, 12, p), exact));
+
+  it('errors decrease at every doubling and stay above the rounding floor', () => {
+    expect(errs[0]).toBeGreaterThan(errs[1]);
+    expect(errs[1]).toBeGreaterThan(errs[2]);
+    expect(errs[2]).toBeGreaterThan(1e-13);
+  });
+
+  it('the observed order log₂(e_p / e_{2p}) is at least 10 − 0.3 at every doubling', () => {
+    for (let i = 0; i + 1 < errs.length; i++) {
+      expect(Math.log2(errs[i] / errs[i + 1])).toBeGreaterThan(9.7);
+    }
   });
 });

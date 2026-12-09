@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { relativeError } from '~/math/analysis';
 import {
+  gaussLegendre,
   CURVE_PRESETS,
   angleRay,
   comboAngleIntegral,
@@ -200,7 +201,8 @@ describe('ray angle sweep, ML bound, and linear combinations of angle fields', (
       { coeff: 1, p: [5, 0] },
     ]);
     expect(relativeError(qCombo, -4 * Math.PI)).toBeLessThan(1e-10);
-    expect(Math.abs(qCombo - -12.566371)).toBeLessThan(1e-6);
+    // the literal -12.566371 is −4π rounded to 8 significant digits, so the relative bound is 1e-7
+    expect(relativeError(qCombo, -12.566371)).toBeLessThan(1e-7);
 
     // Combination on figure-eight: 2 ω_{(0, 0.5)} - 5 ω_{(0, -0.5)} + 7 ω_{(3, 0)} = 2π(2(1) - 5(-1) + 7(0)) = 14π
     const f8Combo = comboAngleIntegral('figure-eight', [
@@ -227,5 +229,24 @@ describe('ray angle sweep, ML bound, and linear combinations of angle fields', (
         ]),
       ),
     ).toBe(true);
+  });
+});
+
+describe('convergence: composite 8-point Gauss–Legendre error shrinks at order 16 in the subinterval width', () => {
+  // ∫_0^40 sin x dx = 1 − cos 40; n = 2, 4, 8 give relative errors ~5e-2, 6e-7, 1e-11, far above rounding (~1e-15)
+  const exact = 1 - Math.cos(40);
+  const ns = [2, 4, 8];
+  const errs = ns.map((n) => relativeError(gaussLegendre(Math.sin, 0, 40, n), exact));
+
+  it('errors decrease at every doubling and stay above the rounding floor', () => {
+    expect(errs[0]).toBeGreaterThan(errs[1]);
+    expect(errs[1]).toBeGreaterThan(errs[2]);
+    expect(errs[2]).toBeGreaterThan(1e-13);
+  });
+
+  it('the observed order log₂(e_n / e_{2n}) is at least 16 − 0.3 at every doubling', () => {
+    for (let i = 0; i + 1 < errs.length; i++) {
+      expect(Math.log2(errs[i] / errs[i + 1])).toBeGreaterThan(15.7);
+    }
   });
 });

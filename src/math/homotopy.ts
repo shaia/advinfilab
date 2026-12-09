@@ -31,6 +31,7 @@
  *   3. Numerical integration: composite 8-point Gauss–Legendre quadrature over [0, 2π], split at the
  *      four corner angles {π/4, 3π/4, 5π/4, 7π/4} where max(|cos t|, |sin t|) changes branch, so the
  *      integrand is C^∞ on every subinterval and attains < 1e-12 accuracy for all smooth/piecewise-smooth curves.
+ *      Rate: for a C¹⁶ integrand the composite error is O(h¹⁶) in the subinterval width h.
  *
  *   4. Lebesgue-ball & polygonal grid (Theorem 8.5.4 visualization):
  *      Given grid counts (m, k), computes vertices P_{i, j} = H(s_i, t_j) with s_i = i / m and

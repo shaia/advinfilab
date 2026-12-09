@@ -13,6 +13,7 @@
  */
 
 import { useEffect, useState } from 'preact/hooks';
+import { scripted } from './core/scripted';
 import {
   PRESETS,
   TWO_PI,
@@ -80,7 +81,7 @@ function fresh(p: BoundedVariationProps): State {
 
 const Q = (p: { children: string }) => (
   <b class="q">
-    <bdi dir="ltr">{p.children}</bdi>
+    <bdi dir="ltr">{scripted(p.children)}</bdi>
   </b>
 );
 

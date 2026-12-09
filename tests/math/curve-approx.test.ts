@@ -27,7 +27,7 @@ describe('quintic Hermite C² step λ(u) = 10u³ − 15u⁴ + 6u⁵: exact ident
 
     expect(quinticStepDeriv(0)).toBe(0);
     expect(quinticStepDeriv(1)).toBe(0);
-    expect(quinticStepDeriv(0.5)).toBeCloseTo(15 / 8, 12);
+    expect(relativeError(quinticStepDeriv(0.5), 15 / 8)).toBeLessThan(1e-14);
 
     expect(quinticStepDeriv2(0)).toBe(0);
     expect(quinticStepDeriv2(1)).toBe(0);
@@ -42,12 +42,14 @@ describe('quintic Hermite C² step λ(u) = 10u³ − 15u⁴ + 6u⁵: exact ident
       expect(quinticStep(u)).toBeGreaterThanOrEqual(0);
       expect(quinticStep(u)).toBeLessThanOrEqual(1);
       // Odd symmetry around (1/2, 1/2)
-      expect(Math.abs(quinticStep(u) + quinticStep(1 - u) - 1)).toBeLessThan(1e-14);
+      expect(relativeError(quinticStep(u) + quinticStep(1 - u), 1)).toBeLessThan(1e-14);
       // Numerical derivative check
       const d1 = (quinticStep(u + h) - quinticStep(u - h)) / (2 * h);
       const d2 = (quinticStepDeriv(u + h) - quinticStepDeriv(u - h)) / (2 * h);
-      expect(Math.abs(d1 - quinticStepDeriv(u))).toBeLessThan(1e-8);
-      expect(Math.abs(d2 - quinticStepDeriv2(u))).toBeLessThan(1e-7);
+      // central difference with h = 1e-5: relative error ~h² f'''/f' ~ 1e-9 and rounding ~1e-16/h; bound 1e-6 with margin
+      expect(relativeError(d1, quinticStepDeriv(u))).toBeLessThan(1e-6);
+      if (u === 0.5) expect(Math.abs(d2)).toBeLessThan(1e-9); // λ''(1/2) = 0 exactly: absolute bound from rounding ~1e-16/h
+      else expect(relativeError(d2, quinticStepDeriv2(u))).toBeLessThan(1e-6);
     }
   });
 
@@ -60,6 +62,7 @@ describe('quintic Hermite C² step λ(u) = 10u³ − 15u⁴ + 6u⁵: exact ident
     const startLinear = evalPolygon(curve, k, curve.a, false);
     const startC2 = evalPolygon(curve, k, curve.a, true);
     const endC2 = evalPolygon(curve, k, curve.b, true);
+    // exact distance 0 (σ passes through the vertices): absolute bound at the rounding level of the curve size (~2)
     expect(Math.hypot(startLinear[0] - verts[0][0], startLinear[1] - verts[0][1])).toBeLessThan(1e-14);
     expect(Math.hypot(startC2[0] - verts[0][0], startC2[1] - verts[0][1])).toBeLessThan(1e-14);
     expect(Math.hypot(endC2[0] - verts[k][0], endC2[1] - verts[k][1])).toBeLessThan(1e-14);
@@ -136,6 +139,7 @@ describe('counterexample 8.8.3: σ_k → γ uniformly yet ∫_{σ_k} (−y, x)·
       const pEnd = counterexamplePoint(k, 2 * Math.PI);
       const g0 = counterexampleBase(0);
       const gEnd = counterexampleBase(2 * Math.PI);
+      // exact distance 0 (shared endpoints): absolute bound at the rounding level of the coordinates (≤ 2π)
       expect(Math.hypot(p0[0] - g0[0], p0[1] - g0[1])).toBeLessThan(1e-14);
       expect(Math.hypot(pEnd[0] - gEnd[0], pEnd[1] - gEnd[1])).toBeLessThan(1e-12);
 
@@ -158,5 +162,35 @@ describe('counterexample 8.8.3: σ_k → γ uniformly yet ∫_{σ_k} (−y, x)·
       expect(len).toBeGreaterThanOrEqual(4 * k);
     }
     expect(counterexampleArcLength(12)).toBeGreaterThan(70);
+  });
+});
+
+describe('convergence: ‖γ − σ‖_∞ of inscribed polygons on a circle of radius 2', () => {
+  // r(1 − cos(π/k)) is the exact sagitta of a chord of the circle of radius r = 2 over an arc 2π/k
+  const circle = { ...APPROX_PRESETS['jagged-loop'], evalCurve: (t: number) => [2 * Math.cos(t), 2 * Math.sin(t)] as const };
+  const ks = [16, 32, 64];
+  const linear = ks.map((k) => maxUniformError(circle, k, false));
+  const c2 = ks.map((k) => maxUniformError(circle, k, true));
+
+  it('the linear polygon error equals the closed form 2(1 − cos(π/k))', () => {
+    ks.forEach((k, i) => {
+      expect(relativeError(linear[i], 2 * (1 - Math.cos(Math.PI / k)))).toBeLessThan(1e-9);
+    });
+  });
+
+  it('the linear polygon error has observed order 2 at every doubling of k', () => {
+    for (let i = 0; i + 1 < ks.length; i++) {
+      const order = Math.log2(linear[i] / linear[i + 1]);
+      expect(order).toBeGreaterThan(1.9);
+      expect(order).toBeLessThan(2.1);
+    }
+  });
+
+  it('the C² quintic-reparametrized error has observed order 1 at every doubling of k', () => {
+    for (let i = 0; i + 1 < ks.length; i++) {
+      const order = Math.log2(c2[i] / c2[i + 1]);
+      expect(order).toBeGreaterThan(0.9);
+      expect(order).toBeLessThan(1.1);
+    }
   });
 });

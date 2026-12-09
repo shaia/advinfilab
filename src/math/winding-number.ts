@@ -31,7 +31,9 @@
  *        around the closest sample(s). Points within ON_CURVE_TOL = 1e-4 of γ([a, b]) yield NaN.
  *      - Line integrals: composite 8-point Gauss–Legendre quadrature (adaptive subinterval count
  *        increased when p is close to γ) for windingIntegral, angleRay swept angle, curveLength,
- *        and comboAngleIntegral.
+ *        and comboAngleIntegral. For a C¹⁶ integrand the composite rule's error is O(h¹⁶) in the subinterval width
+ *        h; for ω_p with p near γ the integrand's nearby complex poles delay that asymptotic rate (hence the
+ *        automatic refinement above).
  *      - Fast region classification for canvas shading: exact discrete angle sum along a dense
  *        closed polyline sample (polylineWinding), verified against quadrature in tests.
  *      - Numerical probes provide evidence and visualization; all proofs live in Lesson 8.6.

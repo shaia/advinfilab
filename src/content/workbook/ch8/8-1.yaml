@@ -391,7 +391,7 @@ challenge:
       adapted: true
 
   - id: W-8.1-c2
-    stars: 2
+    stars: 1
     objectives: [OBJ-8.1-1, OBJ-8.1-2]
     prompt: >-
       תהי $h\in BV[a,b]$.

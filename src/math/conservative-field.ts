@@ -21,7 +21,7 @@
  *      Closed difference loop: γ₁ * γ₂⁻, with ∮_{γ₁ * γ₂⁻} F · ds = ∫_{γ₁} F · ds − ∫_{γ₂} F · ds.
  *
  *   3. Numerical integration: composite 8-point Gauss–Legendre quadrature over [0, 1].
- *      Exact for polynomials up to degree 15 on each subinterval (so exact up to machine precision
+ *      Exact for polynomials up to degree 15 on each subinterval; for a C¹⁶ integrand the composite error is O(h¹⁶) (so exact up to machine precision
  *      for 'conservative' and 'rotational' on any quadratic Bézier, whose integrands have degree ≤ 7),
  *      and accurate to < 1e-10 for 'angle' on paths staying at distance ≥ 0.02 from the origin.
  *      Numerical probes illustrate and check identities; proofs live in the lesson text.

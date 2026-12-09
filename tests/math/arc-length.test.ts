@@ -47,6 +47,7 @@ describe('exact closed-form arc lengths: ∫ ‖γ\'(t)‖₂ dt against analyti
     const cyc = PRESETS.cycloid;
     expect(cyc.exactLengthL2).toBe(8);
     expect(speed(cyc, 0)).toBe(0);
+    // exact 0 at t = 2π: absolute bound at rounding level (sin 2π and 1 − cos 2π are ~2e-16)
     expect(Math.abs(speed(cyc, TWO_PI))).toBeLessThan(1e-14);
     expect(relativeError(speed(cyc, Math.PI), 2)).toBeLessThan(1e-14);
     const integral = simpson((t) => speed(cyc, t), cyc.tMin, cyc.tMax, 400);
@@ -124,7 +125,8 @@ describe('inscribed polygon monotonicity, convergence, and ℓ₁ norm length', 
     const poly = inscribedPolygon(pr, part);
     expect(poly).toHaveLength(13);
     expect(poly[0]).toEqual([0, 0]);
-    expect(Math.abs(poly[12][0] - TWO_PI)).toBeLessThan(1e-14);
+    expect(relativeError(poly[12][0], TWO_PI)).toBeLessThan(1e-14);
+    // exact 0: absolute bound at rounding level (1 − cos 2π = 0 up to 2.4e-16, scaled by the curve size 2π)
     expect(Math.abs(poly[12][1])).toBeLessThan(1e-14);
   });
 });
@@ -169,7 +171,9 @@ describe('arc-length parametrization: s(t(s)) = s and unit speed ‖γ̃\'(s)‖
         const s = frac * L;
         const t = pr.paramFromArcLength!(s);
         const sBack = pr.arcLengthAt!(t);
-        expect(Math.abs(sBack - s)).toBeLessThan(1e-11);
+        // s = 0 is an exact 0: absolute bound; otherwise relative
+        if (s === 0) expect(Math.abs(sBack)).toBeLessThan(1e-11);
+        else expect(relativeError(sBack, s)).toBeLessThan(1e-11);
       }
     }
   });
@@ -211,5 +215,25 @@ describe('arc-length parametrization: s(t(s)) = s and unit speed ‖γ̃\'(s)‖
 
     // Non-rectifiable curve cannot be parametrized by arc length
     expect(sampleByArcLength(PRESETS.nonrect, 9)).toEqual([]);
+  });
+});
+
+describe('convergence: inscribed polygon length of the unit circle approaches 2π at rate O(h²)', () => {
+  // exact loss for n equal chords: 2π − 2n sin(π/n) ≈ π³/(3n²)
+  const ns = [8, 16, 32, 64];
+  const errs = ns.map((n) => TWO_PI - uniformPolygonLength(PRESETS.circle, n, 'l2'));
+
+  it('the error equals the closed form 2π − 2n sin(π/n)', () => {
+    ns.forEach((n, i) => {
+      expect(relativeError(errs[i], TWO_PI - 2 * n * Math.sin(Math.PI / n))).toBeLessThan(1e-8);
+    });
+  });
+
+  it('the observed order log₂(e_n / e_{2n}) is 2 at every doubling', () => {
+    for (let i = 0; i + 1 < ns.length; i++) {
+      const order = Math.log2(errs[i] / errs[i + 1]);
+      expect(order).toBeGreaterThan(1.9);
+      expect(order).toBeLessThan(2.1);
+    }
   });
 });

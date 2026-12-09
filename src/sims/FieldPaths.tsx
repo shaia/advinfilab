@@ -13,6 +13,7 @@
  */
 
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { scripted } from './core/scripted';
 import {
   FIELD_PRESETS,
   bezierCrossesSlitRay,
@@ -37,7 +38,7 @@ const ltr = (s: string) => `⁦${s.replace(/ /g, '\u00a0')}⁩`;
 
 const TASK_LABEL: Record<string, string> = {
   'conservative-same': `בשדה המשמר ${ltr('(2xy, x² + 3y²)')}: הזיזו את נקודת הבקרה ${ltr('c₂')} וראו ששני האינטגרלים נשארים שווים ל-${ltr('φ(q) − φ(p) = 4')}.`,
-  'rotational-diff': `בשדה הסיבובי ${ltr('(−y, x)')}: הזיזו את ${ltr('c₂')} וראו ש-${ltr('∫_{γ₂} F·ds')} משתנה ושההפרש ${ltr('∮')} שונה מאפס.`,
+  'rotational-diff': `בשדה הסיבובי ${ltr('(−y, x)')}: הזיזו את ${ltr('c₂')} וראו שהאינטגרל על ${ltr('γ₂')} משתנה ושההפרש ${ltr('∮')} שונה מאפס.`,
   'angle-jump': `בשדה הזווית ${ltr('ω')}: העבירו את ${ltr('c₂')} מעבר לראשית אל אותו צד של ${ltr('γ₁')} (כך ש-${ltr('c₂x > c₂y')}) וראו שההפרש ${ltr('∮')} קופץ מ-${ltr('2π')} ל-${ltr('0')}.`,
   'angle-slit': `בשדה הזווית ${ltr('ω')}: הציגו את קווי הזווית וחתך ציר ${ltr('x')} השלילי, והשוו בין מסילה שאינה חוצה את החתך לבין מסילה שחוצה אותו.`,
 };
@@ -85,7 +86,7 @@ function fresh(p: FieldPathsProps): State {
 
 const Q = (p: { children: string }) => (
   <b class="q">
-    <bdi dir="ltr">{p.children}</bdi>
+    <bdi dir="ltr">{scripted(p.children)}</bdi>
   </b>
 );
 

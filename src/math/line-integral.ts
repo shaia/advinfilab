@@ -15,6 +15,7 @@
  *                              exact integral = -1, L(gamma) = 4, max ||F|| = 1, ML bound = 4
  * Quadrature:    composite 5-point Gauss-Legendre rule split at all curve breakpoints (exact for polynomials
  *                up to degree 9 per panel; machine-precision on smooth trig and piecewise-polynomial presets).
+ *                Rate: for an integrand in C¹⁰ the error of the composite rule with panel width h is O(h¹⁰).
  * Reparam:       orientation reversal gamma^-(t) = gamma(a + b - t) flips the sign of the integral;
  *                smooth orientation-preserving reparametrization delta = gamma o phi with phi' > 0 leaves
  *                the line integral invariant. Built-in speed warp uses psi(u) = (u + 2u^2)/3 on [0, 1]

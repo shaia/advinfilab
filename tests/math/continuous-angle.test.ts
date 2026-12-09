@@ -26,10 +26,12 @@ describe('continuous angle lift: exact identities', () => {
     expect(res.hitsPoint).toBe(false);
     expect(relativeError(res.deltaTheta, 4 * Math.PI)).toBeLessThan(1e-12);
     expect(relativeError(res.windingFromAngle, 2)).toBeLessThan(1e-12);
-    for (let i = 0; i <= N; i++) {
-      expect(Math.abs(res.theta[i] - ts[i])).toBeLessThan(1e-12);
+    expect(res.theta[0]).toBe(0);
+    for (let i = 1; i <= N; i++) {
+      expect(relativeError(res.theta[i], ts[i])).toBeLessThan(1e-12);
     }
-    // Principal atan2 returns 0 at both endpoints (0 − 0 = 0 ≠ 4π) and exhibits ~2π jumps
+    // Principal atan2 returns 0 at both endpoints (0 − 0 = 0 ≠ 4π) and exhibits ~2π jumps;
+    // exact 0: absolute bound at the rounding level of sin 4π
     expect(Math.abs(res.principal[N] - res.principal[0])).toBeLessThan(1e-12);
     let jumpCount = 0;
     for (let i = 1; i <= N; i++) {
@@ -52,8 +54,9 @@ describe('continuous angle lift: exact identities', () => {
     expect(res.hitsPoint).toBe(false);
     expect(relativeError(res.deltaTheta, 6 * Math.PI)).toBeLessThan(1e-12);
     expect(relativeError(res.windingFromAngle, 3)).toBeLessThan(1e-12);
-    for (let i = 0; i <= N; i++) {
-      expect(Math.abs(res.theta[i] - ts[i] * ts[i])).toBeLessThan(1e-12);
+    expect(res.theta[0]).toBe(0);
+    for (let i = 1; i <= N; i++) {
+      expect(relativeError(res.theta[i], ts[i] * ts[i])).toBeLessThan(1e-12);
     }
   });
 });
@@ -127,5 +130,25 @@ describe('FTA polynomial winding transitions (Theorem 8.7.6)', () => {
     expect(r3.winding).toBe(3);
     // On |z| = 3: max |z + 1| / 27 = 4 / 27 < 1
     expect(relativeError(domRatio('z3+z+1', 3), 4 / 27)).toBeLessThan(1e-6);
+  });
+});
+
+describe('convergence: sampled leash ratio approaches the exact maximum at rate O(h²)', () => {
+  // epicycle: ratio(t) = 0.5 / ‖γ(t)‖ has a smooth maximum 0.5 at t = π/2. samples = 18, 54, 162 put that
+  // maximiser half a node from the grid each time (a count divisible by 4 would hit it and give 0 error).
+  const exact = LEASH_PRESETS.epicycle.exactMaxLeashRatio;
+  const ns = [18, 54, 162];
+  const errs = ns.map((n) => exact - evaluateLeashPreset('epicycle', n).maxLeashRatio);
+
+  it('the sampled maximum never exceeds the exact maximum (errors are positive)', () => {
+    for (const e of errs) expect(e).toBeGreaterThan(0);
+  });
+
+  it('the observed order log₃(e_n / e_{3n}) is within 0.1 of 2', () => {
+    for (let i = 0; i + 1 < ns.length; i++) {
+      const order = Math.log(errs[i] / errs[i + 1]) / Math.log(3);
+      expect(order).toBeGreaterThan(1.9);
+      expect(order).toBeLessThan(2.1);
+    }
   });
 });

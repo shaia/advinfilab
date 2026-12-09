@@ -14,6 +14,7 @@
  */
 
 import { useEffect, useMemo, useState } from 'preact/hooks';
+import { scripted } from './core/scripted';
 import {
   LEASH_PRESETS,
   POLY_PRESETS,
@@ -42,7 +43,7 @@ const TASK_LABEL: Record<string, string> = {
   'leash-broken': `ברצועה הארוכה מדי: בחרו ברצועה ${ltr('1.5')} והזיזו את ${ltr('t')} לסביבת ${ltr('π')} — ראו שהכלב יוצא מהעיגול המותר ו-${ltr('Ind(σ, 0) = 0 ≠ 1')}.`,
   'fta-jump-cubic': `בפולינום ${ltr('z³ − 2z')}: הגדילו את ${ltr('R')} מ-${ltr('1')} אל מעבר ל-${ltr('√2 ≈ 1.41')} (למשל ${ltr('R ≥ 1.8')}) וצפו במספר הליפוף קופץ מ-${ltr('1')} ל-${ltr('3')}.`,
   'fta-two-jumps': `בפולינום ${ltr('z² + 3z + 1')} או ${ltr('z³ + z + 1')}: הגדילו את ${ltr('R')} עד שהאיבר המוביל שולט (${ltr('יחס < 1')}) ומספר הליפוף שווה למעלת הפולינום.`,
-  'fta-shrink-zero': `בפולינום בלי שורש באפס (${ltr('z² + 3z + 1')} או ${ltr('z³ + z + 1')}): הקטינו את ${ltr('R ≤ 0.3')} וראו ש-${ltr('Ind(q ∘ γ_R, 0) = 0')}.`,
+  'fta-shrink-zero': `בפולינום בלי שורש באפס (${ltr('z² + 3z + 1')} או ${ltr('z³ + z + 1')}): הקטינו את ${ltr('R ≤ 0.3')} וראו שמספר הליפוף של ${ltr('q ∘ γ')} סביב ${ltr('0')} (כש-${ltr('γ')} המעגל ברדיוס ${ltr('R')}) הוא ${ltr('0')}.`,
 };
 
 interface State {
@@ -95,7 +96,7 @@ function fresh(p: ContinuousAngleProps): State {
 
 const Q = (p: { children: string }) => (
   <b class="q">
-    <bdi dir="ltr">{p.children}</bdi>
+    <bdi dir="ltr">{scripted(p.children)}</bdi>
   </b>
 );
 
@@ -602,11 +603,11 @@ export default function ContinuousAngle(props: ContinuousAngleProps) {
     let ly = rightRect.y + 6;
     const lx = rightRect.x + 8;
     ctx.fillStyle = p.curve;
-    ctx.fillText('— θ_γ רציפה', lx, ly);
+    ctx.fillText('— זווית רציפה לאורך γ', lx, ly);
     ly += 15;
     if (leashPr.hasDog) {
       ctx.fillStyle = p.curve2;
-      ctx.fillText('┄ θ_σ רציפה', lx, ly);
+      ctx.fillText('┄ זווית רציפה לאורך σ', lx, ly);
       ly += 15;
     }
     if (s.showPrincipal) {

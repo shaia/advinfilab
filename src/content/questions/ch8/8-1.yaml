@@ -302,7 +302,7 @@ questions:
   - id: Q-8.1-jordan-cos
     type: numeric
     objectives: [OBJ-8.1-3]
-    level: exam
+    level: mid
     prompt: >-
       תהי $f=\cos$ על $[0,2\pi]$, $g(x)=V_0^x(f)$ ו-$h=g-f$ (פירוק ז׳ורדן $f=g-h$). חשבו את $h(2\pi)$.
     answer: 3

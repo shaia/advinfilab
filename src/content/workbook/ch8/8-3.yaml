@@ -372,7 +372,7 @@ challenge:
       adapted: true
 
   - id: W-8.3-c2
-    stars: 2
+    stars: 1
     objectives: [OBJ-8.3-3]
     prompt: >-
       תהי $\gamma:[a,b]\to\mathbb{R}^n$ מסילה חלקה ($\gamma'(t)\ne 0$ לכל $t\in[a,b]$), ויהי $F$ שדה וקטורי רציף על

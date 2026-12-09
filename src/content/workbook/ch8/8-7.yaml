@@ -1,7 +1,7 @@
 lesson: '8.7'
 practice:
   - id: W-8.7-01
-    level: basic
+    level: mid
     qualitative: true
     objectives: [OBJ-8.7-1]
     prompt: >-
@@ -119,11 +119,11 @@ practice:
       (א) הוכיחו שאם $\gamma:[a,b]\to\mathbb{R}^2\setminus\{p\}$ היא מסילה סגורה רציפה שאינה חותכת לפחות קרן אחת
       $\ell_\beta=\{p+\lambda(\cos\beta,\sin\beta):\lambda\ge0\}$ היוצאת מ-$p$, אז $\operatorname{Ind}(\gamma,p)=0$.
 
-      (ב) הסיקו שאם תמונת מסילה סגורה רציפה $\gamma$ מוכלת בכדור הפתוח $B(q,r)$ שאינו מכיל את $p$ (כלומר $r\le\|q-p\|_2$),
+      (ב) הסיקו שאם תמונת מסילה סגורה רציפה $\gamma$ מוכלת בכדור הפתוח $B(c,r)$ שאינו מכיל את $p$ (כלומר $r\le\|c-p\|_2$),
       אז $\operatorname{Ind}(\gamma,p)=0$.
     answer: >-
       (א) במישור בלי $\ell_\beta$ קיים ענף רציף $\varphi_\beta$, ולכן $\theta=\varphi_\beta\circ\gamma$ נותנת
-      $\theta(b)-\theta(a)=0$. (ב) הקרן ההפוכה מ-$p$ לכיוון $-(q-p)$ זרה ל-$B(q,r)$, ומ-(א) מקבלים $\operatorname{Ind}(\gamma,p)=0$.
+      $\theta(b)-\theta(a)=0$. (ב) הקרן ההפוכה מ-$p$ לכיוון $-(c-p)$ זרה ל-$B(c,r)$, ומ-(א) מקבלים $\operatorname{Ind}(\gamma,p)=0$.
     solution:
       - kind: idea
         text: >-
@@ -141,15 +141,15 @@ practice:
           ומכאן $\operatorname{Ind}(\gamma,p)=0$.
       - kind: step
         text: >-
-          (ב) אם $\gamma([a,b])\subseteq B(q,r)$ ו-$r\le\|q-p\|_2$, נגדיר את הקרן $\ell=\{p-\lambda(q-p):\lambda\ge0\}$
-          (שימו לב ש-$q\ne p$ כי אחרת $r\le0$ והכדור ריק). לכל $w=p-\lambda(q-p)\in\ell$ ($\lambda\ge0$):
-          $\|w-q\|_2=(1+\lambda)\|q-p\|_2\ge\|q-p\|_2\ge r$, ולכן $w\notin B(q,r)$.
+          (ב) אם $\gamma([a,b])\subseteq B(c,r)$ ו-$r\le\|c-p\|_2$, נגדיר את הקרן $\ell=\{p-\lambda(c-p):\lambda\ge0\}$
+          (שימו לב ש-$c\ne p$ כי אחרת $r\le0$ והכדור ריק). לכל $w=p-\lambda(c-p)\in\ell$ ($\lambda\ge0$):
+          $\|w-c\|_2=(1+\lambda)\|c-p\|_2\ge\|c-p\|_2\ge r$, ולכן $w\notin B(c,r)$.
       - kind: step
         text: >-
-          קיבלנו ש-$B(q,r)$ (ולכן גם תמונת $\gamma$) זרה לקרן $\ell$ היוצאת מ-$p$. לפי סעיף (א), $\operatorname{Ind}(\gamma,p)=0$.
+          קיבלנו ש-$B(c,r)$ (ולכן גם תמונת $\gamma$) זרה לקרן $\ell$ היוצאת מ-$p$. לפי סעיף (א), $\operatorname{Ind}(\gamma,p)=0$.
       - kind: result
         text: >-
-          הימנעות מקרן אחת מ-$p$ (ובפרט הכלה בכדור $B(q,r)$ שלא מכיל את $p$) גוררת $\operatorname{Ind}(\gamma,p)=0$.
+          הימנעות מקרן אחת מ-$p$ (ובפרט הכלה בכדור $B(c,r)$ שלא מכיל את $p$) גוררת $\operatorname{Ind}(\gamma,p)=0$.
 
   - id: W-8.7-05
     level: mid
@@ -435,7 +435,7 @@ challenge:
       adapted: true
 
   - id: W-8.7-c2
-    stars: 2
+    stars: 1
     objectives: [OBJ-8.7-2]
     prompt: >-
       יהי $D=\{x\in\mathbb{R}^2:\|x\|_2\le1\}$ עיגול היחידה הסגור, ותהי $S^1=\{x\in\mathbb{R}^2:\|x\|_2=1\}$ שפתו.

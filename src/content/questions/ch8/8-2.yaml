@@ -271,7 +271,7 @@ questions:
   - id: Q-8.2-arclength
     type: mc
     objectives: [OBJ-8.2-3]
-    level: exam
+    level: mid
     prompt: >-
       מהי הפרמטריזציה לפי אורך הקשת של הסליל $\gamma(t)=(\cos t,\sin t,t)$, $t\in[0,2\pi]$?
     choices:
@@ -308,7 +308,8 @@ questions:
         feedback: 'נכון. צריך מסילה **חלקה**, $\gamma^{\prime}\ne0$.'
       - text: נכון
         feedback: >-
-          המשפט מניח $\gamma'\ne0$. בלי זה $s(t)$ עדיין עולה, אבל ההופכית שלה אינה גזירה בנקודות שבהן $s'=0$,
+          המשפט מניח $\gamma'\ne0$. בלי זה $s(t)$ רק עולה חלש (ואם $\gamma'$ מתאפסת על קטע שלם, $s$ אינה חד-חד-ערכית ואין לה הופכית); וגם כשהיא
+          חד-חד-ערכית, ההופכית שלה אינה גזירה בנקודות שבהן $s'=0$,
           והמסילה החדשה יכולה להישבר שם.
         misconception: MC-c8-c1-means-smooth-image
     reasons:

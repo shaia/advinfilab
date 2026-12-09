@@ -28,6 +28,9 @@
  *      λ(u)   = 10u³ − 15u⁴ + 6u⁵,          u ∈ [0, 1]
  *      λ'(u)  = 30u²(1 − u)²,               λ'(0) = λ'(1) = 0,  λ'(u) ≥ 0
  *      λ''(u) = 60u(1 − u)(1 − 2u),         λ''(0) = λ''(1) = 0.
+ *      Rate: with mesh h = (b − a)/k the linear inscribed polygon satisfies ‖γ − σ‖_∞ = O(h²) for a C² curve (on a
+ *      circle of radius r the error is exactly r(1 − cos(h/2))), while the C² quintic reparametrization moves each point
+ *      along its edge by up to max|λ(u) − u|·|edge| = O(h), so ‖γ − σ_C²‖_∞ = O(h) only.
  *      Reparametrizing each polygonal edge by u ↦ P_{j−1} + λ(u)(P_j − P_{j−1}) produces a C² curve
  *      with identical image, zero velocity and acceleration at every vertex (hence not smooth/regular there).
  *
