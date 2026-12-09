@@ -51,7 +51,8 @@ questions:
     commonWrong:
       - value: 0.6666667
         feedback: >-
-          $\frac23$ הוא האינטגרל לאורך **הישר** $(t,t)$ בין אותן נקודות. השדה הזה אינו משמר, ולכן הדרך משנה.
+          $\frac23$ הוא האינטגרל לאורך **הישר** $(t,t)$ בין אותן נקודות. האינטגרל הקווי תלוי במסילה כולה ולא רק
+          בקצוות שלה: כאן $\frac{11}{15}\ne\frac23$. (מתי אין תלות במסילה נראה בשיעור 8.4.)
         misconception: MC-c8-path-independent-always
       - value: 0.4166667
         feedback: >-
@@ -75,7 +76,8 @@ questions:
     commonWrong:
       - value: 0
         feedback: >-
-          מסילה סגורה אינה גוררת אינטגרל 0. זה נכון רק לשדות משמרים, ו-$(-y,x)$ אינו כזה.
+          מסילה סגורה אינה גוררת אינטגרל 0: כאן האינטגרנד שווה 1 בכל נקודה, ולכן האינטגרל חיובי. (לאילו שדות כל
+          מסילה סגורה נותנת 0 נראה בשיעור 8.4.)
         misconception: MC-c8-closed-always-zero
       - value: -6.283185
         feedback: >-
@@ -103,7 +105,8 @@ questions:
         misconception: MC-c8-orientation-ignored
       - value: 0
         feedback: >-
-          המסילה סגורה, אבל השדה $(y,0)$ אינו משמר ($\partial_y y=1\ne0=\partial_x0$), ולכן אין סיבה לאפס.
+          המסילה סגורה, אבל זה לא גורר אינטגרל 0: החישוב צלע אחר צלע נותן 0 בשלוש צלעות ו-$(-1)$ בצלע העליונה,
+          ובסך הכול $(-1)$.
         misconception: MC-c8-closed-always-zero
 
   - id: Q-8.3-props
@@ -131,7 +134,7 @@ questions:
         misconception: MC-c8-integral-depends-on-image
       - text: 'האינטגרל תלוי רק בנקודות $\gamma(a)$ ו-$\gamma(b)$'
         feedback: >-
-          רק לשדה משמר. ל-$(x^2,xy)$ מ-$(0,0)$ ל-$(1,1)$ הישר נותן $\frac23$ והפרבולה $\frac{11}{15}$.
+          לא לכל שדה. ל-$(x^2,xy)$ מ-$(0,0)$ ל-$(1,1)$ הישר נותן $\frac23$ והפרבולה $\frac{11}{15}$.
         misconception: MC-c8-path-independent-always
 
   - id: Q-8.3-reparam
@@ -181,7 +184,7 @@ questions:
         feedback: >-
           לשדה $(-y,x)$ על מעגל היחידה: נגד כיוון השעון $2\pi$, עם כיוון השעון $(-2\pi)$.
         misconception: MC-c8-orientation-ignored
-      - text: 'הם שווים בערכם המוחלט רק כשהשדה משמר'
+      - text: 'הם שווים בערכם המוחלט רק כשהשדה קבוע'
         feedback: >-
           היפוך הסימן נכון לכל שדה רציף: הוא נובע מהחלפת משתנה בלבד, לא מתכונה של השדה.
         misconception: MC-c8-path-independent-always
@@ -272,7 +275,7 @@ questions:
         correct: true
         feedback: >-
           נכון. $F$ רציף, ולכן חסום על הכדור הסגור $B[p,1]$, נאמר $\|F\|\le M$ שם. ל-$r\le1$:
-          $\left|\int_{C_r}F\cdot ds\right|\le2\pi r\cdot M\to0$. זה נכון לכל שדה רציף, משמר או לא.
+          $\left|\int_{C_r}F\cdot ds\right|\le2\pi r\cdot M\to0$. זה נכון לכל שדה רציף, בלי שום הנחה נוספת.
       - text: 'הוא 0 לכל $r$, כי $C_r$ סגורה'
         feedback: >-
           ל-$F=(-y,x)$ ו-$p=0$ האינטגרל $2\pi r^2\ne0$. הוא קטן כשהמעגל קטן, אבל לא מתאפס.
@@ -284,7 +287,7 @@ questions:
       - text: 'אי-אפשר לדעת בלי לדעת את $F$'
         feedback: >-
           החסם $L\cdot\max\|F\|$ דורש רק רציפות: האורך $2\pi r$ שואף ל-0 והשדה חסום ליד $p$.
-        misconception: MC-c8-bound-chord
+        misconception: MC-c8-bound-needs-formula
 
   - id: Q-8.3-equality
     type: twotier

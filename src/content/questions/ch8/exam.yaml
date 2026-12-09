@@ -1,4 +1,4 @@
-# Chapter 10 exam questions — original, in the style of an 80315 final (not taken from a real exam).
+# Chapter 8 exam questions — original, in the style of an 80315 final (not taken from a real exam).
 # Each is worth 25 points in lettered parts, with at least one open part graded against a model solution and a rubric.
 # ω = (−y, x)/(x²+y²) is the angle field and ω_p(x) = ω(x−p). Green's theorem is not part of this course: never use it.
 chapter: 8
@@ -7,8 +7,8 @@ questions:
     type: exam
     title: אינטגרל על משולש ושדה משמר
     prompt: >-
-      $\gamma$ היא שפת המשולש שקודקודיו $(0,0)$, $(1,0)$, $(1,1)$, פעם אחת בכיוון החיובי (נגד כיוון השעון): מ-$(0,0)$
-      ל-$(1,0)$, משם ל-$(1,1)$ ובחזרה ל-$(0,0)$. לכל $a\in\mathbb{R}$ נגדיר
+      $\gamma$ היא שפת המשולש שקודקודיו $(0,0)$, $(1,0)$, $(1,2)$, פעם אחת בכיוון החיובי (נגד כיוון השעון): מ-$(0,0)$
+      ל-$(1,0)$, משם ל-$(1,2)$ ובחזרה ל-$(0,0)$. לכל $a\in\mathbb{R}$ נגדיר
       $G_a(x,y)=(ay^2+2xy,\ x^2+2xy)$.
     parts:
       - label: א
@@ -16,24 +16,26 @@ questions:
         type: numeric
         objectives: [OBJ-8.3-1]
         prompt: >-
-          חשבו את $\int_\gamma y^2\,dx+x^2\,dy$, צלע אחרי צלע. (שבר מותר.)
-        answer: 0.3333333
-        tolerance: 0.0005
+          חשבו את $\int_\gamma y^2\,dx+2x^2\,dy$, צלע אחרי צלע. (שבר מותר.)
+        answer: 1.3333333
+        tolerance: 0.001
         correctFeedback: >-
-          נכון, $\frac13$. צלע תחתונה $(t,0)$: $y=0$ ו-$dy=0$, תרומה 0. צלע אנכית $(1,t)$: $dx=0$,
-          $\int_0^11\,dt=1$. היתר $(1-t,1-t)$, $t\in[0,1]$: $dx=dy=-dt$,
-          $\int_0^1\left(2(1-t)^2\right)(-1)\,dt=-\frac23$. סך הכול $0+1-\frac23$.
+          נכון, $\frac43$. צלע תחתונה $(t,0)$, $t\in[0,1]$: $y=0$ ו-$dy=0$, תרומה 0. צלע אנכית $(1,t)$, $t\in[0,2]$:
+          $dx=0$, $\int_0^22\,dt=4$. היתר $(1-t,2-2t)$, $t\in[0,1]$, מ-$(1,2)$ לראשית: $dx=-dt$ ו-$dy=-2\,dt$,
+          $$\int_0^1\left(4(1-t)^2\cdot(-1)+2(1-t)^2\cdot(-2)\right)dt=-\frac43-\frac43=-\frac83.$$
+          סך הכול $0+4-\frac83$.
         wrongFeedback: >-
-          תנו לכל צלע פרמטריזציה בכיוון התנועה. ביתר עוברים מ-$(1,1)$ ל-$(0,0)$, ולכן $dx$ ו-$dy$ שליליים.
+          תנו לכל צלע פרמטריזציה בכיוון התנועה. ביתר עוברים מ-$(1,2)$ ל-$(0,0)$, ולכן $dx$ ו-$dy$ שליליים; ובצלע
+          האנכית $y$ עולה מ-0 עד 2.
         commonWrong:
-          - value: 1.6666667
+          - value: 6.6666667
             feedback: >-
-              $\frac53$ מתקבל כשעוברים על היתר מ-$(0,0)$ ל-$(1,1)$. בכיוון החיובי היתר הוא הצלע האחרונה, מ-$(1,1)$
-              בחזרה לראשית, והתרומה שלה $(-\frac23)$.
+              $\frac{20}{3}$ מתקבל כשעוברים על היתר מ-$(0,0)$ ל-$(1,2)$: אז תרומתו $\frac83$ במקום $(-\frac83)$. בכיוון
+              החיובי היתר הוא הצלע האחרונה, מ-$(1,2)$ בחזרה לראשית.
             misconception: MC-c8-orientation-ignored
           - value: 0
             feedback: >-
-              מסילה סגורה אינה גוררת אינטגרל 0; זה נכון לכל מסילה סגורה רק כשהשדה משמר, ו-$(y^2,x^2)$ אינו כזה.
+              מסילה סגורה אינה גוררת אינטגרל 0; זה נכון לכל מסילה סגורה רק כשהשדה משמר, ו-$(y^2,2x^2)$ אינו כזה.
             misconception: MC-c8-closed-always-zero
 
       - label: ב
@@ -43,25 +45,26 @@ questions:
         objectives: [OBJ-8.4-1]
         qualitative: true
         prompt: >-
-          סטודנט חישב נכון ש-$\int y^2\,dx+x^2\,dy=0$ על מעגל היחידה, והסיק שהשדה $(y^2,x^2)$ משמר ב-$\mathbb{R}^2$. האם
-          המסקנה נכונה?
+          סטודנט חישב נכון ש-$\int y^2\,dx+2x^2\,dy=0$ על מעגל היחידה, והסיק שהשדה $(y^2,2x^2)$ משמר ב-$\mathbb{R}^2$.
+          האם המסקנה נכונה?
         choices:
           - text: לא
             correct: true
             feedback: 'נכון. סעיף א מפריך אותה.'
           - text: כן
             feedback: >-
-              אפס על מסילה סגורה אחת אינו אפס על **כל** מסילה סגורה. בסעיף א יש מסילה סגורה עם אינטגרל $\frac13$.
+              אפס על מסילה סגורה אחת אינו אפס על **כל** מסילה סגורה. בסעיף א יש מסילה סגורה עם אינטגרל $\frac43$.
             misconception: MC-c8-one-loop-enough
         reasons:
-          - text: 'שדה משמר נותן 0 על כל מסילה סגורה, ובסעיף א יש מסילה סגורה עם אינטגרל $\frac13\ne0$; מסילה אחת עם אפס אינה מוכיחה דבר'
+          - text: 'שדה משמר נותן 0 על כל מסילה סגורה, ובסעיף א יש מסילה סגורה עם אינטגרל $\frac43\ne0$; מסילה אחת עם אפס אינה מוכיחה דבר'
             correct: true
             feedback: >-
               בדיוק. כדי להפריך מספיקה מסילה סגורה אחת; כדי להוכיח צריך פוטנציאל. (גם התנאי ההכרחי נכשל:
-              $\partial_y(y^2)=2y\ne2x=\partial_x(x^2)$.)
+              $\partial_y(y^2)=2y$ ו-$\partial_x(2x^2)=4x$, ולמשל ב-$(1,0)$ אלה 0 ו-4.)
           - text: 'המעגל הוא המסילה הסגורה ה"טיפוסית", ולכן מספיק לבדוק אותו'
             feedback: >-
-              אין מסילה טיפוסית. על המעגל התרומות מתקזזות בגלל הסימטריה $\int\sin^3t\,dt=\int\cos^3t\,dt=0$, וזה מקרי.
+              אין מסילה טיפוסית. על המעגל התרומות מתאפסות בגלל הסימטריה
+              $\int_0^{2\pi}\sin^3t\,dt=\int_0^{2\pi}\cos^3t\,dt=0$, וזה מקרי.
             misconception: MC-c8-one-loop-enough
           - text: 'השדה מוגדר בכל $\mathbb{R}^2$, שהוא פשוט קשר, ולכן משמר'
             feedback: >-
@@ -103,17 +106,18 @@ questions:
             text: '$\int_\delta G_1\cdot ds=\varphi(1,2)-\varphi(0,0)=4+2=6$, לכל מסילה $\delta$ כזו.'
           - kind: check
             text: >-
-              בדיקה בעזרת סעיף א: $G_a=G_1+(a-1)(y^2,0)$, ועל שפת המשולש $\int y^2\,dx=-\frac13$ (רק היתר תורם), ולכן
-              $\oint_\gamma G_a\cdot ds=-\frac{a-1}{3}$, שונה מ-0 בדיוק כש-$a\ne1$.
+              בדיקה בעזרת סעיף א: $G_a=G_1+(a-1)(y^2,0)$. על שפת המשולש $\oint_\gamma G_1\cdot ds=0$ כי $G_1$ משמר, ו-$\oint_\gamma y^2\,dx$
+              הוא $(-\frac43)$ (רק היתר תורם, כמו בחישוב של סעיף א). לכן $\oint_\gamma G_a\cdot ds=-\frac{4(a-1)}{3}$, שונה
+              מ-0 בדיוק כש-$a\ne1$.
           - kind: result
             text: '$G_a$ משמר אם ורק אם $a=1$; פוטנציאל $\varphi=xy^2+x^2y$ (עד כדי קבוע); האינטגרל 6.'
         rubric:
           - text: 'שימוש בתנאי ההכרחי $\partial_yP=\partial_xQ$ (עם הנימוק שהוא הכרחי) כדי לקבל $a=1$ ולשלול את שאר הערכים'
-            weight: 3
+            weight: 4
           - text: 'מציאת הפוטנציאל באינטגרציה עם "קבוע" $c(y)$ שנקבע מהרכיב השני, ובדיקה ש-$\nabla\varphi=G_1$'
-            weight: 3
+            weight: 4
           - text: 'ההוכחה ש-$G_1$ משמר נשענת על הפוטנציאל המפורש, לא על התנאי בלבד'
-            weight: 2
+            weight: 3
           - text: 'חישוב האינטגרל כהפרש ערכי הפוטנציאל: 6'
             weight: 2
 
@@ -124,7 +128,7 @@ questions:
       תהי $f:[a,b]\to\mathbb{R}$ רציפה, ו-$\gamma_f(t)=(t,f(t))$, $t\in[a,b]$, המסילה שהתמונה שלה הגרף של $f$.
     parts:
       - label: א
-        points: 10
+        points: 13
         type: open
         objectives: [OBJ-8.2-2, OBJ-8.1-1]
         prompt: >-
@@ -159,16 +163,16 @@ questions:
               $V_a^b(f)<\infty$.
         rubric:
           - text: 'הגדרה נכונה של האורך ושל ההשתנות כסופרמום על חלוקות'
-            weight: 1
+            weight: 2
           - text: 'אי-השוויון על מיתר אחד, $|\Delta f|\le\sqrt{\Delta t^2+\Delta f^2}\le\Delta t+|\Delta f|$'
-            weight: 3
+            weight: 4
           - text: 'סכימה, וזיהוי $\sum\Delta t=b-a$ כסכום טלסקופי'
             weight: 2
           - text: 'מעבר נכון לסופרמום בשני הצדדים (חסם לכל חלוקה, ורק אז סופרמום), והמסקנה בשני הכיוונים'
-            weight: 3
+            weight: 5
 
       - label: ב
-        points: 6
+        points: 7
         type: twotier
         objectives: [OBJ-8.1-2, OBJ-8.2-2]
         qualitative: true
@@ -197,13 +201,13 @@ questions:
             misconception: MC-c8-variation-range
 
       - label: ג
-        points: 9
+        points: 5
         type: numeric
         objectives: [OBJ-8.2-3]
         prompt: >-
           חשבו את $L(\gamma_f)$ עבור $f(t)=\frac23t^{3/2}$ על $[0,3]$. (שבר מותר.)
         answer: 4.6666667
-        tolerance: 0.0005
+        tolerance: 0.001
         correctFeedback: >-
           נכון, $\frac{14}{3}$. $f'(t)=t^{1/2}$, $\|\gamma_f'(t)\|=\sqrt{1+t}$, ו-
           $L=\int_0^3\sqrt{1+t}\,dt=\frac23\left[(1+t)^{3/2}\right]_0^3=\frac23(8-1)$. בהתאם לסעיף א:
@@ -323,7 +327,7 @@ questions:
           - text: '(2) מסילה סגורה מפורשת ב-$U$ עם אינטגרל שונה מ-0'
             weight: 2
           - text: '(3) אי-הומוטופיה דרך המשפט על שדה משמר מקומית ואינטגרלים שונים (לא "לפי הציור")'
-            weight: 3
+            weight: 4
           - text: '(4) הוכחה ש-$W$ פשוטת קשר: כוכבית, עם בדיקה מפורשת שהקטעים נשארים ב-$W$'
             weight: 3
           - text: '(4) הפעלת המשפט "משמר מקומית בתחום פשוט קשר הוא משמר"'

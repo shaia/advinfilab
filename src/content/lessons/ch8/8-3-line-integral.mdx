@@ -228,13 +228,13 @@ $$
 
 **משפט 8.3.3 (אי-תלות בפרמטריזציה שומרת כיוון).** יהי $F:U\to\mathbb{R}^n$ שדה וקטורי רציף ותהי $\gamma:[a,b]\to U$ מסילה חלקה למקוטעין. תהי $\varphi:[c,d]\to[a,b]$ פונקציה גזירה ברציפות, חד-חד-ערכית ועל $[a,b]$, ונגדיר $\delta = \gamma\circ\varphi:[c,d]\to U$.
 
-(א) אם $\varphi$ **שומרת כיוון**, כלומר $\varphi(c)=a$, $\varphi(d)=b$ (ובפרט $\varphi'(u)>0$ לכל $u$, או $\varphi$ עולה ממש), אז
+(א) אם $\varphi$ **שומרת כיוון**, כלומר $\varphi(c)=a$, $\varphi(d)=b$ (פונקציה רציפה, חד-חד-ערכית ועל היא מונוטונית ממש, ולכן זה שקול לכך ש-$\varphi$ עולה ממש; למשל כאשר $\varphi'>0$, אך $\varphi(u)=u^3$ על $[0,1]$ מראה שאין צורך ב-$\varphi'>0$ בכל נקודה), אז
 
 $$
 \int_\delta F\cdot ds = \int_\gamma F\cdot ds.
 $$
 
-(ב) אם $\varphi$ **הופכת כיוון**, כלומר $\varphi(c)=b$, $\varphi(d)=a$ (ובפרט $\varphi'(u)<0$ לכל $u$, או $\varphi$ יורדת ממש), אז
+(ב) אם $\varphi$ **הופכת כיוון**, כלומר $\varphi(c)=b$, $\varphi(d)=a$ (כלומר $\varphi$ יורדת ממש; למשל כאשר $\varphi'<0$), אז
 
 $$
 \int_\delta F\cdot ds = -\int_\gamma F\cdot ds.
