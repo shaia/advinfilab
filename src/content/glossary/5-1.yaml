@@ -1,19 +1,23 @@
-# Terms first defined in lesson 5.1.
+# Terms of lesson 5.1: the recap of differential calculus in R^n from Infi 2 (infi2lab, chapter 7), and the new
+# material on norms. Every id of the old chapter 5 that is used outside chapter 5 (partial-derivative,
+# differentiable, gradient in lesson 6.2), and every recap term, keeps its old id here. segment-in-space and
+# mean-value-inequality go to lesson 5.3; path-connected lives in 3.6.
 - id: function-of-several-variables
   term: פונקציה של כמה משתנים
   en: function of several variables
-  symbol: 'f:U\to\mathbb{R}^m,\ U\subseteq\mathbb{R}^n'
+  symbol: 'f:A\to\mathbb{R}^m,\ A\subseteq\mathbb{R}^n'
   definition: >-
     פונקציה שהתחום שלה תת-קבוצה של $\mathbb{R}^n$ והטווח $\mathbb{R}^m$. כותבים אותה בעזרת רכיבים,
-    $f=(f_1,\dots,f_m)$, וכל רכיב הוא פונקציה ממשית של $n$ משתנים. כש-$m=1$ היא נקראת פונקציה ממשית.
+    $f=(f_1,\dots,f_m)$, וכל רכיב הוא פונקציה ממשית של $n$ משתנים (הגדרה 7.2.1 באינפי 2).
   lesson: '5.1'
 - id: level-set
   term: קבוצת גובה
   en: level set
-  symbol: '\{x\in U:\ f(x)=c\}'
+  symbol: 'L_c(f)=\{x\in A:\ f(x)=c\}'
   definition: >-
     קבוצת הנקודות בתחום שבהן $f$ מקבלת ערך נתון $c$. ב-$\mathbb{R}^2$ היא נקראת קו גובה, וב-$\mathbb{R}^3$ משטח
-    גובה. קבוצות גובה שונות זרות זו לזו, ויכולות להיות ריקות.
+    גובה. קבוצות גובה שונות זרות זו לזו, ויכולות להיות ריקות; לפונקציה רציפה על $\mathbb{R}^n$ הן סגורות (טענה
+    7.2.7 באינפי 2).
   lesson: '5.1'
 - id: level-curve
   term: קו גובה
@@ -22,23 +26,6 @@
     קבוצת גובה של פונקציה ממשית של שני משתנים: $\{(x,y): f(x,y)=c\}$. אוסף קווי הגובה הוא "מפה טופוגרפית" של
     הגרף.
   lesson: '5.1'
-- id: limit-along-a-path
-  term: גבול לאורך מסילה
-  en: limit along a path
-  definition: >-
-    לפונקציה $f$ ולמסילה $\gamma:(0,t_0)\to A\setminus\{a\}$ עם $\gamma(t)\to a$ כש-$t\to0^+$: הגבול
-    $\lim_{t\to0^+}f(\gamma(t))$. אם ל-$f$ יש גבול $L$ ב-$a$, הגבול לאורך כל מסילה כזו הוא $L$ (מסקנה 5.1.7); לכן
-    שתי מסילות עם גבולות שונים מוכיחות שאין גבול. ההפך אינו נכון: גבול לאורך כל ישר אינו מספיק.
-  lesson: '5.1'
-- id: limit-of-a-function
-  term: גבול של פונקציה בנקודה
-  en: limit of a function at a point
-  symbol: '\lim_{x\to a}f(x)=L'
-  definition: >-
-    יהיו $X$, $Y$ מרחבים מטריים, $f:A\to Y$ עם $A\subseteq X$, ו-$a$ נקודת הצטברות של $A$. $L$ הוא הגבול של $f$
-    ב-$a$ אם לכל $\varepsilon>0$ יש $\delta>0$ כך שלכל $x\in A$ עם $0<d(x,a)<\delta$ מתקיים $d(f(x),L)<\varepsilon$.
-    הפונקציה לא חייבת להיות מוגדרת ב-$a$, והערך שלה שם (אם יש) אינו משחק תפקיד.
-  lesson: '5.1'
 - id: graph-of-a-function
   term: גרף של פונקציה
   en: graph of a function
@@ -46,6 +33,23 @@
   definition: >-
     לפונקציה ממשית $f:A\to\mathbb{R}$ עם $A\subseteq\mathbb{R}^n$: הקבוצה $\{(x,f(x)):\ x\in A\}$, תת-קבוצה של
     $\mathbb{R}^{n+1}$. לעומתו, קבוצות הגובה של $f$ הן תת-קבוצות של התחום $A\subseteq\mathbb{R}^n$.
+  lesson: '5.1'
+- id: limit-of-a-function
+  term: גבול של פונקציה בנקודה
+  en: limit of a function at a point
+  symbol: '\lim_{x\to a}f(x)=L'
+  definition: >-
+    תהי $f:A\to\mathbb{R}^m$ עם $A\subseteq\mathbb{R}^n$, ו-$a$ נקודת הצטברות של $A$. $L$ הוא הגבול של $f$ ב-$a$ אם
+    לכל $\varepsilon>0$ יש $\delta>0$ כך שלכל $x\in A$ עם $0<\|x-a\|<\delta$ מתקיים $\|f(x)-L\|<\varepsilon$ (הגדרה
+    7.2.3 באינפי 2). הערך $f(a)$, אם יש, אינו משחק תפקיד; ולפי טענה 5.1.1 התשובה אינה תלויה בנורמות.
+  lesson: '5.1'
+- id: limit-along-a-path
+  term: גבול לאורך מסילה
+  en: limit along a path
+  definition: >-
+    לפונקציה $f$ ולמסילה $\gamma:(0,t_0)\to A\setminus\{a\}$ עם $\gamma(t)\to a$ כש-$t\to0^+$: הגבול
+    $\lim_{t\to0^+}f(\gamma(t))$. אם ל-$f$ יש גבול $L$ ב-$a$, הגבול לאורך כל מסילה כזו הוא $L$ (מסקנה 7.3.1 באינפי
+    2); לכן שתי מסילות עם גבולות שונים מוכיחות שאין גבול. ההפך אינו נכון: גבול לאורך כל ישר אינו מספיק.
   lesson: '5.1'
 - id: iterated-limit
   term: גבול נשנה
@@ -63,4 +67,193 @@
     $f$ של שני משתנים רציפה בכל משתנה בנפרד ב-$(a,b)$ אם $x\mapsto f(x,b)$ רציפה ב-$a$ ו-$y\mapsto f(a,y)$ רציפה
     ב-$b$. זה נובע מרציפות, ואינו גורר אותה: $\frac{xy}{x^2+y^2}$ (עם 0 בראשית) רציפה בכל משתנה בנפרד ואינה רציפה
     בראשית.
+  lesson: '5.1'
+- id: partial-derivative
+  term: נגזרת חלקית
+  en: partial derivative
+  symbol: '\frac{\partial f}{\partial x_i}(a)=\partial_i f(a)'
+  definition: >-
+    $\frac{\partial f}{\partial x_i}(a)=\lim_{t\to0}\frac{f(a+te_i)-f(a)}{t}$, גבול דו-צדדי, כש-$e_i$ וקטור היחידה
+    ה-$i$: הנגזרת של $f$ לפי המשתנה $x_i$ כשכל שאר המשתנים קבועים (הגדרה 7.4.1 באינפי 2).
+  reject: [נגזרת חילקית]
+  lesson: '5.1'
+- id: directional-derivative
+  term: נגזרת כיוונית
+  en: directional derivative
+  symbol: 'D_v f(a)'
+  definition: >-
+    לווקטור יחידה $v$: $D_vf(a)=\lim_{t\to0}\frac{f(a+tv)-f(a)}{t}$, גבול דו-צדדי (הגדרה 7.4.2 באינפי 2). זו הנגזרת
+    של הפונקציה של משתנה אחד $t\mapsto f(a+tv)$ ב-$t=0$. הנגזרות החלקיות הן המקרה $v=e_i$.
+  lesson: '5.1'
+- id: slice-along-direction
+  term: פרוסה של פונקציה לאורך ישר
+  en: restriction of a function to a line (slice)
+  symbol: '\varphi(t)=f(a+tv)'
+  definition: >-
+    לנקודה $a$ ולכיוון $v$: הפונקציה של משתנה אחד $\varphi(t)=f(a+tv)$, הערכים של $f$ על הישר דרך $a$ בכיוון $v$.
+    הנגזרת הכיוונית $D_vf(a)$ היא $\varphi'(0)$.
+  lesson: '5.1'
+- id: derivative-along-vector
+  term: נגזרת לאורך וקטור
+  en: derivative along a vector
+  symbol: '\lim_{t\to0}\frac{f(a+tw)-f(a)}{t}'
+  definition: >-
+    לווקטור $w\ne0$ שאינו בהכרח וקטור יחידה: הגבול הדו-צדדי $\lim_{t\to0}\frac{f(a+tw)-f(a)}{t}$. כש-$w=\lambda v$ עם $v$
+    וקטור יחידה ו-$\lambda>0$, הוא שווה $\lambda D_vf(a)$ (טענה 7.4.3 באינפי 2). הוא אינו תלוי באף נורמה; לפונקציה
+    דיפרנציאבילית הוא $\nabla f(a)\cdot w$.
+  lesson: '5.1'
+- id: differentiable
+  term: דיפרנציאבילית
+  en: differentiable
+  definition: >-
+    $f:U\to\mathbb{R}^m$ ($U\subseteq\mathbb{R}^n$ פתוחה) דיפרנציאבילית ב-$a\in U$ אם קיימת העתקה לינארית
+    $T:\mathbb{R}^n\to\mathbb{R}^m$ כך ש-$f(a+h)=f(a)+Th+r(h)$ עם $\frac{\|r(h)\|}{\|h\|}\to0$ כש-$h\to0$ (הגדרה 7.6.1
+    באינפי 2). ההגדרה אינה תלויה בבחירת הנורמות (טענה 5.1.2), ועובדת גם בין מרחבים נורמיים, כשדורשים ש-$T$ תהיה
+    חסומה.
+  reject: [דיפרנציאבלית, דיפרנציאבלי]
+  lesson: '5.1'
+- id: differential
+  term: דיפרנציאל
+  en: differential (total derivative)
+  symbol: 'Df(a)'
+  definition: >-
+    ההעתקה הלינארית $T$ היחידה מהגדרת הדיפרנציאביליות (משפט 7.6.2 באינפי 2). היא הקירוב הלינארי הטוב ביותר להפרש
+    $f(a+h)-f(a)$, ולכל וקטור יחידה $v$ מתקיים $D_vf(a)=Df(a)v$.
+  lesson: '5.1'
+- id: jacobian-matrix
+  term: מטריצת יעקובי
+  en: Jacobian matrix
+  symbol: 'J_f(a)=\left(\frac{\partial f_i}{\partial x_j}(a)\right)'
+  definition: >-
+    המטריצה $m\times n$ של $Df(a)$ בבסיסים הסטנדרטיים: בשורה $i$ ובעמודה $j$ הנגזרת החלקית
+    $\frac{\partial f_i}{\partial x_j}(a)$ (משפט 7.7.1 באינפי 2). שורה $i$ היא הגרדיאנט של הרכיב $f_i$, ו-$Df(a)h=J_f(a)h$.
+  lesson: '5.1'
+- id: remainder
+  term: שארית
+  en: remainder (of a linear approximation)
+  symbol: 'r(h)=f(a+h)-f(a)-Th'
+  definition: >-
+    ההפרש בין הערך $f(a+h)$ לבין הקירוב $f(a)+Th$ שנותנת העתקה לינארית $T$. בהגדרת הדיפרנציאביליות דורשים שהשארית
+    תהיה קטנה ביחס לגודל הצעד: $\frac{\|r(h)\|}{\|h\|}\to0$ כש-$h\to0$.
+  lesson: '5.1'
+- id: little-o
+  term: o קטן
+  en: little-o
+  symbol: 'r(h)=o(\|h\|)'
+  definition: >-
+    הכתיב $r(h)=o(\|h\|)$ פירושו $\frac{\|r(h)\|}{\|h\|}\to0$ כש-$h\to0$: השארית שואפת ל-0 מהר יותר מגודל הצעד. זו
+    טענה על ההתנהגות של $r$ ליד 0, ולא מספר. לפי טענה 5.1.2, ב-$\mathbb{R}^n$ המשמעות אינה תלויה בנורמה.
+  lesson: '5.1'
+- id: continuously-differentiable
+  term: גזירה ברציפות
+  en: continuously differentiable
+  symbol: 'C^1(U)'
+  definition: >-
+    $f:U\to\mathbb{R}^m$ ($U\subseteq\mathbb{R}^n$ פתוחה) גזירה ברציפות, או מחלקה $C^1$, אם כל הנגזרות החלקיות של
+    כל הרכיבים קיימות בכל נקודה של $U$ ורציפות ב-$U$ (הגדרה 7.8.1 באינפי 2). פונקציה גזירה ברציפות דיפרנציאבילית
+    בכל נקודה של $U$ (מסקנה 7.8.3 באינפי 2); ההפך אינו נכון.
+  lesson: '5.1'
+- id: gradient
+  term: גרדיאנט
+  en: gradient
+  symbol: '\nabla f(a)'
+  definition: >-
+    לפונקציה ממשית $f$ שכל הנגזרות החלקיות שלה קיימות ב-$a$: הווקטור
+    $\nabla f(a)=\left(\frac{\partial f}{\partial x_1}(a),\dots,\frac{\partial f}{\partial x_n}(a)\right)$. אם $f$
+    דיפרנציאבילית ב-$a$, אז $Df(a)h=\nabla f(a)\cdot h$; הגרדיאנט הוא כיוון העלייה המהירה ביותר של $f$ בין וקטורי
+    היחידה **האוקלידיים**, בקצב $\|\nabla f(a)\|_2$ (משפט 7.9.2 באינפי 2), והוא ניצב לקבוצת הגובה דרך $a$. בנורמות
+    אחרות כיוון העלייה המהירה ביותר אחר (טענה 5.1.4).
+  reject: [גראדיאנט]
+  lesson: '5.1'
+- id: tangent-plane
+  term: מישור משיק
+  en: tangent plane
+  definition: >-
+    לגרף של $f:\mathbb{R}^2\to\mathbb{R}$ הדיפרנציאבילית ב-$a$: המישור $z=f(a)+\nabla f(a)\cdot(x-a)$. למשטח הגובה
+    $F(x)=c$ דרך $p$, כש-$F$ גזירה ברציפות ו-$\nabla F(p)\ne0$: המישור $\nabla F(p)\cdot(x-p)=0$, שהגרדיאנט הוא הנורמל
+    שלו (הגדרות 7.9.5 ו-7.9.6 באינפי 2).
+  lesson: '5.1'
+- id: chain-rule
+  term: כלל השרשרת
+  en: chain rule
+  symbol: 'D(g\circ f)(a)=Dg(f(a))\circ Df(a)'
+  definition: >-
+    אם $f$ דיפרנציאבילית ב-$a$ ו-$g$ דיפרנציאבילית ב-$f(a)$, אז $g\circ f$ דיפרנציאבילית ב-$a$,
+    ו-$D(g\circ f)(a)=Dg(f(a))\circ Df(a)$; במטריצות $J_{g\circ f}(a)=J_g(f(a))\,J_f(a)$ (משפט 7.10.1 ומסקנה 7.10.2
+    באינפי 2). מקרה פרטי: לאורך מסילה, $\frac{d}{dt}f(\gamma(t))=\nabla f(\gamma(t))\cdot\gamma'(t)$.
+  lesson: '5.1'
+- id: homogeneous-function
+  term: פונקציה הומוגנית
+  en: homogeneous function
+  definition: >-
+    $f:\mathbb{R}^n\setminus\{0\}\to\mathbb{R}$ הומוגנית מדרגה $k$ אם $f(tx)=t^kf(x)$ לכל $x\ne0$ ולכל $t>0$ (הגדרה
+    7.11.3 באינפי 2). אם היא גם דיפרנציאבילית, היא מקיימת את משפט אוילר: $x\cdot\nabla f(x)=kf(x)$.
+  lesson: '5.1'
+- id: euler-homogeneous-theorem
+  term: משפט אוילר לפונקציות הומוגניות
+  en: Euler's homogeneous function theorem
+  symbol: 'x\cdot\nabla f(x)=kf(x)'
+  definition: >-
+    פונקציה דיפרנציאבילית על $\mathbb{R}^n\setminus\{0\}$ הומוגנית מדרגה $k$ אם ורק אם $x\cdot\nabla f(x)=kf(x)$ בכל
+    נקודה $x\ne0$ (משפט 7.11.4 באינפי 2).
+  lesson: '5.1'
+- id: polar-coordinates
+  term: קואורדינטות קוטביות
+  en: polar coordinates
+  symbol: 'x=r\cos\theta,\ y=r\sin\theta'
+  definition: >-
+    ההעתקה $(r,\theta)\mapsto(r\cos\theta,r\sin\theta)$, עם $r\ge0$: $r$ המרחק מהראשית ו-$\theta$ הזווית מהחלק החיובי
+    של ציר $x$. לפונקציה $f$ במישור, $g(r,\theta)=f(r\cos\theta,r\sin\theta)$ היא אותה פונקציה בקואורדינטות קוטביות
+    (טענה 7.11.1 באינפי 2). הדטרמיננטה של מטריצת יעקובי של ההעתקה היא $r$; בשיעור 9.6 זה נותן את
+    $dx\,dy=r\,dr\,d\theta$.
+  lesson: '5.1'
+- id: higher-order-partial-derivatives
+  term: נגזרות חלקיות מסדר גבוה
+  en: higher-order partial derivatives
+  symbol: '\frac{\partial^2 f}{\partial x_j\,\partial x_i}=\frac{\partial}{\partial x_j}\left(\frac{\partial f}{\partial x_i}\right)'
+  definition: >-
+    נגזרות חלקיות של נגזרות חלקיות. בסימון של הקורס $\frac{\partial^2f}{\partial x_j\partial x_i}$ גוזרת קודם לפי $x_i$
+    ואחר כך לפי $x_j$ (הגדרה 7.13.1 באינפי 2); נגזרת מסדר $k$ מתקבלת מ-$k$ גזירות חלקיות בזו אחר זו.
+  lesson: '5.1'
+- id: mixed-partial-derivatives
+  term: נגזרות חלקיות מעורבות
+  en: mixed partial derivatives
+  definition: >-
+    נגזרות מסדר גבוה שגוזרות לפי יותר ממשתנה אחד, כמו $\frac{\partial^2f}{\partial y\partial x}$ ו-$\frac{\partial^2f}{\partial x\partial y}$.
+    הן שוות כשהן רציפות (משפט שוורץ), ויכולות להיות שונות בלי רציפות.
+  lesson: '5.1'
+- id: class-c-k
+  term: גזירה ברציפות k פעמים
+  en: k times continuously differentiable (class C^k)
+  symbol: 'C^k(U)'
+  definition: >-
+    $f\in C^k(U)$ אם כל הנגזרות החלקיות של $f$ מכל סדר עד $k$ קיימות ורציפות ב-$U$ (הגדרה 7.13.2 באינפי 2). $C^0$ הן
+    הפונקציות הרציפות, $C^1$ הגזירות ברציפות, ו-$C^\infty$ אלה שבכל $C^k$. $C^{k+1}(U)\subseteq C^k(U)$.
+  lesson: '5.1'
+- id: schwarz-theorem
+  term: משפט שוורץ
+  en: Schwarz's theorem (symmetry of second derivatives)
+  definition: >-
+    אם שתי הנגזרות המעורבות $\frac{\partial^2f}{\partial y\partial x}$ ו-$\frac{\partial^2f}{\partial x\partial y}$ קיימות
+    בסביבה של $a$ ורציפות ב-$a$ (בפרט אם $f\in C^2$), הן שוות ב-$a$ (משפט 7.13.6 באינפי 2). ההוכחה מבטאת את ההפרש
+    השני $f(a+h,b+k)-f(a+h,b)-f(a,b+k)+f(a,b)$ בשתי הדרכים.
+  reject: [שווארץ]
+  lesson: '5.1'
+- id: second-difference
+  term: הפרש שני
+  en: second difference
+  symbol: '\Delta(h,k)=f(a+h,b+k)-f(a+h,b)-f(a,b+k)+f(a,b)'
+  definition: >-
+    הסכום עם סימנים מתחלפים של ערכי $f$ בארבעת הקדקודים של המלבן שקדקודיו $(a,b)$ ו-$(a+h,b+k)$. שני הגבולות
+    הנשנים של $\frac{\Delta(h,k)}{hk}$ הם שתי הנגזרות המעורבות ב-$(a,b)$ (למה 7.13.5 באינפי 2), וזה הכלי של ההוכחה
+    של משפט שוורץ.
+  lesson: '5.1'
+- id: steepest-ascent-direction
+  term: כיוון העלייה המהירה ביותר
+  en: direction of steepest ascent (with respect to a norm)
+  definition: >-
+    לפונקציה $f$ הדיפרנציאבילית ב-$a$ ולנורמה $N$ על $\mathbb{R}^n$: וקטור $v$ עם $N(v)=1$ שבו הנגזרת לאורך $v$,
+    $\nabla f(a)\cdot v$, הגדולה ביותר. באוקלידית זה $\frac{\nabla f(a)}{\|\nabla f(a)\|_2}$ (משפט 7.9.2 באינפי 2); ב-$\|\cdot\|_\infty$
+    זה וקטור הסימנים של $\nabla f(a)$, בקצב $\|\nabla f(a)\|_1$, וב-$\|\cdot\|_1$ זה $\pm e_j$ בקואורדינטה שבה
+    $|\partial_jf(a)|$ הגדול ביותר, בקצב $\|\nabla f(a)\|_\infty$ (טענה 5.1.4).
   lesson: '5.1'

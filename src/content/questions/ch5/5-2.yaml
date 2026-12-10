@@ -1,9 +1,11 @@
-# Lesson 5.2 — partial and directional derivatives.
+# Lesson 5.2 — the differential between normed spaces, and the chain rule.
 # Objectives (src/course.ts):
-#   OBJ-5.2-1  define and compute partial and directional derivatives
-#   OBJ-5.2-2  all partial derivatives existing at a point does not imply continuity there
-#   OBJ-5.2-3  all directional derivatives existing does not imply continuity, and they need not be linear in the direction
-# Convention: D_v f(a) = lim_{t→0} (f(a+tv) − f(a))/t, a two-sided limit, v a unit vector.
+#   OBJ-5.2-1  define differentiability between normed spaces; prove uniqueness of the differential and continuity
+#   OBJ-5.2-2  compute differentials of functionals on the space of continuous functions
+#   OBJ-5.2-3  state and prove the chain rule with the operator norm
+# Ported from the old chapter 5 (slugs kept): Q-5.2-along-function (old 5.2), Q-5.3-function-space,
+# Q-5.3-uniq, Q-5.3-continuous (old 5.3, rewritten for normed spaces), Q-5.5-statement (old 5.5, rewritten).
+# Every number recomputed with sympy (2026-12-10): 1/2, 1/4, 1/5; −2/π² ≈ −0.20264, 1/π ≈ 0.31831; 2/3; 0.3, 0.09.
 chapter: 5
 questions:
   - id: Q-5.2-def
@@ -12,342 +14,192 @@ questions:
     qualitative: true
     level: basic
     prompt: >-
-      תהי $f:U\to\mathbb{R}$, $U\subseteq\mathbb{R}^n$ פתוחה, $a\in U$ ו-$e_i$ וקטור היחידה ה-$i$. מהי ההגדרה
-      של $\frac{\partial f}{\partial x_i}(a)$?
+      יהיו $V,W$ מרחבים נורמיים, $U\subseteq V$ פתוחה, $f:U\to W$ ו-$a\in U$. איזה מהתנאים הבאים הוא ההגדרה של
+      "$f$ דיפרנציאבילית ב-$a$"?
     choices:
-      - text: '$\lim_{t\to0}\frac{f(a+te_i)-f(a)}{t}$'
+      - text: 'יש $T:V\to W$ לינארית וחסומה עם $\frac{\|f(a+h)-f(a)-Th\|_W}{\|h\|_V}\to0$ כש-$h\to0$'
         correct: true
         feedback: >-
-          נכון. מקבעים את כל המשתנים פרט ל-$x_i$, וגוזרים פונקציה של משתנה אחד, $t\mapsto f(a+te_i)$, ב-$t=0$. זו
-          הנגזרת הכיוונית בכיוון $e_i$.
-      - text: '$\lim_{h\to0}\frac{f(a+h)-f(a)}{\|h\|}$, כש-$h\in\mathbb{R}^n$'
+          נכון: הגדרה 5.2.1. שלושה מרכיבים: $T$ לינארית, $T$ חסומה, והשארית קטנה ביחס ל-$\|h\|_V$.
+      - text: 'יש $T:V\to W$ לינארית וחסומה עם $f(a+h)-f(a)-Th\to0$ כש-$h\to0$'
         feedback: >-
-          כאן $h$ מתקרב ל-0 מכל הכיוונים, והמנה תלויה בכיוון: כבר ל-$f(x)=x_1$ ב-$a=0$ היא $\frac{h_1}{\|h\|}$, שאין
-          לה גבול. נגזרת חלקית זזה רק לאורך הציר ה-$i$.
-        misconception: MC-c5-partial-others-move
-      - text: '$\lim_{t\to0}\frac{f(a+te_i)-f(a)}{t}$ כש-$t\to0^+$ בלבד'
+          בלי החלוקה ב-$\|h\|_V$ התנאי מתקיים לכל $f$ רציפה ב-$a$ ולכל $T$ חסומה, כי $\|Th\|\le\|T\|_{\mathrm{op}}\|h\|\to0$.
+          הוא אומר רק "רציפה".
+        misconception: MC-c5-remainder-not-divided
+      - text: 'יש $T:V\to W$ לינארית (לא בהכרח חסומה) עם $\frac{\|f(a+h)-f(a)-Th\|_W}{\|h\|_V}\to0$'
         feedback: >-
-          זו הנגזרת החד-צדדית. ל-$f(x,y)=|x|$ ב-$(0,0)$ היא 1, אבל $\frac{\partial f}{\partial x}(0,0)$ אינה קיימת:
-          משמאל המנה $-1$. הגבול בהגדרה דו-צדדי.
-        misconception: MC-c5-one-sided-derivative
-      - text: '$\lim_{x\to a}\frac{f(x)-f(a)}{x_i-a_i}$'
+          במרחב ממימד אינסופי זה חלש מדי: $\operatorname{ev}_0$ על $(C[0,1],\|\cdot\|_1)$ מקיימת את זה עם $T=\operatorname{ev}_0$
+          ואינה רציפה באף נקודה (טענה 5.2.5(ב)). לכן ההגדרה דורשת $T$ חסומה.
+        misconception: MC-c5-bounded-automatic
+      - text: 'ההעתקה $h\mapsto f(a)+Th$ חסומה, עם $\frac{\|f(a+h)-f(a)-Th\|_W}{\|h\|_V}\to0$'
         feedback: >-
-          כאן $x$ מתקרב ל-$a$ גם בשאר הקואורדינטות, והמנה אינה מוגדרת כש-$x_i=a_i$ ו-$x\ne a$. בנגזרת חלקית כל
-          המשתנים האחרים **קבועים**.
-        misconception: MC-c5-partial-others-move
+          הדיפרנציאל הוא ההעתקה הלינארית $T$, לא ההעתקה האפינית $h\mapsto f(a)+Th$; האפינית אינה לינארית כש-$f(a)\ne0$,
+          ובפרט אינה חסומה במובן של הגדרה 1.8.1.
+        misconception: MC-c5-differential-is-value
 
-  - id: Q-5.2-compute
-    type: numeric
+  - id: Q-5.2-not-unique
+    type: twotier
     objectives: [OBJ-5.2-1]
+    qualitative: true
     level: basic
     prompt: >-
-      תהי $f(x,y)=x^3y-2xy^2+y$. חשבו את $\frac{\partial f}{\partial y}(1,2)$.
-    answer: -6
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $x$ קבוע: $\frac{\partial f}{\partial y}=x^3-4xy+1$, ובנקודה $(1,2)$: $1-8+1$, כלומר $-6$.
-    wrongFeedback: >-
-      גזרו לפי $y$ כש-$x$ קבוע: $x^3y\mapsto x^3$, $-2xy^2\mapsto -4xy$, $y\mapsto1$. אחר כך הציבו $(1,2)$.
-    commonWrong:
-      - value: -2
-        feedback: >-
-          זו $\frac{\partial f}{\partial x}(1,2)=3x^2y-2y^2$, הנגזרת לפי המשתנה האחר.
-        misconception: MC-c5-partial-others-move
-
-  - id: Q-5.2-dir-compute
-    type: numeric
-    objectives: [OBJ-5.2-1]
-    level: basic
-    prompt: >-
-      תהי $f(x,y)=x^2+3xy$, $a=(1,1)$ והכיוון $v=\left(\tfrac35,\tfrac45\right)$. חשבו את $D_vf(a)$ מההגדרה: גזרו את
-      $\varphi(t)=f(a+tv)$ ב-$t=0$.
-    answer: 5.4
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $\varphi(t)=(1+\tfrac35t)^2+3(1+\tfrac35t)(1+\tfrac45t)$, ולכן
-      $\varphi'(0)=2\cdot\tfrac35+3\left(\tfrac35+\tfrac45\right)=\tfrac65+\tfrac{21}{5}=\tfrac{27}{5}$.
-    wrongFeedback: >-
-      כתבו את $\varphi(t)$ במפורש, גזרו לפי $t$ (כלל המכפלה במחובר השני), והציבו $t=0$.
-    commonWrong:
-      - value: 27
-        feedback: >-
-          זו התוצאה עם $v=(3,4)$, שאורכו 5, במקום וקטור היחידה $\left(\tfrac35,\tfrac45\right)$. נגזרת כיוונית
-          נלקחת בכיוון של וקטור יחידה; וקטור ארוך פי 5 נותן מספר גדול פי 5.
-        misconception: MC-c5-nonunit-direction
-      - value: 8
-        feedback: >-
-          8 הוא $\frac{\partial f}{\partial x}(a)+\frac{\partial f}{\partial y}(a)=5+3$, כאילו הכיוון היה $(1,1)$:
-          וקטור שאינו הכיוון הנתון וגם אינו באורך 1. הכיוון $\left(\tfrac35,\tfrac45\right)$ קובע את המשקל של כל
-          מחובר.
-        misconception: MC-c5-nonunit-direction
-
-  - id: Q-5.2-axes
-    type: numeric
-    objectives: [OBJ-5.2-2]
-    level: basic
-    prompt: >-
-      תהי $f(x,y)=0$ כש-$xy=0$ (על הצירים) ו-$f(x,y)=1$ בכל נקודה אחרת. חשבו את $\frac{\partial f}{\partial x}(0,0)$.
-    answer: 0
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $f(t,0)=0$ לכל $t$, ולכן המנה $\frac{f(t,0)-f(0,0)}{t}=0$. באותו אופן גם הנגזרת לפי $y$ היא 0. ובכל זאת
-      $f$ אינה רציפה בראשית: $f(t,t)=1$ לכל $t\ne0$.
-    wrongFeedback: >-
-      הנגזרת לפי $x$ מסתכלת רק על הציר $y=0$. מה ערכי $f$ שם?
-    commonWrong:
-      - value: 1
-        feedback: >-
-          1 הוא הערך של $f$ מחוץ לצירים. הנגזרת החלקית רואה רק את הציר $y=0$, ושם $f\equiv0$.
-        misconception: MC-c5-partial-others-move
-
-  - id: Q-5.2-norm
-    type: twotier
-    objectives: [OBJ-5.2-1]
-    qualitative: true
-    level: mid
-    prompt: >-
-      תהי $f(x)=\|x\|_2$ על $\mathbb{R}^2$. האם $D_vf(0)$ קיימת לווקטור יחידה $v$?
-    choices:
-      - text: לא, לאף כיוון
-        correct: true
-        feedback: >-
-          נכון. $\frac{f(tv)-f(0)}{t}=\frac{|t|}{t}$, שהוא $1$ כש-$t>0$ ו-$-1$ כש-$t<0$: לגבול הדו-צדדי אין ערך.
-      - text: 'כן, והיא 1 בכל כיוון'
-        feedback: >-
-          1 הוא הגבול החד-צדדי $t\to0^+$. ההגדרה דו-צדדית, ומשמאל המנה $-1$. (בכיוון $v$ ובכיוון $-v$ התקבל אותו 1,
-          וזה כבר סימן: נגזרת אמיתית מקיימת $D_{-v}f=-D_vf$.)
-        misconception: MC-c5-one-sided-derivative
-    reasons:
-      - text: 'המנה $\frac{\|tv\|_2}{t}$ שווה $\frac{|t|}{t}$, והגבולות החד-צדדיים שלה $1$ ו-$-1$'
-        correct: true
-        feedback: >-
-          בדיוק. לאורך כל ישר דרך הראשית $f$ נראית כמו $|t|$, וזו הדוגמה הבסיסית לפונקציה ללא נגזרת ב-0.
-      - text: 'כי $f$ אינה רציפה בראשית'
-        feedback: >-
-          $f$ רציפה (אפילו ליפשיצית עם קבוע 1, לפי אי-שוויון המשולש). רציפות אינה גוררת נגזרות כיווניות, כמו $|x|$
-          במשתנה אחד.
-        misconception: MC-c5-continuity-gives-derivative
-      - text: 'כי $\|v\|_2=1$, ולכן המנה תמיד 1'
-        feedback: >-
-          המנה היא $\frac{|t|\,\|v\|_2}{t}=\frac{|t|}{t}$, והסימן של $t$ משנה. רק כש-$t>0$ היא 1.
-        misconception: MC-c5-one-sided-derivative
-
-  - id: Q-5.2-l1
-    type: multi
-    objectives: [OBJ-5.2-1]
-    level: mid
-    prompt: >-
-      תהי $f(x,y)=\|(x,y)\|_1=|x|+|y|$. באילו נקודות קיימת $\frac{\partial f}{\partial x}$? סמנו את כל הנכונות.
-    choices:
-      - text: '$(1,0)$'
-        correct: true
-        feedback: >-
-          נכון. $f(1+t,0)=|1+t|$, גזירה ב-$t=0$ עם נגזרת 1. הערך המוחלט של $y$ אינו מפריע: $y$ קבוע.
-      - text: '$(-2,5)$'
-        correct: true
-        feedback: 'נכון. ליד $x=-2$, $|x|=-x$, ולכן $\frac{\partial f}{\partial x}(-2,5)=-1$.'
-      - text: '$(0,1)$'
-        feedback: >-
-          $f(t,1)=|t|+1$, ולמנה $\frac{|t|}{t}$ אין גבול: מימין 1 ומשמאל $-1$. הנגזרת לפי $x$ קיימת בדיוק כש-$x\ne0$,
-          בלי קשר ל-$y$.
-        misconception: MC-c5-one-sided-derivative
-      - text: '$(0,0)$'
-        feedback: >-
-          $f(t,0)=|t|$, והגבולות החד-צדדיים של $\frac{|t|}{t}$ הם $1$ ו-$-1$. (ולהפך: ב-$(1,0)$ דווקא
-          $\frac{\partial f}{\partial y}$ אינה קיימת, כי $f(1,t)=1+|t|$.)
-        misconception: MC-c5-one-sided-derivative
-
-  - id: Q-5.2-partials-cont
-    type: twotier
-    objectives: [OBJ-5.2-2]
-    qualitative: true
-    level: mid
-    prompt: >-
-      תהי $f(x,y)=\frac{xy}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$ ו-$f(0,0)=0$. ידוע ששתי הנגזרות החלקיות שלה ב-$(0,0)$
-      קיימות. האם $f$ רציפה ב-$(0,0)$?
-    choices:
-      - text: לא
-        correct: true
-        feedback: 'נכון. $f(t,t)=\frac12$ לכל $t\ne0$, ואילו $f(0,0)=0$.'
-      - text: כן
-        feedback: >-
-          במשתנה אחד נגזרת גוררת רציפות. בכמה משתנים הנגזרות החלקיות בודקות רק שני ישרים, ו-$f$ יכולה לקפוץ בכל שאר
-          הכיוונים: $f(t,t)=\frac12$.
-        misconception: MC-c5-partials-imply-continuity
-    reasons:
-      - text: 'הנגזרות החלקיות תלויות רק בערכי $f$ על הצירים, ושם $f\equiv0$; לאורך $y=x$ הערך $\frac12$'
-        correct: true
-        feedback: >-
-          בדיוק. $\frac{\partial f}{\partial x}(0,0)=\frac{\partial f}{\partial y}(0,0)=0$ כי $f(t,0)=f(0,t)=0$, והן
-          עיוורות לאלכסון.
-      - text: 'כי קיום הנגזרות החלקיות גורר רציפות לאורך כל ישר דרך הנקודה'
-        feedback: >-
-          הנגזרות החלקיות נותנות רציפות רק לאורך שני הצירים. לאורך $y=x$ הפונקציה הקבועה $\frac12$ אינה מתחברת לערך
-          $f(0,0)=0$.
-        misconception: MC-c5-partials-imply-continuity
-      - text: 'כי הנגזרות החלקיות שוות 0, ולכן $f$ קבועה ליד הראשית'
-        feedback: >-
-          נגזרות חלקיות שמתאפסות **בנקודה אחת** לא אומרות דבר על ערכי $f$ סביבה, ו-$f$ כאן מקבלת את כל הערכים בין
-          $-\frac12$ ל-$\frac12$ בכל סביבה של הראשית.
-        misconception: MC-c5-partials-imply-continuity
-
-  - id: Q-5.2-partials-imply
-    type: multi
-    objectives: [OBJ-5.2-2]
-    qualitative: true
-    level: mid
-    prompt: >-
-      ל-$f:\mathbb{R}^2\to\mathbb{R}$ קיימות שתי הנגזרות החלקיות בנקודה $a$. מה נובע מזה בוודאות? סמנו את כל
-      הנכונות.
-    choices:
-      - text: 'הפונקציה $t\mapsto f(a+te_1)$ רציפה ב-$t=0$'
-        correct: true
-        feedback: >-
-          נכון: זו פונקציה של משתנה אחד הגזירה ב-0, ולכן רציפה שם (אינפי 1). כלומר $f$ רציפה לאורך הציר דרך $a$.
-      - text: '$f$ רציפה ב-$a$'
-        feedback: >-
-          לא נובע. $\frac{xy}{x^2+y^2}$ (ו-0 בראשית) היא דוגמה נגדית: נגזרות חלקיות 0, וערך $\frac12$ לאורך $y=x$.
-        misconception: MC-c5-partials-imply-continuity
-      - text: 'כל הנגזרות הכיווניות $D_vf(a)$ קיימות'
-        feedback: >-
-          לא נובע. לפונקציה שהיא 0 על הצירים ו-1 מחוצה להם, בכיוון $v=\frac{1}{\sqrt2}(1,1)$ המנה $\frac{1}{t}$ אינה
-          חסומה.
-        misconception: MC-c5-directional-from-partials
-      - text: '$D_vf(a)=v_1\frac{\partial f}{\partial x}(a)+v_2\frac{\partial f}{\partial y}(a)$ לכל וקטור יחידה $v$'
-        feedback: >-
-          לא נובע, גם כשכל הנגזרות הכיווניות קיימות: ל-$\frac{x^2y}{x^4+y^2}$ הנגזרות החלקיות בראשית 0, אבל
-          $D_vf(0,0)=\frac{v_1^2}{v_2}$ כש-$v_2\ne0$. הנוסחה הזו היא משפט על פונקציות **דיפרנציאביליות** (שיעור 5.3).
-        misconception: MC-c5-directional-from-partials
-
-  - id: Q-5.2-dir-value
-    type: numeric
-    objectives: [OBJ-5.2-3]
-    level: mid
-    prompt: >-
-      תהי $g(x,y)=\frac{x^2y}{x^4+y^2}$ ל-$(x,y)\ne(0,0)$ ו-$g(0,0)=0$. חשבו את $D_vg(0,0)$ עבור
-      $v=\left(\tfrac35,\tfrac45\right)$.
-    answer: 0.45
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $\frac{g(tv)}{t}=\frac{t^3v_1^2v_2}{t\,(t^4v_1^4+t^2v_2^2)}=\frac{v_1^2v_2}{t^2v_1^4+v_2^2}\to\frac{v_1^2}{v_2}$,
-      ו-$\frac{9/25}{4/5}=\frac{9}{20}$.
-    wrongFeedback: >-
-      כתבו את המנה $\frac{g(tv)-g(0,0)}{t}$, צמצמו חזקות של $t$, ורק אז שלחו את $t$ ל-0.
-    commonWrong:
-      - value: 0
-        feedback: >-
-          0 הוא הגבול של $g$ עצמה לאורך הישר, $g(tv)\to0$. הנגזרת הכיוונית היא הגבול של המנה $\frac{g(tv)}{t}$, וכאן
-          $g(tv)$ קטן בדיוק כמו $t$.
-        misconception: MC-c5-value-vs-derivative
-      - value: 0.75
-        feedback: >-
-          $\frac34=\frac{v_1}{v_2}$ במקום $\frac{v_1^2}{v_2}$: הריבוע של $v_1$ אבד בדרך, כנראה מניחוש של הצורה. צמצמו
-          את $t$ במנה במפורש, ושימו לב שהתוצאה אינה צירוף לינארי של הנגזרות החלקיות (שתיהן 0 כאן).
-        misconception: MC-c5-directional-from-partials
-
-  - id: Q-5.2-dir-discont
-    type: twotier
-    objectives: [OBJ-5.2-3]
-    qualitative: true
-    level: mid
-    prompt: >-
-      לפונקציה $g$ מהשאלה הקודמת, $g(x,y)=\frac{x^2y}{x^4+y^2}$ ו-$g(0,0)=0$, הנגזרת הכיוונית $D_vg(0,0)$ קיימת לכל
-      וקטור יחידה $v$. האם $g$ רציפה ב-$(0,0)$?
-    choices:
-      - text: לא
-        correct: true
-        feedback: 'נכון. $g(x,x^2)=\frac12$ לכל $x\ne0$.'
-      - text: כן
-        feedback: >-
-          כל הנגזרות הכיווניות קיימות, ובכל זאת לאורך הפרבולה $y=x^2$ הערך קבוע $\frac12\ne g(0,0)$.
-        misconception: MC-c5-directional-imply-continuity
-    reasons:
-      - text: 'נגזרות כיווניות בודקות רק ישרים דרך הנקודה, ולאורך $y=x^2$ הערך $\frac12$'
-        correct: true
-        feedback: >-
-          בדיוק. אותה תופעה כמו בשיעור 5.1: מידע על כל הישרים אינו מידע על כל המסילות. רציפות היא תכונה של כל הסביבה.
-      - text: 'כי קיום כל הנגזרות הכיווניות גורר רציפות לאורך כל מסילה'
-        feedback: >-
-          הוא גורר רציפות רק לאורך ישרים (כל פונקציה של $t$ הגזירה ב-0 רציפה שם). הפרבולה אינה ישר.
-        misconception: MC-c5-directional-imply-continuity
-      - text: 'כי הנוסחה של $g$ אינה מוגדרת בראשית, וההגדרה $g(0,0)=0$ שרירותית'
-        feedback: >-
-          הגדרה בנקודה אחת יכולה בהחלט לתת פונקציה רציפה: $\frac{x^2y^2}{x^2+y^2}$ עם 0 בראשית רציפה. מה שמכריע הוא
-          אם ערכי $g$ ליד הראשית שואפים ל-$g(0,0)$, ולאורך $y=x^2$ הם לא.
-        misconception: MC-c5-zero-denominator
-
-  - id: Q-5.2-nonlinear
-    type: twotier
-    objectives: [OBJ-5.2-3]
-    qualitative: true
-    level: exam
-    prompt: >-
-      עבור אותה $g$, נכון או לא נכון: ההעתקה $v\mapsto D_vg(0,0)$ (על וקטורי יחידה) היא צמצום של העתקה לינארית,
-      כלומר יש $c\in\mathbb{R}^2$ כך ש-$D_vg(0,0)=c\cdot v$ לכל $v$?
+      נכון או לא נכון: ייתכן שבנקודה $a$ של קבוצה **פתוחה** $U$ שתי העתקות שונות $T\ne S$ ב-$\mathcal{L}(V,W)$ מקיימות
+      שתיהן את הגדרה 5.2.1 עבור אותה $f$.
     choices:
       - text: לא נכון
         correct: true
-        feedback: 'נכון. נגזרות כיווניות לא חייבות להתלכד לפונקציונל לינארי אחד.'
+        feedback: 'נכון. זה משפט 5.2.2(א): הדיפרנציאל יחיד.'
       - text: נכון
         feedback: >-
-          אם $D_vg(0,0)=c\cdot v$, אז $c=(D_{e_1}g,D_{e_2}g)=(0,0)$, וכל הנגזרות הכיווניות היו 0. אבל בכיוון
-          $\frac1{\sqrt2}(1,1)$ מתקבל $\frac{v_1^2}{v_2}=\frac{1}{\sqrt2}\ne0$.
-        misconception: MC-c5-directional-from-partials
+          אילו $T$ ו-$S$ היו מקיימות את ההגדרה, ההפרש שלהן היה "קטן ביחס ל-$\|h\|$", ולאורך ישר $h=tv$ היחס
+          $\frac{\|(T-S)h\|}{\|h\|}$ קבוע. לכן $T=S$.
+        misconception: MC-c5-differential-not-unique
     reasons:
-      - text: 'הוקטור $c$ חייב להיות $(D_{e_1}g,D_{e_2}g)=(0,0)$, אבל $D_vg(0,0)=\frac{1}{\sqrt2}$ ל-$v=\frac1{\sqrt2}(1,1)$'
+      - text: '$\|(T-S)h\|\le\|r_S(h)\|+\|r_T(h)\|<\varepsilon\|h\|$ לכל $h$ קטן, ועם $h=tv$ הלינאריות נותנת $\|(T-S)v\|<\varepsilon\|v\|$ לכל $\varepsilon$'
         correct: true
         feedback: >-
-          בדיוק: הצבת $v=e_1,e_2$ קובעת את $c$, וכיוון שלישי סותר. בשיעור 5.3 תראו שלפונקציה דיפרנציאבילית התלות
-          ב-$v$ **כן** לינארית, ולכן $g$ אינה דיפרנציאבילית בראשית.
-      - text: 'כי $D_{-v}g(0,0)\ne-D_vg(0,0)$'
+          בדיוק שלבים 1–4 בהוכחה. הפתיחות של $U$ מבטיחה ש-$a+tv\in U$ לכל $v$ כש-$t$ קטן.
+      - text: 'כי $T$ ו-$S$ חסומות, ולכן הן רציפות'
         feedback: >-
-          דווקא $D_{-v}g=\frac{v_1^2}{-v_2}=-D_vg$: התכונה הזו מתקיימת לכל נגזרת כיוונית דו-צדדית. מה שנשבר הוא
-          החיבוריות, לא ההתנהגות תחת $v\mapsto-v$.
-        misconception: MC-c5-one-sided-derivative
-      - text: 'כי $g$ אינה רציפה, ולכן אין לה נגזרות כיווניות'
+          חסימות אינה הסיבה: היא נכונה גם לשתי העתקות שונות. מה שקובע הוא שההפרש $T-S$ קטן ביחס ל-$\|h\|$, ושהוא לינארי.
+        misconception: MC-c5-differential-not-unique
+      - text: 'כי במרחב נורמי יש בסיס, ושתיהן נקבעות לפי המטריצה של הנגזרות החלקיות'
         feedback: >-
-          ל-$g$ יש נגזרת כיוונית בכל כיוון, אף שאינה רציפה: זו בדיוק הנקודה של השיעור.
-        misconception: MC-c5-directional-imply-continuity
+          ל-$C[0,1]$ אין בסיס סופי ואין נגזרות חלקיות. ההוכחה של משפט 5.2.2(א) אינה משתמשת בבסיס: רק בישרים $h=tv$.
+        misconception: MC-c5-differential-is-value
 
-  - id: Q-5.2-construct
-    type: mc
-    objectives: [OBJ-5.2-3]
+  - id: Q-5.2-norm-at-zero
+    type: twotier
+    objectives: [OBJ-5.2-1]
+    qualitative: true
+    level: basic
+    prompt: >-
+      יהי $V\ne\{0\}$ מרחב נורמי. נכון או לא נכון: הנורמה $N(v)=\|v\|$, כפונקציה $V\to\mathbb{R}$, דיפרנציאבילית ב-$0$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון (דוגמה 1(ב)).'
+      - text: נכון
+        feedback: >-
+          $N$ רציפה, אפילו ליפשיצית, אבל זה אינו מספיק: כמו $|t|$ באינפי 1, לאורך כל $w\ne0$ המנה היא $\|w\|$ מימין
+          ו-$-\|w\|$ משמאל.
+        misconception: MC-c5-remainder-not-divided
+    reasons:
+      - text: 'לכל $w\ne0$, $\frac{N(tw)-N(0)}t=\frac{|t|}t\|w\|$, ואין לזה גבול כש-$t\to0$; לפי טענה 5.2.3 אין דיפרנציאל'
+        correct: true
+        feedback: 'בדיוק. טענה 5.2.3 נותנת תנאי הכרחי: הנגזרת לאורך כל וקטור קיימת.'
+      - text: 'כי $N(h)-N(0)\to0$ כש-$h\to0$, ולכן הדיפרנציאל הוא 0'
+        feedback: >-
+          זה רק רציפות. עם $T=0$ המנה היא $\frac{\|h\|}{\|h\|}=1$, והיא אינה שואפת ל-0.
+        misconception: MC-c5-remainder-not-divided
+      - text: 'כי $N$ אינה לינארית'
+        feedback: >-
+          פונקציה דיפרנציאבילית לא צריכה להיות לינארית ($\Phi(u)=\int u^2$ אינה לינארית ודיפרנציאבילית). הבעיה היא
+          הפינה ב-0, לא אי-הלינאריות.
+        misconception: MC-c5-differential-is-value
+
+  - id: Q-5.2-uniq
+    type: rank
+    objectives: [OBJ-5.2-1]
     level: mid
     prompt: >-
-      לאיזו מהפונקציות הבאות (כולן מוגדרות 0 בראשית) **כל** הנגזרות הכיווניות ב-$(0,0)$ קיימות ושוות ל-0, ובכל זאת
-      היא אינה רציפה שם?
+      סדרו את שלבי ההוכחה שהדיפרנציאל יחיד: אם $T,S\in\mathcal{L}(V,W)$ מקיימות שתיהן את הגדרה 5.2.1 עבור $f$ ב-$a$
+      ($U$ פתוחה), אז $T=S$.
+    help: סדרו את שלבי ההוכחה מהראשון לאחרון.
+    items:
+      - id: a
+        label: 'מחסרים את שני הקירובים: $(T-S)h=r_S(h)-r_T(h)$.'
+      - id: b
+        label: 'מקבעים $v\ne0$ ו-$\varepsilon>0$, ובוחרים $\delta$ כך ש-$\|(T-S)h\|<\varepsilon\|h\|$ לכל $0<\|h\|<\delta$.'
+      - id: c
+        label: 'מציבים $h=tv$ עם $t=\frac{\delta}{2\|v\|}$, כך ש-$0<\|h\|<\delta$.'
+      - id: d
+        label: 'מחלקים ב-$t$ לפי הלינאריות: $\|(T-S)v\|<\varepsilon\|v\|$.'
+      - id: e
+        label: 'זה נכון לכל $\varepsilon>0$, ולכן $Tv=Sv$ לכל $v$, כלומר $T=S$.'
+    order: [a, b, c, d, e]
+    correctFeedback: >-
+      נכון. הרעיון: ההפרש $T-S$ לינארי ו"קטן ביחס ל-$\|h\|$", ולינאריות הופכת "קטן ליד 0" ל"אפס", כי לאורך הישר של $v$
+      היחס $\frac{\|(T-S)h\|}{\|h\|}$ אינו משתנה.
+    wrongFeedback: >-
+      קודם מראים שההפרש קטן ביחס ל-$\|h\|$ (שלב החיסור ובחירת $\delta$), רק אחר כך מציבים צעד על הישר של $v$, ובסוף
+      משתמשים בכך ש-$\varepsilon$ שרירותי.
+
+  - id: Q-5.2-continuous
+    type: twotier
+    objectives: [OBJ-5.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $f:U\to W$ ($U$ פתוחה במרחב נורמי $V$) דיפרנציאבילית ב-$a$ לפי הגדרה 5.2.1, אז $f$ רציפה ב-$a$.
     choices:
-      - text: '$h(x,y)=1$ על הפרבולה $y=x^2$ ($x\ne0$), ו-$h=0$ בכל מקום אחר'
+      - text: נכון
+        correct: true
+        feedback: 'נכון: משפט 5.2.2(ב).'
+      - text: לא נכון
+        feedback: >-
+          במרחב ממימד אינסופי יש העתקות לינאריות לא רציפות, אבל הגדרה 5.2.1 דורשת $T$ **חסומה**, ובדיוק בגלל זה
+          דיפרנציאביליות גוררת רציפות.
+        misconception: MC-c5-bounded-automatic
+    reasons:
+      - text: '$\|f(a+h)-f(a)\|\le\|Df(a)\|_{\mathrm{op}}\|h\|+\|r(h)\|\le(\|Df(a)\|_{\mathrm{op}}+1)\|h\|$ ליד $a$, כי $Df(a)$ חסומה'
         correct: true
         feedback: >-
-          נכון. ישר דרך הראשית פוגש את הפרבולה לכל היותר בנקודה אחת שאינה הראשית (הישר $y=mx$ פוגש אותה ב-$x=m$),
-          ולכן ליד $t=0$ מתקיים $h(tv)=0$, וכל המנות 0. אבל $h(x,x^2)=1$.
-      - text: '$\frac{xy}{x^2+y^2}$'
+          בדיוק. החסימות נכנסת בחלק הלינארי (טענה 1.8.4(א)); השארית קטנה אפילו אחרי חלוקה ב-$\|h\|$.
+      - text: 'כי כל העתקה לינארית רציפה, ולכן גם החלק הלינארי $Df(a)h$ שואף ל-0'
         feedback: >-
-          כאן רק הנגזרות החלקיות קיימות. בכיוון $\frac{1}{\sqrt2}(1,1)$ המנה היא $\frac{1/2}{t}$, שאינה חסומה.
-        misconception: MC-c5-directional-from-partials
-      - text: '$\frac{x^2y}{x^4+y^2}$'
+          לא כל העתקה לינארית רציפה: $\operatorname{ev}_0$ על $(C[0,1],\|\cdot\|_1)$ אינה רציפה. לכן ההגדרה **דורשת** חסימות.
+        misconception: MC-c5-bounded-automatic
+      - text: 'כי הנגזרת לאורך כל וקטור $w$ קיימת'
         feedback: >-
-          כל הנגזרות הכיווניות שלה קיימות והיא אינה רציפה, אבל הן אינן כולן 0: $D_vg(0,0)=\frac{v_1^2}{v_2}$
-          כש-$v_2\ne0$.
-        misconception: MC-c5-directional-from-partials
-      - text: '$\sqrt{|xy|}$'
+          היא אכן קיימת (טענה 5.2.3), אבל זה לא מספיק לרציפות: הפונקציה של טענה 7.5.3 באינפי 2 (1 על הפרבולה) עם כל
+          הנגזרות הכיווניות בראשית, ואינה רציפה שם.
+        misconception: MC-c5-gateaux-enough
+
+  - id: Q-5.2-bounded-needed
+    type: twotier
+    objectives: [OBJ-5.2-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      על $C[0,1]$ עם הנורמה $\|u\|_1=\int_0^1|u|$ יהי $\operatorname{ev}_0(u)=u(0)$. האם $\operatorname{ev}_0$ דיפרנציאבילית
+      בנקודה $u=0$?
+    choices:
+      - text: לא
+        correct: true
+        feedback: 'נכון (טענה 5.2.5(ב)).'
+      - text: 'כן, עם דיפרנציאל $\operatorname{ev}_0$, כי השארית אפס'
         feedback: >-
-          הנגזרות החלקיות שלה 0, אבל היא רציפה; ובכיוון עם $v_1v_2\ne0$ המנה $\frac{|t|\sqrt{|v_1v_2|}}{t}$ אינה
-          מתכנסת: הנגזרת הכיוונית אינה קיימת.
-        misconception: MC-c5-directional-from-partials
+          השארית אכן אפס, אבל המועמד $\operatorname{ev}_0$ אינו חסום על $(C[0,1],\|\cdot\|_1)$ (טענה 1.8.12(ב)), ולכן
+          אינו מועמד חוקי בהגדרה 5.2.1.
+        misconception: MC-c5-bounded-automatic
+    reasons:
+      - text: 'לפי טענה 5.2.3 הדיפרנציאל היה חייב להיות $w\mapsto w(0)=\operatorname{ev}_0(w)$, והוא אינו חסום בנורמה $\|\cdot\|_1$'
+        correct: true
+        feedback: >-
+          בדיוק. ובדרך אחרת: $\operatorname{ev}_0$ אינה רציפה ב-0 (טענה 1.6.11(ב)), ולפי משפט 5.2.2(ב) אינה דיפרנציאבילית.
+      - text: 'כי פונקציה לינארית אינה יכולה להיות דיפרנציאבילית'
+        feedback: >-
+          העתקה לינארית **חסומה** היא דיפרנציאבילית בכל נקודה, והדיפרנציאל שלה היא עצמה (דוגמה 1(א)). למשל
+          $\operatorname{ev}_0$ על $(C[0,1],\|\cdot\|_\infty)$.
+        misconception: MC-c5-differential-is-value
+      - text: 'כי השארית אינה מתחלקת ב-$\|h\|_1$'
+        feedback: >-
+          השארית היא 0, וגם אחרי החלוקה היא 0. מה שנכשל הוא החסימות של המועמד, לא השארית.
+        misconception: MC-c5-remainder-not-divided
 
   - id: Q-5.2-along-function
     type: numeric
-    objectives: [OBJ-5.2-1]
+    objectives: [OBJ-5.2-2]
     level: basic
     prompt: >-
       במרחב $(C[0,1],\|\cdot\|_\infty)$ תהי $\Phi(u)=\int_0^1u(x)^2\,dx$. חשבו את הנגזרת של $\Phi$ בנקודה $u(x)=x$ לאורך
-      $w(x)=x^2$, כלומר $\lim_{t\to0}\frac{\Phi(u+tw)-\Phi(u)}{t}$.
+      $w(x)=x^2$, כלומר $\lim_{t\to0}\frac{\Phi(u+tw)-\Phi(u)}{t}$. תשובה מדויקת (שבר מותר).
     answer: 0.5
     tolerance: 0.001
     correctFeedback: >-
       נכון. $\Phi(u+tw)-\Phi(u)=2t\int_0^1uw+t^2\int_0^1w^2$, ולכן הגבול הוא $2\int_0^1x\cdot x^2\,dx=2\cdot\frac14=\frac12$.
+      לפי טענה 5.2.3 זה גם $D\Phi(u)w$.
     wrongFeedback: >-
       פתחו את $(u+tw)^2=u^2+2t\,uw+t^2w^2$, חלקו ב-$t$, ושלחו את $t$ ל-0.
     commonWrong:
@@ -359,30 +211,307 @@ questions:
           זה $\int_0^1w^2=\frac15$, המקדם של $t^2$. אחרי החלוקה ב-$t$ הוא מוכפל ב-$t$, ונעלם בגבול.
         misconception: MC-c5-value-vs-derivative
 
-  - id: Q-5.2-mean-value
+  - id: Q-5.2-remainder-ratio
+    type: numeric
+    objectives: [OBJ-5.2-2]
+    level: basic
+    prompt: >-
+      על $(C[0,1],\|\cdot\|_\infty)$ תהי $\Phi(u)=\int_0^1u^2$, $u$ כלשהי, ו-$h\equiv0.3$ (פונקציה קבועה). חשבו את
+      המנה של הגדרה 5.2.1, $\frac{|\Phi(u+h)-\Phi(u)-D\Phi(u)h|}{\|h\|_\infty}$. תשובה מדויקת.
+    answer: 0.3
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. השארית היא $\int_0^1h^2=0.09$ (שלב 3 של טענה 5.2.4), ואחרי חלוקה ב-$\|h\|_\infty=0.3$ מתקבל $0.3$. היא
+      אינה תלויה ב-$u$.
+    wrongFeedback: >-
+      לפי טענה 5.2.4, $\Phi(u+h)-\Phi(u)-D\Phi(u)h=\int_0^1h^2$. חשבו אותו לצעד הקבוע, ואז חלקו בגודל הצעד.
+    commonWrong:
+      - value: 0.09
+        feedback: >-
+          זו השארית עצמה, $\int_0^1h^2$. המנה של ההגדרה מחלקת אותה ב-$\|h\|_\infty=0.3$.
+        misconception: MC-c5-remainder-not-divided
+      - value: 1
+        feedback: >-
+          זה היחס $\frac{\int h^2}{\|h\|_\infty^2}$: חילקתם בריבוע של גודל הצעד. ההגדרה מחלקת ב-$\|h\|_\infty$ עצמו.
+
+  - id: Q-5.2-psi-value
+    type: numeric
+    objectives: [OBJ-5.2-2]
+    level: mid
+    prompt: >-
+      על $(C[0,1],\|\cdot\|_\infty)$ יהי $\Psi(u)=\int_0^1\sin\big(u(x)\big)\,dx$. חשבו את $D\Psi(u)h$ עבור $u(x)=\pi x$
+      ו-$h(x)=x$. כתבו את התשובה בקירוב עשרוני, עם ארבע ספרות אחרי הנקודה.
+    answer: -0.20264
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לפי טענה 5.2.4(ב), $D\Psi(u)h=\int_0^1\cos(\pi x)\,x\,dx$, ובאינטגרציה בחלקים
+      $\left[\frac{x\sin\pi x}{\pi}+\frac{\cos\pi x}{\pi^2}\right]_0^1=-\frac{2}{\pi^2}\approx-0.2026$.
+    wrongFeedback: >-
+      הגרעין של $D\Psi(u)$ הוא $\cos(u)$: הציבו $D\Psi(u)h=\int_0^1\cos(\pi x)\,x\,dx$ וחשבו באינטגרציה בחלקים.
+    commonWrong:
+      - value: 0.31831
+        feedback: >-
+          זה $\int_0^1\sin(\pi x)\,x\,dx=\frac1\pi$: שמתם $\sin(u)$, הפונקציה עצמה, במקום הנגזרת שלה $\cos(u)$.
+        misconception: MC-c5-differential-is-value
+      - value: 0.20264
+        feedback: >-
+          הסימן הפוך: $\frac{\cos\pi x}{\pi^2}$ בין 0 ל-1 הוא $\frac{-1-1}{\pi^2}=-\frac2{\pi^2}$.
+
+  - id: Q-5.2-function-space
     type: mc
-    objectives: [OBJ-5.2-1]
+    objectives: [OBJ-5.2-2]
+    level: mid
+    prompt: >-
+      ההגדרה של דיפרנציאביליות משתמשת רק בנורמה, בלינאריות ובחסימות, ולכן עובדת בין מרחבים נורמיים. על
+      $V=\left(C[0,1],\|\cdot\|_\infty\right)$ תהי $\Phi(u)=\int_0^1u(x)^2\,dx$. מהו $D\Phi(u)$?
+    choices:
+      - text: 'ההעתקה $h\mapsto2\int_0^1u(x)h(x)\,dx$'
+        correct: true
+        feedback: >-
+          נכון. $\Phi(u+h)-\Phi(u)=2\int_0^1uh+\int_0^1h^2$. החלק הראשון לינארי ב-$h$ וחסום
+          ($\left|2\int uh\right|\le2\|u\|_\infty\|h\|_\infty$), והשארית מקיימת $0\le\int_0^1h^2\le\|h\|_\infty^2=o(\|h\|_\infty)$.
+      - text: 'ההעתקה $h\mapsto\int_0^1h(x)^2\,dx$'
+        feedback: >-
+          זה החלק הריבועי של ההפרש, כלומר השארית. הוא אינו לינארי ב-$h$ ($2h$ נותן פי 4), ולכן אינו יכול להיות דיפרנציאל.
+        misconception: MC-c5-differential-is-value
+      - text: 'הפונקציה $2u$'
+        feedback: >-
+          $2u$ הוא "הנגזרת" בניחוש מהנוסחה $(s^2)'=2s$, אבל $D\Phi(u)$ צריך להיות העתקה לינארית חסומה מ-$V$ ל-$\mathbb{R}$:
+          מה שהופך את $2u$ להעתקה כזו הוא האינטגרל $h\mapsto\int 2uh$. $2u$ הוא הגרעין שלה.
+        misconception: MC-c5-differential-is-value
+      - text: 'אין דיפרנציאל, כי במרחב ממימד אינסופי אין מטריצת יעקובי'
+        feedback: >-
+          הדיפרנציאל הוא העתקה לינארית; מטריצה היא רק דרך לרשום אותה כשיש בסיס סופי. בממד אינסופי דורשים בנוסף
+          שההעתקה תהיה חסומה, וכאן היא חסומה.
+        misconception: MC-c5-differential-is-value
+
+  - id: Q-5.2-norm-matters
+    type: twotier
+    objectives: [OBJ-5.2-2]
     qualitative: true
     level: mid
     prompt: >-
-      ל-$f:\mathbb{R}^2\to\mathbb{R}$ הנגזרת החלקית $\frac{\partial f}{\partial x}(x,y)$ קיימת ושווה 0 בכל נקודה של
-      $\mathbb{R}^2$. (שום דבר לא ידוע על $\frac{\partial f}{\partial y}$ ולא על רציפות.) מה נובע בוודאות?
+      $\Phi(u)=\int_0^1u^2$ דיפרנציאבילית על $(C[0,1],\|\cdot\|_\infty)$. נכון או לא נכון: היא דיפרנציאבילית גם על
+      $(C[0,1],\|\cdot\|_1)$, כאשר $\|u\|_1=\int_0^1|u|$.
     choices:
-      - text: '$f(x,y)=f(0,y)$ לכל $(x,y)$'
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון: טענה 5.2.4א. בנורמה $\|\cdot\|_1$, $\Phi$ אינה אפילו רציפה באף נקודה.'
+      - text: נכון
+        feedback: >-
+          ב-$\mathbb{R}^n$ זה היה נכון (טענה 5.1.2), כי שם כל הנורמות שקולות. על $C[0,1]$ הנורמות $\|\cdot\|_\infty$
+          ו-$\|\cdot\|_1$ אינן שקולות (טענה 1.2.21(ב)), והתשובה משתנה.
+        misconception: MC-c5-norm-free-infinite
+    reasons:
+      - text: 'לקוץ $h_n(x)=n\max(0,1-n^2x)$ יש $\|h_n\|_1=\frac1{2n}\to0$ ו-$\int_0^1h_n^2=\frac13$, ולכן $\Phi$ אינה רציפה'
         correct: true
         feedback: >-
-          נכון. לפי למה 5.2.8 על הקטע האופקי מ-$(0,y)$ ל-$(x,y)$: $\partial_xf$ קיימת בכל נקודה שלו, ולכן
-          $s\mapsto f(s,y)$ רציפה עליו, ו-$f(x,y)-f(0,y)=x\,\partial_xf(\theta x,y)=0$.
-      - text: '$f$ קבועה'
+          בדיוק. ולפי משפט 5.2.2(ב), פונקציה שאינה רציפה אינה דיפרנציאבילית.
+      - text: 'הדיפרנציאביליות אינה תלויה בנורמה, כי הנוסחה $2\int_0^1uh$ אינה מזכירה נורמה'
         feedback: >-
-          $f(x,y)=y$ מקיימת $\partial_xf=0$ בכל מקום ואינה קבועה. הנגזרת לפי $x$ רואה רק ישרים אופקיים.
-        misconception: MC-c5-partial-zero-constant
-      - text: 'לא נובע דבר, כי לא נתון ש-$f$ רציפה'
+          הנוסחה של המועמד אינה מזכירה נורמה, אבל ההגדרה כן: היא בודקת את השארית ביחס ל-$\|h\|$, ושאריות שקטנות
+          ב-$\|\cdot\|_\infty$ אינן בהכרח קטנות ביחס ל-$\|\cdot\|_1$.
+        misconception: MC-c5-norm-free-infinite
+      - text: 'ההעתקה $h\mapsto2\int_0^1uh$ אינה לינארית בנורמה $\|\cdot\|_1$'
         feedback: >-
-          הרציפות שצריך היא רק של $s\mapsto f(s,y)$, והיא נובעת מקיום $\partial_xf$ בכל נקודה (גזירה גוררת רציפה
-          במשתנה אחד). זו למה 5.2.8(ב).
-        misconception: MC-c5-mvl-needs-more
-      - text: '$f(x,y)=f(x,0)$ לכל $(x,y)$'
+          לינאריות אינה תלויה בנורמה כלל. (היא אפילו חסומה ב-$\|\cdot\|_1$: $\left|2\int uh\right|\le2\|u\|_\infty\|h\|_1$.)
+          מה שנכשל הוא השארית.
+        misconception: MC-c5-differential-is-value
+
+  - id: Q-5.2-max-functional
+    type: twotier
+    objectives: [OBJ-5.2-2, OBJ-5.2-1]
+    qualitative: true
+    level: exam
+    prompt: >-
+      על $(C[0,1],\|\cdot\|_\infty)$ יהי $M(u)=\max_{[0,1]}u$, ותהי $u(x)=x$. ידוע ש-$M$ ליפשיצי עם קבוע 1, ושלכל
+      $w\in C[0,1]$ הנגזרת לאורך $w$ קיימת ושווה $w(1)$, פונקציונל לינארי וחסום של $w$. האם $M$ דיפרנציאבילי ב-$u$?
+    choices:
+      - text: לא
+        correct: true
+        feedback: 'נכון: דוגמה 6.'
+      - text: 'כן, עם $DM(u)=\operatorname{ev}_1$'
         feedback: >-
-          זה היה נובע מ-$\partial_yf=0$, לא מ-$\partial_xf=0$. עם $f(x,y)=y$: $f(0,1)=1\ne0=f(0,0)$.
-        misconception: MC-c5-partial-others-move
+          $\operatorname{ev}_1$ הוא המועמד היחיד (טענה 5.2.3), אבל צריך לבדוק את השארית שלו על **כל** הצעדים הקטנים, לא רק
+          לאורך כל ישר בנפרד.
+        misconception: MC-c5-gateaux-enough
+    reasons:
+      - text: 'לאוהל $h_\delta$ בגובה $2\delta$ ב-$1-\delta$, עם $h_\delta(1)=0$: $M(u+h_\delta)-M(u)-h_\delta(1)\ge\delta=\frac12\|h_\delta\|_\infty$'
+        correct: true
+        feedback: >-
+          בדיוק. המנה של ההגדרה לפחות $\frac12$ על צעדים קטנים כרצוננו, ולכן אינה שואפת ל-0.
+      - text: 'נגזרות לאורך כל הווקטורים, לינאריות וחסומות, הן הדיפרנציאל, ולכן כן'
+        feedback: >-
+          זה ההפך של טענה 5.2.3, והוא אינו נכון: הנגזרות לאורך ישרים בודקות כל ישר לחוד, וההגדרה דורשת שהשארית תהיה קטנה
+          על כל הכדור בבת אחת.
+        misconception: MC-c5-gateaux-enough
+      - text: 'כי $M$ אינו רציף'
+        feedback: >-
+          $M$ ליפשיצי: $|M(f)-M(g)|\le\|f-g\|_\infty$. הבעיה אינה רציפות אלא השארית.
+        misconception: MC-c5-remainder-not-divided
+
+  - id: Q-5.2-statement
+    type: mc
+    objectives: [OBJ-5.2-3]
+    qualitative: true
+    level: basic
+    prompt: >-
+      יהיו $X,Y,Z$ מרחבים נורמיים, $f$ דיפרנציאבילית ב-$a\in X$ ו-$g$ דיפרנציאבילית ב-$f(a)$ (על קבוצות פתוחות מתאימות).
+      מה אומר כלל השרשרת?
+    choices:
+      - text: '$g\circ f$ דיפרנציאבילית ב-$a$, ו-$D(g\circ f)(a)=Dg(f(a))\circ Df(a)$'
+        correct: true
+        feedback: >-
+          נכון: משפט 5.2.6. קודם $Df(a)$ מעביר צעד $h$ ב-$X$ לצעד ב-$Y$, ואז $Dg(f(a))$ מעביר אותו ל-$Z$.
+      - text: '$D(g\circ f)(a)=Dg(a)\circ Df(a)$'
+        feedback: >-
+          את $g$ גוזרים בנקודה שאליה $f$ שולחת את $a$, כלומר ב-$f(a)$. בכלל, $a\in X$ ו-$g$ מוגדרת על קבוצה ב-$Y$, כך
+          ש-$Dg(a)$ אולי אינו מוגדר.
+        misconception: MC-c5-chain-wrong-point
+      - text: '$D(g\circ f)(a)=Df(a)\circ Dg(f(a))$'
+        feedback: >-
+          הסדר הפוך: $Dg(f(a))$ פועל על וקטורים של $Y$ ומחזיר וקטורים של $Z$, ו-$Df(a)$ פועל על $X$.
+        misconception: MC-c5-chain-order
+      - text: 'אותה נוסחה, ומספיק של-$g$ תהיה נגזרת לאורך כל וקטור ב-$f(a)$'
+        feedback: >-
+          לא מספיק: הצעד $f(a+h)-f(a)$ מתקרב ל-0 בדרך ש-$f$ מכתיבה, לא לאורך ישר. ראו טענה 7.10.4(ב) באינפי 2.
+        misconception: MC-c5-chain-partials-enough
+
+  - id: Q-5.2-chain-order
+    type: mc
+    objectives: [OBJ-5.2-3]
+    level: basic
+    prompt: >-
+      $f:\mathbb{R}^3\to\mathbb{R}^2$ דיפרנציאבילית ב-$a$, ו-$g:\mathbb{R}^2\to\mathbb{R}^4$ דיפרנציאבילית ב-$f(a)$. לפי מסקנה
+      5.2.7, איך מחשבים את $J_{g\circ f}(a)$, ומה הגודל שלה?
+    choices:
+      - text: '$J_g(f(a))\,J_f(a)$, מכפלה $(4\times2)(2\times3)$, מטריצה $4\times3$'
+        correct: true
+        feedback: >-
+          נכון. הפנימית מימין; הממד האמצעי 2 מתבטל; ההרכבה $\mathbb{R}^3\to\mathbb{R}^4$ מקבלת מטריצה $4\times3$.
+      - text: '$J_f(a)\,J_g(f(a))$, מטריצה $2\times2$'
+        feedback: >-
+          המכפלה $(2\times3)(4\times2)$ אינה מוגדרת בכלל. הסדר הפוך: הפונקציה הפנימית פועלת ראשונה, ולכן המטריצה שלה מימין.
+        misconception: MC-c5-chain-order
+      - text: '$J_g(a)\,J_f(a)$, מטריצה $4\times3$'
+        feedback: >-
+          הגודל נכון, אבל $J_g$ מחושבת ב-$f(a)\in\mathbb{R}^2$, לא ב-$a\in\mathbb{R}^3$ (ושם $g$ אינה מוגדרת).
+        misconception: MC-c5-chain-wrong-point
+      - text: '$J_f(a)^TJ_g(f(a))^T$, מטריצה $3\times4$'
+        feedback: >-
+          זו המשוחלפת של התשובה הנכונה. מטריצת יעקובי של $\mathbb{R}^3\to\mathbb{R}^4$ היא $4\times3$: שורה לכל רכיב.
+        misconception: MC-c5-chain-order
+
+  - id: Q-5.2-chain-proof
+    type: rank
+    objectives: [OBJ-5.2-3]
+    level: mid
+    prompt: >-
+      סדרו את שלבי ההוכחה של כלל השרשרת (משפט 5.2.6), עם $A=Df(a)$, $B=Dg(b)$ ו-$b=f(a)$.
+    help: סדרו את שלבי ההוכחה מהראשון לאחרון.
+    items:
+      - id: a
+        label: 'מגדירים את השאריות $r(h)=f(a+h)-b-Ah$ ו-$s(k)=g(b+k)-g(b)-Bk$, ושמים לב ש-$s(0)=0$.'
+      - id: b
+        label: 'מציבים $k(h)=f(a+h)-b=Ah+r(h)$ בקירוב של $g$: $g(f(a+h))=g(b)+BAh+Br(h)+s(k(h))$.'
+      - id: c
+        label: 'חוסמים: $\|Br(h)\|\le\|B\|_{\mathrm{op}}\|r(h)\|$ ו-$\|k(h)\|\le(\|A\|_{\mathrm{op}}+1)\|h\|$ ל-$h$ קטן.'
+      - id: d
+        label: 'מההגדרה ל-$g$: $\|s(k)\|\le\eta\|k\|$ לכל $k$ קטן, גם $k=0$, ולכן $\|s(k(h))\|\le\eta(\|A\|_{\mathrm{op}}+1)\|h\|$.'
+      - id: e
+        label: 'בוחרים את $\eta$ ואת הדיוק של $r$ לפי $\varepsilon$, ומקבלים $\|Br(h)+s(k(h))\|<\varepsilon\|h\|$. המועמד $BA$ חסום לפי טענה 1.8.6, ולכן $D(g\circ f)(a)=BA$.'
+    order: [a, b, c, d, e]
+    correctFeedback: >-
+      נכון. השאריות, הצבה, חסימת השארית הראשונה והצעד בנורמת האופרטור, השארית השנייה בלי לחלק ב-$\|k\|$, ובחירת
+      הקבועים בסוף, עם החסימות של המועמד $BA$ מטענה 1.8.6.
+    wrongFeedback: >-
+      את השאריות מגדירים לפני שמציבים אותן; את השלב של השארית של $g$ אפשר לעשות רק אחרי שיש חסם על $\|k(h)\|$; ואת
+      $\varepsilon$ בוחרים רק כשכל החסמים בידיים.
+
+  - id: Q-5.2-chain-norm
+    type: twotier
+    objectives: [OBJ-5.2-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: בתנאי כלל השרשרת, תמיד
+      $\|D(g\circ f)(a)\|_{\mathrm{op}}=\|Dg(f(a))\|_{\mathrm{op}}\,\|Df(a)\|_{\mathrm{op}}$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. יש רק אי-שוויון $\le$, מטענה 1.8.6.'
+      - text: נכון
+        feedback: >-
+          זה היה נכון במשתנה אחד ($|g'(f(a))f'(a)|=|g'(f(a))|\,|f'(a)|$), אבל לא באופן כללי: הרכבה של שתי הטלות יכולה
+          להיות אפס.
+        misconception: MC-c5-chain-norm-equality
+    reasons:
+      - text: 'עם $f(x)=Tx$ ו-$g(y)=Sy$, $T,S$ ההטלות על הצירים של $\mathbb{R}^2$: $\|S\|=\|T\|=1$ אבל $D(g\circ f)=ST=0$'
+        correct: true
+        feedback: >-
+          בדיוק: הדוגמה שאחרי טענה 1.8.6. ההוכחה של משפט 5.2.6 צריכה רק את האי-שוויון, כדי שהמועמד $BA$ יהיה חסום.
+      - text: 'נורמת האופרטור כפלית: $\|ST\|=\|S\|\,\|T\|$ לכל שתי העתקות'
+        feedback: >-
+          לא: טענה 1.8.6 נותנת רק $\|ST\|\le\|S\|\,\|T\|$, ו-$ST=0$ עם $\|S\|=\|T\|=1$ מראה שהשוויון נכשל.
+        misconception: MC-c5-chain-norm-equality
+      - text: 'כי $D(g\circ f)(a)=Df(a)\circ Dg(f(a))$, ולכן הנורמות מתחלפות'
+        feedback: >-
+          הסדר הפוך ($Dg(f(a))\circ Df(a)$), וממילא שום סדר לא נותן שוויון של נורמות.
+        misconception: MC-c5-chain-order
+
+  - id: Q-5.2-chain-functional
+    type: numeric
+    objectives: [OBJ-5.2-3, OBJ-5.2-2]
+    level: mid
+    prompt: >-
+      על $(C[0,1],\|\cdot\|_\infty)$ יהיו $\Phi(u)=\int_0^1u^2$ ו-$G(u)=\Phi(u)^2$. לפי כלל השרשרת, חשבו את $DG(u)h$
+      עבור $u(x)=x$ ו-$h\equiv1$. תשובה מדויקת (שבר מותר).
+    answer: 0.6666667
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $G=q\circ\Phi$ עם $q(s)=s^2$, $Dq(s)\sigma=2s\sigma$. לפי משפט 5.2.6,
+      $DG(u)h=2\Phi(u)\cdot D\Phi(u)h=2\cdot\frac13\cdot1=\frac23$.
+    wrongFeedback: >-
+      הפונקציה החיצונית היא $q(s)=s^2$, והיא נגזרת בנקודה $\Phi(u)=\frac13$. הפנימית נותנת $D\Phi(u)1=2\int_0^1x\,dx=1$.
+    commonWrong:
+      - value: 1
+        feedback: >-
+          זה $D\Phi(u)h$ לבד: שכחתם את הדיפרנציאל של הפונקציה החיצונית, $2\Phi(u)=\frac23$.
+      - value: 2
+        feedback: >-
+          גזרתם את $q$ בנקודה הלא נכונה ($2\cdot1$ במקום $2\Phi(u)=\frac23$): את הפונקציה החיצונית גוזרים ב-$\Phi(u)$.
+        misconception: MC-c5-chain-wrong-point
+
+  - id: Q-5.2-chain-hyp
+    type: twotier
+    objectives: [OBJ-5.2-3]
+    qualitative: true
+    level: exam
+    prompt: >-
+      נכון או לא נכון: אם $f$ דיפרנציאבילית ב-$a$, ול-$g$ יש ב-$b=f(a)$ נגזרת לאורך כל וקטור, והעתקה
+      $w\mapsto D_wg(b)$ לינארית וחסומה, אז $g\circ f$ דיפרנציאבילית ב-$a$ עם $D(g\circ f)(a)h=D_{Df(a)h}\,g(b)$.
+    choices:
+      - text: לא נכון
+        correct: true
+        feedback: 'נכון. כלל השרשרת צריך דיפרנציאביליות של $g$, לא רק נגזרות לאורך ישרים.'
+      - text: נכון
+        feedback: >-
+          בהוכחה של משפט 5.2.6, שלב 6 משתמש בכך ש-$\|s(k)\|\le\eta\|k\|$ לכל $k$ קטן, ו-$k(h)=f(a+h)-b$ אינו נע על ישר.
+        misconception: MC-c5-chain-partials-enough
+    reasons:
+      - text: 'ב-$\mathbb{R}^2$, הפונקציה $h$ של טענה 7.5.3 באינפי 2 (1 על הפרבולה): כל $D_vh(0)=0$, ועם $\gamma(t)=(t,t^2)$, $h\circ\gamma$ אינה אפילו רציפה ב-0'
+        correct: true
+        feedback: >-
+          בדיוק (טענה 7.10.4(ב) באינפי 2). ובמרחב הפונקציות: $M(u)=\max u$ בנקודה $u(x)=x$ (דוגמה 6).
+      - text: 'כי ב-$\mathbb{R}^n$ לפונקציה כזו אין נגזרות חלקיות'
+        feedback: >-
+          יש לה: נגזרות לאורך כל וקטור כוללות את הנגזרות החלקיות. הבעיה היא שהן בודקות כל ישר לחוד.
+        misconception: MC-c5-gateaux-enough
+      - text: 'הנוסחה נכונה תמיד, ורק הדיפרנציאביליות של $g\circ f$ עלולה להיכשל'
+        feedback: >-
+          גם הנוסחה נכשלת. תהי $g(x,y)=x$ על הפרבולה $y=x^2$ (עם $x\ne0$), ו-$g=0$ בכל נקודה אחרת. כמו בטענה 7.5.3
+          באינפי 2, כל ישר דרך הראשית פוגש את הפרבולה מחוץ לראשית לכל היותר בנקודה אחת, ולכן ליד הראשית $g=0$ על
+          הישר, וכל הנגזרות לאורך וקטורים בראשית 0: העתקה לינארית וחסומה. עם $\gamma(t)=(t,t^2)$, $g(\gamma(t))=t$ לכל
+          $t$, כך שההרכבה גזירה עם נגזרת 1, ואילו הנוסחה נותנת $D_{(1,0)}g(0)=0$. (בטענה 7.10.4(א) שם הנגזרות
+          הכיווניות אינן לינאריות בכיוון, ולכן היא אינה עומדת בהנחות של השאלה.)
+        misconception: MC-c5-chain-partials-enough

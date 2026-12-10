@@ -1,547 +1,576 @@
 # Chapter 5 exam questions — original, in the style of an 80315 final (not taken from a real exam).
 # Each is worth 25 points in lettered parts, with at least one open part graded against a model solution and a rubric.
+# Q-5-exam-1 is the chain rule with the operator norm, the proof the 80315 sample exam asks for.
 chapter: 5
 questions:
   - id: Q-5-exam-1
     type: exam
-    title: רציפה, גזירה בכל כיוון, ולא דיפרנציאבילית
+    title: דיפרנציאביליות בין מרחבים נורמיים וכלל השרשרת
     prompt: >-
-      תהי $f:\mathbb{R}^2\to\mathbb{R}$ המוגדרת על ידי $f(x,y)=\frac{x^3+y^3}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$ ו-$f(0,0)=0$.
+      בכל השאלה $X,Y,Z$ מרחבים נורמיים, ו-$\mathcal{L}(X,Y)$ היא קבוצת ההעתקות הלינאריות החסומות מ-$X$ ל-$Y$, עם נורמת
+      האופרטור $\|T\|_{\mathrm{op}}$.
     parts:
       - label: א
-        points: 4
-        type: numeric
+        points: 6
+        type: open
         objectives: [OBJ-5.2-1]
         prompt: >-
-          חשבו מההגדרה את $\frac{\partial f}{\partial x}(0,0)$.
-        answer: 1
-        tolerance: 0.001
-        correctFeedback: >-
-          נכון. $\frac{f(t,0)-f(0,0)}{t}=\frac{t^3/t^2}{t}=1$ לכל $t\ne0$. באותו אופן גם $\frac{\partial f}{\partial y}(0,0)=1$.
-        wrongFeedback: >-
-          הציבו $y=0$: $f(t,0)=t$. מהי המנה $\frac{f(t,0)-f(0,0)}{t}$?
-        commonWrong:
-          - value: 0
-            feedback: >-
-              0 הוא $f(0,0)$, או הגבול של $f(t,0)$ כש-$t\to0$. הנגזרת היא הגבול של **המנה**, וכאן $f(t,0)=t$.
-            misconception: MC-c5-value-vs-derivative
-
-      - label: ב
-        points: 5
-        type: numeric
-        objectives: [OBJ-5.2-3]
-        prompt: >-
-          חשבו מההגדרה את $D_vf(0,0)$ עבור $v=\left(\tfrac35,\tfrac45\right)$.
-        answer: 0.728
-        tolerance: 0.001
-        correctFeedback: >-
-          נכון. לווקטור יחידה $v$: $\frac{f(tv)}{t}=\frac{t^3(v_1^3+v_2^3)}{t\cdot t^2}=v_1^3+v_2^3$, וכאן
-          $\frac{27+64}{125}=\frac{91}{125}$.
-        wrongFeedback: >-
-          כתבו את $f(tv)$ והשתמשו ב-$v_1^2+v_2^2=1$ במכנה.
-        commonWrong:
-          - value: 1.4
-            feedback: >-
-              $\frac75=\nabla f(0)\cdot v=\frac35+\frac45$: הנוסחה $D_vf=\nabla f\cdot v$ תקפה רק לפונקציה דיפרנציאבילית,
-              וזה בדיוק מה שסעיף ג בודק. חשבו מההגדרה.
-            misconception: MC-c5-partials-imply-differentiable
-
-      - label: ג
-        points: 10
-        type: open
-        objectives: [OBJ-5.1-3, OBJ-5.3-3]
-        prompt: >-
-          הוכיחו ש-$f$ רציפה ב-$(0,0)$, ושהיא **אינה** דיפרנציאבילית שם.
+          יהיו $U\subseteq X$ פתוחה, $f:U\to Y$ ו-$a\in U$. הגדירו: $f$ דיפרנציאבילית ב-$a$. הוכיחו שאם $f$
+          דיפרנציאבילית ב-$a$, יש $\delta_1>0$ כך ש-$\|f(a+h)-f(a)\|\le\big(\|Df(a)\|_{\mathrm{op}}+1\big)\|h\|$ לכל
+          $\|h\|<\delta_1$, ובפרט $f$ רציפה ב-$a$.
         solution:
-          - kind: given
-            text: '$f(x,y)=\frac{x^3+y^3}{x^2+y^2}$ מחוץ לראשית, $f(0,0)=0$. נסמן $\rho=\|(x,y)\|_2$.'
+          - kind: definition
+            text: >-
+              $f$ דיפרנציאבילית ב-$a$ אם קיימת $T\in\mathcal{L}(X,Y)$, כלומר העתקה לינארית **חסומה**, כך ש-
+              $$\lim_{h\to0}\frac{\|f(a+h)-f(a)-Th\|}{\|h\|}=0 .$$
+              כלומר: לכל $\varepsilon>0$ יש $\delta>0$ (קטן מספיק כך ש-$B(a,\delta)\subseteq U$) עם
+              $\|f(a+h)-f(a)-Th\|<\varepsilon\|h\|$ לכל $0<\|h\|<\delta$. $T$ כזו יחידה (משפט 5.2.2(א)), ומסמנים אותה
+              $Df(a)$.
           - kind: goal
-            text: '(1) $f(x,y)\to0$ כש-$(x,y)\to(0,0)$. (2) אין העתקה לינארית $T$ עם $f(h)-f(0)-Th=o(\|h\|)$.'
+            text: 'חסם לינארי על $\|f(a+h)-f(a)\|$ ליד $a$, ומכאן רציפות.'
           - kind: idea
             text: >-
-              לרציפות: חסם שתלוי רק ב-$\rho$. לאי-דיפרנציאביליות: אילו $f$ הייתה דיפרנציאבילית, הנגזרות הכיווניות היו
-              לינאריות בכיוון, $D_vf(0)=Df(0)v$; מחשבים אותן ומראים שאינן לינאריות.
+              ההפרש הוא חלק לינארי ועוד שארית. החלק הלינארי קטן כי $Df(a)$ חסומה, והשארית קטנה אפילו אחרי חלוקה
+              ב-$\|h\|$.
           - kind: step
             text: >-
-              $|x^3+y^3|\le|x|\,x^2+|y|\,y^2\le\rho\,(x^2+y^2)$, כי $|x|,|y|\le\rho$. לכן $|f(x,y)|\le\rho\to0=f(0,0)$, ו-$f$
-              רציפה בראשית (בהינתן $\varepsilon$ מתאים $\delta=\varepsilon$).
-          - kind: computation
-            text: >-
-              לווקטור יחידה $v$ ו-$t\ne0$: $\frac{f(tv)-f(0)}{t}=\frac{t^3(v_1^3+v_2^3)}{t^3(v_1^2+v_2^2)}=v_1^3+v_2^3$. לכן
-              $D_vf(0)=v_1^3+v_2^3$ לכל $v$, ובפרט $\frac{\partial f}{\partial x}(0)=\frac{\partial f}{\partial y}(0)=1$.
+              נסמן $T=Df(a)$ ו-$r(h)=f(a+h)-f(a)-Th$. לפי ההגדרה עם $\varepsilon=1$ יש $\delta_1>0$ עם
+              $\|r(h)\|\le\|h\|$ לכל $\|h\|<\delta_1$ (ב-$h=0$ שני הצדדים אפס).
           - kind: theorem
+            text: '$T$ חסומה, ולפי טענה 1.8.4(א) $\|Th\|\le\|T\|_{\mathrm{op}}\|h\|$ לכל $h$.'
+          - kind: step
             text: >-
-              אם $f$ דיפרנציאבילית ב-0 אז לכל $v$, $D_vf(0)=Df(0)v=\frac{\partial f}{\partial x}(0)v_1+\frac{\partial f}{\partial y}(0)v_2=v_1+v_2$.
-          - kind: check
+              לפי אי-שוויון המשולש, לכל $\|h\|<\delta_1$:
+              $$\|f(a+h)-f(a)\|\le\|Th\|+\|r(h)\|\le\big(\|T\|_{\mathrm{op}}+1\big)\|h\| .$$
+          - kind: step
             text: >-
-              ב-$v=\frac{1}{\sqrt2}(1,1)$: $v_1^3+v_2^3=\frac{2}{2\sqrt2}=\frac{1}{\sqrt2}$, ואילו $v_1+v_2=\sqrt2$. סתירה.
+              רציפות: בהינתן $\varepsilon>0$, עם $\delta=\min\big(\delta_1,\frac{\varepsilon}{\|T\|_{\mathrm{op}}+1}\big)$,
+              כל $x\in U$ עם $\|x-a\|<\delta$ מקיים $\|f(x)-f(a)\|<\varepsilon$.
           - kind: result
             text: >-
-              $f$ רציפה בראשית ויש לה נגזרת כיוונית בכל כיוון, אבל $v\mapsto D_vf(0)$ אינה לינארית, ולכן $f$ אינה
-              דיפרנציאבילית ב-$(0,0)$.
+              החסם מתקיים, ו-$f$ רציפה ב-$a$. החסימות של $Df(a)$ נחוצה בדיוק בשלב של טענה 1.8.4: בלעדיה
+              $\operatorname{ev}_0$ על $(C[0,1],\|\cdot\|_1)$ מקיימת את תנאי השארית, ואינה רציפה (טענה 5.2.5(ב)).
         rubric:
-          - text: 'חסם $|f|\le\rho$ (או חסם אחר שתלוי רק במרחק ושואף ל-0), ומסקנת הרציפות'
-            weight: 3
-          - text: 'חישוב נכון של $D_vf(0)=v_1^3+v_2^3$ מההגדרה (או של המנה לאורך כיוון מסוים)'
-            weight: 3
-          - text: 'שימוש נכון במשפט: דיפרנציאבילית גורר $D_vf(0)=Df(0)v$, והמועמד היחיד נבנה מהנגזרות החלקיות'
+          - text: 'הגדרה מלאה: $T$ לינארית **וחסומה**, והשארית קטנה ביחס ל-$\|h\|$ (לא רק שואפת ל-0)'
             weight: 2
-          - text: 'כיוון מפורש שבו מתקבלת סתירה, או בדיקה ישירה שהשארית אינה $o(\|h\|)$'
+          - text: 'שימוש בהגדרה עם $\varepsilon=1$ לחסם $\|r(h)\|\le\|h\|$'
+            weight: 1
+          - text: 'החסם $\|Th\|\le\|T\|_{\mathrm{op}}\|h\|$ ואי-שוויון המשולש'
             weight: 2
+          - text: 'המסקנה לרציפות, עם $\delta$ מפורש'
+            weight: 1
 
-      - label: ד
-        points: 6
-        type: twotier
-        objectives: [OBJ-5.5-3]
-        qualitative: true
+      - label: ב
+        points: 13
+        type: open
+        objectives: [OBJ-5.2-3]
         prompt: >-
-          נכון או לא נכון: $x\frac{\partial f}{\partial x}+y\frac{\partial f}{\partial y}=f$ בכל נקודה $(x,y)\ne(0,0)$.
-        choices:
-          - text: 'נכון'
-            correct: true
+          הוכיחו את כלל השרשרת: אם $U\subseteq X$ ו-$O\subseteq Y$ פתוחות, $f:U\to Y$ עם $f(U)\subseteq O$
+          דיפרנציאבילית ב-$a$, ו-$g:O\to Z$ דיפרנציאבילית ב-$b=f(a)$, אז $g\circ f$ דיפרנציאבילית ב-$a$
+          ו-$D(g\circ f)(a)=Dg(b)\circ Df(a)$. מותר להשתמש בסעיף א.
+        solution:
+          - kind: given
+            text: >-
+              $A=Df(a)\in\mathcal{L}(X,Y)$ ו-$B=Dg(b)\in\mathcal{L}(Y,Z)$, עם השאריות $r(h)=f(a+h)-b-Ah$
+              ו-$s(k)=g(b+k)-g(b)-Bk$, שקטנות ביחס ל-$\|h\|$ ול-$\|k\|$. שימו לב ש-$s(0)=0$.
+          - kind: goal
+            text: >-
+              $BA\in\mathcal{L}(X,Z)$, והשארית $R(h)=g(f(a+h))-g(b)-BAh$ מקיימת: לכל $\varepsilon>0$ יש $\delta>0$ עם
+              $\|R(h)\|<\varepsilon\|h\|$ לכל $0<\|h\|<\delta$.
+          - kind: idea
+            text: >-
+              מציבים בקירוב של $g$ את הצעד $k(h)=f(a+h)-b$ ש-$f$ יוצרת. נשארות שתי שאריות: את $Br(h)$ חוסמים בנורמת
+              האופרטור של $B$, ואת $s(k(h))$ מעבירים מ"קטנה ביחס ל-$\|k\|$" ל"קטנה ביחס ל-$\|h\|$" בעזרת החסם של סעיף א,
+              בלי לחלק ב-$\|k\|$, שעלול להתאפס.
+          - kind: theorem
+            text: >-
+              לפי טענה 1.8.6, $BA$ לינארית וחסומה, עם $\|BA\|_{\mathrm{op}}\le\|B\|_{\mathrm{op}}\|A\|_{\mathrm{op}}$:
+              זה מועמד כשר להגדרה.
+          - kind: step
+            text: >-
+              הצבה: עם $k(h)=Ah+r(h)$ מתקיים $f(a+h)=b+k(h)\in O$, ולכן, לפי הלינאריות של $B$,
+              $$g(f(a+h))=g(b)+Bk(h)+s(k(h))=g(b)+BAh+R(h),\qquad R(h)=Br(h)+s(k(h)).$$
+          - kind: step
+            text: >-
+              לפי סעיף א, עם $C=\|A\|_{\mathrm{op}}+1$, יש $\delta_1>0$ עם $\|k(h)\|=\|f(a+h)-f(a)\|\le C\|h\|$ לכל
+              $\|h\|<\delta_1$.
+          - kind: step
+            text: >-
+              השארית של $g$ בלי לחלק באפס: יהי $\eta>0$. יש $\rho_\eta>0$ עם $\|s(k)\|<\eta\|k\|$ לכל
+              $0<\|k\|<\rho_\eta$, וב-$k=0$, $\|s(0)\|=0$. לכן $\|s(k)\|\le\eta\|k\|$ לכל $\|k\|<\rho_\eta$, כולל $k=0$.
+          - kind: computation
+            text: >-
+              יהי $\varepsilon>0$. נבחר $\eta=\frac{\varepsilon}{2C}$, ו-$\delta_2>0$ עם
+              $\|r(h)\|<\frac{\varepsilon}{2(\|B\|_{\mathrm{op}}+1)}\|h\|$ לכל $0<\|h\|<\delta_2$, ו-
+              $\delta=\min\big(\delta_1,\delta_2,\frac{\rho_\eta}C\big)$. לכל $0<\|h\|<\delta$ מתקיים $\|k(h)\|<\rho_\eta$,
+              ולפי טענה 1.8.4(א):
+              $$\|R(h)\|\le\|B\|_{\mathrm{op}}\|r(h)\|+\eta\|k(h)\|<\tfrac\varepsilon2\|h\|+\tfrac\varepsilon2\|h\|=\varepsilon\|h\| .$$
+          - kind: result
+            text: >-
+              $g\circ f$ דיפרנציאבילית ב-$a$, ולפי היחידות (משפט 5.2.2(א)) $D(g\circ f)(a)=Dg(f(a))\circ Df(a)$, עם
+              $\|D(g\circ f)(a)\|_{\mathrm{op}}\le\|Dg(f(a))\|_{\mathrm{op}}\|Df(a)\|_{\mathrm{op}}$.
+        rubric:
+          - text: 'השאריות של $f$ ושל $g$, וההצבה $k(h)=f(a+h)-f(a)$ בקירוב של $g$'
+            weight: 3
+          - text: 'המועמד $BA$ חסום לפי $\|ST\|_{\mathrm{op}}\le\|S\|_{\mathrm{op}}\|T\|_{\mathrm{op}}$ (טענה 1.8.6)'
+            weight: 2
+          - text: 'חסימת $Br(h)$ בעזרת $\|B\|_{\mathrm{op}}$'
+            weight: 2
+          - text: 'החסם $\|k(h)\|\le(\|A\|_{\mathrm{op}}+1)\|h\|$'
+            weight: 3
+          - text: 'השארית של $g$ בלי לחלק ב-$\|k\|$ (גם כש-$k(h)=0$), ובחירה מפורשת של $\delta$'
+            weight: 3
+
+      - label: ג
+        points: 6
+        type: numeric
+        objectives: [OBJ-5.2-2, OBJ-5.2-3]
+        prompt: >-
+          על $X=(C[0,1],\|\cdot\|_\infty)$ יהי $\Phi(u)=\int_0^1u^2$, שהדיפרנציאל שלו $D\Phi(u)h=2\int_0^1uh$ (טענה
+          5.2.4), ויהי $G(u)=e^{\Phi(u)}$. חשבו בעזרת כלל השרשרת את $DG(u)h$ עבור $u(x)=x$ ו-$h\equiv1$. (כתבו מספר
+          עשרוני עם ארבע ספרות אחרי הנקודה.)
+        answer: 1.395612
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $e^{1/3}\approx1.3956$. $G=\exp\circ\Phi$, ו-$D\exp(s)\sigma=e^s\sigma$. לפי כלל השרשרת
+          $DG(u)h=e^{\Phi(u)}\,D\Phi(u)h$. כאן $\Phi(u)=\int_0^1x^2\,dx=\frac13$ ו-$D\Phi(u)1=2\int_0^1x\,dx=1$, ולכן
+          $DG(u)1=e^{1/3}$. בדיקה לפי טענה 5.2.3: $G(x+t)=e^{\frac13+t+t^2}$, שנגזרתה ב-$t=0$ היא $e^{1/3}$.
+        wrongFeedback: >-
+          את $\exp$ גוזרים בנקודה $\Phi(u)$, את $\Phi$ גוזרים בנקודה $u$ לאורך $h$, ומכפילים.
+        commonWrong:
+          - value: 2.718282
             feedback: >-
-              נכון. מחוץ לראשית $f$ גזירה ברציפות (מנה של פולינומים עם מכנה שאינו מתאפס) והומוגנית מדרגה 1.
-          - text: 'לא נכון'
+              זה $e^1$: גזרתם את $\exp$ בנקודה $1$ (הערך $D\Phi(u)h$, או $\Phi(h)$) במקום בנקודה $\Phi(u)=\frac13$.
+            misconception: MC-c5-chain-wrong-point
+          - value: 0.697806
             feedback: >-
-              $f(tx,ty)=\frac{t^3}{t^2}f(x,y)=tf(x,y)$: הומוגנית מדרגה 1, ומשפט אוילר נותן בדיוק את הזהות. העובדה ש-$f$
-              אינה דיפרנציאבילית בראשית לא מפריעה מחוץ לה.
-            misconception: MC-c5-euler-any-function
-        reasons:
-          - text: '$f$ הומוגנית מדרגה 1 ודיפרנציאבילית על $\mathbb{R}^2\setminus\{0\}$, ומשפט אוילר נותן $x\cdot\nabla f=1\cdot f$'
-            correct: true
-            feedback: 'בדיוק. ההוכחה של משפט אוילר משתמשת רק בנקודות $tx$ עם $t>0$, שכולן מחוץ לראשית.'
-          - text: 'כל מנה של פולינומים מקיימת $x\cdot\nabla f=f$'
+              זה $\frac12e^{1/3}$: שכחתם את הגורם 2 ב-$D\Phi(u)h=2\int_0^1uh$.
+          - value: 1
             feedback: >-
-              לא: ל-$\frac{x^4+y^4}{x^2+y^2}$ מתקבל $2f$, ול-$\frac{x^2+1}{y^2+1}$ הזהות נכשלת לגמרי. צריך הומוגניות,
-              והמקדם הוא הדרגה.
-            misconception: MC-c5-euler-any-function
-          - text: 'הזהות דורשת ש-$f$ תהיה דיפרנציאבילית גם בראשית, ולכן היא נכשלת'
-            feedback: >-
-              משפט אוילר מנוסח על $\mathbb{R}^n\setminus\{0\}$, וההוכחה גוזרת את $t\mapsto f(tx)$ רק ב-$t>0$. הראשית
-              אינה מעורבת.
-            misconception: MC-c5-euler-any-function
+              זה רק $D\Phi(u)h$: שכחתם את הנגזרת של הפונקציה החיצונית, $e^{\Phi(u)}$.
 
   - id: Q-5-exam-2
     type: exam
-    title: כלל השרשרת
+    title: נורמת האופרטור, נורמת פרובניוס, וכיוון העלייה בנורמות אחרות
     prompt: >-
-      $F:\mathbb{R}^2\to\mathbb{R}^2$, $F(x,y)=(x^2-y^2,\ 2xy)$.
+      בכל השאלה $\|A\|_2$ היא נורמת האופרטור של מטריצה ממשית $A$ מגודל $m\times n$ לפי הנורמות האוקלידיות,
+      ו-$\|A\|_F=\big(\sum_{i,j}a_{ij}^2\big)^{1/2}$ היא נורמת פרובניוס. מותר להשתמש במשפט 1.8.10: $\|A\|_2^2$ הוא
+      הערך העצמי הגדול של $A^TA$.
     parts:
       - label: א
-        points: 11
+        points: 9
         type: open
-        objectives: [OBJ-5.5-1]
+        objectives: [OBJ-5.1-3]
         prompt: >-
-          נסחו והוכיחו את כלל השרשרת: אם $f:\mathbb{R}^n\to\mathbb{R}^m$ דיפרנציאבילית ב-$a$ ו-$g:\mathbb{R}^m\to\mathbb{R}^k$
-          דיפרנציאבילית ב-$f(a)$, אז $g\circ f$ דיפרנציאבילית ב-$a$ ו-$D(g\circ f)(a)=Dg(f(a))\circ Df(a)$.
+          תהי $r=\operatorname{rank}A$. הוכיחו ש-$\|A\|_2\le\|A\|_F\le\sqrt r\,\|A\|_2$, ושהאי-שוויון השמאלי הוא שוויון
+          אם ורק אם $r\le1$.
         solution:
           - kind: given
-            text: >-
-              $b=f(a)$, $A=Df(a)$, $B=Dg(b)$: $f(a+h)=b+Ah+r(h)$ עם $\frac{\|r(h)\|}{\|h\|}\to0$, ו-$g(b+k)=g(b)+Bk+s(k)$
-              עם $\frac{\|s(k)\|}{\|k\|}\to0$. נגדיר $\sigma(k)=\frac{\|s(k)\|}{\|k\|}$ ל-$k\ne0$ ו-$\sigma(0)=0$; אז $\sigma$ רציפה ב-0
-              ו-$\|s(k)\|=\sigma(k)\|k\|$ לכל $k$.
+            text: '$A$ מגודל $m\times n$ מדרגה $r$; נסמן $B=A^TA$.'
           - kind: goal
-            text: '$g(f(a+h))-g(b)-BAh=o(\|h\|)$.'
+            text: '$\lambda_1\le\|A\|_F^2\le r\lambda_1$, כאשר $\lambda_1=\|A\|_2^2$, ומקרה השוויון משמאל.'
           - kind: idea
             text: >-
-              מציבים בקירוב של $g$ את התזוזה $k$ ש-$f$ יוצרת. נשארות שתי שאריות; את הראשונה חוסמים בנורמת האופרטור של
-              $B$, ואת השנייה מעבירים מ"קטנה ביחס ל-$\|k\|$" ל"קטנה ביחס ל-$\|h\|$" בעזרת החסם $\|k\|\le C\|h\|$.
+              $\|A\|_2^2$ הוא הערך העצמי **הגדול** של $A^TA$, ו-$\|A\|_F^2$ הוא העקבה שלה, **סכום** כל הערכים העצמיים;
+              ובדיוק $r$ מהם אינם אפס.
+          - kind: theorem
+            text: >-
+              $B$ סימטרית, ו-$x^TBx=\|Ax\|_2^2\ge0$. לפי המשפט הספקטרלי $B=PDP^T$, עם $P^TP=I$ ו-$D$ אלכסונית עם
+              $\lambda_1\ge\dots\ge\lambda_n\ge0$; לפי משפט 1.8.10, $\|A\|_2^2=\lambda_1$.
+          - kind: computation
+            text: >-
+              $B_{jj}=\sum_ia_{ij}^2$, ולכן $\operatorname{tr}B=\|A\|_F^2$. ולפי $\operatorname{tr}(XY)=\operatorname{tr}(YX)$:
+              $\operatorname{tr}B=\operatorname{tr}(PDP^T)=\operatorname{tr}(P^TPD)=\operatorname{tr}D=\sum_i\lambda_i$.
           - kind: step
             text: >-
-              נסמן $k(h)=f(a+h)-b=Ah+r(h)$. אז
-              $g(f(a+h))-g(b)=Bk+s(k)=BAh+Br(h)+s(k(h))$.
+              $\ker B=\ker A$: אם $Bx=0$ אז $\|Ax\|_2^2=x^TBx=0$, ולהפך ברור מ-$B=A^TA$. לכן
+              $\operatorname{rank}B=n-\dim\ker A=r$, ו-$\operatorname{rank}D=\operatorname{rank}B=r$: בדיוק
+              $\lambda_1,\dots,\lambda_r>0$, והשאר אפס.
           - kind: step
             text: >-
-              $\frac{\|Br(h)\|}{\|h\|}\le\|B\|_{\mathrm{op}}\frac{\|r(h)\|}{\|h\|}\to0$ (העתקה לינארית על
-              $\mathbb{R}^m$ חסומה).
+              אם $r=0$, אז $A=0$ והכל אפס. אחרת $\|A\|_F^2=\lambda_1+\dots+\lambda_r$, וכל מחובר בין $0$ ל-$\lambda_1$,
+              ולכן $\lambda_1\le\|A\|_F^2\le r\lambda_1$. מוציאים שורש.
           - kind: step
             text: >-
-              קיים $\delta>0$ כך ש-$\|r(h)\|\le\|h\|$ כש-$\|h\|<\delta$, ושם $\|k(h)\|\le(\|A\|_{\mathrm{op}}+1)\|h\|$. בפרט
-              $k(h)\to0$.
-          - kind: step
-            text: >-
-              לכן $\frac{\|s(k(h))\|}{\|h\|}=\sigma(k(h))\frac{\|k(h)\|}{\|h\|}\le\sigma(k(h))(\|A\|_{\mathrm{op}}+1)\to0$,
-              כי $\sigma$ רציפה ב-0 ו-$k(h)\to0$.
+              שוויון משמאל פירושו $\lambda_2+\dots+\lambda_r=0$, סכום של מחוברים חיוביים; זה קורה בדיוק כשאין מחוברים
+              כאלה, כלומר $r\le1$.
           - kind: result
             text: >-
-              $g(f(a+h))-g(f(a))=BAh+o(\|h\|)$, ו-$BA$ לינארית. לכן $g\circ f$ דיפרנציאבילית ב-$a$,
-              ו-$D(g\circ f)(a)=Dg(f(a))\circ Df(a)$; במטריצות $J_{g\circ f}(a)=J_g(f(a))J_f(a)$.
+              $\|A\|_2\le\|A\|_F\le\sqrt{\operatorname{rank}A}\,\|A\|_2$, עם שוויון משמאל בדיוק כש-$\operatorname{rank}A\le1$.
         rubric:
-          - text: 'ניסוח מלא: ההנחות (דיפרנציאביליות של $f$ ב-$a$ ושל $g$ ב-$f(a)$) והמסקנה'
-            weight: 2
-          - text: 'כתיבת שתי ההגדרות עם השאריות, והצבת $k=f(a+h)-f(a)$'
-            weight: 2
-          - text: 'חסימת $Br(h)$ בעזרת נורמת האופרטור'
-            weight: 2
-          - text: 'החסם $\|k\|\le C\|h\|$ והטיפול ב-$k=0$ (הפונקציה $\sigma$ או טיעון שקול)'
+          - text: '$\|A\|_2^2=\lambda_{\max}(A^TA)$ ו-$\|A\|_F^2=\operatorname{tr}(A^TA)=\sum_i\lambda_i$, עם הצדקה'
             weight: 3
-          - text: 'מסקנה מסודרת: השארית $o(\|h\|)$ ו-$D(g\circ f)(a)=BA$'
+          - text: 'מספר הערכים העצמיים שאינם אפס הוא הדרגה (דרך $\ker A^TA=\ker A$)'
+            weight: 3
+          - text: 'שרשרת האי-שוויונים והוצאת שורש, כולל המקרה $A=0$'
             weight: 2
+          - text: 'מקרה השוויון משמאל'
+            weight: 1
 
       - label: ב
-        points: 5
+        points: 6
         type: numeric
-        objectives: [OBJ-5.5-1, OBJ-5.5-2]
+        objectives: [OBJ-5.1-3, OBJ-1.8-2]
         prompt: >-
-          עבור $g(u,v)=uv$ ו-$h=g\circ F$, חשבו בעזרת כלל השרשרת את $\frac{\partial h}{\partial x}(2,1)$.
-        answer: 22
+          חשבו את $\|A\|_2$ עבור $A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$. (כתבו מספר עשרוני עם ארבע ספרות אחרי
+          הנקודה.)
+        answer: 6.708204
         tolerance: 0.001
         correctFeedback: >-
-          נכון. $F(2,1)=(3,4)$, $\nabla g(3,4)=(v,u)=(4,3)$, $J_F(2,1)=\begin{pmatrix}4&-2\\2&4\end{pmatrix}$,
-          ולכן $\nabla h(2,1)=(4,3)J_F(2,1)=(22,4)$. בדיקה: $h=2x^3y-2xy^3$, ו-$\partial_xh=6x^2y-2y^3=24-2=22$.
+          נכון, $3\sqrt5\approx6.7082$. $A^TA=\begin{pmatrix}25&20\\20&25\end{pmatrix}$, עם הערכים העצמיים $45$ ו-$5$
+          (בווקטורים $(1,1)$ ו-$(1,-1)$), ולכן $\|A\|_2=\sqrt{45}=3\sqrt5$. בדיקה לפי סעיף א: $\|A\|_F=\sqrt{50}\approx7.071$,
+          הדרגה 2, ו-$6.708\le7.071\le\sqrt2\cdot6.708\approx9.487$.
         wrongFeedback: >-
-          קודם $F(2,1)$, אחר כך $\nabla g$ **בנקודה הזו**, ואז מכפלה בשורה: $\nabla g(F(a))\,J_F(a)$.
+          חשבו את $A^TA$ (לא את $A$), מצאו את הערך העצמי הגדול שלה, והוציאו שורש.
         commonWrong:
-          - value: 8
+          - value: 7.071068
             feedback: >-
-              זה מתקבל עם $\nabla g(2,1)=(1,2)$, כלומר הגרדיאנט של $g$ חושב ב-$a$ במקום ב-$F(a)=(3,4)$.
-            misconception: MC-c5-chain-wrong-point
-          - value: 10
+              $\sqrt{50}=5\sqrt2$ היא נורמת פרובניוס. לפי סעיף א היא שווה ל-$\|A\|_2$ רק בדרגה $\le1$, וכאן הדרגה 2.
+            misconception: MC-c5-frobenius-is-operator
+          - value: 5
             feedback: >-
-              זה הרכיב הראשון של $J_F(a)\,\nabla g(F(a))^{T}$, המכפלה בסדר ההפוך. הנגזרת של הפונקציה הפנימית מימין.
-            misconception: MC-c5-chain-order
+              $5$ הוא הערך העצמי הגדול של $A$ עצמה (משולשת, עם $3$ ו-$5$ על האלכסון). זה נכון רק למטריצה סימטרית (מסקנה
+              1.8.10א). כאן $A\frac{(1,1)}{\sqrt2}=\frac{(3,9)}{\sqrt2}$, באורך $\sqrt{45}>5$.
+            misconception: MC-c1-opnorm-2-eigen
+          - value: 45
+            feedback: >-
+              $45$ הוא הערך העצמי הגדול של $A^TA$, כלומר $\|A\|_2^2$: חסר שורש.
+          - value: 9
+            feedback: >-
+              $9$ הוא סכום השורה המקסימלי, נורמת האופרטור לפי $\|\cdot\|_\infty$ (משפט 1.8.9). השאלה על הנורמה
+              האוקלידית.
 
       - label: ג
-        points: 5
-        type: numeric
-        objectives: [OBJ-5.5-3]
+        points: 7
+        type: open
+        objectives: [OBJ-5.1-3]
         prompt: >-
-          עם אותה $h=g\circ F$ (כאשר $g(u,v)=uv$), חשבו את $2\frac{\partial h}{\partial x}(2,1)+\frac{\partial h}{\partial y}(2,1)$.
-          (רמז: $h$ הומוגנית.)
-        answer: 48
-        tolerance: 0.001
-        correctFeedback: >-
-          נכון. $F$ הומוגנית מדרגה 2 ($F(tx)=t^2F(x)$) ו-$g$ מדרגה 2, ולכן $h(tx)=g(t^2F(x))=t^4h(x)$: דרגה 4. לפי
-          משפט אוילר $(2,1)\cdot\nabla h(2,1)=4h(2,1)=4\cdot3\cdot4=48$. בדיקה: $2\cdot22+4=48$.
-        wrongFeedback: >-
-          מצאו את הדרגה של $h$: כמה פעמים מופיע $t$ ב-$h(tx,ty)$? אחר כך משפט אוילר.
-        commonWrong:
-          - value: 24
-            feedback: >-
-              זה $2h(2,1)$: לקחתם את הדרגה של $g$ או של $F$ בלבד. בהרכבה הדרגות **נכפלות**: $g(t^2F)=t^4g(F)$.
-            misconception: MC-c5-euler-any-function
-          - value: 12
-            feedback: '$12=h(2,1)$. משפט אוילר מכפיל אותו בדרגה, 4.'
-            misconception: MC-c5-euler-any-function
+          תהי $f:U\to\mathbb{R}$ ($U\subseteq\mathbb{R}^n$ פתוחה) דיפרנציאבילית ב-$a$ עם $g=\nabla f(a)\ne0$. הנגזרת של $f$
+          לאורך $v$ היא $g\cdot v$. הוכיחו שהמקסימום של $g\cdot v$ על הווקטורים $v$ עם $\|v\|_\infty=1$ הוא $\|g\|_1$,
+          ומצאו וקטור שבו הוא מתקבל.
+        solution:
+          - kind: given
+            text: '$g\ne0$, ו-$\|v\|_\infty=\max_i|v_i|$.'
+          - kind: goal
+            text: '$g\cdot v\le\|g\|_1$ לכל $v$ עם $\|v\|_\infty=1$, ו-$v$ אחד שבו יש שוויון.'
+          - kind: idea
+            text: >-
+              במקום קושי-שוורץ, חוסמים כל $|v_i|$ ב-$\|v\|_\infty=1$. השוויון מתקבל כשכל מחובר $g_iv_i$ שווה ל-$|g_i|$,
+              כלומר בווקטור הסימנים.
+          - kind: step
+            text: 'לכל $v$ עם $\|v\|_\infty=1$: $g\cdot v\le\sum_i|g_i|\,|v_i|\le\sum_i|g_i|=\|g\|_1$.'
+          - kind: step
+            text: >-
+              נגדיר $v_i=\operatorname{sgn}(g_i)$ כש-$g_i\ne0$, ו-$v_i=0$ כש-$g_i=0$. כי $g\ne0$, יש $i$ עם $|v_i|=1$,
+              ולכן $\|v\|_\infty=1$.
+          - kind: computation
+            text: '$g\cdot v=\sum_{g_i\ne0}g_i\operatorname{sgn}(g_i)=\sum_i|g_i|=\|g\|_1$.'
+          - kind: result
+            text: >-
+              המקסימום הוא $\|g\|_1$, והוא מתקבל בווקטור הסימנים של $g$. בדרך כלל זה אינו הכיוון
+              $\frac{g}{\|g\|_\infty}$: למשל ל-$g=(3,4)$, $(1,1)$ נותן $7$ ו-$\big(\frac34,1\big)$ נותן $6.25$.
+        rubric:
+          - text: 'החסם $g\cdot v\le\sum_i|g_i||v_i|\le\|g\|_1$, עם הצדקה'
+            weight: 3
+          - text: 'וקטור הסימנים, ובדיקה ש-$\|v\|_\infty=1$ (כאן נכנס $g\ne0$)'
+            weight: 2
+          - text: 'החישוב $g\cdot v=\|g\|_1$ והמסקנה'
+            weight: 2
 
       - label: ד
-        points: 4
-        type: twotier
-        objectives: [OBJ-5.5-1, OBJ-5.3-2]
-        qualitative: true
+        points: 3
+        type: multi
+        objectives: [OBJ-5.1-3]
         prompt: >-
-          תהי $\gamma(t)=(t,t^2)$, ו-$q(x,y)=1$ על הפרבולה $y=x^2$ ($x\ne0$), $q=0$ בכל מקום אחר. ידוע שכל הנגזרות
-          הכיווניות של $q$ בראשית הן 0. האם $(q\circ\gamma)'(0)=\nabla q(0)\cdot\gamma'(0)=0$?
+          $\nabla f(a)=(2,-1,-2)$. סמנו את **כל** הווקטורים $v$ עם $\|v\|_1=1$ שבהם $\nabla f(a)\cdot v$ מרבי.
         choices:
-          - text: 'לא'
+          - text: '$(1,0,0)$'
             correct: true
             feedback: >-
-              נכון. $q(\gamma(t))=1$ לכל $t\ne0$ ו-$q(\gamma(0))=0$: ההרכבה אפילו אינה רציפה ב-0, ולכן אינה גזירה שם.
-          - text: 'כן'
-            feedback: >-
-              כלל השרשרת דורש ש-$q$ תהיה דיפרנציאבילית ב-$\gamma(0)$. כאן $q$ אינה אפילו רציפה בראשית, וההרכבה
-              $q\circ\gamma$ קופצת מ-0 ל-1.
-            misconception: MC-c5-gateaux-enough
-        reasons:
-          - text: '$q$ אינה דיפרנציאבילית בראשית (היא אינה רציפה שם), ולכן כלל השרשרת אינו חל'
+              נכון: $\nabla f(a)\cdot v=2=\|\nabla f(a)\|_\infty$, המקסימום של טענה 5.1.4(ב).
+          - text: '$(0,0,-1)$'
             correct: true
             feedback: >-
-              בדיוק. נגזרות כיווניות לינאריות, אפילו כולן 0, אינן מספיקות: המסילה $\gamma$ אינה ישר, והיא רואה את מה
-              שהישרים מחמיצים.
-          - text: 'כל הנגזרות הכיווניות של $q$ בראשית 0 ולינאריות בכיוון, וזה מה שכלל השרשרת צריך'
+              נכון: גם $|g_3|=2$ מרבי, ו-$\nabla f(a)\cdot(0,0,-1)=2$. כשיש שוויון בין רכיבים מרביים, יש יותר מכיוון
+              תלול אחד.
+          - text: '$\big(\tfrac12,0,-\tfrac12\big)$'
+            correct: true
             feedback: >-
-              כלל השרשרת צריך דיפרנציאביליות: קירוב לינארי עם שגיאה $o(\|k\|)$ לכל תזוזה $k$, לא רק לאורך ישרים.
-            misconception: MC-c5-gateaux-enough
-          - text: '$\gamma$ אינה דיפרנציאבילית ב-0'
+              נכון: $\|v\|_1=1$ ו-$\nabla f(a)\cdot v=1+1=2$. ממוצע של שני כיוונים תלולים הוא גם תלול, כי
+              $v\mapsto g\cdot v$ לינארית.
+          - text: '$\tfrac15(2,-1,-2)$'
             feedback: >-
-              $\gamma(t)=(t,t^2)$ גזירה ברציפות, עם $\gamma'(0)=(1,0)$. ההנחה שנכשלת היא על $q$.
-            misconception: MC-c5-chain-partials-enough
+              $\|v\|_1=1$, אבל $g\cdot v=\frac{4+1+4}5=\frac95<2$. כיוון הגרדיאנט הוא התלול ביותר רק בנורמה
+              האוקלידית.
+            misconception: MC-c5-gradient-any-norm
+          - text: '$\tfrac13(1,-1,-1)$'
+            feedback: >-
+              $\|v\|_1=1$ ו-$g\cdot v=\frac53<2$. וקטור הסימנים הוא התשובה כש-$\|v\|_\infty=1$, לא כש-$\|v\|_1=1$.
+            misconception: MC-c5-steepest-rate
+          - text: '$(0,-1,0)$'
+            feedback: >-
+              $g\cdot v=1$: זה הציר של הרכיב **הקטן** בערכו המוחלט. בנורמה 1 התלול ביותר הוא ציר שבו $|g_j|$ מרבי.
+            misconception: MC-c5-steepest-rate
 
   - id: Q-5-exam-3
     type: exam
     title: אי-שוויון הערך הממוצע והעתקה מכווצת
     prompt: >-
-      $F:\mathbb{R}^2\to\mathbb{R}^2$, $F(x,y)=\left(\tfrac12\sin(x+y),\ \tfrac12\cos(x-y)\right)$. כל הנורמות
-      אוקלידיות.
+      $F:\mathbb{R}^2\to\mathbb{R}^2$, $F(x,y)=\big(0.7\sin y,\ 0.8\cos x\big)$. כל הנורמות אוקלידיות, ו-$\|T\|_{\mathrm{op}}$
+      היא נורמת האופרטור לפיהן.
     parts:
       - label: א
         points: 10
         type: open
-        objectives: [OBJ-5.6-2]
+        objectives: [OBJ-5.3-1]
         prompt: >-
-          תהי $U\subseteq\mathbb{R}^n$ פתוחה וקמורה, $f:U\to\mathbb{R}^m$ דיפרנציאבילית, ו-$M=\sup_{x\in U}\|Df(x)\|_{\mathrm{op}}<\infty$.
-          הוכיחו: $\|f(b)-f(a)\|_2\le M\|b-a\|_2$ לכל $a,b\in U$.
+          תהי $U\subseteq\mathbb{R}^n$ פתוחה, $f:U\to\mathbb{R}^m$ דיפרנציאבילית בכל נקודה של $U$, ו-$a,b\in U$ עם
+          $[a,b]\subseteq U$. הוכיחו:
+          $$\|f(b)-f(a)\|_2\le\sup_{c\in[a,b]}\|Df(c)\|_{\mathrm{op}}\,\|b-a\|_2 .$$
+          מותר להשתמש במשפט לגרנז' במשתנה אחד ובכלל השרשרת.
         solution:
           - kind: given
-            text: '$U$ פתוחה וקמורה, $f$ דיפרנציאבילית ב-$U$, $\|Df(x)\|_{\mathrm{op}}\le M$ לכל $x\in U$.'
+            text: >-
+              $f$ דיפרנציאבילית על $U$, $[a,b]\subseteq U$, ו-$M=\sup_{c\in[a,b]}\|Df(c)\|_{\mathrm{op}}$ (אם $M=\infty$
+              אין מה להוכיח).
           - kind: goal
-            text: '$\|f(b)-f(a)\|_2\le M\|b-a\|_2$ לכל $a,b\in U$.'
+            text: '$\|f(b)-f(a)\|_2\le M\|b-a\|_2$.'
           - kind: idea
             text: >-
-              לפונקציה וקטורית אין משפט ערך ממוצע, אבל להטלה שלה על כיוון קבוע יש. מטילים על הכיוון $u=f(b)-f(a)$, ואז
-              הפונקציה הממשית "רואה" את כל ההפרש.
+              לפונקציה וקטורית אין שוויון ערך ממוצע, אבל להטלה שלה על כיוון קבוע יש. מטילים על $y=f(b)-f(a)$: הפונקציה
+              הממשית $\varphi(t)=y\cdot f(a+t(b-a))$ רואה את כל ההפרש.
           - kind: step
             text: >-
-              נסמן $u=f(b)-f(a)$; אם $u=0$ אין מה להוכיח. מקמירות הקטע $a+t(b-a)$, $0\le t\le1$, מוכל ב-$U$, ולכן
-              $\varphi(t)=\langle u,\ f(a+t(b-a))\rangle$ מוגדרת על $[0,1]$.
+              אם $y=0$ אין מה להוכיח. אחרת, $\varphi$ מוגדרת על הקבוצה $\{t:\ a+t(b-a)\in U\}$, שהיא פתוחה (כי $U$
+              פתוחה) ומכילה את $[0,1]$.
           - kind: theorem
             text: >-
-              לפי כלל השרשרת $\varphi$ גזירה ו-$\varphi'(t)=\langle u,\ Df(a+t(b-a))(b-a)\rangle$ (המכפלה הפנימית עם
-              $u$ לינארית). לפי משפט לגרנז' יש $\tau\in(0,1)$ עם $\varphi(1)-\varphi(0)=\varphi'(\tau)$.
+              לפי כלל השרשרת (הפנימית $t\mapsto a+t(b-a)$ אפינית, והחיצונית $x\mapsto y\cdot f(x)$ דיפרנציאבילית),
+              $\varphi$ גזירה, עם $\varphi'(t)=y\cdot Df(a+t(b-a))(b-a)$. לפי משפט לגרנז' יש $\tau\in(0,1)$ עם
+              $\varphi(1)-\varphi(0)=\varphi'(\tau)$.
           - kind: computation
             text: >-
-              $\varphi(1)-\varphi(0)=\langle u,f(b)-f(a)\rangle=\|u\|_2^2$. ומקושי-שוורץ ומהגדרת נורמת האופרטור, עם
-              $c=a+\tau(b-a)$: $\varphi'(\tau)\le\|u\|_2\,\|Df(c)(b-a)\|_2\le\|u\|_2\,M\,\|b-a\|_2$.
+              $\varphi(1)-\varphi(0)=y\cdot\big(f(b)-f(a)\big)=\|y\|_2^2$. עם $c=a+\tau(b-a)\in[a,b]$, לפי קושי-שוורץ
+              וטענה 1.8.4(א):
+              $$\varphi'(\tau)\le\|y\|_2\,\|Df(c)(b-a)\|_2\le\|y\|_2\,M\,\|b-a\|_2 .$$
           - kind: result
-            text: '$\|u\|_2^2\le\|u\|_2M\|b-a\|_2$, ואחרי חלוקה ב-$\|u\|_2>0$: $\|f(b)-f(a)\|_2\le M\|b-a\|_2$.'
+            text: >-
+              $\|y\|_2^2\le\|y\|_2M\|b-a\|_2$, ואחרי חלוקה ב-$\|y\|_2>0$: $\|f(b)-f(a)\|_2\le M\|b-a\|_2$.
         rubric:
-          - text: 'בחירת פונקציה ממשית מתאימה, ההטלה $\varphi(t)=\langle u,f(a+t(b-a))\rangle$, והסבר למה היא מוגדרת (קמירות)'
+          - text: 'ההטלה $\varphi(t)=y\cdot f(a+t(b-a))$ עם $y=f(b)-f(a)$, והסבר למה היא מוגדרת על $[0,1]$'
             weight: 3
-          - text: 'הפעלת משפט לגרנז'' על $\varphi$ וחישוב $\varphi''$ בכלל השרשרת'
+          - text: >-
+              חישוב $\varphi'$ בכלל השרשרת והפעלת משפט לגרנז'
             weight: 3
-          - text: 'החסם בעזרת קושי-שוורץ ונורמת האופרטור'
+          - text: 'החסם בקושי-שוורץ ובנורמת האופרטור, עם הסופרמום על הקטע'
             weight: 3
-          - text: 'טיפול במקרה $u=0$ והחלוקה ב-$\|u\|_2$'
+          - text: 'המקרה $y=0$ והחלוקה ב-$\|y\|_2$'
             weight: 1
 
       - label: ב
         points: 5
         type: numeric
-        objectives: [OBJ-5.6-2, OBJ-1.8-2]
+        objectives: [OBJ-5.3-1, OBJ-5.1-3]
         prompt: >-
-          חשבו את $\sup_{(x,y)\in\mathbb{R}^2}\|DF(x,y)\|_{\mathrm{op}}$.
-        answer: 0.7071068
+          חשבו את $\sup_{(x,y)\in\mathbb{R}^2}\|DF(x,y)\|_{\mathrm{op}}$. (תשובה מדויקת: שבר או מספר עשרוני.)
+        answer: 0.8
         tolerance: 0.001
         correctFeedback: >-
-          נכון, $\frac{1}{\sqrt2}$. עם $c=\cos(x+y)$ ו-$s=\sin(x-y)$:
-          $J_F=\frac12\begin{pmatrix}c&c\\-s&s\end{pmatrix}$, ו-$J_F^{T}J_F=\frac14\begin{pmatrix}c^2+s^2&c^2-s^2\\c^2-s^2&c^2+s^2\end{pmatrix}$
-          עם ערכים עצמיים $\frac{c^2}{2}$ ו-$\frac{s^2}{2}$. לכן $\|J_F\|_{\mathrm{op}}=\frac{\max(|c|,|s|)}{\sqrt2}\le\frac{1}{\sqrt2}$,
-          עם שוויון למשל ב-$(0,0)$.
+          נכון, $0.8$. $J_F=\begin{pmatrix}0&0.7\cos y\\-0.8\sin x&0\end{pmatrix}$, שעמודותיה ניצבות, ולכן
+          $J_F^TJ_F=\begin{pmatrix}0.64\sin^2x&0\\0&0.49\cos^2y\end{pmatrix}$. לפי משפט 1.8.10,
+          $\|DF(x,y)\|_{\mathrm{op}}=\max\big(0.8|\sin x|,\ 0.7|\cos y|\big)\le0.8$, עם שוויון ב-$x=\frac\pi2$.
         wrongFeedback: >-
-          נורמת האופרטור האוקלידית היא שורש הערך העצמי הגדול של $J^{T}J$. חשבו את $J_F^{T}J_F$; האיברים מחוץ לאלכסון
-          מתקזזים יפה.
+          חשבו את $J_F^TJ_F$: היא אלכסונית, ונורמת האופרטור היא השורש של הערך העצמי הגדול שלה.
         commonWrong:
-          - value: 1
+          - value: 1.063015
             feedback: >-
-              1 הוא הסופרמום של נורמת פרובניוס, $\sqrt{\frac{c^2+s^2}{2}}$, כש-$|c|=|s|=1$. נורמת פרובניוס חוסמת את נורמת
-              האופרטור מלמעלה ואינה שווה לה.
+              $\sqrt{0.64+0.49}=\sqrt{1.13}$ הוא הסופרמום של נורמת פרובניוס, ב-$(\frac\pi2,0)$. היא חוסמת את נורמת
+              האופרטור מלמעלה ואינה שווה לה: שתי המתיחות פועלות על שני וקטורי בסיס שונים, לא על אותו וקטור.
             misconception: MC-c5-mvi-wrong-bound
-          - value: 0.5
+          - value: 1.5
             feedback: >-
-              $\frac12$ הוא האיבר הגדול במטריצה. נורמת האופרטור לוקחת בחשבון את כל השורה: למשל $J_F(0,0)$ שולחת את
-              $\frac{1}{\sqrt2}(1,1)$ לווקטור באורך $\frac{1}{\sqrt2}$.
+              $0.7+0.8$ מחבר את שתי המתיחות, כאילו פעלו על אותו וקטור.
+            misconception: MC-c5-mvi-wrong-bound
+          - value: 0.7
+            feedback: >-
+              זו המתיחה הקטנה. הקבוע של אי-שוויון הערך הממוצע הוא סופרמום, ולכן המתיחה הגדולה.
             misconception: MC-c5-mvi-wrong-bound
 
       - label: ג
-        points: 5
+        points: 4
         type: twotier
         standalone: false
-        objectives: [OBJ-5.6-3, OBJ-2.3-1]
         qualitative: true
+        objectives: [OBJ-5.3-1, OBJ-2.3-1]
         prompt: >-
-          האם ל-$F$ יש נקודת שבת יחידה ב-$\mathbb{R}^2$?
+          האם למערכת $x=0.7\sin y$, $y=0.8\cos x$ יש פתרון יחיד ב-$\mathbb{R}^2$?
         choices:
           - text: 'כן'
             correct: true
-            feedback: 'נכון. $F$ מכווצת עם מקדם $\frac{1}{\sqrt2}$ על המרחב השלם $\mathbb{R}^2$.'
+            feedback: >-
+              נכון. פתרון של המערכת הוא נקודת שבת של $F$, ו-$F$ מכווצת עם מקדם $0.8$ על המרחב השלם $\mathbb{R}^2$.
           - text: 'לא בהכרח'
             feedback: >-
-              מסעיפים א ו-ב: $\|F(p)-F(q)\|_2\le\frac{1}{\sqrt2}\|p-q\|_2$, ומקדם הכיווץ קטן מ-1. משפט בנך חל.
+              מסעיפים א ו-ב, $\|F(p)-F(q)\|_2\le0.8\|p-q\|_2$, ומשפט בנך חל. החסם של פרובניוס, $1.063$, גדול מ-1,
+              אבל הוא רק חסם מלמעלה, ואין ממנו מסקנה שלילית.
             misconception: MC-c5-mvi-wrong-bound
         reasons:
-          - text: 'סעיף א עם $U=\mathbb{R}^2$ (קמורה) ו-$M=\frac{1}{\sqrt2}<1$ נותן העתקה מכווצת, ו-$\mathbb{R}^2$ שלם: משפט נקודת השבת של בנך'
+          - text: 'לפי סעיף א על $\mathbb{R}^2$ הקמור, עם $M=0.8<1$ מסעיף ב, $F$ מכווצת; $\mathbb{R}^2$ שלם, ולפי משפט נקודת השבת של בנך יש ל-$F$ נקודת שבת יחידה'
             correct: true
             feedback: >-
-              בדיוק. ואפשר אף לחשב אותה באיטרציות $p_{k+1}=F(p_k)$ מכל נקודת התחלה, עם שגיאה שקטנה לפחות פי $\sqrt2$ בכל צעד.
+              בדיוק (מסקנה 5.3.2(א) ומשפט 2.3.4). האיטרציות מ-$(0,0)$ מתכנסות אליה, $\approx(0.4599,\ 0.7169)$ (המספר
+              מחישוב).
           - text: 'מספיק ש-$\|DF(p)\|_{\mathrm{op}}<1$ בכל נקודה $p$, גם בלי חסם אחיד'
             feedback: >-
-              לא מספיק: $x+\frac1x$ על $[1,\infty)$ מקיימת $|f'|<1$ ואין לה נקודת שבת. כאן יש חסם אחיד, $\frac{1}{\sqrt2}$,
-              וזה מה שנותן מקדם כיווץ.
+              לא מספיק: $x+\frac1x$ על $[1,\infty)$ מקיימת $|f'(x)|<1$ בכל נקודה ואין לה נקודת שבת (שיעור 2.3). צריך
+              $\sup\|DF\|_{\mathrm{op}}<1$, וכאן הוא $0.8$.
             misconception: MC-c5-mvi-wrong-bound
-          - text: 'לפי משפט הערך הממוצע $F(p)-F(q)=DF(c)(p-q)$ לנקודה $c$ כלשהי, ולכן $F$ מכווצת'
+          - text: 'לפי משפט הערך הממוצע יש $c$ עם $F(p)-F(q)=DF(c)(p-q)$, ולכן $\|F(p)-F(q)\|_2\le0.8\|p-q\|_2$'
             feedback: >-
-              לפונקציה עם ערכים ב-$\mathbb{R}^2$ אין שוויון כזה; משתמשים באי-שוויון של סעיף א.
+              לפונקציה עם ערכים ב-$\mathbb{R}^2$ אין שוויון כזה (טענה 7.12.5 באינפי 2). המסקנה נכונה, דרך **אי-שוויון**
+              הערך הממוצע של סעיף א.
             misconception: MC-c5-mvt-vector-equality
 
       - label: ד
-        points: 5
-        type: twotier
-        objectives: [OBJ-5.7-2]
-        qualitative: true
+        points: 6
+        type: numeric
+        standalone: false
+        objectives: [OBJ-2.3-2, OBJ-5.3-1]
         prompt: >-
-          האם קיימת $\Phi:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאבילית עם $\nabla\Phi=F$, כלומר
-          $\frac{\partial\Phi}{\partial x}=\frac12\sin(x+y)$ ו-$\frac{\partial\Phi}{\partial y}=\frac12\cos(x-y)$?
-        choices:
-          - text: 'לא'
-            correct: true
+          מתחילים מ-$p_0=(0,0)$ ומגדירים $p_{k+1}=F(p_k)$. לפי החסם האפריורי של משפט 2.3.4, עם מקדם הכיווץ מסעיף ב,
+          מהו ה-$k$ הקטן ביותר שעבורו החסם מבטיח $\|p_k-p^*\|_2<10^{-3}$, כאשר $p^*$ נקודת השבת?
+        answer: 38
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $38$. $p_1=F(0,0)=(0,\ 0.8)$, ולכן $\|p_1-p_0\|_2=0.8$, והחסם הוא $\frac{0.8^k}{1-0.8}\cdot0.8=4\cdot0.8^k$.
+          $4\cdot0.8^{37}\approx1.04\cdot10^{-3}$ ו-$4\cdot0.8^{38}\approx8.3\cdot10^{-4}$.
+        wrongFeedback: >-
+          החסם האפריורי הוא $\frac{q^k}{1-q}\|p_1-p_0\|_2$. חשבו את $p_1$, ופתרו $4\cdot0.8^k<10^{-3}$.
+        commonWrong:
+          - value: 30
             feedback: >-
-              נכון. $\frac{\partial}{\partial y}\left(\tfrac12\sin(x+y)\right)=\tfrac12\cos(x+y)$ ואילו
-              $\frac{\partial}{\partial x}\left(\tfrac12\cos(x-y)\right)=-\tfrac12\sin(x-y)$; ב-$(0,0)$ אלה $\frac12$ ו-0.
-          - text: 'כן'
+              זה מתקבל מ-$q^k\|p_1-p_0\|_2<10^{-3}$, בלי המכנה $1-q$. זה החסם על צעד אחד, $\|p_k-p_{k+1}\|_2$, ולא על
+              המרחק מנקודת השבת.
+            misconception: MC-c2-bound-formula
+          - value: 39
             feedback: >-
-              אילו $\Phi$ הייתה קיימת היא הייתה $C^2$ (נגזרותיה הראשונות $C^1$), ושוורץ היה מחייב שוויון של הנגזרות
-              המעורבות. ב-$(0,0)$ הן $\frac12$ ו-0.
-            misconception: MC-c5-schwarz-unused
-        reasons:
-          - text: 'רכיבי $F$ גזירים ברציפות, ולכן $\Phi\in C^2$; לפי שוורץ צריך $\frac{\partial F_1}{\partial y}=\frac{\partial F_2}{\partial x}$, וב-$(0,0)$ זה $\frac12\ne0$'
-            correct: true
-            feedback: >-
-              בדיוק. תנאי הסימטריה $\frac{\partial F_1}{\partial y}=\frac{\partial F_2}{\partial x}$ הוא תנאי הכרחי לכך
-              ששדה $C^1$ יהיה גרדיאנט.
-          - text: 'כל שדה גזיר ברציפות הוא גרדיאנט של פונקציה כלשהי'
-            feedback: >-
-              לא: גרדיאנט של פונקציה $C^2$ מקיים את תנאי הסימטריה של שוורץ, ושדה כללי אינו מקיים אותו.
-            misconception: MC-c5-schwarz-unused
-          - text: 'לא, כי הנגזרות המעורבות של כל פונקציה תמיד שוות, ואילו כאן הן שונות'
-            feedback: >-
-              המסקנה נכונה אבל הנימוק לא: בלי רציפות הנגזרות המעורבות יכולות להיות שונות ($xy\frac{x^2-y^2}{x^2+y^2}$).
-              כאן הרציפות מובטחת כי $F\in C^1$.
-            misconception: MC-c5-mixed-always-equal
+              זה מתקבל מ-$\frac{q^k}{1-q}<10^{-3}$, בלי הגורם $\|p_1-p_0\|_2=0.8$.
+            misconception: MC-c2-bound-formula
 
   - id: Q-5-exam-4
     type: exam
-    title: נגזרות מעורבות שונות, ומשפט שוורץ
+    title: דיפרנציאל אפס וקשירות מסילתית
     prompt: >-
-      תהי $f:\mathbb{R}^2\to\mathbb{R}$ המוגדרת על ידי $f(x,y)=\frac{xy(x^2+2y^2)}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$ ו-$f(0,0)=0$.
-      סמנו $\rho=\|(x,y)\|_2$.
+      בכל השאלה $U\subseteq\mathbb{R}^n$ פתוחה. $U$ **קשירה מסילתית** אם לכל $p,q\in U$ יש פונקציה רציפה
+      $\gamma:[0,1]\to U$ עם $\gamma(0)=p$ ו-$\gamma(1)=q$.
     parts:
       - label: א
-        points: 7
+        points: 11
         type: open
-        objectives: [OBJ-5.4-1, OBJ-5.7-1]
+        objectives: [OBJ-5.3-3]
         prompt: >-
-          הוכיחו ש-$f\in C^1(\mathbb{R}^2)$. (מחוץ לראשית מותר לחשב לפי כללי הגזירה; בראשית חשבו מההגדרה.)
+          תהי $f:U\to\mathbb{R}^m$ דיפרנציאבילית עם $Df(x)=0$ לכל $x\in U$. הוכיחו שאם $U$ קשירה מסילתית, $f$ קבועה על
+          $U$. מותר להשתמש בכך שעל קבוצה פתוחה **וקמורה** דיפרנציאל אפס גורר פונקציה קבועה (מסקנה 7.12.8 באינפי 2).
         solution:
           - kind: given
-            text: '$f=\frac{x^3y+2xy^3}{x^2+y^2}$ מחוץ לראשית, $f(0,0)=0$.'
+            text: '$U$ פתוחה וקשירה מסילתית, ו-$Df\equiv0$ על $U$.'
           - kind: goal
-            text: 'שתי הנגזרות החלקיות קיימות בכל נקודה של המישור ורציפות בכל נקודה.'
+            text: '$f(q)=f(p)$ לכל $p,q\in U$.'
           - kind: idea
             text: >-
-              מחוץ לראשית $f$ מנה של פולינומים עם מכנה שונה מאפס, ולכן הנגזרות קיימות ורציפות שם. בראשית מחשבים מההגדרה,
-              ואת הרציפות שם מקבלים מחסם של הנגזרות שתלוי רק ב-$\rho$.
-          - kind: computation
-            text: >-
-              מחוץ לראשית, לפי כלל המנה:
-              $\frac{\partial f}{\partial x}=\frac{x^4y+x^2y^3+2y^5}{(x^2+y^2)^2}$ ו-$\frac{\partial f}{\partial y}=\frac{x^5+5x^3y^2+2xy^4}{(x^2+y^2)^2}$.
-              אלה מנות של פולינומים עם מכנה שאינו מתאפס, ולכן רציפות על $\mathbb{R}^2\setminus\{0\}$.
-          - kind: computation
-            text: >-
-              בראשית: $f(t,0)=0$ ו-$f(0,t)=0$ לכל $t$, ולכן $\frac{\partial f}{\partial x}(0,0)=\frac{\partial f}{\partial y}(0,0)=0$.
+              מקומית $f$ קבועה, כי כל כדור בתוך $U$ קמור. המסילה מדביקה את הקביעות המקומית מ-$p$ עד $q$, בטיעון סופרמום:
+              הולכים לאורך המסילה כל עוד $f$ שווה ל-$f(p)$, ומראים שאי-אפשר להיעצר לפני הסוף.
           - kind: step
             text: >-
-              חסמים: $|x|,|y|\le\rho$, ו-$x^4+x^2y^2+2y^4\le2(x^2+y^2)^2$, $x^4+5x^2y^2+2y^4\le3(x^2+y^2)^2$ (השוו מקדמים).
-              לכן $\left|\frac{\partial f}{\partial x}\right|\le\frac{|y|\cdot2\rho^4}{\rho^4}\le2\rho$ ו-$\left|\frac{\partial f}{\partial y}\right|\le\frac{|x|\cdot3\rho^4}{\rho^4}\le3\rho$.
-          - kind: result
+              בכל כדור פתוח $B\subseteq U$, $f$ קבועה: $B$ פתוח וקמור, והצמצום של $f$ ל-$B$ דיפרנציאבילי עם דיפרנציאל
+              אפס (מקומיות), ולכן לפי מסקנה 7.12.8 באינפי 2.
+          - kind: definition
             text: >-
-              שתי הנגזרות שואפות ל-0, ערכן בראשית, כש-$\rho\to0$: הן רציפות גם בראשית, ו-$f\in C^1(\mathbb{R}^2)$.
+              יהיו $p,q\in U$ ו-$\gamma$ מסילה ב-$U$ מ-$p$ ל-$q$. נגדיר
+              $$S=\{t\in[0,1]:\ f(\gamma(t'))=f(p)\ \ \forall t'\in[0,t]\}.$$
+              $0\in S$ ו-$S$ חסומה, ולכן יש $s=\sup S\in[0,1]$.
+          - kind: step
+            text: >-
+              $U$ פתוחה: יש $r>0$ עם $B(\gamma(s),r)\subseteq U$. $\gamma$ רציפה ב-$s$: יש $\delta>0$ כך
+              ש-$\gamma(t)\in B(\gamma(s),r)$ לכל $t\in[0,1]$ עם $|t-s|<\delta$. לפי השלב הראשון $f$ קבועה על הכדור,
+              עם ערך $w$.
+          - kind: step
+            text: >-
+              לפי הגדרת הסופרמום יש $t_1\in S$ עם $t_1>s-\delta$. אז $\gamma(t_1)$ בכדור, ו-$w=f(\gamma(t_1))=f(p)$.
+          - kind: step
+            text: >-
+              יהי $t_2=\min\big(s+\frac\delta2,1\big)$, ויהי $t'\in[0,t_2]$. אם $t'\le t_1$, אז $f(\gamma(t'))=f(p)$ כי
+              $t_1\in S$. אם $t_1<t'\le t_2$, אז $|t'-s|<\delta$, ולכן $f(\gamma(t'))=w=f(p)$. לכן $t_2\in S$, ו-$t_2\le s$.
+          - kind: step
+            text: >-
+              אילו $s<1$, אז $t_2>s$: סתירה. לכן $s=1$, $t_2=1\in S$, ובפרט $f(q)=f(\gamma(1))=f(p)$.
+          - kind: result
+            text: '$f(q)=f(p)$ לכל $p,q\in U$: $f$ קבועה על $U$.'
         rubric:
-          - text: 'נוסחאות נכונות לנגזרות החלקיות מחוץ לראשית, ונימוק לרציפותן שם'
+          - text: 'קביעות מקומית: $f$ קבועה בכל כדור בתוך $U$, דרך הקמירות של הכדור'
             weight: 2
-          - text: 'חישוב מההגדרה של שתי הנגזרות בראשית'
-            weight: 2
-          - text: 'חסם שתלוי רק במרחק ושואף ל-0, ומסקנת הרציפות בראשית'
+          - text: 'הגדרת $S$ ו-$s=\sup S$ (או טיעון שקול: קבוצה פתוחה וסגורה בקטע)'
+            weight: 3
+          - text: 'שימוש בפתיחות של $U$ וברציפות של $\gamma$ כדי למצוא כדור וקטע זמנים סביב $s$'
+            weight: 3
+          - text: 'ההסקה ש-$s=1$, ומכאן $f(q)=f(p)$'
             weight: 3
 
       - label: ב
-        points: 4
-        type: numeric
-        objectives: [OBJ-5.7-1, OBJ-5.7-3]
-        prompt: >-
-          חשבו מההגדרה את $\frac{\partial^2f}{\partial x\,\partial y}(0,0)=\frac{\partial}{\partial x}\left(\frac{\partial f}{\partial y}\right)(0,0)$.
-        answer: 1
-        tolerance: 0.001
-        correctFeedback: >-
-          נכון. $\frac{\partial f}{\partial y}(t,0)=\frac{t^5}{t^4}=t$ ל-$t\ne0$, ו-$\frac{\partial f}{\partial y}(0,0)=0$; המנה
-          $\frac{t-0}t=1$.
-        wrongFeedback: >-
-          חשבו את $\frac{\partial f}{\partial y}(t,0)$ (ל-$t\ne0$ בכללי הגזירה, ב-$t=0$ מההגדרה), וגזרו את התוצאה לפי $t$ ב-0.
-        commonWrong:
-          - value: 2
-            feedback: >-
-              2 היא הנגזרת המעורבת בסדר האחר, $\frac{\partial}{\partial y}\left(\frac{\partial f}{\partial x}\right)(0,0)$
-              (סעיף ג). כאן גוזרים קודם לפי $y$ ואחר כך לפי $x$.
-            misconception: MC-c5-mixed-order-convention
-
-      - label: ג
-        points: 4
-        type: numeric
-        objectives: [OBJ-5.7-1, OBJ-5.7-3]
-        prompt: >-
-          חשבו מההגדרה את $\frac{\partial^2f}{\partial y\,\partial x}(0,0)=\frac{\partial}{\partial y}\left(\frac{\partial f}{\partial x}\right)(0,0)$.
-        answer: 2
-        tolerance: 0.001
-        correctFeedback: >-
-          נכון. $\frac{\partial f}{\partial x}(0,t)=\frac{2t^5}{t^4}=2t$ ל-$t\ne0$, ו-$\frac{\partial f}{\partial x}(0,0)=0$; המנה
-          $\frac{2t-0}t=2$. הנגזרות המעורבות בראשית הן 1 ו-2.
-        wrongFeedback: >-
-          חשבו את $\frac{\partial f}{\partial x}(0,t)$ (ל-$t\ne0$ בכללי הגזירה, ב-$t=0$ מההגדרה), וגזרו את התוצאה לפי $t$ ב-0.
-        commonWrong:
-          - value: 1
-            feedback: >-
-              1 היא הנגזרת בסדר של סעיף ב. כאן $\frac{\partial f}{\partial x}(0,t)=2t$, ומשפט שוורץ אינו חל (סעיף ד), כך
-              שאין סיבה לשוויון.
-            misconception: MC-c5-mixed-always-equal
-          - value: 0
-            feedback: >-
-              $\frac{\partial f}{\partial x}(0,0)=0$ הוא ערך הנגזרת הראשונה בנקודה. הנגזרת השנייה היא הגבול של המנה
-              $\frac{\partial_xf(0,t)-\partial_xf(0,0)}{t}$.
-            misconception: MC-c5-value-vs-derivative
-
-      - label: ד
-        points: 10
+        points: 6
         type: open
-        objectives: [OBJ-5.7-2, OBJ-5.7-3]
+        objectives: [OBJ-5.3-3]
         prompt: >-
-          נסחו והוכיחו את משפט שוורץ: אם $U\subseteq\mathbb{R}^2$ פתוחה, $(a,b)\in U$, ושתי הנגזרות המעורבות של $g$ קיימות
-          בסביבה של $(a,b)$ ורציפות ב-$(a,b)$, אז הן שוות ב-$(a,b)$. הסבירו איזו הנחה של המשפט נכשלת עבור $f$.
+          הראו שאי-אפשר לוותר על הקשירות המסילתית בסעיף א: תנו קבוצה פתוחה $U\subseteq\mathbb{R}^2$ ופונקציה
+          $f:U\to\mathbb{R}$ שאינה קבועה, עם $Df=0$ בכל נקודה של $U$, והוכיחו ש-$U$ אינה קשירה מסילתית.
         solution:
-          - kind: given
-            text: >-
-              $\frac{\partial g}{\partial x}$, $\frac{\partial g}{\partial y}$ ושתי הנגזרות המעורבות קיימות בכדור $B((a,b),r)\subseteq U$,
-              והמעורבות רציפות ב-$(a,b)$.
-          - kind: goal
-            text: '$\frac{\partial^2g}{\partial y\,\partial x}(a,b)=\frac{\partial^2g}{\partial x\,\partial y}(a,b)$.'
           - kind: idea
             text: >-
-              את ההפרש השני $\Delta(h,k)=g(a+h,b+k)-g(a+h,b)-g(a,b+k)+g(a,b)$ אפשר לכתוב בשתי דרכים, לפי הסדר שבו מפעילים
-              את משפט לגרנז'. כל דרך נותנת $hk$ כפול נגזרת מעורבת אחרת, בנקודה קרובה ל-$(a,b)$; הרציפות ב-$(a,b)$ מסיימת.
+              שני חצאי מישור פתוחים וזרים, וערך קבוע אחר בכל אחד. מסילה מאחד לשני הייתה צריכה לחצות את הציר, לפי משפט
+              ערך הביניים.
+          - kind: definition
+            text: '$U=\{(x,y):\ x\ne0\}$, ו-$f=1$ כש-$x>0$, $f=-1$ כש-$x<0$.'
           - kind: step
             text: >-
-              יהיו $h,k\ne0$ עם $|h|,|k|<\frac{r}{2}$, כך שהמלבן שקודקודיו $(a,b)$ ו-$(a+h,b+k)$ בתוך הכדור. נגדיר
-              $\varphi(s)=g(s,b+k)-g(s,b)$; אז $\Delta(h,k)=\varphi(a+h)-\varphi(a)$.
+              $U$ פתוחה: לכל $(x_0,y_0)\in U$, הכדור $B\big((x_0,y_0),|x_0|\big)$ כולו באותו צד של הציר, כי
+              $|x-x_0|\le\|(x,y)-(x_0,y_0)\|_2<|x_0|$. על הכדור $f$ קבועה, ולכן (מקומיות) $f$ דיפרנציאבילית בכל נקודה
+              של $U$ עם $Df=0$. ו-$f(1,0)=1\ne-1=f(-1,0)$.
+          - kind: step
+            text: >-
+              נניח ש-$\gamma=(\gamma_1,\gamma_2)$ מסילה ב-$U$ מ-$(-1,0)$ ל-$(1,0)$. $\gamma_1$ רציפה, כי
+              $|\gamma_1(t)-\gamma_1(t')|\le\|\gamma(t)-\gamma(t')\|_2$, ו-$\gamma_1(0)=-1<0<1=\gamma_1(1)$.
           - kind: theorem
             text: >-
-              $\varphi$ גזירה על הקטע בין $a$ ל-$a+h$, ולפי משפט לגרנז' יש $\xi$ בין $a$ ל-$a+h$ עם
-              $\Delta=h\varphi'(\xi)=h\left[\frac{\partial g}{\partial x}(\xi,b+k)-\frac{\partial g}{\partial x}(\xi,b)\right]$.
-          - kind: step
-            text: >-
-              הפונקציה $t\mapsto\frac{\partial g}{\partial x}(\xi,t)$ גזירה, עם נגזרת $\frac{\partial^2g}{\partial y\,\partial x}(\xi,t)$.
-              לפי לגרנז' שוב יש $\eta$ בין $b$ ל-$b+k$ עם $\Delta=hk\,\frac{\partial^2g}{\partial y\,\partial x}(\xi,\eta)$.
-          - kind: step
-            text: >-
-              באותו אופן, עם $\psi(t)=g(a+h,t)-g(a,t)$ ו-$\Delta=\psi(b+k)-\psi(b)$, יש $(\xi',\eta')$ במלבן עם
-              $\Delta=hk\,\frac{\partial^2g}{\partial x\,\partial y}(\xi',\eta')$.
-          - kind: step
-            text: >-
-              לכן $\frac{\partial^2g}{\partial y\,\partial x}(\xi,\eta)=\frac{\partial^2g}{\partial x\,\partial y}(\xi',\eta')$. ניקח
-              $h=k\to0$: שתי הנקודות שואפות ל-$(a,b)$ (הן במלבן), ומהרציפות ב-$(a,b)$ שני האגפים שואפים לנגזרות המעורבות
-              ב-$(a,b)$.
-          - kind: check
-            text: >-
-              עבור $f$: מסעיפים ב ו-ג הנגזרות המעורבות בראשית 1 ו-2, ולכן לפי המשפט הן אינן יכולות להיות שתיהן רציפות
-              בראשית. ואכן $\frac{\partial^2f}{\partial x\,\partial y}$ מחוץ לראשית הומוגנית מדרגה 0 (מנה של פולינומים
-              הומוגניים מדרגה 8), כלומר קבועה על כל קרן, וערכה תלוי בכיוון: 1 על ציר $x$, 2 על ציר $y$ ו-$\frac32$ על
-              הישר $y=x$.
+              לפי משפט ערך הביניים (אינפי 1) יש $t$ עם $\gamma_1(t)=0$, כלומר $\gamma(t)\notin U$: סתירה.
           - kind: result
             text: >-
-              המשפט מוכח. עבור $f$ ההנחה שנכשלת היא רציפות הנגזרות המעורבות בראשית: $f\in C^1$ (סעיף א) אבל $f\notin C^2$.
+              $U$ פתוחה ואינה קשירה מסילתית, $Df\equiv0$ עליה, ו-$f$ אינה קבועה: ההנחה של סעיף א נחוצה.
         rubric:
-          - text: 'ניסוח מלא של המשפט, עם ההנחות (קיום בסביבה, רציפות בנקודה)'
-            weight: 2
-          - text: 'כתיבת ההפרש השני ופתיחתו בעזרת לגרנז'' פעמיים, בסדר אחד'
+          - text: 'דוגמה נכונה: $U$ פתוחה, $Df=0$, $f$ אינה קבועה, עם הצדקה של הפתיחות ושל $Df=0$'
             weight: 3
-          - text: 'אותו דבר בסדר השני, ומעבר לגבול בעזרת הרציפות בנקודה'
+          - text: 'הוכחה שאין מסילה, בעזרת משפט ערך הביניים על רכיב רציף של המסילה'
             weight: 3
-          - text: 'זיהוי ההנחה שנכשלת עבור $f$ (רציפות הנגזרות המעורבות בראשית), עם נימוק'
-            weight: 2
+
+      - label: ג
+        points: 8
+        type: numeric
+        objectives: [OBJ-5.3-3]
+        prompt: >-
+          $U=\{(x,y):\ 1<x^2+y^2<9\}$, טבעת שאינה קמורה, ו-$f:U\to\mathbb{R}$ דיפרנציאבילית עם
+          $\nabla f(x,y)=\big(y\cos(xy)+2x,\ x\cos(xy)\big)$ לכל $(x,y)\in U$, ו-$f(2,0)=4$. חשבו את $f(-1,2)$. (כתבו
+          מספר עשרוני עם ארבע ספרות אחרי הנקודה.)
+        answer: 0.0907026
+        tolerance: 0.001
+        correctFeedback: >-
+          נכון, $1-\sin2\approx0.0907$. $g(x,y)=\sin(xy)+x^2$ מקיימת $\nabla g=\nabla f$ על $U$, ולכן $D(f-g)=0$. הטבעת
+          פתוחה וקשירה מסילתית (קשת ואחריה קטע רדיאלי, שיעור 5.3), ולפי מסקנה 5.3.7(א) $f-g$ קבועה: $f=g+C$,
+          ו-$f(2,0)=0+4+C=4$ נותן $C=0$. לכן $f(-1,2)=\sin(-2)+1=1-\sin2$.
+        wrongFeedback: >-
+          מצאו פונקציה $g$ עם אותו גרדיאנט, והסבירו למה $f-g$ קבועה על הטבעת אף שהיא אינה קמורה.
+        commonWrong:
+          - value: 1.9092974
+            feedback: >-
+              זה $1+\sin2$. ב-$(-1,2)$, $\sin(xy)=\sin(-2)=-\sin2$.
+          - value: 4.0907026
+            feedback: >-
+              הוספתם את הערך הנתון $f(2,0)=4$ כקבוע. אבל $g(2,0)=\sin0+4=4$ כבר, ולכן $C=0$.

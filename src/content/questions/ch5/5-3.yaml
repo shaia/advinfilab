@@ -1,380 +1,487 @@
-# Lesson 5.3 — differentiability.
+# Lesson 5.3 — the mean value inequality and path-connectedness.
 # Objectives (src/course.ts):
-#   OBJ-5.3-1  define differentiability as a linear approximation with error small relative to the step; uniqueness of Df(a)
-#   OBJ-5.3-2  differentiable ⇒ continuous, has every directional derivative, and Df(a) is given by the Jacobian matrix
-#   OBJ-5.3-3  decide from the definition whether a function is differentiable at a point, incl. partials without differentiability
+#   OBJ-5.3-1  state and prove the mean value inequality with the operator norm; deduce a Lipschitz constant on a convex set
+#   OBJ-5.3-2  show by an example that convexity is needed for a Lipschitz bound from the differential
+#   OBJ-5.3-3  Df ≡ 0 on an open path-connected set ⇒ constant, and connectedness is needed
+# Ported from the old lesson 5.6 (screens/old-ch5), keeping the slugs: inequality, inf-norm, lipschitz, ineq-proof,
+# conclusions, nonconvex, constant, constant-proof, partial-x. New: op-vs-frobenius, norm-choice, normed,
+# convex-needed, bounded-domain, path-connected, same-derivative. Every number recomputed (2026-12-10).
 chapter: 5
 questions:
-  - id: Q-5.3-def
-    type: mc
+  - id: Q-5.3-op-vs-frobenius
+    type: twotier
     objectives: [OBJ-5.3-1]
     qualitative: true
     level: basic
     prompt: >-
-      תהי $f:U\to\mathbb{R}^m$, $U\subseteq\mathbb{R}^n$ פתוחה ו-$a\in U$. מתי $f$ **דיפרנציאבילית** ב-$a$?
+      $F:\mathbb{R}^2\to\mathbb{R}^2$ דיפרנציאבילית, ו-$\sup_{x\in\mathbb{R}^2}\|J_F(x)\|_F=0.8\sqrt2\approx1.13$, כאשר
+      $\|J\|_F$ נורמת פרובניוס. נכון או לא נכון: לכן $F$ אינה מכווצת לפי $d_2$.
     choices:
-      - text: 'כשקיימת העתקה לינארית $T:\mathbb{R}^n\to\mathbb{R}^m$ כך ש-$\lim_{h\to0}\frac{\|f(a+h)-f(a)-Th\|}{\|h\|}=0$'
+      - text: 'לא נכון'
         correct: true
         feedback: >-
-          נכון. $f(a+h)=f(a)+Th+r(h)$, והשארית $r(h)$ קטנה **ביחס ל-$\|h\|$**: $r(h)=o(\|h\|)$. ההעתקה $T$ נקראת
-          הדיפרנציאל, $Df(a)$.
-      - text: 'כשקיימת העתקה לינארית $T$ כך ש-$\lim_{h\to0}\left(f(a+h)-f(a)-Th\right)=0$'
+          נכון. חסם גדול מ-1 אינו מוכיח דבר. למשל $F(x,y)=0.8(\cos y,\sin x)$ מקיימת את הנתון, ובכל זאת
+          $\|DF\|_{\mathrm{op}}\le0.8$, ולפי מסקנה 5.3.2 היא מכווצת עם מקדם $0.8$.
+      - text: 'נכון'
         feedback: >-
-          בלי החלוקה ב-$\|h\|$ זה רק רציפות: לכל $f$ רציפה ב-$a$ **כל** העתקה לינארית $T$ מקיימת את זה, כי $Th\to0$.
-          למשל $f(x)=\|x\|_2$ בראשית, שאינה דיפרנציאבילית שם.
-        misconception: MC-c5-remainder-not-divided
-      - text: 'כשכל הנגזרות החלקיות של כל הרכיבים קיימות ב-$a$'
+          נורמת פרובניוס רק חוסמת את נורמת האופרטור מלמעלה (טענה 1.8.10ב). חסם עליון שגדול מ-1 אינו אומר שהקבוע
+          האמיתי גדול מ-1: ל-$F(x,y)=0.8(\cos y,\sin x)$ נורמת האופרטור לכל היותר $0.8$.
+        misconception: MC-c5-mvi-wrong-bound
+    reasons:
+      - text: '$\|DF(x)\|_{\mathrm{op}}\le\|J_F(x)\|_F$, ואי-שוויון הערך הממוצע צריך רק את נורמת האופרטור, שיכולה להיות קטנה יותר'
+        correct: true
         feedback: >-
-          זה חלש מדי: ל-$\sqrt{|xy|}$ הנגזרות החלקיות בראשית 0, ובכל זאת אין קירוב לינארי טוב: לאורך $y=x$ השגיאה היא
-          $\frac{1}{\sqrt2}\|h\|_2$.
-        misconception: MC-c5-partials-imply-differentiable
-      - text: 'כשקיימת העתקה לינארית $T$ כך ש-$D_vf(a)=Tv$ לכל וקטור יחידה $v$'
+          בדיוק. משפט 5.3.1 (א) נותן את הקבוע $\sup\|DF\|_{\mathrm{op}}$, שקטן מהחסם של פרובניוס או שווה לו, ולפעמים
+          קטן ממש: למטריצת היחידה $2\times2$ הם 1 ו-$\sqrt2$.
+      - text: 'נורמת פרובניוס היא נורמת האופרטור של מטריצה, ולכן הקבוע הטוב ביותר הוא $1.13$'
         feedback: >-
-          זה חלש מדי: הפונקציה ששווה 1 על הפרבולה $y=x^2$ ($x\ne0$) ו-0 בכל מקום אחר מקיימת את זה עם $T=0$ בראשית,
-          ואינה אפילו רציפה שם. דיפרנציאביליות דורשת שהשגיאה תהיה קטנה **באחידות** בכל הכיוונים.
-        misconception: MC-c5-gateaux-enough
+          נורמת האופרטור לפי $\|\cdot\|_2$ היא שורש הערך העצמי הגדול של $J^TJ$ (משפט 1.8.10), לא שורש סכום הריבועים.
+          למטריצת היחידה $2\times2$ האחת 1 והשנייה $\sqrt2$.
+        misconception: MC-c5-mvi-wrong-bound
+      - text: 'אי-שוויון הערך הממוצע חד, ולכן כל חסם שהוא נותן הוא הקבוע הטוב ביותר'
+        feedback: >-
+          החסם עם **נורמת האופרטור** חד במובן שאי-אפשר להחליף את הסופרמום בקבוע קטן יותר בכל המקרים. חסם גס יותר, כמו
+          של פרובניוס, אינו חד.
+        misconception: MC-c5-mvi-wrong-bound
 
-  - id: Q-5.3-affine
+  - id: Q-5.3-inequality
     type: mc
     objectives: [OBJ-5.3-1]
-    qualitative: true
-    level: basic
+    level: mid
     prompt: >-
-      תהי $A$ מטריצה $m\times n$, $b\in\mathbb{R}^m$ ו-$f(x)=Ax+b$. מהו $Df(a)$?
+      $f:U\to\mathbb{R}^m$ דיפרנציאבילית, $U\subseteq\mathbb{R}^n$ פתוחה, והקטע $[a,b]$ מוכל ב-$U$. מהו אי-שוויון
+      הערך הממוצע (בנורמות האוקלידיות)?
     choices:
-      - text: 'ההעתקה $h\mapsto Ah$, באותה צורה בכל נקודה $a$'
+      - text: '$\|f(b)-f(a)\|_2\le\sup_{c\in[a,b]}\|Df(c)\|_{\mathrm{op}}\,\|b-a\|_2$'
         correct: true
         feedback: >-
-          נכון. $f(a+h)-f(a)=Ah$ בדיוק, כך שהשארית אפס. הדיפרנציאל של פונקציה אפינית הוא החלק הלינארי שלה, בלי $b$.
-      - text: 'ההעתקה $h\mapsto Ah+b$'
+          נכון. החסם הוא הסופרמום של נורמת האופרטור **לאורך הקטע** בלבד. כשאין שוויון לפונקציות וקטוריות, זה מה שנשאר,
+          וזה מספיק לכל ההערכות.
+      - text: '$\|f(b)-f(a)\|_2=\|Df(c)\|_{\mathrm{op}}\,\|b-a\|_2$ לנקודה $c$ כלשהי על הקטע'
         feedback: >-
-          זו אינה העתקה לינארית כש-$b\ne0$ (היא אינה שולחת 0 ל-0). הדיפרנציאל מקרב את **ההפרש** $f(a+h)-f(a)$, ובו
-          $b$ מצטמצם.
-        misconception: MC-c5-differential-is-value
-      - text: 'הווקטור $Aa+b$'
+          אין שוויון כזה: ל-$\gamma(t)=(\cos t,\sin t)$ על $[0,2\pi]$ האגף השמאלי 0, ו-$\|\gamma'(c)\|_2=1$ לכל $c$.
+        misconception: MC-c5-mvt-vector-equality
+      - text: '$\|f(b)-f(a)\|_2\le\|Df(a)\|_{\mathrm{op}}\,\|b-a\|_2$'
         feedback: >-
-          זה הערך $f(a)$. הדיפרנציאל אינו ערך של הפונקציה אלא העתקה לינארית שפועלת על תזוזה $h$.
-        misconception: MC-c5-differential-is-value
-      - text: 'ההעתקה $h\mapsto Ah$, אבל רק ב-$a=0$; בנקודות אחרות $Df(a)$ תלוי ב-$a$'
+          הנגזרת בנקודה אחת אינה שולטת בכל הקטע: ל-$f(x)=x^2$ ב-$\mathbb{R}$, $a=0$, $b=1$, האגף הימני 0 והשמאלי 1.
+        misconception: MC-c5-mvi-wrong-bound
+      - text: '$\|f(b)-f(a)\|_2\le\inf_{c\in[a,b]}\|Df(c)\|_{\mathrm{op}}\,\|b-a\|_2$'
         feedback: >-
-          ההפרש $f(a+h)-f(a)=Ah$ אינו תלוי ב-$a$ כלל, ולכן גם הדיפרנציאל לא. רק ערך הפונקציה, $f(a)$, משתנה עם $a$.
-        misconception: MC-c5-differential-is-value
+          אינפימום קטן מדי: לאותה $f(x)=x^2$ על $[0,1]$, $\inf|f'|=0$, אבל $f(1)-f(0)=1$.
+        misconception: MC-c5-mvi-wrong-bound
 
-  - id: Q-5.3-jacobian
+  - id: Q-5.3-inf-norm
     type: numeric
-    objectives: [OBJ-5.3-2]
-    level: basic
+    objectives: [OBJ-5.3-1]
+    level: mid
     prompt: >-
-      תהי $f(x,y)=(x^2y,\ x+y^3)$, דיפרנציאבילית בכל נקודה. חשבו את הרכיב **השני** של $Df(2,1)h$ עבור $h=(1,-1)$.
-    answer: -2
+      $f(x,y)=(x^2-2y,\ xy)$ על הריבוע $K=[0,1]^2$. לפי משפט 5.3.1 (ב),
+      $\|f(p)-f(q)\|_\infty\le M\|p-q\|_\infty$ לכל $p,q\in K$ עם $M=\sup_{c\in K}\|J_f(c)\|_\infty$ (סכום השורה
+      המקסימלי). חשבו את $M$.
+    answer: 4
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $J_f=\begin{pmatrix}2xy & x^2\\ 1 & 3y^2\end{pmatrix}$, וב-$(2,1)$:
-      $J_f(2,1)=\begin{pmatrix}4&4\\1&3\end{pmatrix}$. השורה השנייה כפול $h$: $1\cdot1+3\cdot(-1)$, כלומר $-2$.
+      נכון. $J_f=\begin{pmatrix}2x&-2\\ y&x\end{pmatrix}$, וסכומי הערכים המוחלטים בשורות הם $2x+2\le4$ ו-$x+y\le2$. הגדול
+      ביותר על $K$ הוא $4$, ב-$x=1$. $K$ קמורה, ולכן החסם חל על כל זוג נקודות.
     wrongFeedback: >-
-      שורה $i$ של מטריצת יעקובי היא הגרדיאנט של הרכיב $f_i$: $\left(\frac{\partial f_i}{\partial x},\frac{\partial f_i}{\partial y}\right)$.
-      בנו את המטריצה, הציבו $(2,1)$ וכפלו ב-$h$.
+      כתבו את $J_f$, סכמו ערכים מוחלטים בכל **שורה** (כל שורה היא רכיב של $f$), וקחו את הגדול ביותר על הריבוע.
     commonWrong:
-      - value: 1
+      - value: 3
         feedback: >-
-          זה מתקבל מהמטריצה המשוחלפת: עמודה $j$ של $J_f$ היא הנגזרת לפי $x_j$ של **כל** הרכיבים, ושורה $i$ שייכת
-          לרכיב $f_i$. בשחלוף השורה השנייה היא $(4,3)$, ו-$4-3=1$.
-        misconception: MC-c5-jacobian-transpose
-      - value: 0
+          3 הוא הסופרמום של סכומי **העמודות** ($2x+y$ ו-$2+x$), כלומר נורמת האופרטור לפי $\|\cdot\|_1$. בנורמת האינסוף
+          סוכמים שורות: כל רכיב $f_i$ מקבל נקודה משלו, והחסם שלו הוא $\|\nabla f_i\|_1$.
+        misconception: MC-c5-mvi-wrong-bound
+      - value: 6
         feedback: >-
-          0 הוא הרכיב **הראשון**, $4\cdot1+4\cdot(-1)$. הרכיב השני בא מהשורה השנייה, של $f_2=x+y^3$.
-        misconception: MC-c5-jacobian-transpose
+          $6=2+2+1+1$ הוא סכום כל הערכים המוחלטים ב-$(1,1)$. זה חסם נכון אבל חלש: נורמת האופרטור לוקחת את השורה הגרועה,
+          לא את כולן יחד.
+        misconception: MC-c5-mvi-wrong-bound
+      - value: 2
+        feedback: >-
+          2 הוא האיבר הגדול ביותר בערכו המוחלט. נורמת האינסוף של **מטריצה** היא סכום שורה, לא האיבר הגדול (משפט 1.8.9).
+        misconception: MC-c5-mvi-wrong-bound
 
-  - id: Q-5.3-norm
-    type: twotier
-    objectives: [OBJ-5.3-1]
-    qualitative: true
-    level: mid
-    prompt: >-
-      $f:\mathbb{R}^n\to\mathbb{R}^m$ דיפרנציאבילית ב-$a$ כשמודדים בהגדרה עם $\|\cdot\|_2$ בשני הצדדים. האם היא
-      דיפרנציאבילית ב-$a$ גם כשמודדים עם $\|\cdot\|_1$ בתחום ו-$\|\cdot\|_\infty$ בטווח, ועם אותו $Df(a)$?
-    choices:
-      - text: 'כן, עם אותו דיפרנציאל'
-        correct: true
-        feedback: 'נכון. דיפרנציאביליות ב-$\mathbb{R}^n$ אינה תלויה בבחירת הנורמות.'
-      - text: 'לא בהכרח'
-        feedback: >-
-          בממד סופי כל הנורמות שקולות, ולכן "קטן ביחס ל-$\|h\|$" הוא אותו תנאי בכל נורמה. (במרחבי פונקציות זה כבר לא
-          נכון, כי שם נורמות אינן בהכרח שקולות.)
-        misconception: MC-c5-norm-dependent
-    reasons:
-      - text: '$\|r(h)\|_\infty\le\|r(h)\|_2$ ו-$\|h\|_2\le\|h\|_1$, ולכן $\frac{\|r(h)\|_\infty}{\|h\|_1}\le\frac{\|r(h)\|_2}{\|h\|_2}\to0$'
-        correct: true
-        feedback: >-
-          בדיוק. אותה שארית $r(h)=f(a+h)-f(a)-Df(a)h$, ושני אי-שוויונות אלמנטריים בין הנורמות. באופן כללי משתמשים
-          בשקילות כל הנורמות על $\mathbb{R}^n$ (שיעור 3.5).
-      - text: 'כי $\|h\|_1=\|h\|_2$ לכל $h$'
-        feedback: >-
-          לא נכון: $\|(1,1)\|_1=2$ ו-$\|(1,1)\|_2=\sqrt2$. מה שנכון הוא שהן שקולות, $\|h\|_2\le\|h\|_1\le\sqrt n\|h\|_2$,
-          וזה מספיק.
-        misconception: MC-c5-norm-dependent
-      - text: 'הנורמה משנה את מטריצת יעקובי, ולכן את הדיפרנציאל'
-        feedback: >-
-          מטריצת יעקובי בנויה מנגזרות חלקיות, שאינן מזכירות נורמה בכלל. הנורמה רק מודדת את גודל השארית.
-        misconception: MC-c5-norm-dependent
-
-  - id: Q-5.3-uniq
-    type: rank
-    objectives: [OBJ-5.3-1]
-    level: mid
-    prompt: >-
-      סדרו את שלבי ההוכחה שהדיפרנציאל יחיד: אם $T$ ו-$S$ לינאריות ושתיהן מקיימות את הגדרת הדיפרנציאביליות של $f$
-      ב-$a$, אז $T=S$.
-    help: סדרו את שלבי ההוכחה מהראשון לאחרון.
-    items:
-      - id: a
-        label: 'מחסרים את שני הקירובים: $(T-S)h=\left[f(a+h)-f(a)-Sh\right]-\left[f(a+h)-f(a)-Th\right]$.'
-      - id: b
-        label: 'לפי אי-שוויון המשולש וההגדרה: $\frac{\|(T-S)h\|}{\|h\|}\to0$ כש-$h\to0$.'
-      - id: c
-        label: 'מקבעים וקטור $v\ne0$ ומציבים $h=tv$ עם $t\to0^+$.'
-      - id: d
-        label: 'מלינאריות: $\frac{\|(T-S)(tv)\|}{\|tv\|}=\frac{\|(T-S)v\|}{\|v\|}$, ביטוי שאינו תלוי ב-$t$.'
-      - id: e
-        label: 'ביטוי קבוע ששואף ל-0 שווה 0, ולכן $Tv=Sv$ לכל $v$, כלומר $T=S$.'
-    order: [a, b, c, d, e]
-    correctFeedback: >-
-      נכון. הרעיון: ההפרש $T-S$ לינארי ו"קטן מ-$\|h\|$", ולינאריות הופכת "קטן ליד 0" ל"אפס בכל מקום", כי אפשר לכווץ
-      כל וקטור לאורך הישר שלו בלי לשנות את היחס.
-    wrongFeedback: >-
-      קודם מוכיחים שההפרש $T-S$ קטן ביחס ל-$\|h\|$; רק אחר כך מקבעים כיוון ומשתמשים בלינאריות כדי לראות שהיחס קבוע
-      לאורך הישר.
-
-  - id: Q-5.3-continuous
-    type: twotier
-    objectives: [OBJ-5.3-2]
-    qualitative: true
-    level: mid
-    prompt: >-
-      נכון או לא נכון: אם $f:\mathbb{R}^n\to\mathbb{R}^m$ דיפרנציאבילית ב-$a$, אז $f$ רציפה ב-$a$.
-    choices:
-      - text: נכון
-        correct: true
-        feedback: 'נכון. זה ההבדל המהותי בין דיפרנציאביליות לבין קיום נגזרות חלקיות או כיווניות.'
-      - text: לא נכון
-        feedback: >-
-          הדוגמאות הנגדיות של שיעור 5.2 היו פונקציות עם נגזרות חלקיות או כיווניות, לא דיפרנציאביליות. דיפרנציאביליות
-          חזקה מספיק כדי לגרור רציפות.
-        misconception: MC-c5-partials-imply-differentiable
-    reasons:
-      - text: '$\|f(a+h)-f(a)\|\le\|Df(a)\|_{\mathrm{op}}\|h\|+\|r(h)\|$, ושני המחוברים שואפים ל-0'
-        correct: true
-        feedback: >-
-          בדיוק. $Df(a)$ לינארית על $\mathbb{R}^n$ ולכן חסומה (שיעור 1.8, 3.5), ו-$\|r(h)\|=\frac{\|r(h)\|}{\|h\|}\|h\|$
-          שואף ל-0 כמכפלה של שני גורמים ששואפים ל-0.
-      - text: 'כי כל הנגזרות החלקיות קיימות ב-$a$'
-        feedback: >-
-          הן אכן קיימות, אבל זה לא הנימוק: $\frac{xy}{x^2+y^2}$ (ו-0 בראשית) יש לה נגזרות חלקיות ואינה רציפה.
-        misconception: MC-c5-partials-imply-continuity
-      - text: 'כי כל הנגזרות הכיווניות קיימות ב-$a$'
-        feedback: >-
-          גם זה נכון ואינו מספיק: ל-$\frac{x^2y}{x^4+y^2}$ יש נגזרת בכל כיוון והיא אינה רציפה. ההבדל הוא שבדיפרנציאביליות
-          השארית קטנה באחידות בכל הכיוונים.
-        misconception: MC-c5-directional-imply-continuity
-
-  - id: Q-5.3-dir
+  - id: Q-5.3-lipschitz
     type: numeric
-    objectives: [OBJ-5.3-2]
+    objectives: [OBJ-5.3-1]
     level: mid
     prompt: >-
-      $f:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאבילית בנקודה $a$, עם $\frac{\partial f}{\partial x}(a)=2$ ו-$\frac{\partial f}{\partial y}(a)=-1$.
-      חשבו את $D_vf(a)$ עבור $v=\left(\tfrac35,\tfrac45\right)$.
-    answer: 0.4
+      $F(x,y)=\left(\tfrac12\sin x,\ \tfrac13\cos y\right)$ על $\mathbb{R}^2$. מהו $\sup_{(x,y)}\|DF(x,y)\|_{\mathrm{op}}$
+      (נורמת האופרטור לפי $\|\cdot\|_2$)? זה קבוע הליפשיץ שמסקנה 5.3.2 נותנת ל-$F$. (תשובה מדויקת: שבר או מספר
+      עשרוני.)
+    answer: 0.5
     tolerance: 0.001
     correctFeedback: >-
-      נכון. לפונקציה דיפרנציאבילית $D_vf(a)=Df(a)v=2\cdot\tfrac35+(-1)\cdot\tfrac45=\tfrac25$. מציבים $h=tv$ בהגדרה:
-      $\frac{f(a+tv)-f(a)}{t}=Df(a)v+\frac{r(tv)}{t}\to Df(a)v$.
+      נכון. $J_F=\begin{pmatrix}\frac12\cos x&0\\0&-\frac13\sin y\end{pmatrix}$, ולמטריצה אלכסונית נורמת האופרטור היא
+      הערך המוחלט הגדול על האלכסון (מסקנה 1.8.10א): $\max\left(\frac12|\cos x|,\frac13|\sin y|\right)\le\frac12$, עם שוויון
+      ב-$x=0$. $\mathbb{R}^2$ קמורה, ולכן $\|F(p)-F(q)\|_2\le\frac12\|p-q\|_2$.
     wrongFeedback: >-
-      הנגזרת הכיוונית של פונקציה דיפרנציאבילית היא $Df(a)v$: צירוף של הנגזרות החלקיות עם המשקלות $v_1,v_2$.
+      נורמת האופרטור של מטריצה אלכסונית היא $\max_i|d_i|$. חשבו אותה ומצאו את הסופרמום על כל המישור.
+    commonWrong:
+      - value: 0.6009
+        feedback: >-
+          $\sqrt{\frac14+\frac19}=\frac{\sqrt{13}}{6}\approx0.601$ הוא נורמת פרובניוס (שורש סכום ריבועי האיברים) בנקודה
+          הגרועה ביותר. היא חוסמת את נורמת האופרטור מלמעלה, ולכן נותנת קבוע נכון אבל לא את מה שנשאל.
+        misconception: MC-c5-mvi-wrong-bound
+      - value: 0.8333
+        feedback: >-
+          $\frac12+\frac13$ הוא סכום החסמים של שני הרכיבים. נורמת האופרטור של מטריצה אלכסונית היא המקסימום, לא הסכום.
+        misconception: MC-c5-mvi-wrong-bound
+
+  - id: Q-5.3-norm-choice
+    type: mc
+    objectives: [OBJ-5.3-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $F(x,y)=\frac12\big(\sin(x+y),\ \cos(x-y)\big)$ על $\mathbb{R}^2$. ידוע ש-$\sup\|DF\|_{\mathrm{op}}=\frac1{\sqrt2}$
+      (לפי $\|\cdot\|_2$) ו-$\sup\|J_F\|_\infty=1$ (סכום שורה). איזו טענה נכונה?
+    choices:
+      - text: '$F$ מכווצת לפי $d_2$ עם מקדם $\frac1{\sqrt2}$, ואינה מכווצת לפי $d_\infty$ עם אף מקדם קטן מ-1'
+        correct: true
+        feedback: >-
+          נכון. הראשון ממסקנה 5.3.2 (א) על $\mathbb{R}^2$ הקמור. השני: $F(t,t)-F(0,0)=(\frac12\sin2t,\ 0)$, והיחס
+          $\frac{|\sin2t|}{2|t|}$ לפי $d_\infty$ שואף ל-1. לכן משפט בנך חל ב-$(\mathbb{R}^2,d_2)$.
+      - text: 'כל הנורמות על $\mathbb{R}^2$ שקולות, ולכן $F$ מכווצת לפי כל נורמה, עם אותו מקדם'
+        feedback: >-
+          השקילות (משפט 3.5.5) שומרת על **קיום** חסם ליפשיץ, לא על ערכו: הקבועים מוכפלים בקבועי השקילות. לפי $d_\infty$
+          הקבוע הטוב ביותר כאן הוא 1.
+        misconception: MC-c5-norm-free-constant
+      - text: '$F$ מכווצת לפי $d_\infty$ עם מקדם $\frac1{\sqrt2}$, וגם לפי $d_2$'
+        feedback: >-
+          המקדם $\frac1{\sqrt2}$ שייך לנורמה האוקלידית. לפי $d_\infty$ היחס על הנקודות $(t,t)$ ו-$(0,0)$ שואף ל-1.
+        misconception: MC-c5-norm-free-constant
+      - text: 'אין כאן מסקנה: נורמת פרובניוס של $J_F$ מגיעה ל-1'
+        feedback: >-
+          נורמת פרובניוס היא רק חסם עליון לנורמת האופרטור. החסם של משפט 5.3.1 (א) הוא $\frac1{\sqrt2}<1$, וזה מספיק.
+        misconception: MC-c5-mvi-wrong-bound
+
+  - id: Q-5.3-normed
+    type: numeric
+    objectives: [OBJ-5.3-1]
+    level: mid
+    prompt: >-
+      ב-$(C[0,1],\|\cdot\|_\infty)$ יהי $\Phi(u)=\int_0^1u^2$, עם $D\Phi(v)h=2\int_0^1vh$ (טענה 5.2.4). מהו הקבוע הקטן
+      ביותר $L$ כך ש-$|\Phi(w)-\Phi(u)|\le L\|w-u\|_\infty$ לכל $u,w$ בכדור הפתוח $B(0,2)$? (תשובה מדויקת.)
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $\|D\Phi(v)\|_{\mathrm{op}}\le2\|v\|_\infty<4$ בכדור, והכדור קמור, ולכן לפי מסקנה 5.3.2 (ג) $L=4$ מתאים.
+      והוא הקטן ביותר: עם הפונקציות הקבועות $u\equiv s$, $w\equiv s+\eta$ היחס הוא $2s+\eta$, וכש-$s\to2^-$ ו-$\eta\to0^+$
+      הוא מתקרב ל-4.
+    wrongFeedback: >-
+      חסמו את $|D\Phi(v)h|=2\left|\int_0^1vh\right|$ בעזרת $\|v\|_\infty$ ו-$\|h\|_\infty$, קחו סופרמום על הכדור,
+      ובדקו את החדות על פונקציות קבועות.
     commonWrong:
       - value: 2
         feedback: >-
-          זה $2\cdot3+(-1)\cdot4$, עם $(3,4)$ במקום וקטור היחידה $\left(\tfrac35,\tfrac45\right)$: גדול פי 5.
-        misconception: MC-c5-nonunit-direction
-      - value: 1
+          2 הוא הקבוע על כדור **היחידה** (הדוגמה שאחרי טענה 5.3.1א). כאן הרדיוס 2, ו-$\|D\Phi(v)\|_{\mathrm{op}}$ יכול
+          להתקרב ל-$2\cdot2$: הסופרמום הוא לאורך כל הקבוצה, לא בנקודה אחת.
+        misconception: MC-c5-mvi-wrong-bound
+      - value: 8
         feedback: >-
-          זה $2+(-1)$, כלומר הכיוון $(1,1)$ בלי נרמול ובלי קשר לכיוון הנתון.
-        misconception: MC-c5-nonunit-direction
+          $8=2\cdot2^2$ מעלה את הרדיוס בריבוע, כמו ב-$\int u^3$. ל-$\int u^2$ הדיפרנציאל לינארי ב-$v$, והחסם הוא
+          $2\|v\|_\infty<4$.
+        misconception: MC-c5-mvi-wrong-bound
 
-  - id: Q-5.3-candidate
+  - id: Q-5.3-ineq-proof
+    type: rank
+    objectives: [OBJ-5.3-1]
+    level: exam
+    prompt: >-
+      סדרו את שלבי ההוכחה של אי-שוויון הערך הממוצע $\|f(b)-f(a)\|_2\le M\|b-a\|_2$, כש-$M=\sup_{c\in[a,b]}\|Df(c)\|_{\mathrm{op}}$.
+    help: סדרו את שלבי ההוכחה מהראשון לאחרון.
+    items:
+      - id: a
+        label: 'מסמנים $u=f(b)-f(a)$; אם $u=0$ אין מה להוכיח.'
+      - id: b
+        label: 'מגדירים פונקציה ממשית $\varphi(t)=u\cdot f(a+t(b-a))$ על $[0,1]$.'
+      - id: c
+        label: 'לפי לגרנז'' יש $\tau\in(0,1)$ עם $\varphi(1)-\varphi(0)=\varphi''(\tau)$, והאגף השמאלי הוא $u\cdot u=\|u\|_2^2$.'
+      - id: d
+        label: 'לפי כלל השרשרת $\varphi''(\tau)=u\cdot Df(c)(b-a)$ עם $c=a+\tau(b-a)$, ולפי קושי-שוורץ וטענה 1.8.4 (א) זה לכל היותר $\|u\|_2\,M\,\|b-a\|_2$.'
+      - id: e
+        label: 'מקבלים $\|u\|_2^2\le\|u\|_2M\|b-a\|_2$ ומחלקים ב-$\|u\|_2>0$.'
+    order: [a, b, c, d, e]
+    correctFeedback: >-
+      נכון. הרעיון: לפונקציה וקטורית אין ערך ממוצע, אבל ההטלה שלה על הכיוון $u$ היא פונקציה ממשית, ועליה משפט
+      הערך הממוצע חל. הכיוון $u$ נבחר כך שההטלה "רואה" את כל ההפרש, ונורמת האופרטור נכנסת רק בצעד האחרון.
+    wrongFeedback: >-
+      הצעד המרכזי הוא להפוך את הבעיה לממשית: מטילים על הכיוון $u=f(b)-f(a)$. רק אחרי שהפונקציה $\varphi$ מוגדרת
+      אפשר להפעיל את לגרנז', ואחר כך לחשב את $\varphi'$ ולחסום.
+
+  - id: Q-5.3-conclusions
+    type: multi
+    objectives: [OBJ-5.3-1, OBJ-5.3-2]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $U\subseteq\mathbb{R}^2$ פתוחה וקמורה, $f:U\to\mathbb{R}^2$ דיפרנציאבילית, ו-$\|Df(x)\|_{\mathrm{op}}\le3$ לכל
+      $x\in U$. מה נובע בוודאות? סמנו את כל הנכונות.
+    choices:
+      - text: '$\|f(x)-f(y)\|_2\le3\|x-y\|_2$ לכל $x,y\in U$'
+        correct: true
+        feedback: 'נכון: הקטע $[x,y]$ ב-$U$ (קמירות), ואי-שוויון הערך הממוצע עם $M=3$ (מסקנה 5.3.2).'
+      - text: '$f$ רציפה במידה שווה על $U$'
+        correct: true
+        feedback: >-
+          נכון: פונקציה ליפשיצית רציפה במידה שווה (טענה 1.6.9), עם $\delta=\frac\varepsilon3$.
+      - text: 'לכל $x,y\in U$ יש $c$ על הקטע ביניהן עם $f(x)-f(y)=Df(c)(x-y)$'
+        feedback: >-
+          לפונקציה עם ערכים ב-$\mathbb{R}^2$ אין שוויון כזה. למשל $f(s,t)=(\cos s,\sin s)$ על
+          $U=(-1,7)\times(-1,1)$: ל-$x=(0,0)$, $y=(2\pi,0)$ ההפרש 0, ו-$Df(c)(x-y)=-2\pi(-\sin c_1,\cos c_1)\ne0$.
+        misconception: MC-c5-mvt-vector-equality
+      - text: 'אותו חסם $\|f(x)-f(y)\|_2\le3\|x-y\|_2$ נכון גם אם $U$ רק פתוחה וקשירה מסילתית'
+        feedback: >-
+          בלי קמירות זה נכשל: הזווית הקוטבית מחוץ לעיגול היחידה, כשמוציאים קרן, מקיימת $\|\nabla\theta\|_2<1$, ובכל זאת
+          קופצת בכמעט $2\pi$ בין נקודות קרובות משני צדי הקרן (טענה 5.3.3). הפונקציה $f=(\theta,0)$ מקיימת את כל ההנחות
+          האחרות, עם $\|Df\|_{\mathrm{op}}=\|\nabla\theta\|_2<1\le3$.
+        misconception: MC-c5-mvt-nonconvex
+
+  - id: Q-5.3-convex-needed
     type: mc
+    objectives: [OBJ-5.3-2]
+    qualitative: true
+    level: basic
+    prompt: >-
+      בטענה 5.3.3, $U$ הוא המישור מחוץ לעיגול היחידה בלי הקרן $\{(x,0):x\le-1\}$, ו-$\theta$ הזווית הקוטבית עם
+      $\|\nabla\theta\|_2=\frac1r<1$ על $U$; ובכל זאת $\theta$ אינה ליפשיצית על $U$. איזו הנחה של מסקנה 5.3.2 חסרה?
+    choices:
+      - text: '$U$ אינה קמורה: הקטע בין שתי נקודות קרובות משני צדי הקרן יוצא מ-$U$'
+        correct: true
+        feedback: >-
+          נכון. אי-שוויון הערך הממוצע חל רק על קטעים בתוך $U$; בין $(-2,\varepsilon)$ ל-$(-2,-\varepsilon)$ אין קטע כזה,
+          והדרך בתוך $U$ מקיפה את העיגול.
+      - text: '$U$ אינה קשירה מסילתית'
+        feedback: >-
+          $U$ דווקא קשירה מסילתית: קשת מעגל ואחריה קטע על הציר החיובי (טענה 5.3.3 (ב)). קשירות מסילתית אינה קמירות, והיא
+          לא מספיקה כאן.
+        misconception: MC-c5-path-connected-convex
+      - text: '$\theta$ אינה דיפרנציאבילית על $U$'
+        feedback: >-
+          על $U$ (בלי הקרן) $\theta=2\arctan\frac{y}{x+r}$ גזירה ברציפות. הקפיצה של $\theta$ היא על הקרן, שאינה ב-$U$.
+        misconception: MC-c5-mvt-nonconvex
+      - text: 'החסם על הדיפרנציאל אינו אחיד, כי $\frac1r$ אינו מקבל את הערך 1'
+        feedback: >-
+          מסקנה 5.3.2 צריכה רק $\|D\theta(x)\|_{\mathrm{op}}\le M$ בכל נקודה, ו-$M=1$ מתאים. הסופרמום אינו חייב להתקבל.
+        misconception: MC-c5-mvt-nonconvex
+
+  - id: Q-5.3-nonconvex
+    type: twotier
+    objectives: [OBJ-5.3-2]
+    qualitative: true
+    level: exam
+    prompt: >-
+      $U=\{(x,y):x^2+y^2>1\}$ בלי הקרן $\{(x,0):x\le-1\}$, קבוצה פתוחה וקשירה מסילתית. על $U$ תהי $\theta(x,y)\in(-\pi,\pi)$
+      הזווית הקוטבית; היא גזירה ברציפות עם $\nabla\theta=\frac{(-y,\,x)}{x^2+y^2}$, ולכן $\|\nabla\theta\|_2=\frac1r<1$.
+      נכון או לא נכון: $|\theta(p)-\theta(q)|\le\|p-q\|_2$ לכל $p,q\in U$?
+    choices:
+      - text: 'לא נכון'
+        correct: true
+        feedback: >-
+          נכון. ל-$p=(-1,\varepsilon)$ ו-$q=(-1,-\varepsilon)$, שתיהן ב-$U$ כי $1+\varepsilon^2>1$: $\|p-q\|_2=2\varepsilon$, אבל
+          $\theta(p)-\theta(q)=2\pi-2\arctan\varepsilon\to2\pi$ כש-$\varepsilon\to0^+$.
+      - text: 'נכון'
+        feedback: >-
+          החסם על הנגזרת נותן קבוע ליפשיץ רק לאורך קטעים בתוך $U$. הקטע בין $(-1,\varepsilon)$ ל-$(-1,-\varepsilon)$ חוצה
+          את הקרן שהוצאה, ושם $\theta$ קופצת ב-$2\pi$.
+        misconception: MC-c5-mvt-nonconvex
+    reasons:
+      - text: '$U$ אינה קמורה: הקטע בין שתי נקודות משני צדי הקרן אינו ב-$U$, ואי-שוויון הערך הממוצע לא חל עליו'
+        correct: true
+        feedback: >-
+          בדיוק. קמירות (או לפחות: הקטע $[p,q]$ בתוך $U$) היא ההנחה שהופכת חסם על $Df$ לקבוע ליפשיץ. בלעדיה אפשר רק
+          לחסום לאורך מסילות בתוך $U$, והמסילה הקצרה ביותר מ-$p$ ל-$q$ סביב העיגול ארוכה בהרבה מ-$2\varepsilon$.
+      - text: 'נכון, כי $\|D\theta\|_{\mathrm{op}}\le1$ בכל $U$ ו-$U$ קשירה מסילתית'
+        feedback: >-
+          קשירות מסילתית מספיקה כדי ש-$D\theta\equiv0$ יגרור קביעות (משפט 5.3.5), אבל לא כדי שחסם על הנגזרת יהיה קבוע
+          ליפשיץ. לזה צריך קטעים בתוך הקבוצה.
+        misconception: MC-c5-mvt-nonconvex
+      - text: 'לא נכון, כי $\theta$ אינה דיפרנציאבילית על $U$'
+        feedback: >-
+          על $U$ (בלי הקרן) $\theta$ גזירה ברציפות. הקפיצה היא מעבר לקרן, כלומר מחוץ ל-$U$; זו בדיוק הסיבה שהקטע ביניהן
+          יוצא מ-$U$.
+        misconception: MC-c5-mvt-nonconvex
+
+  - id: Q-5.3-bounded-domain
+    type: twotier
     objectives: [OBJ-5.3-2]
     qualitative: true
     level: mid
     prompt: >-
-      לפונקציה $f:\mathbb{R}^2\to\mathbb{R}$ שתי הנגזרות החלקיות קיימות ב-$a$. איזו טענה נכונה?
+      נכון או לא נכון: אם $U\subseteq\mathbb{R}^2$ פתוחה, **חסומה** וקשירה מסילתית, ו-$f:U\to\mathbb{R}$ דיפרנציאבילית עם
+      $\|\nabla f\|_2\le M$ בכל $U$, אז $f$ ליפשיצית על $U$ עם קבוע כלשהו (לא בהכרח $M$).
     choices:
-      - text: 'אם $f$ דיפרנציאבילית ב-$a$, אז בהכרח $Df(a)h=\frac{\partial f}{\partial x}(a)h_1+\frac{\partial f}{\partial y}(a)h_2$; לכן יש מועמד יחיד, ובודקים רק אותו'
+      - text: 'לא נכון'
         correct: true
         feedback: >-
-          נכון. $Df(a)e_i=D_{e_i}f(a)=\frac{\partial f}{\partial x_i}(a)$. זה המתכון: בונים את המועמד מהנגזרות החלקיות,
-          ובודקים אם $\frac{f(a+h)-f(a)-Df(a)h}{\|h\|}\to0$.
-      - text: '$f$ דיפרנציאבילית ב-$a$, ו-$Df(a)$ נתון על ידי הנגזרות החלקיות'
+          נכון. בטבעת $\frac14<x^2+y^2<1$ בלי הקרן $\{(x,0):x<0\}$, הזווית הקוטבית $\theta\in(-\pi,\pi)$ מקיימת
+          $\|\nabla\theta\|_2=\frac1r<2$. הקבוצה חסומה וקשירה מסילתית, ובכל זאת
+          $\theta(-\frac34,\varepsilon)-\theta(-\frac34,-\varepsilon)\to2\pi$ בעוד המרחק $2\varepsilon\to0$.
+      - text: 'נכון'
         feedback: >-
-          קיום נגזרות חלקיות אינו גורר דיפרנציאביליות: ל-$\frac{x^3}{x^2+y^2}$ (ו-0 בראשית) הנגזרות החלקיות בראשית
-          $1$ ו-$0$, אבל $D_vf(0)=v_1^3\ne v_1$ לרוב הכיוונים.
-        misconception: MC-c5-partials-imply-differentiable
-      - text: 'ייתכנו כמה העתקות לינאריות שמקיימות את ההגדרה, וצריך לבדוק את כולן'
+          חסימות אינה מחליפה קמירות. בטבעת החסומה $\frac12<r<1$ בלי קרן, $\|\nabla\theta\|_2<2$, ו-$\theta$ קופצת בכמעט
+          $2\pi$ בין נקודות קרובות משני צדי הקרן.
+        misconception: MC-c5-mvt-nonconvex
+    reasons:
+      - text: 'החסם על הדיפרנציאל שולט רק לאורך מסילות בתוך $U$; שתי נקודות קרובות יכולות להיות מחוברות בתוך $U$ רק בדרך ארוכה'
+        correct: true
         feedback: >-
-          הדיפרנציאל יחיד (אם קיים): ההפרש של שני מועמדים הוא העתקה לינארית שקטנה מ-$\|h\|$, ולכן אפס.
-        misconception: MC-c5-differential-not-unique
-      - text: '$Df(a)$ הוא המספר $\frac{\partial f}{\partial x}(a)a_1+\frac{\partial f}{\partial y}(a)a_2$'
+          בדיוק: $\|f(q)-f(p)\|\le M\cdot$(אורך הדרך בתוך $U$). כשהיחס בין אורך הדרך למרחק אינו חסום, אין קבוע ליפשיץ.
+      - text: 'בקבוצה חסומה המרחק בין נקודות חסום, ולכן ההפרשים של $f$ חסומים, וזה נותן קבוע ליפשיץ'
         feedback: >-
-          הדיפרנציאל אינו מספר וגם אינו מופעל על הנקודה $a$: הוא העתקה לינארית שפועלת על **תזוזות** $h$.
-        misconception: MC-c5-differential-is-value
+          הפרשים חסומים אינם חסם ליפשיץ: צריך $|f(p)-f(q)|\le L\|p-q\|$ גם כש-$\|p-q\|$ קטן מאוד, וזה בדיוק מה שנכשל
+          משני צדי הקרן.
+        misconception: MC-c5-mvt-nonconvex
+      - text: 'קשירות מסילתית היא קמירות של המסילות, ולכן מסקנה 5.3.2 חלה'
+        feedback: >-
+          מסילה יכולה להיות כל פונקציה רציפה, לא קטע (הגדרה 5.3.4). מסקנה 5.3.2 צריכה את הקטע $[p,q]$ עצמו בתוך $U$.
+        misconception: MC-c5-path-connected-convex
 
-  - id: Q-5.3-sqrt
+  - id: Q-5.3-constant
     type: twotier
     objectives: [OBJ-5.3-3]
     qualitative: true
-    level: mid
+    level: basic
     prompt: >-
-      האם $f(x,y)=\sqrt{|xy|}$ דיפרנציאבילית ב-$(0,0)$?
+      נכון או לא נכון: אם $U\subseteq\mathbb{R}^2$ פתוחה, $f:U\to\mathbb{R}$ דיפרנציאבילית ו-$Df(x)=0$ לכל $x\in U$,
+      אז $f$ קבועה על $U$.
     choices:
-      - text: לא
+      - text: 'לא נכון'
         correct: true
-        feedback: 'נכון. הנגזרות החלקיות קיימות, אבל אין קירוב לינארי עם שגיאה $o(\|h\|)$.'
-      - text: כן
         feedback: >-
-          המועמד היחיד הוא $Df(0)=0$, ולאורך האלכסון השגיאה $f(t,t)=|t|$ אינה קטנה ביחס ל-$\|(t,t)\|_2=\sqrt2|t|$.
-        misconception: MC-c5-partials-imply-differentiable
+          נכון. על $U=\{(x,y):x\ne0\}$ הפונקציה $f=1$ כש-$x>0$ ו-$f=-1$ כש-$x<0$ מקיימת $Df\equiv0$ ואינה קבועה (טענה 5.3.6).
+      - text: 'נכון'
+        feedback: >-
+          חסרה הנחה על $U$: על שני חצאי מישור זרים $f$ יכולה להיות קבוע שונה בכל חצי. משפט 5.3.5 דורש ש-$U$ תהיה פתוחה
+          **וקשירה מסילתית** (כל שתי נקודות מחוברות במסילה רציפה בתוך $U$).
+        misconception: MC-c5-zero-derivative-disconnected
     reasons:
-      - text: 'הנגזרות החלקיות 0, ולכן המועמד הוא $Df(0)=0$; אבל $\frac{f(t,t)-0}{\|(t,t)\|_2}=\frac{1}{\sqrt2}$, שאינו שואף ל-0'
+      - text: '$U$ עשויה להיות לא קשירה מסילתית, ואז $f$ קבועה בכל "חתיכה" בנפרד, עם קבועים שונים'
         correct: true
         feedback: >-
-          בדיוק: זה המתכון. $f(t,0)=f(0,t)=0$ נותן נגזרות חלקיות 0; היחס בין השגיאה ל-$\|h\|$ קבוע על האלכסון.
-      - text: 'הנגזרות החלקיות קיימות ושוות 0, ולכן $Df(0)=0$'
+          בדיוק. הקביעות עוברת לאורך מסילות בתוך $U$, ובין שני חצאי המישור אין מסילה בתוך $U$ (משפט ערך הביניים).
+      - text: 'לפי משפט הערך הממוצע $f(b)-f(a)=\nabla f(c)\cdot(b-a)=0$ לכל $a,b\in U$'
         feedback: >-
-          זה מוכיח רק מה המועמד. אחר כך חייבים לבדוק את השארית, וכאן היא $\frac{1}{\sqrt2}\|h\|_2$ על האלכסון.
-        misconception: MC-c5-partials-imply-differentiable
-      - text: '$\frac{\partial f}{\partial x}=\frac{\sqrt{|y|}\operatorname{sgn}x}{2\sqrt{|x|}}$ אינה מוגדרת ב-$x=0$, ולכן הנגזרת החלקית בראשית אינה קיימת'
+          המשפט דורש שהקטע $[a,b]$ יהיה ב-$U$. ל-$a=(-1,0)$ ו-$b=(1,0)$ הקטע עובר ב-$x=0$, מחוץ ל-$U$.
+        misconception: MC-c5-zero-derivative-disconnected
+      - text: 'לא נכון, כי $f$ לא חייבת להיות רציפה'
         feedback: >-
-          הנוסחה נכונה רק כש-$x\ne0$, שם היא נובעת מכללי הגזירה. על ציר ה-$y$, ובפרט בראשית, מחשבים מההגדרה: $\frac{f(t,0)-f(0,0)}{t}=0$, ולכן
-          $\frac{\partial f}{\partial x}(0,0)=0$ קיימת.
-        misconception: MC-c5-formula-at-point
+          $f$ דיפרנציאבילית ולכן רציפה. הבעיה היא בצורה של $U$, לא ב-$f$.
+        misconception: MC-c5-zero-derivative-disconnected
 
-  - id: Q-5.3-cubic
-    type: numeric
-    objectives: [OBJ-5.3-3]
-    level: exam
-    prompt: >-
-      תהי $f(x,y)=\frac{x^3}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$ ו-$f(0,0)=0$. חשבו מההגדרה את $D_vf(0,0)$ עבור
-      $v=\left(\tfrac35,\tfrac45\right)$.
-    answer: 0.216
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $\frac{f(tv)}{t}=\frac{t^3v_1^3}{t\cdot t^2(v_1^2+v_2^2)}=v_1^3=\frac{27}{125}$. אילו $f$ הייתה
-      דיפרנציאבילית, הנגזרת הייתה $Df(0)v=1\cdot v_1+0\cdot v_2=\frac35$ (כי הנגזרות החלקיות $1$ ו-$0$). כיוון
-      ש-$\frac{27}{125}\ne\frac35$, $f$ **אינה** דיפרנציאבילית בראשית, אף שהיא רציפה ויש לה נגזרת בכל כיוון.
-    wrongFeedback: >-
-      כתבו את המנה $\frac{f(tv)-f(0)}{t}$ והשתמשו ב-$v_1^2+v_2^2=1$.
-    commonWrong:
-      - value: 0.6
-        feedback: >-
-          $\frac35=\frac{\partial f}{\partial x}(0)v_1+\frac{\partial f}{\partial y}(0)v_2$: הנוסחה $D_vf=Df(a)v$
-          תקפה רק לפונקציה דיפרנציאבילית, וזה בדיוק מה שלא ידוע. חשבו מההגדרה.
-        misconception: MC-c5-partials-imply-differentiable
-      - value: 0
-        feedback: >-
-          0 הוא הגבול של $f(tv)$, לא של המנה $\frac{f(tv)}{t}$.
-        misconception: MC-c5-value-vs-derivative
-    explanation: >-
-      זו הדרך הקצרה להוכיח אי-דיפרנציאביליות: אם $v\mapsto D_vf(a)$ אינה לינארית, ובפרט אינה שווה
-      ל-$\sum_iv_i\frac{\partial f}{\partial x_i}(a)$, $f$ אינה דיפרנציאבילית ב-$a$.
-
-  - id: Q-5.3-decide
+  - id: Q-5.3-path-connected
     type: multi
     objectives: [OBJ-5.3-3]
     qualitative: true
+    level: basic
+    prompt: >-
+      בכל אחת מהקבוצות הפתוחות הבאות, $f$ דיפרנציאבילית עם $Df=0$ בכל נקודה. באילו מהן אפשר להסיק ממשפט 5.3.5 ש-$f$
+      קבועה? סמנו את כל המתאימות.
+    choices:
+      - text: 'הטבעת $\{(x,y):\ 1<x^2+y^2<4\}$'
+        correct: true
+        feedback: >-
+          נכון. היא אינה קמורה, אבל קשירה מסילתית: קשת מעגל ואחריה קטע רדיאלי.
+      - text: '$\mathbb{R}^3$ בלי ציר $z$, $\{(x,y,z):\ x^2+y^2>0\}$'
+        correct: true
+        feedback: >-
+          נכון. מנקודה $(x,y,z)$ קטע אנכי ל-$(x,y,0)$ (הוא אינו פוגש את הציר, כי $(x,y)\ne(0,0)$), ומשם במישור $z=0$ בלי
+          הראשית, שהוא קשיר מסילתית.
+      - text: '$\{(x,y):\ xy\ne0\}$, המישור בלי שני הצירים'
+        feedback: >-
+          זו קבוצה של ארבעה רביעים, ואין מסילה מ-$(1,1)$ ל-$(-1,1)$: הרכיב הראשון של מסילה כזו מתאפס באיזה רגע (משפט ערך
+          הביניים). $f$ יכולה לקבל ערך אחר בכל רביע.
+        misconception: MC-c5-zero-derivative-disconnected
+      - text: '$\{(x,y):\ x^2+y^2\ne1\}$, המישור בלי מעגל היחידה'
+        feedback: >-
+          לכל מסילה מ-$(0,0)$ ל-$(2,0)$, הפונקציה $t\mapsto\|\gamma(t)\|_2$ רציפה ועוברת מ-0 ל-2, ולכן מקבלת את הערך 1. אין
+          מסילה; $f$ יכולה להיות 0 בפנים ו-1 בחוץ.
+        misconception: MC-c5-zero-derivative-disconnected
+
+  - id: Q-5.3-constant-proof
+    type: rank
+    objectives: [OBJ-5.3-3]
     level: exam
     prompt: >-
-      אילו מהפונקציות הבאות (כולן מוגדרות 0 בראשית) דיפרנציאביליות ב-$(0,0)$? סמנו את כולן.
-    choices:
-      - text: '$\frac{x^2y^2}{x^2+y^2}$'
-        correct: true
-        feedback: >-
-          נכון. הנגזרות החלקיות 0, והשארית מקיימת $\frac{|f(h)|}{\|h\|_2}\le\frac{\|h\|_2^2/4}{\|h\|_2}=\frac{\|h\|_2}{4}\to0$.
-      - text: '$xy$'
-        correct: true
-        feedback: >-
-          נכון: $Df(0)=0$ ו-$|xy|\le\frac12\|h\|_2^2=o(\|h\|_2)$. (זה גם פולינום, ובשיעור 5.4 תראו שכל פולינום
-          דיפרנציאבילי.)
-      - text: '$\sqrt{|xy|}$'
-        feedback: >-
-          לא: המועמד 0, אבל $\frac{f(t,t)}{\|(t,t)\|_2}=\frac{1}{\sqrt2}$.
-        misconception: MC-c5-partials-imply-differentiable
-      - text: '$\frac{x^3}{x^2+y^2}$'
-        feedback: >-
-          לא: $D_vf(0)=v_1^3$, שאינו לינארי ב-$v$. הנגזרות החלקיות קיימות, הפונקציה רציפה, ובכל זאת אינה
-          דיפרנציאבילית.
-        misconception: MC-c5-partials-imply-differentiable
-      - text: '$\|(x,y)\|_2$'
-        feedback: >-
-          לא: היא רציפה, אבל אין לה אפילו נגזרות חלקיות בראשית, כי $\frac{|t|}{t}$ אינה מתכנסת.
-        misconception: MC-c5-continuity-gives-derivative
+      $U\subseteq\mathbb{R}^n$ פתוחה וקשירה מסילתית (כל שתי נקודות ב-$U$ מחוברות במסילה רציפה שכולה ב-$U$),
+      $f:U\to\mathbb{R}^m$ דיפרנציאבילית ו-$Df\equiv0$. סדרו את שלבי ההוכחה ש-$f$ קבועה.
+    help: סדרו את שלבי ההוכחה מהראשון לאחרון.
+    items:
+      - id: a
+        label: 'מקבעים $p,q\in U$ ומסילה רציפה $\gamma:[0,1]\to U$ מ-$p$ ל-$q$.'
+      - id: b
+        label: 'מגדירים $s=\sup\{t\in[0,1]:\ f(\gamma(t''))=f(p)\ \ \forall t''\in[0,t]\}$.'
+      - id: c
+        label: 'כי $U$ פתוחה יש כדור $B(\gamma(s),r)\subseteq U$, ומרציפות $\gamma$ יש $\delta>0$ כך ש-$\gamma(t)\in B(\gamma(s),r)$ כש-$|t-s|<\delta$.'
+      - id: d
+        label: 'על הכדור הזה $f$ קבועה: הכדור קמור, ואי-שוויון הערך הממוצע עם $M=0$ נותן $\|f(x)-f(y)\|\le0$ לכל $x,y$ בו.'
+      - id: e
+        label: 'הערך הקבוע על הכדור הוא $f(p)$ (יש $t\le s$ קרוב ל-$s$ בקבוצה); לכן $f(\gamma(t))=f(p)$ לכל $t\in[0,1]$ עם $t<s+\delta$. אם $s<1$ זו סתירה להגדרת $s$, ולכן $s=1$ ו-$f(q)=f(p)$.'
+    order: [a, b, c, d, e]
+    correctFeedback: >-
+      נכון. הרעיון: מקומית (בכדורים) $f$ קבועה בזכות הקמירות; הקשירות המסילתית מדביקה את הקביעות המקומית לאורך מסילה,
+      בטיעון הסופרמום המוכר מאינפי 1.
+    wrongFeedback: >-
+      קבעו קודם את המסילה והגדירו את הסופרמום $s$. רק אז יש נקודה $\gamma(s)$ שסביבה בונים כדור (פתיחות של $U$ ורציפות
+      של $\gamma$), ועל הכדור הזה מפעילים את אי-שוויון הערך הממוצע כדי לסתור $s<1$.
 
-  - id: Q-5.3-gateaux
+  - id: Q-5.3-partial-x
     type: twotier
-    objectives: [OBJ-5.3-2, OBJ-5.3-3]
+    objectives: [OBJ-5.3-3]
     qualitative: true
     level: exam
     prompt: >-
-      תהי $h(x,y)=1$ על הפרבולה $y=x^2$ (כש-$x\ne0$) ו-$h=0$ בכל נקודה אחרת. ידוע ש-$D_vh(0,0)=0$ לכל וקטור יחידה
-      $v$, כלומר $D_vh(0,0)=Tv$ עם ההעתקה הלינארית $T=0$. האם $h$ דיפרנציאבילית ב-$(0,0)$?
+      $U\subseteq\mathbb{R}^2$ פתוחה וקשירה מסילתית, $f\in C^1(U)$ ו-$\partial_xf=0$ בכל נקודה של $U$. נכון או לא נכון:
+      $f(x_1,y)=f(x_2,y)$ לכל שתי נקודות $(x_1,y),(x_2,y)$ של $U$.
     choices:
-      - text: לא
+      - text: 'לא נכון'
         correct: true
-        feedback: 'נכון. נגזרות כיווניות שתלויות לינארית בכיוון עדיין אינן דיפרנציאביליות.'
-      - text: כן
         feedback: >-
-          אילו $h$ הייתה דיפרנציאבילית היא הייתה רציפה בראשית, אבל $h(x,x^2)=1$ לכל $x\ne0$ ו-$h(0,0)=0$.
-        misconception: MC-c5-gateaux-enough
+          נכון. ב-$U=\mathbb{R}^2\setminus\{(0,y):\ y\ge0\}$, עם $f=y^2$ כש-$y>0,\ x>0$, $f=-y^2$ כש-$y>0,\ x<0$, ו-$f=0$
+          כש-$y\le0$: $f\in C^1(U)$, $\partial_xf=0$, אבל $f(1,1)=1\ne-1=f(-1,1)$.
+      - text: 'נכון'
+        feedback: >-
+          המסקנה דורשת שהקטע האופקי בין שתי הנקודות יהיה ב-$U$ (למשל $U$ קמורה, מסקנה 5.3.7 (ב)). ב-$U$ שהוצאה ממנה הקרן
+          $\{(0,y):\ y\ge0\}$ הקטע מ-$(-1,1)$ ל-$(1,1)$ חוצה אותה, והפונקציה יכולה להיות $y^2$ מימין ו-$-y^2$ משמאל.
+        misconception: MC-c5-partial-zero-path
     reasons:
-      - text: 'דיפרנציאבילית גורר רציפה, ו-$h$ אינה רציפה ב-$(0,0)$: $h(x,x^2)=1$'
+      - text: 'משפט לגרנז׳ חל רק לאורך הקטע האופקי, וזה יכול לצאת מ-$U$; קשירות מסילתית מחברת את הנקודות רק בדרך עוקפת'
         correct: true
         feedback: >-
-          בדיוק. ההגדרה דורשת $\frac{|h(k)-0-Tk|}{\|k\|}\to0$ כש-$k\to0$ **מכל הכיוונים יחד**; כאן על הפרבולה
-          היחס $\frac{1}{\|k\|}$ מתפוצץ.
-      - text: 'כן: $D_vh(0)=Tv$ עם $T$ לינארית, וזו ההגדרה של דיפרנציאביליות'
+          בדיוק. לאורך הדרך העוקפת יש קטעים אנכיים, ועליהם $\partial_xf=0$ אינו אומר דבר. מה שמבטיח את המסקנה הוא קטעים
+          אופקיים בתוך $U$.
+      - text: 'לפי משפט 5.3.5, כי $U$ פתוחה וקשירה מסילתית'
         feedback: >-
-          ההגדרה מבקשת שהשגיאה תהיה $o(\|k\|)$ כש-$k\to0$ בכל דרך, לא רק לאורך כל ישר בנפרד. נגזרות כיווניות בודקות
-          ישרים בלבד.
-        misconception: MC-c5-gateaux-enough
-      - text: 'לא, כי $h$ אינה רציפה ולכן אין לה נגזרות כיווניות'
+          משפט 5.3.5 דורש $Df=0$, כלומר **כל** הנגזרות החלקיות אפס. כאן רק $\partial_xf=0$, ו-$\partial_yf$ יכולה להיות
+          שונה מאפס.
+        misconception: MC-c5-partial-zero-path
+      - text: '$f$ אינה יכולה להיות $C^1$ אם היא תלויה ב-$x$ ו-$\partial_xf=0$'
         feedback: >-
-          יש לה, וכולן 0: ישר דרך הראשית פוגש את הפרבולה לכל היותר בעוד נקודה אחת, ולכן $h=0$ על הישר ליד הראשית.
-          אי-רציפות אינה מונעת נגזרות כיווניות.
-        misconception: MC-c5-directional-imply-continuity
+          בדוגמה $\partial_yf$ היא $\pm2y$ או 0, ו-$|\partial_yf|\le2|y|$, כך שהיא רציפה גם ליד $y=0$: $f\in C^1(U)$. הבעיה היא
+          בצורה של $U$, לא בחלקות של $f$.
+        misconception: MC-c5-partial-zero-path
 
-  - id: Q-5.3-function-space
-    type: mc
-    objectives: [OBJ-5.3-1]
-    level: exam
+  - id: Q-5.3-same-derivative
+    type: numeric
+    objectives: [OBJ-5.3-3]
+    level: mid
     prompt: >-
-      ההגדרה של דיפרנציאביליות משתמשת רק בנורמה ובלינאריות, ולכן עובדת גם בין מרחבים נורמיים. על
-      $V=\left(C[0,1],\|\cdot\|_\infty\right)$ תהי $\Phi(u)=\int_0^1u(x)^2\,dx$. מהו $D\Phi(u)$?
-    choices:
-      - text: 'ההעתקה $h\mapsto2\int_0^1u(x)h(x)\,dx$'
-        correct: true
+      $U=\mathbb{R}^2\setminus\{(x,0):\ x\le0\}$ (המישור בלי הקרן השמאלית הסגורה), ו-$f:U\to\mathbb{R}$ דיפרנציאבילית עם
+      $\nabla f(x,y)=\big(ye^{xy},\ xe^{xy}\big)$ לכל $(x,y)\in U$, ו-$f(1,0)=2$. חשבו את $f(-1,1)$. (תשובה עשרונית, עם
+      לפחות ארבע ספרות אחרי הנקודה.)
+    answer: 1.3678794
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $f(-1,1)=1+e^{-1}$. $g(x,y)=e^{xy}$ מקיימת $\nabla g=\nabla f$, ו-$U$ פתוחה וקשירה מסילתית (קטע אופקי אל
+      $(1,y)$ ואחריו קטע אנכי אל $(1,0)$), ולכן לפי מסקנה 5.3.7 (א) $f=e^{xy}+C$. מ-$f(1,0)=1+C=2$: $C=1$.
+    wrongFeedback: >-
+      מצאו פונקציה $g$ עם אותו גרדיאנט, הראו ש-$U$ קשירה מסילתית (היא אינה קמורה), והסיקו ש-$f-g$ קבועה.
+    commonWrong:
+      - value: 0.3678794
         feedback: >-
-          נכון. $\Phi(u+h)-\Phi(u)=2\int_0^1uh+\int_0^1h^2$. החלק הראשון לינארי ב-$h$ וחסום
-          ($\left|2\int uh\right|\le2\|u\|_\infty\|h\|_\infty$), והשארית מקיימת $0\le\int_0^1h^2\le\|h\|_\infty^2=o(\|h\|_\infty)$.
-      - text: 'ההעתקה $h\mapsto\int_0^1h(x)^2\,dx$'
+          $e^{-1}=g(-1,1)$, בלי הקבוע. מסקנה 5.3.7 (א) נותנת $f=g+C$, ואת $C$ קובעים מהערך הנתון $f(1,0)=2$.
+        misconception: MC-c5-zero-derivative-disconnected
+      - value: 2.3678794
         feedback: >-
-          זה החלק הריבועי של ההפרש, כלומר השארית. הוא אינו לינארי ב-$h$ ($2h$ נותן פי 4), ולכן אינו יכול להיות דיפרנציאל.
-        misconception: MC-c5-differential-is-value
-      - text: 'הפונקציה $2u$'
-        feedback: >-
-          $2u$ הוא "הנגזרת" בניחוש מהנוסחה $(u^2)'=2u$, אבל $D\Phi(u)$ צריך להיות העתקה לינארית מ-$V$ ל-$\mathbb{R}$:
-          מה שהופך את $2u$ להעתקה כזו הוא האינטגרל $h\mapsto\int 2uh$.
-        misconception: MC-c5-differential-is-value
-      - text: 'אין דיפרנציאל, כי במרחב ממימד אינסופי אין מטריצת יעקובי'
-        feedback: >-
-          הדיפרנציאל הוא העתקה לינארית; מטריצה היא רק דרך לרשום אותה כשיש בסיס סופי. בממד אינסופי דורשים בנוסף
-          שההעתקה תהיה חסומה (שיעור 1.8), וכאן היא חסומה.
-        misconception: MC-c5-differential-is-value
+          $2+e^{-1}$ מוסיף את הערך $f(1,0)=2$ במקום את הקבוע $C=f(1,0)-g(1,0)=2-1=1$.

@@ -1,25 +1,27 @@
-- id: v-5-2-barilan
-  youtubeId: Xa9WrgY8RIQ
-  title: נגזרת כיוונית
-  channel: Physics Department Bar Ilan
-  lang: he
+- id: v-5-2-mit-linear
+  youtubeId: 5DUQ3-Y_gX4
+  title: 'Lecture 1 Part 2: Derivatives as Linear Operators'
+  channel: MIT OpenCourseWare
+  lang: en
   captions: []
   start: 0
-  minutes: 5
+  minutes: 48
   why: >-
-    לפי הכותרת והתיאור: סרטון קצר בעברית על הנגזרת הכיוונית, מתוך סדרת "מתמטיקה לפיזיקאים 2" של עמנואל מאייר במחלקה
-    לפיזיקה בבר-אילן. בדקו אם הכיוון מנורמל, ואם הנגזרת מחושבת מההגדרה או מנוסחה עם הנגזרות החלקיות, שתקפה רק
-    לפונקציות דיפרנציאביליות (שיעור 5.3).
-  verified: '2026-11-17'
-- id: v-5-2-khan
-  youtubeId: 4RBkIJPG6Yo
-  title: Directional derivative, formal definition
-  channel: Khan Academy
+    הרצאה מהקורס 18.S096 של MIT (Matrix Calculus, אלן אדלמן וסטיבן ג׳ונסון, 2023). לפי התיאור ב-OCW, הרעיון שלה הוא
+    שהנגזרת היא העתקה לינארית שמעבירה שינוי קטן בקלט לשינוי קטן בפלט; לפי התמליל, המרצים כותבים את השגיאה בכתיב o
+    קטן, ומדגישים שהקלט יכול להיות איבר של כל מרחב וקטורי, גם של מרחב פונקציות. השוו להגדרה 5.2.1, ושימו לב
+    שבהרצאה "קטן" אינו נמדד בנורמה: בשיעור הנורמה והחסימות הם העיקר.
+  verified: 2026-12-10
+- id: v-5-2-mit-functionals
+  youtubeId: tTUT7YuSMoc
+  title: 'Lecture 6 Part 2: Calculus of Variations and Gradients of Functionals'
+  channel: MIT OpenCourseWare
   lang: en
-  captions: [en]
+  captions: []
   start: 0
-  minutes: 7
+  minutes: 42
   why: >-
-    לפי תיאור הסרטון: הגדרת הגבול של הנגזרת הכיוונית, "כדי להבהיר מה היא עושה באמת". השוו להגדרה 5.2.2 ולפרוסה
-    $\varphi(t)=f(a+tv)$; אם הווקטור בסרטון אינו מנורמל, התוצאה גדולה פי $\|v\|_2$ (טענה 5.2.2א(ב)).
-  verified: '2026-11-17'
+    הרצאה מאותו קורס, על חשבון וריאציות. לפי התמליל, סטיבן ג׳ונסון מחשב בה את הקירוב הלינארי של הפונקציונל
+    $\int_0^1\sin(u(x))\,dx$, בדיוק $\Psi$ של טענה 5.2.4(ב), ומקבל את ההעתקה הלינארית $du\mapsto\int_0^1\cos(u)\,du$.
+    בהרצאה מוותרים על האיברים מסדר $du^2$ בלי חסם; בשלבים 5–6 של ההוכחה בשיעור ראיתם למה זה מותר.
+  verified: 2026-12-10

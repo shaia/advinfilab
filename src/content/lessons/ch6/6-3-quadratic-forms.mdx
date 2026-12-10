@@ -12,7 +12,7 @@ objectives:
     text: להפעיל את קריטריון סילבסטר בעזרת המינורים הראשיים המובילים, וקריטריון הדטרמיננטה והעקבה במימד 2
   - id: OBJ-6.3-3
     text: להוכיח שתבנית חיובית מוגדרת חסומה מלרע על ידי קבוע חיובי כפול ריבוע הנורמה
-prerequisites: ['0.5', '3.4', '3.5', '5.7', '6.1', '6.2']
+prerequisites: ['0.5', '3.4', '3.5', '5.1', '6.1', '6.2']
 videos: [v-6-3-strang, v-6-3-brightside]
 figures: [fig-6-3a, fig-6-3b]
 ---
@@ -135,9 +135,9 @@ $$
 
 ולכן $c_{ij}=0$. מכאן $C=0$, כלומר $A=A'$.
 
-**4.** (ג) לכל $t\in\mathbb{R}$ ו-$h\in\mathbb{R}^n$: $Q_A(th)=(th)^TA(th)=t^2(h^TAh)=t^2Q_A(h)$. ו-$Q_A(h)=\sum_{i,j}a_{ij}h_ih_j$ הוא פולינום ב-$h_1,\dots,h_n$, ולכן רציף על $\mathbb{R}^n$ (טענה 5.1.5(ד)). $\blacksquare$
+**4.** (ג) לכל $t\in\mathbb{R}$ ו-$h\in\mathbb{R}^n$: $Q_A(th)=(th)^TA(th)=t^2(h^TAh)=t^2Q_A(h)$. ו-$Q_A(h)=\sum_{i,j}a_{ij}h_ih_j$ הוא פולינום ב-$h_1,\dots,h_n$, ולכן רציף על $\mathbb{R}^n$ (טענה 7.2.6(ד) באינפי 2). $\blacksquare$
 
-**הקשר להסיאן.** אם $f:U\to\mathbb{R}$ היא $C^2$ בסביבת $a\in U$, אז ה<Term id="hessian-matrix">מטריצה ההסיאנית</Term> $H_f(a)=\big(\frac{\partial^2f}{\partial x_i\partial x_j}(a)\big)$ היא מטריצה סימטרית לפי משפט שוורץ (משפט 5.7.4 ומסקנה 5.7.5). במשפט טיילור (שיעור 6.1), האיבר מסדר שני הוא בדיוק $\frac12 Q_{H_f(a)}(h)=\frac12 h^TH_f(a)h$.
+**הקשר להסיאן.** אם $f:U\to\mathbb{R}$ היא $C^2$ בסביבת $a\in U$, אז ה<Term id="hessian-matrix">מטריצה ההסיאנית</Term> $H_f(a)=\big(\frac{\partial^2f}{\partial x_i\partial x_j}(a)\big)$ היא מטריצה סימטרית לפי משפט שוורץ (משפט 7.13.6 ומסקנה 7.13.7 באינפי 2). במשפט טיילור (שיעור 6.1), האיבר מסדר שני הוא בדיוק $\frac12 Q_{H_f(a)}(h)=\frac12 h^TH_f(a)h$.
 
 **הגדרה 6.3.3 (סיווג תבנית ריבועית).** תהי $A\in\mathbb{R}^{n\times n}$ סימטרית ותהי $Q_A(h)=h^TAh$. נאמר ש-$Q_A$ (או המטריצה $A$):
 

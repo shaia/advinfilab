@@ -1,26 +1,29 @@
-- id: v-5-1-frenkel
-  youtubeId: EozXSDqBmMQ
-  title: חדוא 2 - שיעור 2 - חלק 1 - גבול של פונקציה של מספר משתנים
-  channel: Gady Frenkel
+# Videos of lesson 5.1 (recap of Infi 2's differential calculus in R^n; operator norm against Frobenius norm). Both ids
+# verified by oEmbed (200) on 2026-12-10; titles, durations and descriptions read from the watch pages the same day.
+# Both have only automatic captions.
+- id: v-5-1-yovel
+  youtubeId: 3cRXVCG4CM0
+  title: 'דיפרנציאביליות וחישוב דיפרנציאל: תרגול אינפי גאומטרי 1, אוניברסיטת בן-גוריון בנגב'
+  channel: Racheli Yovel
   lang: he
   captions: []
   start: 0
-  minutes: 55
+  minutes: 16
   why: >-
-    לפי תיאור הסרטון: הגדרת הגבול בשני משתנים, דוגמה פורמלית באפסילון ודלתא, הוכחה שגבול אינו קיים בהליכה על
-    עקומים שונים, כללי הגבולות (סכום, מכפלה, מנה והרכבה), כלל הסנדוויץ' ושימוש בקואורדינטות קוטביות. זה המסלול של
-    הגדרה 5.1.3, טענה 5.1.5, מסקנה 5.1.7 וטענה 5.1.9; שימו לב אם החסם בקוטביות שנבנה בהרצאה אינו תלוי בזווית.
-  verified: '2026-11-17'
-- id: v-5-1-bprp-polar
-  youtubeId: 8ek_v0zikP0
-  title: Be careful when using polar coordinates (limit of a multivariable function)
-  channel: bprp calculus basics
+    לפי תיאור הסרטון (תרגול בסדרה שמלווה קורס בחשבון אינפיניטסימלי): תזכורת להגדרת הדיפרנציאביליות ולאופן שבו היא
+    מכלילה את הגדרת הנגזרת, וחישוב דיפרנציאל של פונקציה סקלרית ושל פונקציה וקטורית. זו החזרה של הסעיף "דיפרנציאביליות"
+    בשיעור: השוו את הדיפרנציאל שמחושב שם למטריצת יעקובי (משפט 7.7.1 באינפי 2).
+  verified: '2026-12-10'
+- id: v-5-1-brunton-frobenius
+  youtubeId: Gt56YxMBlVA
+  title: The Frobenius Norm for Matrices
+  channel: Steve Brunton
   lang: en
-  captions: [en]
+  captions: []
   start: 0
-  minutes: 10
+  minutes: 2
   why: >-
-    לפי פרקי הסרטון: הגבול של $\frac{3x^2y}{x^2+y^2}$ בראשית בקואורדינטות קוטביות, ואחריו $\frac{3x^2y}{x^4+y^2}$,
-    שבו אותו מעבר לקוטביות מטעה, והוכחה שהגבול שלה אינו קיים. זו מלכודת הקוטביות של טענה 5.1.10, עם הפונקציה של טענה
-    5.1.8(ב) כפול 3.
-  verified: '2026-11-17'
+    לפי תיאור הסרטון: נורמת פרובניוס של מטריצה, והקשר שלה לפירוק לערכים סינגולריים. הערכים הסינגולריים של $A$ הם
+    השורשים של הערכים העצמיים של $A^TA$, ולכן זה הקשר שבהוכחה של טענה 5.1.3: ריבוע נורמת פרובניוס הוא סכום כל
+    הערכים העצמיים, וריבוע נורמת האופרטור הוא הגדול שבהם.
+  verified: '2026-12-10'

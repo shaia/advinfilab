@@ -1,6 +1,6 @@
 /**
  * src/math/meanvalue.ts, filed by accuracy category. Each test is named after the claim it checks.
- * The closed forms are the ones lesson 5.6 states; the root finder and the grid minimum are probes, checked against
+ * The closed forms are the ones the old lesson 5.6 stated (now infi2lab's 7.12, and lesson 5.3 here); the root finder and the grid minimum are probes, checked against
  * them. The theorems themselves are proved in the lesson.
  */
 
@@ -27,7 +27,7 @@ import type { Vec2 } from '~/math/vec';
 const diff = (g: (t: number) => number, t: number, h = 1e-5) => (g(t + h) - g(t - h)) / (2 * h);
 
 describe('exact identities: the closed forms the lesson quotes', () => {
-  it('x³ − y² on the segment from (0,0) to (1,1): φ(t) = t³ − t², and the only mean value point is τ = 2/3 (משפט 5.6.2)', () => {
+  it('x³ − y² on the segment from (0,0) to (1,1): φ(t) = t³ − t², and the only mean value point is τ = 2/3 (משפט 7.12.3 באינפי 2)', () => {
     const a: Vec2 = [0, 0];
     const b: Vec2 = [1, 1];
     for (const t of [0, 0.3, 0.5, 1]) expect(Math.abs(phi(REAL.cubic, a, b, t) - (t ** 3 - t ** 2))).toBeLessThan(1e-15);
@@ -66,7 +66,7 @@ describe('exact identities: the closed forms the lesson quotes', () => {
     expect(mvtPoints(REAL.wave, [0, -1.5], [0, 1.5]).all).toBe(true);
   });
 
-  it('the circle: γ(t1) − γ(t0) = 2 sin(Δ/2)·γ′(m), the direction of the velocity at the midpoint, shorter than Δ for every Δ > 0, also Δ > 2π (טענה 5.6.3)', () => {
+  it('the circle: γ(t1) − γ(t0) = 2 sin(Δ/2)·γ′(m), the direction of the velocity at the midpoint, shorter than Δ for every Δ > 0, also Δ > 2π (טענה 7.12.5 באינפי 2)', () => {
     for (const [t0, t1] of [
       [0, Math.PI],
       [0.3, 1.1],
@@ -147,7 +147,7 @@ describe('analytic limits: the mean value inequality and its sharpness', () => {
     expect(ratio(CURVES.circle, 0.2, 0.2 + 0.495)).toBeLessThan(0.99);
   });
 
-  it('the mean value inequality ‖γ(t1) − γ(t0)‖ ≤ (t1 − t0)·sup‖γ′‖ holds for every preset on a grid of intervals (משפט 5.6.4(א))', () => {
+  it('the mean value inequality ‖γ(t1) − γ(t0)‖ ≤ (t1 − t0)·sup‖γ′‖ holds for every preset on a grid of intervals (משפט 5.3.1(א))', () => {
     for (const C of Object.values(CURVES)) {
       const [lo, hi] = C.domain;
       for (let i = 0; i <= 12; i++)

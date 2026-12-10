@@ -6,17 +6,17 @@
  *                  quad   f = x² − xy + 2y²      ∇f = (2x − y, −x + 4y)        (a quadratic: the midpoint works)
  *                  wave   f = sin(2x)·cos(y)     ∇f = (2cos(2x)cos(y), −sin(2x)sin(y))
  *                and a segment [a, b] = {a + t(b − a) : t ∈ [0, 1]} of ℝ². Along it
- *                  φ(t) = f(a + t(b − a)),   φ′(t) = ∇f(a + t(b − a))·(b − a)      (למה 5.4.7, a chain rule step)
- *                and the mean value points are the τ ∈ (0, 1) with φ′(τ) = φ(1) − φ(0) (משפט 5.6.2).
+ *                  φ(t) = f(a + t(b − a)),   φ′(t) = ∇f(a + t(b − a))·(b − a)      (למה 7.9.3 באינפי 2, a chain rule step)
+ *                and the mean value points are the τ ∈ (0, 1) with φ′(τ) = φ(1) − φ(0) (משפט 7.12.3 באינפי 2).
  *                (b) a curve γ: [lo, hi] → ℝ² with its velocity, in closed form,
  *                  circle   γ = (cos t, sin t)   on [0, 2π]     ‖γ′‖ = 1
  *                  parabola γ = (t, t²)          on [−1.5, 1.5]  ‖γ′‖ = √(1 + 4t²)
  *                  cusp     γ = (t², t³)         on [−1.5, 1.5]  ‖γ′‖ = |t|·√(4 + 9t²)
  *                and an interval [t0, t1]. The chord is γ(t1) − γ(t0), and a common mean value point would be a
- *                c ∈ (t0, t1) with (t1 − t0)γ′(c) = γ(t1) − γ(t0) (טענה 5.6.3: usually there is none). For each
+ *                c ∈ (t0, t1) with (t1 − t0)γ′(c) = γ(t1) − γ(t0) (טענה 7.12.5 באינפי 2: usually there is none). For each
  *                component i separately, Lagrange gives its own points c_i with (t1 − t0)γ_i′(c_i) = γ_i(t1) − γ_i(t0).
  *                The gap ‖(t1 − t0)γ′(c) − (γ(t1) − γ(t0))‖₂ is 0 exactly at a common point. The mean value inequality
- *                (משפט 5.6.4(א)) says ‖γ(t1) − γ(t0)‖₂ ≤ (t1 − t0)·sup ‖γ′‖₂ over [t0, t1]; the sup is in closed form.
+ *                (משפט 5.3.1(א)) says ‖γ(t1) − γ(t0)‖₂ ≤ (t1 − t0)·sup ‖γ′‖₂ over [t0, t1]; the sup is in closed form.
  * Closed forms the lesson quotes:
  *                  x³ − y² on [(0,0), (1,1)]: φ(t) = t³ − t², the only τ is 2/3;
  *                  a quadratic: φ is a polynomial of degree ≤ 2, so τ = 1/2 on every segment (φ affine: every τ);
@@ -31,7 +31,7 @@
  * Ignored:       IEEE rounding (relative 1e-12).
  * Valid when:    a ≠ b, t0 < t1, inside the drawn windows.
  *
- * Drives the figure of lesson 5.6 (MeanValue). A numerical probe never proves: the theorems are proved in the lesson,
+ * Drives the figure MeanValue: lesson 5.3 uses its vector mode; the real mode served the old lesson 5.6 (now infi2lab's 7.12). A numerical probe never proves: the theorems are proved in the lesson,
  * and tests/math/meanvalue.test.ts checks the closed forms the lesson states.
  */
 

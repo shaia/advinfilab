@@ -1,549 +1,497 @@
-# Chapter 5 review — differentiability in several variables (lessons 5.1–5.7), easy to hard.
-# Every lesson is touched; most questions combine two or more lessons, some reach back to chapters 0–3.
-# Each hint names the lesson to go back to.
+# Chapter 5 review — the differential in normed spaces (lessons 5.1–5.3), easy to hard.
+# Every lesson is touched; most questions combine two lessons or reach back to chapters 1–3 (1.7, 1.8, 3.5).
+# Each hint names the lesson, and the section, to go back to.
 chapter: 5
 questions:
   - id: Q-5-review-01
-    type: multi
-    objectives: [OBJ-5.1-2, OBJ-1.6-1]
-    qualitative: true
-    level: basic
-    prompt: >-
-      $f$ מוגדרת ב-$\mathbb{R}^2\setminus\{(0,0)\}$. אילו מהטיעונים הבאים **מוכיחים** ש-$\lim_{(x,y)\to(0,0)}f(x,y)$
-      אינו קיים (כגבול סופי)? סמנו את כולם.
-    choices:
-      - text: '$f(t,t)\to1$ ו-$f(t,0)\to0$ כש-$t\to0$'
-        correct: true
-        feedback: >-
-          נכון. אילו הגבול $L$ היה קיים, לפי אפיון הגבול בסדרות (טענה 5.1.4(ב)) $f(p_n)\to L$ לכל סדרה $p_n\to0$ עם
-          $p_n\ne0$, ובפרט לאורך שתי המסילות: $L=1$ וגם $L=0$.
-      - text: 'יש סדרה $p_n\to(0,0)$ עם $|f(p_n)|\to\infty$'
-        correct: true
-        feedback: >-
-          נכון. גבול סופי $L$ היה נותן $f(p_n)\to L$, ובפרט סדרה חסומה.
-      - text: 'המכנה בנוסחה של $f$ מתאפס בראשית'
-        feedback: >-
-          זה לא מוכיח דבר: $\frac{x^2y^2}{x^2+y^2}$ שואפת ל-0 בראשית למרות המכנה.
-        misconception: MC-c5-zero-denominator
-      - text: 'הגבול לאורך $y=x$ הוא 1, ואם מרחיבים את $f$ לראשית, $f(0,0)=0$'
-        feedback: >-
-          זה מראה שההרחבה אינה **רציפה** בראשית, אם הגבול קיים בכלל. ייתכן שהגבול קיים ושווה 1, והערך בנקודה פשוט שונה.
-        misconception: MC-c5-limit-vs-value
-    hints:
-      - 'חזרו לשיעור 5.1: איך מסילות וסדרות שוללות גבול (טענה 5.1.4(ב), מסקנה 5.1.7), ולשיעור 1.6: אפיון הרציפות בעזרת סדרות.'
-
-  - id: Q-5-review-02
     type: numeric
-    objectives: [OBJ-5.2-1, OBJ-5.4-2]
+    objectives: [OBJ-5.1-1]
     level: basic
     prompt: >-
-      $f(x,y,z)=xyz$. חשבו את הנגזרת הכיוונית של $f$ בנקודה $(1,2,3)$ בכיוון הווקטור $(2,-1,2)$.
-    answer: 4.3333333
+      תהי $f(x,y)=e^{xy}$ ו-$\gamma(t)=(t,t^2)$. חשבו בעזרת כלל השרשרת את $(f\circ\gamma)'(1)$. (כתבו מספר עשרוני
+      עם שלוש ספרות אחרי הנקודה לפחות.)
+    answer: 8.154845
     tolerance: 0.001
     correctFeedback: >-
-      נכון, $\frac{13}{3}$. וקטור היחידה הוא $v=\frac13(2,-1,2)$ (אורך $(2,-1,2)$ הוא 3), $\nabla f=(yz,xz,xy)=(6,3,2)$,
-      ו-$D_vf=\frac{12-3+4}{3}=\frac{13}{3}$. $f$ פולינום ולכן גזירה ברציפות, כך ש-$D_vf=\nabla f\cdot v$.
+      נכון, $3e\approx8.1548$. $f$ גזירה ברציפות ולכן דיפרנציאבילית (מסקנה 7.8.3 באינפי 2). $\gamma(1)=(1,1)$,
+      $\gamma'(1)=(1,2)$ ו-$\nabla f=(ye^{xy},\ xe^{xy})$, ולכן לפי למה 7.9.3 באינפי 2
+      $(f\circ\gamma)'(1)=\nabla f(1,1)\cdot(1,2)=e+2e=3e$. בדיקה ישירה: $f(\gamma(t))=e^{t^3}$, שנגזרתה $3t^2e^{t^3}$,
+      וב-$t=1$ זה $3e$.
     wrongFeedback: >-
-      נרמלו את הכיוון, חשבו את הגרדיאנט בנקודה, והכפילו סקלרית.
+      קודם הנקודה $\gamma(1)$, אחר כך הגרדיאנט של $f$ **בנקודה הזו**, ואז המכפלה הסקלרית עם $\gamma'(1)$.
     commonWrong:
-      - value: 13
+      - value: 29.556224
         feedback: >-
-          זה $\nabla f\cdot(2,-1,2)$ בלי נרמול: הווקטור באורך 3, ולכן התוצאה גדולה פי 3.
-        misconception: MC-c5-nonunit-direction
-      - value: 11
+          זה $4e^2$: חישבתם את $\nabla f$ בנקודה $(1,2)=\gamma'(1)$ במקום ב-$\gamma(1)=(1,1)$. את $f$ גוזרים בנקודה שאליה
+          המסילה מגיעה.
+        misconception: MC-c5-chain-wrong-point
+      - value: 2.718282
         feedback: >-
-          $11=6+3+2$ הוא $\nabla f\cdot(1,1,1)$: הכיוון הנתון לא נכנס לחישוב.
-        misconception: MC-c5-nonunit-direction
+          זה רק $\partial_xf(1,1)\cdot1$. שכחתם את הרכיב השני של $\gamma'(1)$, שתורם $2\,\partial_yf(1,1)=2e$.
     hints:
-      - 'חזרו לשיעור 5.2: נגזרת כיוונית בכיוון וקטור יחידה, ולשיעור 5.4: הנוסחה עם הגרדיאנט.'
+      - 'חזרו לשיעור 5.1: החזרה על כלל השרשרת (שיעורים 7.10–7.11 באינפי 2), ולשיעור 5.2: כלל השרשרת, באיזו נקודה גוזרים.'
+
+  - id: Q-5-review-02
+    type: mc
+    objectives: [OBJ-5.1-3]
+    level: basic
+    prompt: >-
+      $f:\mathbb{R}^3\to\mathbb{R}$ דיפרנציאבילית ב-$a$ עם $\nabla f(a)=(1,-2,2)$. בין הווקטורים $v$ עם
+      $\|v\|_\infty=1$, באיזה $v$ הנגזרת לאורך $v$, כלומר $\nabla f(a)\cdot v$, הגדולה ביותר, ומה ערכה?
+    choices:
+      - text: '$v=(1,-1,1)$, וקטור הסימנים של $\nabla f(a)$, והערך $5$'
+        correct: true
+        feedback: >-
+          נכון. לפי טענה 5.1.4(א), המקסימום על $\|v\|_\infty=1$ הוא $\|\nabla f(a)\|_1=1+2+2=5$, והוא מתקבל בווקטור
+          הסימנים: $1\cdot1+(-2)(-1)+2\cdot1=5$.
+      - text: '$v=\big(\tfrac12,-1,1\big)$, כיוון הגרדיאנט מנורמל כך ש-$\|v\|_\infty=1$, והערך $\tfrac92$'
+        feedback: >-
+          $\frac12+2+2=\frac92<5$. כיוון הגרדיאנט הוא התלול ביותר רק בין וקטורי היחידה האוקלידיים (משפט 7.9.2 באינפי 2,
+          דרך קושי-שוורץ). בקובייה של $\|\cdot\|_\infty$ הפינה $(1,-1,1)$ מגיעה רחוק יותר.
+        misconception: MC-c5-gradient-any-norm
+      - text: '$v=(0,-1,0)$ (או $v=(0,0,1)$), הציר של הנגזרת החלקית הגדולה, והערך $2$'
+        feedback: >-
+          זה הקצב המרבי כש-$\|v\|_1=1$ (טענה 5.1.4(ב)), כשמותר לזוז רק בציר אחד. כש-$\|v\|_\infty=1$ מותר לזוז בכל
+          הצירים בבת אחת.
+        misconception: MC-c5-steepest-rate
+      - text: '$v=\tfrac13(1,-2,2)$, והערך $3=\|\nabla f(a)\|_2$'
+        feedback: >-
+          כאן $\|v\|_\infty=\frac23$, לא $1$: זה וקטור יחידה אוקלידי, ו-$3$ הוא התשובה בנורמה האוקלידית. על
+          $\|v\|_\infty=1$ מותרים וקטורים ארוכים יותר.
+        misconception: MC-c5-gradient-any-norm
+    hints:
+      - 'חזרו לשיעור 5.1: כיוון העלייה המהירה ביותר בנורמות אחרות (טענה 5.1.4).'
 
   - id: Q-5-review-03
-    type: twotier
-    objectives: [OBJ-5.3-2, OBJ-5.2-2]
+    type: mc
+    objectives: [OBJ-5.2-1, OBJ-1.8-1]
     qualitative: true
     level: basic
     prompt: >-
-      ל-$f:\mathbb{R}^2\to\mathbb{R}$ שתי הנגזרות החלקיות קיימות ב-$a$, אבל $f$ אינה רציפה ב-$a$. האם $f$ יכולה להיות
-      דיפרנציאבילית ב-$a$?
+      בהגדרה 5.2.1 של דיפרנציאביליות בין מרחבים נורמיים יש דרישה שמתקיימת מעצמה כש-$V=\mathbb{R}^n$
+      ו-$W=\mathbb{R}^m$, ולכן היא אינה מופיעה בהגדרה 7.6.1 באינפי 2. איזו?
     choices:
-      - text: 'לא'
-        correct: true
-        feedback: 'נכון. כל פונקציה דיפרנציאבילית בנקודה רציפה בה.'
-      - text: 'כן, כי הנגזרות החלקיות קיימות'
-        feedback: >-
-          נגזרות חלקיות אינן מבטיחות דיפרנציאביליות. ודיפרנציאביליות גוררת רציפות, ולכן פונקציה לא רציפה אינה
-          דיפרנציאבילית.
-        misconception: MC-c5-partials-imply-differentiable
-    reasons:
-      - text: 'דיפרנציאבילית ב-$a$ גורר $\|f(a+h)-f(a)\|\le\|Df(a)\|_{\mathrm{op}}\|h\|+\|r(h)\|\to0$, כלומר רציפות'
+      - text: 'ש-$T$ תהיה **חסומה**: כל העתקה לינארית מ-$\mathbb{R}^n$ ל-$\mathbb{R}^m$ חסומה'
         correct: true
         feedback: >-
-          בדיוק: זו הקונטרפוזיציה של "דיפרנציאבילית גורר רציפה". דוגמה: $\frac{xy}{x^2+y^2}$ (ו-0 בראשית).
-      - text: 'דיפרנציאביליות שקולה לקיום הנגזרות החלקיות, ואלה קיימות'
+          נכון. לפי טענה 1.8.7, במימד סופי כל העתקה לינארית חסומה. על $C[0,1]$ לא: $\operatorname{ev}_0$ אינה חסומה לפי
+          $\|\cdot\|_1$ (טענה 1.8.12(ב)), וטענה 5.2.5(ב) מראה שבלי הדרישה "דיפרנציאבילית גוררת רציפה" נכשל.
+      - text: 'החלוקה ב-$\|h\|$: ב-$\mathbb{R}^n$ מספיק ש-$f(a+h)-f(a)-Th\to0$'
         feedback: >-
-          לא שקולה: $\sqrt{|xy|}$ יש לה נגזרות חלקיות בראשית ואינה דיפרנציאבילית שם.
-        misconception: MC-c5-partials-imply-differentiable
-      - text: 'קיום הנגזרות החלקיות כבר גורר רציפות, ולכן הנתונים סותרים'
+          גם ב-$\mathbb{R}^n$ החלוקה חיונית. בלעדיה כל פונקציה רציפה ב-$a$ מקיימת את התנאי עם כל $T$, למשל $\|x\|_2$
+          בראשית עם $T=0$, והיא אינה דיפרנציאבילית שם.
+        misconception: MC-c5-remainder-not-divided
+      - text: 'שהתחום $U$ יהיה פתוח: ב-$\mathbb{R}^n$ הדיפרנציאל יחיד על כל קבוצה'
         feedback: >-
-          הנתונים אינם סותרים: ל-$\frac{xy}{x^2+y^2}$ (ו-0 בראשית) יש נגזרות חלקיות בראשית, והיא אינה רציפה שם.
-        misconception: MC-c5-partials-imply-continuity
+          הפתיחות משמשת בהוכחת היחידות (משפט 5.2.2(א)) גם ב-$\mathbb{R}^n$: היא מאפשרת להתקרב ל-$a$ לאורך כל ישר. על
+          הציר $\{(x,0)\}$ במישור, למשל, כל $T$ עם אותו $Te_1$ מקיימת את התנאי.
+        misconception: MC-c5-differential-not-unique
+      - text: 'ש-$T$ תהיה לינארית: ב-$\mathbb{R}^n$ אפשר לקחת גם את הקירוב האפיני $h\mapsto f(a)+Th$'
+        feedback: >-
+          גם ב-$\mathbb{R}^n$ הדיפרנציאל הוא העתקה לינארית. הקירוב האפיני $h\mapsto f(a)+Df(a)h$ משתמש בו, אבל אינו
+          הדיפרנציאל עצמו.
+        misconception: MC-c5-differential-is-value
     hints:
-      - 'חזרו לשיעור 5.3: דיפרנציאבילית גורר רציפה, ולשיעור 5.2: נגזרות חלקיות בלי רציפות.'
+      - 'חזרו לשיעור 5.2: ההגדרה, והפסקה "מה חדש לעומת $\mathbb{R}^n$", ולשיעור 1.8: טענה 1.8.7.'
 
   - id: Q-5-review-04
     type: mc
-    objectives: [OBJ-5.4-3, OBJ-5.1-1]
-    qualitative: true
+    objectives: [OBJ-5.3-1, OBJ-5.1-3]
     level: basic
     prompt: >-
-      הגרף של $f:\mathbb{R}^2\to\mathbb{R}$ הוא קבוצת הגובה $F=0$ של $F(x,y,z)=f(x,y)-z$. איזה וקטור ניצב לגרף בנקודה
-      $(a,f(a))$, כש-$f$ גזירה ברציפות?
+      $f(x,y)=(2x,\ 3y)$ על $\mathbb{R}^2$. איזה קבוע נותן משפט 5.3.1(א), $\|f(p)-f(q)\|_2\le M\|p-q\|_2$ עם
+      $M=\sup\|Df\|_{\mathrm{op}}$?
     choices:
-      - text: '$\left(\frac{\partial f}{\partial x}(a),\ \frac{\partial f}{\partial y}(a),\ -1\right)$'
+      - text: '$M=3$, והוא הטוב ביותר: על ציר ה-$y$ המרחקים גדלים בדיוק פי 3'
         correct: true
         feedback: >-
-          נכון: זה $\nabla F(a,f(a))$, והרכיב $-1$ מבטיח שהוא אינו אפס. המישור המשיק שהוא נותן הוא
-          $z=f(a)+\nabla f(a)\cdot(x-a)$, אותה נוסחה כמו לגרף.
-      - text: '$\left(\frac{\partial f}{\partial x}(a),\ \frac{\partial f}{\partial y}(a)\right)$'
+          נכון. $J_f=\begin{pmatrix}2&0\\0&3\end{pmatrix}$ בכל נקודה, ולפי מסקנה 1.8.10א נורמת האופרטור שלה $3$. עם
+          $p=(0,1)$ ו-$q=0$: $\|f(p)-f(q)\|_2=3=3\|p-q\|_2$.
+      - text: '$M=\sqrt{13}$'
         feedback: >-
-          זה $\nabla f(a)\in\mathbb{R}^2$, הניצב לקו הגובה של $f$ **בתחום**. הגרף יושב ב-$\mathbb{R}^3$, והנורמל שלו
-          צריך שלושה רכיבים.
-        misconception: MC-c5-graph-vs-level
-      - text: '$\left(1,\ 0,\ \frac{\partial f}{\partial x}(a)\right)$'
+          $\sqrt{4+9}$ היא נורמת פרובניוס, הקבוע של משפט 7.12.6(ג) באינפי 2. החסם נכון אבל חלש: לפי טענה 5.1.3 היא
+          גדולה ממש מנורמת האופרטור, כי הדרגה של $J_f$ היא 2.
+        misconception: MC-c5-frobenius-is-operator
+      - text: '$M=5$, סכום החסמים של שני הרכיבים'
         feedback: >-
-          זה וקטור **משיק** לגרף: הכיוון של העקום $t\mapsto(a_1+t,a_2,f(a_1+t,a_2))$. הנורמל ניצב לו.
-        misconception: MC-c5-gradient-tangent
-      - text: '$\left(\frac{\partial f}{\partial x}(a),\ \frac{\partial f}{\partial y}(a),\ f(a)\right)$'
+          $2$ ו-$3$ חוסמים כל רכיב לחוד, אבל אין וקטור שנמתח פי 2 בכיוון אחד ופי 3 בכיוון אחר בבת אחת. נורמת האופרטור
+          היא המתיחה הגדולה, $3$.
+        misconception: MC-c5-mvi-wrong-bound
+      - text: '$M=2$, המתיחה הקטנה, שמתקבלת על ציר ה-$x$'
         feedback: >-
-          הערך $f(a)$ קובע איפה המישור עובר, לא את הכיוון שלו. הרכיב השלישי של $\nabla F$ הוא $\frac{\partial F}{\partial z}=-1$.
-        misconception: MC-c5-differential-is-value
+          החסם צריך לחול על **כל** הזוגות, ולכן לוקחים את המתיחה הגדולה: עם $p=(0,1)$ ו-$q=0$,
+          $\|f(p)-f(q)\|_2=3>2$.
+        misconception: MC-c5-mvi-wrong-bound
     hints:
-      - 'חזרו לשיעור 5.4: המישור המשיק לגרף ולמשטח גובה, ולשיעור 5.1: גרף לעומת קבוצות גובה.'
+      - 'חזרו לשיעור 5.3: אי-שוויון הערך הממוצע עם נורמת האופרטור (משפט 5.3.1), ולשיעור 5.1: נורמת האופרטור מול נורמת פרובניוס.'
 
   - id: Q-5-review-05
-    type: mc
-    objectives: [OBJ-5.3-3, OBJ-5.4-1]
+    type: twotier
+    objectives: [OBJ-5.1-2, OBJ-5.2-2]
+    qualitative: true
     level: mid
     prompt: >-
-      עבור $\alpha>0$ תהי $f_\alpha(x)=\|x\|_2^{\alpha}$ על $\mathbb{R}^n$. לאילו $\alpha$ הפונקציה $f_\alpha$ דיפרנציאבילית
-      בראשית?
+      לפי טענה 5.1.1, ב-$\mathbb{R}^n$ רציפות אינה תלויה בבחירת הנורמה. נכון או לא נכון: גם על $C[0,1]$, כל פונקציונל
+      $F:C[0,1]\to\mathbb{R}$ שרציף לפי $\|\cdot\|_\infty$ רציף גם לפי $\|u\|_1=\int_0^1|u|$.
     choices:
-      - text: 'בדיוק ל-$\alpha>1$'
+      - text: 'לא נכון'
         correct: true
         feedback: >-
-          נכון. ל-$\alpha>1$: $\frac{|f_\alpha(h)-0|}{\|h\|_2}=\|h\|_2^{\alpha-1}\to0$, ולכן $Df_\alpha(0)=0$. ל-$\alpha\le1$
-          המנה $\frac{|t|^\alpha}{t}$ בכיוון $e_1$ אינה מתכנסת (בגבול $\pm1$ כש-$\alpha=1$, ומתפוצצת כש-$\alpha<1$), ואין
-          אפילו נגזרות חלקיות.
-      - text: 'בדיוק ל-$\alpha\ge1$'
+          נכון. על $C[0,1]$ שתי הנורמות אינן שקולות (טענה 1.2.21(ב)), וההוכחה של טענה 5.1.1 נשענת כולה על שקילות.
+      - text: 'נכון'
         feedback: >-
-          ב-$\alpha=1$ זו הנורמה עצמה, רציפה אבל עם המנה $\frac{|t|}{t}$ בכל כיוון: אין נגזרות חלקיות בראשית.
-        misconception: MC-c5-continuity-gives-derivative
-      - text: 'בדיוק ל-$\alpha\ge2$, כי ל-$1<\alpha<2$ הנוסחה $\nabla f_\alpha=\alpha\|x\|_2^{\alpha-2}x$ אינה מוגדרת בראשית'
+          במימד אינסופי אין שקילות נורמות. $\Phi(u)=\int_0^1u^2$ דיפרנציאבילית, ולכן רציפה, לפי $\|\cdot\|_\infty$
+          (טענה 5.2.4), ואינה רציפה באף נקודה לפי $\|\cdot\|_1$ (טענה 5.2.4א).
+        misconception: MC-c5-equivalence-infinite-dim
+    reasons:
+      - text: 'הקוצים $h_n=n\max(0,1-n^2x)$ מקיימים $\|h_n\|_1=\frac1{2n}\to0$ ו-$\int_0^1h_n^2=\frac13$, ולכן $\Phi(h_n)\not\to\Phi(0)$ עבור $\Phi(u)=\int_0^1u^2$'
+        correct: true
         feedback: >-
-          בנקודה המיוחדת מחשבים מההגדרה, לא מהנוסחה. ל-$1<\alpha<2$ השארית $\|h\|_2^{\alpha}$ היא $o(\|h\|_2)$. ואפילו
-          יותר: $\|\nabla f_\alpha(x)\|_2=\alpha\|x\|_2^{\alpha-1}\to0$, כך ש-$f_\alpha$ גזירה ברציפות.
-        misconception: MC-c5-formula-at-point
-      - text: 'לאף $\alpha$ שאינו מספר זוגי, כי אז $f_\alpha$ אינה פולינום'
+          בדיוק (טענה 5.2.4א). קוץ צר וגבוה קטן בנורמה 1, ו-$\int h^2$ מעניש את הגובה בריבוע. לפי משפט 1.6.3, סדרה אחת
+          כזו מספיקה כדי לשלול רציפות ב-$0$.
+      - text: 'כי $\|u\|_1\le\|u\|_\infty$, ולכן סדרה שמתכנסת לפי $\|\cdot\|_1$ מתכנסת גם לפי $\|\cdot\|_\infty$'
         feedback: >-
-          פולינומים הם רק דוגמה; ההגדרה בודקת אם השארית $o(\|h\|)$. ל-$\alpha=\frac32$ השארית $\|h\|^{3/2}$, וזה
-          $o(\|h\|)$.
-        misconception: MC-c5-formula-at-point
+          האי-שוויון נותן את הכיוון ההפוך: התכנסות לפי $\|\cdot\|_\infty$ גוררת התכנסות לפי $\|\cdot\|_1$. לכן רציפות
+          לפי $\|\cdot\|_1$ גוררת רציפות לפי $\|\cdot\|_\infty$, ולא להפך.
+        misconception: MC-c5-equivalence-infinite-dim
+      - text: 'ההוכחה של טענה 5.1.1 משתמשת רק בתכונות של נורמה, ולכן היא עובדת בכל מרחב נורמי'
+        feedback: >-
+          היא משתמשת בקבועים $c\|x\|_2\le N(x)\le C\|x\|_2$ של משפט 3.5.5, שקיימים רק במימד סופי. על $C[0,1]$ אין
+          $c>0$ עם $c\|u\|_\infty\le\|u\|_1$ (טענה 1.7.7).
+        misconception: MC-c5-equivalence-infinite-dim
+      - text: 'גם ב-$\mathbb{R}^n$ רציפות תלויה בנורמה, ולכן ודאי על $C[0,1]$'
+        feedback: >-
+          ב-$\mathbb{R}^n$ היא אינה תלויה בנורמה (טענה 5.1.1). מה שנשבר על $C[0,1]$ הוא שקילות הנורמות, לא הטענה
+          במימד סופי.
+        misconception: MC-c5-norm-dependent
     hints:
-      - 'חזרו לשיעור 5.3: דיפרנציאביליות מההגדרה (המועמד 0, והשארית $\|h\|^\alpha$), ולשיעור 5.4: גזירות ברציפות.'
+      - 'חזרו לשיעור 5.1: מה לא תלוי בנורמה (טענה 5.1.1 ושלושת מרחבי המבחן), ולשיעור 5.2: הנורמה משנה (טענה 5.2.4א).'
 
   - id: Q-5-review-06
     type: numeric
-    objectives: [OBJ-5.5-2, OBJ-5.4-2]
+    objectives: [OBJ-5.2-2]
     level: mid
     prompt: >-
-      הטמפרטורה במישור היא $T(x,y)=x^2-xy+y$, וחלקיק נע במסילה $\gamma(t)=(t^2,t^3)$. מהו קצב השינוי של הטמפרטורה
-      שהחלקיק מרגיש ברגע $t=2$, כלומר $\frac{d}{dt}T(\gamma(t))$ ב-$t=2$?
-    answer: -36
+      על $(C[0,1],\|\cdot\|_\infty)$ יהי $F(u)=\int_0^1x\,u(x)^2\,dx$. כמו בטענה 5.2.4(א), $F$ דיפרנציאבילית בכל $u$.
+      חשבו את $DF(u)h$ עבור $u(x)=1+x$ ו-$h(x)=x$. (תשובה מדויקת: אפשר לכתוב שבר.)
+    answer: 1.1666667
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $\gamma(2)=(4,8)$, $\nabla T=(2x-y,\ -x+1)$ ולכן $\nabla T(4,8)=(0,-3)$; $\gamma'(2)=(4,12)$; והקצב
-      $\nabla T(\gamma(2))\cdot\gamma'(2)=-36$. בדיקה: $T(\gamma(t))=t^4-t^5+t^3$, ונגזרתה ב-2 היא $32-80+12=-36$.
+      נכון, $\frac76$. לפי טענה 5.2.3, $DF(u)h$ הוא הגבול של
+      $\frac{F(u+th)-F(u)}t=2\int_0^1x\,u\,h+t\int_0^1x\,h^2$, כלומר $DF(u)h=2\int_0^1x\,u(x)h(x)\,dx$. כאן
+      $2\int_0^1x(1+x)x\,dx=2\big(\frac13+\frac14\big)=\frac76$. (השארית $\int_0^1x\,h^2$ חסומה
+      ב-$\frac12\|h\|_\infty^2$, כמו בשלב 3 של טענה 5.2.4.)
     wrongFeedback: >-
-      כלל השרשרת לאורך מסילה: הגרדיאנט בנקודה $\gamma(2)$ כפול וקטור המהירות $\gamma'(2)$.
+      פתחו את $F(u+th)$ לפי חזקות של $t$ ומצאו את המקדם של $t$. אל תשכחו את המשקל $x$ שבתוך האינטגרל.
     commonWrong:
-      - value: -24
+      - value: 1.6666667
         feedback: >-
-          זה $\nabla T(4,8)\cdot\gamma(2)=(0,-3)\cdot(4,8)$: כפלתם במיקום במקום במהירות.
-        misconception: MC-c5-curve-position
-      - value: 0
+          זה $2\int_0^1(1+x)x\,dx=\frac53$: השמטתם את המשקל $x$, כלומר חישבתם את $D\Phi(u)h$ של $\Phi(u)=\int_0^1u^2$.
+      - value: 0.25
         feedback: >-
-          0 מתקבל אם חושבים ש-$\gamma'(1)$ ניצב לגרדיאנט, כלומר שהחלקיק נע לאורך קו גובה. כאן הוא אינו נע לאורך קו
-          גובה: $T(\gamma(t))$ אינה קבועה.
-        misconception: MC-c5-gradient-tangent
+          $\frac14=\int_0^1x\cdot x^2\,dx$ הוא המקדם של $t^2$ ב-$F(u+th)$, החלק של השארית. הנגזרת היא המקדם של $t$.
+        misconception: MC-c5-value-vs-derivative
+      - value: 0.5833333
+        feedback: >-
+          $\frac7{12}$ הוא חצי מהתשובה: שכחתם את הגורם 2 שבפיתוח $(u+th)^2=u^2+2t\,uh+t^2h^2$.
     hints:
-      - 'חזרו לשיעור 5.5: נגזרת לאורך מסילה, ולשיעור 5.4: הגרדיאנט.'
+      - 'חזרו לשיעור 5.2: פונקציונלים על $C[0,1]$ (טענה 5.2.4) ונגזרת לאורך וקטור (טענה 5.2.3).'
 
   - id: Q-5-review-07
     type: twotier
-    objectives: [OBJ-5.6-3, OBJ-1.6-3]
+    objectives: [OBJ-5.2-1, OBJ-5.2-3, OBJ-1.8-3]
     qualitative: true
     level: mid
     prompt: >-
-      $F:\mathbb{R}^n\to\mathbb{R}^m$ דיפרנציאבילית ו-$\|DF(x)\|_{\mathrm{op}}\le L$ לכל $x$ (נורמות אוקלידיות). נכון או
-      לא נכון: $F$ ליפשיצית עם קבוע $L$, ולכן רציפה במידה שווה על $\mathbb{R}^n$.
+      יהיו $X,V,W$ מרחבים נורמיים, $U\subseteq X$ פתוחה, $f:U\to V$ דיפרנציאבילית ב-$a$, ו-$T:V\to W$ העתקה
+      **לינארית** (לא נתון שהיא חסומה). נכון או לא נכון: $T\circ f$ דיפרנציאבילית ב-$a$, ו-$D(T\circ f)(a)=T\circ Df(a)$.
     choices:
-      - text: 'נכון'
-        correct: true
-        feedback: 'נכון. $\mathbb{R}^n$ קמורה, כך שכל קטע $[x,y]$ בתחום, ואי-שוויון הערך הממוצע חל על כל זוג נקודות.'
       - text: 'לא נכון'
-        feedback: >-
-          זה נכון: אי-שוויון הערך הממוצע נותן $\|F(x)-F(y)\|_2\le L\|x-y\|_2$, וליפשיצית גורר רציפה במידה שווה עם
-          $\delta=\frac{\varepsilon}{L}$ (שיעור 1.6).
-        misconception: MC-c5-mvi-wrong-bound
-    reasons:
-      - text: 'אי-שוויון הערך הממוצע על הקטע $[x,y]\subseteq\mathbb{R}^n$ נותן $\|F(x)-F(y)\|_2\le L\|x-y\|_2$'
         correct: true
         feedback: >-
-          בדיוק. ומליפשיציות לרציפות במידה שווה: בהינתן $\varepsilon$, $\delta=\frac{\varepsilon}{L}$ מתאים לכל הנקודות יחד.
-      - text: 'לפי משפט הערך הממוצע יש $c$ עם $F(x)-F(y)=DF(c)(x-y)$, ומזה החסם'
+          נכון. כלל השרשרת (משפט 5.2.6) דורש ש-$T$ תהיה דיפרנציאבילית ב-$f(a)$, ולפי הגדרה 5.2.1 זה כולל את החסימות.
+          כש-$T$ חסומה הטענה נכונה: $DT=T$ בכל נקודה (דוגמה 1 בשיעור 5.2), וכלל השרשרת.
+      - text: 'נכון'
         feedback: >-
-          ל-$m\ge2$ אין שוויון כזה ($\gamma(t)=(\cos t,\sin t)$). המסקנה נכונה, אבל דרך **אי-שוויון** הערך הממוצע.
-        misconception: MC-c5-mvt-vector-equality
-      - text: 'חסם על הנגזרת נותן רק רציפות, לא ליפשיציות'
+          העתקה לינארית היא הקירוב של עצמה, עם שארית אפס; אבל אם היא אינה חסומה, היא אינה דיפרנציאבילית לפי הגדרה
+          5.2.1, ואפילו אינה רציפה (משפט 1.8.2).
+        misconception: MC-c5-bounded-automatic
+    reasons:
+      - text: 'עם $X=V=(C[0,1],\|\cdot\|_1)$, $f$ הזהות ו-$T=\operatorname{ev}_0$: $f$ דיפרנציאבילית בכל נקודה, ו-$T\circ f=\operatorname{ev}_0$ אינה דיפרנציאבילית באף נקודה'
+        correct: true
         feedback: >-
-          הוא נותן יותר: חסם $L$ על $\|DF\|_{\mathrm{op}}$ לאורך הקטע הוא בדיוק קבוע הליפשיץ באי-שוויון הערך הממוצע.
-        misconception: MC-c5-mvi-wrong-bound
+          בדיוק. הזהות לינארית וחסומה, ולכן הדיפרנציאל שלה בכל נקודה הוא היא עצמה. $\operatorname{ev}_0$ אינה חסומה
+          לפי $\|\cdot\|_1$ (טענה 1.8.12(ב)), ולפי טענה 5.2.5(ב) היא אינה דיפרנציאבילית באף נקודה.
+      - text: 'נכון: $T$ היא הדיפרנציאל של עצמה בכל נקודה, וכלל השרשרת נותן $D(T\circ f)(a)=T\circ Df(a)$'
+        feedback: >-
+          השארית של $T$ אכן אפס, אבל הגדרה 5.2.1 דורשת גם $T\in\mathcal{L}(V,W)$. בלי חסימות אין דיפרנציאל, ואין
+          כלל שרשרת.
+        misconception: MC-c5-bounded-automatic
+      - text: 'לא נכון, כי כלל השרשרת דורש $\|T\circ Df(a)\|_{\mathrm{op}}=\|T\|_{\mathrm{op}}\|Df(a)\|_{\mathrm{op}}$, ושוויון כזה אינו מובטח'
+        feedback: >-
+          כלל השרשרת אינו צריך שוויון: טענה 1.8.6 נותנת רק אי-שוויון, וזה מספיק. הבעיה כאן היא ש-$T$ אינה חסומה,
+          כלומר אין לה נורמת אופרטור סופית.
+        misconception: MC-c5-chain-norm-equality
+      - text: 'לא נכון, כי בכלל השרשרת גוזרים את $T$ בנקודה $a$ ולא בנקודה $f(a)$, ולכן הנוסחה שגויה'
+        feedback: >-
+          את $T$ גוזרים ב-$f(a)$, הנקודה שאליה $f$ שולחת את $a$. זו אינה הבעיה: $T$ אינה דיפרנציאבילית באף נקודה.
+        misconception: MC-c5-chain-wrong-point
     hints:
-      - 'חזרו לשיעור 5.6: אי-שוויון הערך הממוצע בקבוצה קמורה, ולשיעור 1.6: ליפשיצית גורר רציפה במידה שווה.'
+      - 'חזרו לשיעור 5.2: מה ההגדרה צריכה (טענה 5.2.5(ב)) וכלל השרשרת (משפט 5.2.6), ולשיעור 1.8: העתקה לינארית שאינה חסומה.'
 
   - id: Q-5-review-08
     type: numeric
-    objectives: [OBJ-5.6-2, OBJ-1.8-2]
+    objectives: [OBJ-5.1-3, OBJ-5.3-1]
     level: mid
     prompt: >-
-      $f(x,y)=(x^2-y,\ 3xy)$ על הריבוע $K=[0,1]^2$. מצאו את הקבוע הקטן ביותר $M$ מהצורה
-      $M=\sup_{p\in K}\|Df(p)\|_{\mathrm{op}}$, כשנורמת האופרטור לפי $\|\cdot\|_\infty$ בתחום ובטווח. (אז
-      $\|f(p)-f(q)\|_\infty\le M\|p-q\|_\infty$ לכל $p,q\in K$.)
-    answer: 6
+      $F(x,y)=\big(\tfrac{x+y}2,\ \tfrac y2\big)$ על $\mathbb{R}^2$. מהו הקבוע הקטן ביותר $L$ כך
+      ש-$\|F(p)-F(q)\|_2\le L\|p-q\|_2$ לכל $p,q\in\mathbb{R}^2$? (כתבו מספר עשרוני עם ארבע ספרות אחרי הנקודה.)
+    answer: 0.809017
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $J_f=\begin{pmatrix}2x&-1\\3y&3x\end{pmatrix}$, ונורמת האופרטור לפי $\|\cdot\|_\infty$ היא סכום הערכים
-      המוחלטים הגדול בשורה (שיעור 1.8): $\max(2x+1,\ 3y+3x)$, שהגדול ביותר על $K$ הוא $6$, ב-$(1,1)$. כאן החסם נובע
-      ישירות ממשפט הערך הממוצע על כל רכיב בנפרד:
-      $|f_i(p)-f_i(q)|=|\nabla f_i(c_i)\cdot(p-q)|\le\sum_j|\partial_jf_i(c_i)|\,\|p-q\|_\infty$.
+      נכון, $L=\frac{1+\sqrt5}4\approx0.8090$. $F$ לינארית עם המטריצה $A=\frac12\begin{pmatrix}1&1\\0&1\end{pmatrix}$,
+      ולכן $DF\equiv A$, ולפי מסקנה 5.3.2(א) $L=\|A\|_2$ מתאים. אין קבוע קטן יותר: $F(p)-F(q)=A(p-q)$, וב-$\mathbb{R}^2$
+      הסופרמום בהגדרה של נורמת האופרטור מתקבל. $A^TA=\frac14\begin{pmatrix}1&1\\1&2\end{pmatrix}$, עם הערך העצמי
+      הגדול $\frac{3+\sqrt5}8$, ו-$\sqrt{\frac{3+\sqrt5}8}=\frac{1+\sqrt5}4$ (משפט 1.8.10).
     wrongFeedback: >-
-      בנו את $J_f$, חשבו את סכומי הערכים המוחלטים בכל **שורה**, ומצאו את הסופרמום על הריבוע.
+      $F$ לינארית: קבוע הליפשיץ הטוב ביותר שלה הוא נורמת האופרטור של המטריצה שלה, בנורמה האוקלידית. חשבו את הערך
+      העצמי הגדול של $A^TA$.
     commonWrong:
-      - value: 5
+      - value: 0.8660254
         feedback: >-
-          5 הוא הסופרמום של סכומי **העמודות**, כלומר נורמת האופרטור לפי $\|\cdot\|_1$. ל-$\|\cdot\|_\infty$ סוכמים
-          שורות: כל רכיב של $f$ הוא שורה.
-        misconception: MC-c5-mvi-wrong-bound
-      - value: 9
+          $\frac{\sqrt3}2$ היא נורמת פרובניוס של $A$. החסם נכון (טענה 5.1.3) אבל אינו הקטן ביותר, כי הדרגה של $A$
+          היא 2.
+        misconception: MC-c5-frobenius-is-operator
+      - value: 1
         feedback: >-
-          $9=2+1+3+3$ הוא סכום כל הערכים המוחלטים ב-$(1,1)$. זה חסם נכון אבל לא הקבוע שנשאל: נורמת האופרטור
-          לוקחת את השורה הגרועה, לא את כולן יחד.
+          $1$ הוא סכום השורה המקסימלי (וגם סכום העמודה המקסימלי) של $A$: נורמת האופרטור לפי $\|\cdot\|_\infty$ או
+          לפי $\|\cdot\|_1$. הקבוע תלוי בנורמה, והשאלה היא על $\|\cdot\|_2$.
+        misconception: MC-c5-norm-free-constant
+      - value: 0.5
+        feedback: >-
+          $\frac12$ הוא הערך העצמי (הכפול) של $A$ והאיבר הגדול בה. $A$ אינה סימטרית, ונורמת האופרטור שלה נקבעת
+          מ-$A^TA$: הווקטור $\frac{(1,1)}{\sqrt2}$ נשלח לווקטור באורך $\frac{\sqrt5}{2\sqrt2}\approx0.79$.
         misconception: MC-c5-mvi-wrong-bound
+      - value: 1.618034
+        feedback: >-
+          זו נורמת האופרטור של $\begin{pmatrix}1&1\\0&1\end{pmatrix}$, בלי הגורם $\frac12$.
     hints:
-      - 'חזרו לשיעור 5.6: אי-שוויון הערך הממוצע, ולשיעור 1.8: נורמת אופרטור של מטריצה בנורמת אינסוף.'
+      - 'חזרו לשיעור 5.3: מחסם על הדיפרנציאל לקבוע ליפשיץ (מסקנה 5.3.2), ולשיעור 5.1: נורמת האופרטור מול נורמת פרובניוס.'
 
   - id: Q-5-review-09
-    type: numeric
-    objectives: [OBJ-5.5-1, OBJ-0.5-2]
+    type: rank
+    objectives: [OBJ-5.2-3, OBJ-5.3-1]
     level: mid
     prompt: >-
-      $f,g:\mathbb{R}^2\to\mathbb{R}^2$ דיפרנציאביליות, $g(f(x))=x$ לכל $x$ בסביבה של $a$, ו-$\det J_f(a)=4$. מהו
-      $\det J_g(f(a))$?
-    answer: 0.25
-    tolerance: 0.001
+      $U\subseteq\mathbb{R}^n$ פתוחה וקמורה, $O\subseteq\mathbb{R}^m$ פתוחה, $f:U\to\mathbb{R}^m$ דיפרנציאבילית עם
+      $f(U)\subseteq O$ ו-$\|Df(x)\|_{\mathrm{op}}\le\alpha$ לכל $x\in U$, ו-$g:O\to\mathbb{R}^k$ דיפרנציאבילית עם
+      $\|Dg(y)\|_{\mathrm{op}}\le\beta$ לכל $y\in O$. סדרו את שלבי ההוכחה ש-$g\circ f$ ליפשיצית על $U$ עם קבוע
+      $\alpha\beta$.
+    help: סדרו את שלבי ההוכחה מהראשון לאחרון.
+    items:
+      - id: chain
+        label: 'יהי $x\in U$. אז $f(x)\in O$, ולפי כלל השרשרת (משפט 5.2.6) $g\circ f$ דיפרנציאבילית ב-$x$, עם $D(g\circ f)(x)=Dg(f(x))\circ Df(x)$.'
+      - id: norm
+        label: 'לפי טענה 1.8.6 וההנחות, $\|D(g\circ f)(x)\|_{\mathrm{op}}\le\|Dg(f(x))\|_{\mathrm{op}}\|Df(x)\|_{\mathrm{op}}\le\alpha\beta$ לכל $x\in U$.'
+      - id: segment
+        label: 'יהיו $p,q\in U$. $U$ קמורה, ולכן $[p,q]\subseteq U$, והחסם $\alpha\beta$ מהשלב הקודם מתקיים בכל נקודה של הקטע.'
+      - id: mvi
+        label: 'לפי משפט 5.3.1(א) על הקטע $[p,q]$: $\|g(f(p))-g(f(q))\|_2\le\alpha\beta\|p-q\|_2$.'
+    order: [chain, norm, segment, mvi]
     correctFeedback: >-
-      נכון. מכלל השרשרת $J_g(f(a))\,J_f(a)=J_{g\circ f}(a)=I$, וכפליות הדטרמיננטה נותנת
-      $\det J_g(f(a))\cdot4=1$. בפרט $J_f(a)$ הפיכה: זה הצד הקל של משפט הפונקציה ההפוכה.
+      נכון. כלל השרשרת נותן את הדיפרנציאל של ההרכבה, טענה 1.8.6 חוסמת אותו, והקמירות מאפשרת להפעיל את אי-שוויון הערך
+      הממוצע על כל זוג נקודות. זו מסקנה 5.3.2(א) עבור $g\circ f$.
     wrongFeedback: >-
-      גזרו את הזהות $g\circ f=\mathrm{id}$ בכלל השרשרת, וקחו דטרמיננטה של שני האגפים.
-    commonWrong:
-      - value: 4
-        feedback: >-
-          המטריצות הפוכות זו לזו, לא שוות: $J_g(f(a))=J_f(a)^{-1}$, ולכן הדטרמיננטה הפוכה.
-        misconception: MC-c5-chain-order
-      - value: -4
-        feedback: >-
-          ההופכית אינה הנגדית: $\det(A^{-1})=\frac{1}{\det A}$.
-        misconception: MC-c5-chain-order
+      כל שלב משתמש בקודם: אי-אפשר לחסום את $\|D(g\circ f)(x)\|_{\mathrm{op}}$ לפני שיודעים שהדיפרנציאל קיים ומהו,
+      ואי-אפשר להפעיל את משפט 5.3.1 לפני שיודעים שהקטע ב-$U$ ושהחסם חל עליו.
     hints:
-      - 'חזרו לשיעור 5.5: כלל השרשרת כמכפלת מטריצות יעקובי, ולשיעור 0.5: הפיכות ודטרמיננטה.'
+      - 'חזרו לשיעור 5.2: כלל השרשרת ונורמת ההרכבה (משפט 5.2.6), ולשיעור 5.3: מחסם על הדיפרנציאל לקבוע ליפשיץ (מסקנה 5.3.2).'
 
   - id: Q-5-review-10
     type: twotier
-    objectives: [OBJ-5.5-2, OBJ-5.7-2]
+    objectives: [OBJ-5.3-3]
     qualitative: true
     level: mid
     prompt: >-
-      $f\in C^2(\mathbb{R}^2)$ ו-$g(t)=f(t,t)$. נכון או לא נכון:
-      $g''(t)=\frac{\partial^2f}{\partial x^2}+2\frac{\partial^2f}{\partial y\,\partial x}+\frac{\partial^2f}{\partial y^2}$,
-      כשכל הנגזרות מחושבות ב-$(t,t)$.
+      $U=\mathbb{R}^3\setminus\{(0,0,z):\ z\in\mathbb{R}\}$, המרחב בלי ציר ה-$z$, ו-$f:U\to\mathbb{R}$ דיפרנציאבילית
+      עם $\nabla f=0$ בכל נקודה של $U$. נכון או לא נכון: $f$ קבועה על $U$.
     choices:
       - text: 'נכון'
         correct: true
-        feedback: 'נכון. כלל השרשרת פעמיים, ומשפט שוורץ מאחד את שתי הנגזרות המעורבות.'
+        feedback: >-
+          נכון. $U$ פתוחה (המשלים של הציר, שהוא קבוצה סגורה) וקשירה מסילתית, ולכן לפי משפט 5.3.5 $f$ קבועה.
       - text: 'לא נכון'
         feedback: >-
-          זה נכון: $g'(t)=\partial_xf+\partial_yf$ ב-$(t,t)$, ושוב כלל השרשרת על כל אחד נותן ארבעה איברים:
-          $\partial_x\partial_xf+\partial_y\partial_xf+\partial_x\partial_yf+\partial_y\partial_yf$. לפי שוורץ שני האמצעיים
-          שווים.
-        misconception: MC-c5-schwarz-unused
+          $U$ אכן אינה קמורה, אבל משפט 5.3.5 אינו צריך קמירות, רק קשירות מסילתית, ו-$U$ קשירה מסילתית: את הציר אפשר
+          לעקוף.
+        misconception: MC-c5-path-connected-convex
     reasons:
-      - text: '$g''=\frac{\partial f}{\partial x}+\frac{\partial f}{\partial y}$ ב-$(t,t)$; כל אחת מהן $C^1$, כלל השרשרת שוב נותן ארבעה איברים, ושוורץ מאחד את שני המעורבים'
+      - text: 'לכל $p,q\in U$, אם $\sigma$ מסילה מ-$(p_1,p_2)$ ל-$(q_1,q_2)$ במישור בלי הראשית, אז $\gamma(t)=\big(\sigma(t),\,(1-t)p_3+tq_3\big)$ מסילה מ-$p$ ל-$q$ בתוך $U$'
         correct: true
         feedback: >-
-          בדיוק. $f\in C^2$ משמשת פעמיים: הנגזרות הראשונות $C^1$ ולכן דיפרנציאביליות (כדי להפעיל שוב את כלל השרשרת),
-          והנגזרות המעורבות רציפות (כדי להפעיל את שוורץ).
-      - text: 'יש ארבעה איברים, ואי-אפשר לאחד את שני המעורבים בלי מידע נוסף על $f$'
+          בדיוק. המישור בלי הראשית קשיר מסילתית (קשת ואחריה קטע, שיעור 5.3), $\gamma$ רציפה כי כל רכיב שלה רציף,
+          ו-$\gamma(t)$ אינה על הציר כי $\sigma(t)\ne(0,0)$. לכן משפט 5.3.5 חל.
+      - text: '$U$ קמורה, ולכן מסקנה 7.12.8 באינפי 2 חלה'
         feedback: >-
-          המידע הנוסף כבר נתון: $f\in C^2$, ולכן שוורץ חל והם שווים.
-        misconception: MC-c5-schwarz-unused
-      - text: 'כלל השרשרת חל רק פעם אחת; את $g''''$ אי-אפשר לחשב דרכו'
+          $U$ אינה קמורה: הקטע מ-$(1,0,0)$ ל-$(-1,0,0)$ עובר בראשית, שעל הציר. המסקנה נכונה, אבל דרך קשירות מסילתית.
+        misconception: MC-c5-path-connected-convex
+      - text: 'על כל קבוצה פתוחה, $\nabla f=0$ גורר ש-$f$ קבועה'
         feedback: >-
-          $g'(t)=\partial_xf(t,t)+\partial_yf(t,t)$ היא שוב הרכבה של פונקציות דיפרנציאביליות ($\partial_xf,\partial_yf\in C^1$) עם $t\mapsto(t,t)$,
-          ולכן כלל השרשרת חל עליה.
-        misconception: MC-c5-ck-confusion
+          לא על כל קבוצה פתוחה: על $\{x\ne0\}$ במישור, הפונקציה ששווה $1$ כש-$x>0$ ו-$(-1)$ כש-$x<0$ מקיימת $\nabla f=0$
+          ואינה קבועה (טענה 5.3.6).
+        misconception: MC-c5-zero-derivative-disconnected
+      - text: '$U$ אינה קמורה, ולכן $f$ יכולה לקבל ערך אחר בכל צד של הציר, כמו על $\{x\ne0\}$'
+        feedback: >-
+          לישר במרחב אין "צדדים": אפשר להקיף אותו. מה שקובע הוא קשירות מסילתית, לא קמירות.
+        misconception: MC-c5-path-connected-convex
     hints:
-      - 'חזרו לשיעור 5.5: נגזרת לאורך מסילה, ולשיעור 5.7: המחלקה $C^2$ ומשפט שוורץ.'
+      - 'חזרו לשיעור 5.3: קשירות מסילתית (הגדרה 5.3.4 והדוגמאות) ודיפרנציאל אפס (משפט 5.3.5).'
 
   - id: Q-5-review-11
     type: multi
-    objectives: [OBJ-5.1-3, OBJ-5.3-3, OBJ-5.4-1, OBJ-5.5-3]
+    objectives: [OBJ-5.1-1, OBJ-5.1-2]
     level: exam
     prompt: >-
-      $g(x,y)=\frac{x^4+y^4}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$ ו-$g(0,0)=0$. אילו מהטענות נכונות? סמנו את כולן.
+      תהי $g(x,y)=\|(x,y)\|_1^2=(|x|+|y|)^2$ על $\mathbb{R}^2$. סמנו את **כל** הנקודות שבהן $g$ דיפרנציאבילית.
     choices:
-      - text: '$g$ רציפה בראשית'
-        correct: true
-        feedback: 'נכון: $x^4+y^4\le(x^2+y^2)^2$, ולכן $0\le g\le x^2+y^2\to0$.'
-      - text: '$g$ דיפרנציאבילית בראשית ו-$Dg(0,0)=0$'
+      - text: '$(0,0)$'
         correct: true
         feedback: >-
-          נכון: $\frac{|g(h)|}{\|h\|_2}\le\|h\|_2\to0$. (הנגזרות החלקיות 0, והשארית קטנה מ-$\|h\|_2^2$.)
-      - text: 'הנגזרות החלקיות של $g$ רציפות בראשית'
+          נכון. $\|\cdot\|_1\le\sqrt2\|\cdot\|_2$, ולכן $0\le g(h)\le2\|h\|_2^2$, ועם $T=0$ המנה
+          $\frac{|g(h)|}{\|h\|_2}\le2\|h\|_2\to0$ (כמו בדוגמה 6 של שיעור 5.1, סעיף ב). הנורמה עצמה אינה דיפרנציאבילית
+          בראשית; הריבוע שלה כן.
+      - text: '$(1,1)$'
         correct: true
         feedback: >-
-          נכון. מחוץ לראשית $\nabla g$ הומוגני מדרגה 1 (גזירה של פונקציה הומוגנית מדרגה 2 מורידה דרגה), ורציף על מעגל
-          היחידה, ולכן $\|\nabla g(x)\|_2\le C\|x\|_2\to0=\|\nabla g(0)\|$. בפרט $g\in C^1(\mathbb{R}^2)$.
-      - text: '$x\frac{\partial g}{\partial x}+y\frac{\partial g}{\partial y}=4g$ מחוץ לראשית, כי המונה ממעלה 4'
+          נכון. בכדור $B\big((1,1),1\big)$ שני הרכיבים חיוביים, ושם $g=(x+y)^2$, פולינום; לפי המקומיות (טענה
+          7.6.4(ג) באינפי 2) $g$ דיפרנציאבילית ב-$(1,1)$.
+      - text: '$(2,-3)$'
+        correct: true
         feedback: >-
-          הדרגה של $g$ היא $4-2=2$: $g(tx)=\frac{t^4}{t^2}g(x)$. משפט אוילר נותן $2g$.
-        misconception: MC-c5-euler-any-function
-      - text: '$g$ אינה דיפרנציאבילית בראשית, כי הנוסחה אינה מוגדרת שם'
+          נכון. ליד $(2,-3)$ מתקיים $x>0$ ו-$y<0$, ולכן $g=(x-y)^2$, פולינום, ו-$g$ דיפרנציאבילית שם לפי המקומיות.
+      - text: '$(1,0)$'
         feedback: >-
-          בנקודה מיוחדת בודקים מההגדרה. השארית כאן $o(\|h\|)$, ולכן $g$ דיפרנציאבילית שם.
-        misconception: MC-c5-zero-denominator
+          $g(1,t)=(1+|t|)^2$, והמנה $\frac{g(1,t)-g(1,0)}t=\frac{2|t|+t^2}t$ שואפת ל-$2$ מימין ול-$(-2)$ משמאל.
+          $\partial_yg(1,0)$ אינה קיימת, ולפי משפט 7.7.1 באינפי 2 $g$ אינה דיפרנציאבילית שם.
+        misconception: MC-c5-one-sided-derivative
+      - text: '$(0,-2)$'
+        feedback: >-
+          $g(t,-2)=(|t|+2)^2$, והמנה $\frac{4|t|+t^2}t$ שואפת ל-$4$ מימין ול-$(-4)$ משמאל: $\partial_xg(0,-2)$ אינה
+          קיימת, ו-$g$ אינה דיפרנציאבילית שם.
+        misconception: MC-c5-one-sided-derivative
     hints:
-      - 'חזרו לשיעור 5.1 (חסם), 5.3 (דיפרנציאביליות מההגדרה), 5.4 (גזירות ברציפות) ו-5.5 (משפט אוילר).'
+      - 'חזרו לשיעור 5.1: דוגמה 6 (נורמה אינה דיפרנציאבילית בראשית, וריבועה כן) והמתכון של מסקנה 7.7.2 באינפי 2 בחזרה על דיפרנציאביליות.'
 
   - id: Q-5-review-12
-    type: twotier
-    objectives: [OBJ-5.6-3, OBJ-2.3-1]
+    type: multi
+    objectives: [OBJ-5.2-1, OBJ-5.2-2]
     qualitative: true
     level: exam
     prompt: >-
-      $F(x,y)=\left(\tfrac13\cos y+1,\ \tfrac13\sin x\right)$. האם ל-$F$ יש נקודת שבת יחידה ב-$\mathbb{R}^2$?
+      כל הפונקציונלים מוגדרים על $C[0,1]$. סמנו את **כל** המקרים שבהם הפונקציונל דיפרנציאבילי בנקודה הנתונה, לפי
+      הנורמה הנתונה.
     choices:
-      - text: 'כן'
-        correct: true
-        feedback: 'נכון. $F$ מכווצת עם מקדם $\frac13$ על המרחב השלם $\mathbb{R}^2$.'
-      - text: 'לא בהכרח'
-        feedback: >-
-          $J_F=\begin{pmatrix}0&-\frac13\sin y\\\frac13\cos x&0\end{pmatrix}$, ונורמת האופרטור שלה לכל היותר $\frac13$. לכן
-          $F$ מכווצת, ומשפט בנך נותן נקודת שבת יחידה.
-        misconception: MC-c5-mvi-wrong-bound
-    reasons:
-      - text: '$\sup\|DF\|_{\mathrm{op}}=\frac13<1$ ו-$\mathbb{R}^2$ קמורה, ולכן $\|F(p)-F(q)\|_2\le\frac13\|p-q\|_2$; ו-$\mathbb{R}^2$ שלם, אז משפט בנך חל'
+      - text: '$N_1(u)=\int_0^1|u|$ בנקודה $u\equiv1$, לפי $\|\cdot\|_\infty$'
         correct: true
         feedback: >-
-          בדיוק. לשורות של $J_F$ יש איבר אחד כל אחת, ולכן הערכים הסינגולריים הם $\frac13|\sin y|$ ו-$\frac13|\cos x|$.
-          אי-שוויון הערך הממוצע הופך את החסם לקבוע כיווץ.
-      - text: 'מספיק ש-$\|DF(x)\|_{\mathrm{op}}<1$ בכל נקודה, גם בלי חסם אחיד'
+          נכון. אם $\|h\|_\infty<1$, אז $1+h>0$ בכל $[0,1]$, ולכן $N_1(1+h)=\int_0^1(1+h)=1+\int_0^1h$. השארית של
+          $Th=\int_0^1h$ אפס, ו-$|Th|\le\|h\|_\infty$: $T$ חסומה, ו-$DN_1(1)=T$. נורמה יכולה להיות דיפרנציאבילית הרחק
+          מאפס, כמו $|t|$ ב-$t=1$.
+      - text: '$\operatorname{ev}_0(u)=u(0)$ בנקודה $u(x)=\sin(\pi x)$, לפי $\|\cdot\|_\infty$'
+        correct: true
         feedback: >-
-          לא מספיק: $F(x)=x+\frac1x$ על $[1,\infty)$ מקיימת $|F'(x)|=1-\frac{1}{x^2}<1$ ואין לה נקודת שבת. צריך
-          $\sup\|DF\|_{\mathrm{op}}<1$, כדי שיהיה מקדם כיווץ אחד.
-        misconception: MC-c5-mvi-wrong-bound
-      - text: 'לפי משפט הערך הממוצע $F(p)-F(q)=DF(c)(p-q)$, ולכן $F$ מכווצת'
+          נכון. $\operatorname{ev}_0$ לינארית וחסומה לפי $\|\cdot\|_\infty$ (טענה 1.8.12(ב)), ולכן דיפרנציאבילית בכל
+          נקודה, עם $D\operatorname{ev}_0(u)=\operatorname{ev}_0$ (דוגמה 1 בשיעור 5.2).
+      - text: '$N_\infty(u)=\|u\|_\infty$ בנקודה $u\equiv1$, לפי $\|\cdot\|_\infty$'
         feedback: >-
-          ל-$F$ עם ערכים ב-$\mathbb{R}^2$ אין שוויון כזה. המסקנה נכונה דרך **אי-שוויון** הערך הממוצע.
-        misconception: MC-c5-mvt-vector-equality
+          לאורך $w(x)=x$ המנה $\frac{N_\infty(1+tw)-N_\infty(1)}t$ היא $\max w=1$ כש-$t>0$ ו-$\min w=0$ כש-$t<0$: אין
+          נגזרת לאורך $w$, ולפי טענה 5.2.3 אין דיפרנציאל (דוגמה 4 בשיעור 5.2).
+        misconception: MC-c5-one-sided-derivative
+      - text: '$\Phi(u)=\int_0^1u^2$ בנקודה $u=0$, לפי $\|\cdot\|_1$'
+        feedback: >-
+          לפי $\|\cdot\|_1$, $\Phi$ אינה רציפה באף נקודה (טענה 5.2.4א), ולכן אינה דיפרנציאבילית. לפי $\|\cdot\|_\infty$
+          היא כן: במרחב של פונקציות הנורמה משנה.
+        misconception: MC-c5-norm-free-infinite
+      - text: '$M(u)=\max_{[0,1]}u$ בנקודה $u(x)=x$, לפי $\|\cdot\|_\infty$'
+        feedback: >-
+          הנגזרת לאורך כל $w$ קיימת, $w(1)$, לינארית וחסומה; ובכל זאת האוהלים $h_\delta$ ליד $x=1$ נותנים מנה של
+          לפחות $\frac12$, ואין דיפרנציאל (דוגמה 6 בשיעור 5.2).
+        misconception: MC-c5-gateaux-enough
     hints:
-      - 'חזרו לשיעור 5.6: חסם על הדיפרנציאל נותן קבוע ליפשיץ, ולשיעור 2.3: משפט נקודת השבת של בנך.'
+      - 'חזרו לשיעור 5.2: נגזרת לאורך וקטור וההפך שאינו נכון, פונקציונלים על $C[0,1]$ והנורמה משנה (טענה 5.2.4א), ודוגמאות 4 ו-6.'
 
   - id: Q-5-review-13
-    type: numeric
-    objectives: [OBJ-5.5-2, OBJ-5.7-1]
-    level: exam
-    prompt: >-
-      $\varphi(s)=s^3$ ו-$u(x,y)=\varphi(x-y)$. חשבו את $\frac{\partial^2u}{\partial y\,\partial x}(2,1)=\frac{\partial}{\partial y}\left(\frac{\partial u}{\partial x}\right)(2,1)$
-      בעזרת כלל השרשרת.
-    answer: -6
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $\frac{\partial u}{\partial x}=\varphi'(x-y)\cdot1$, ואז $\frac{\partial}{\partial y}\varphi'(x-y)=\varphi''(x-y)\cdot(-1)$.
-      לכן התוצאה $-\varphi''(1)=-6$. בדרך כלל: לכל $\varphi\in C^2$, $\partial_x\partial_xu=\partial_y\partial_yu=\varphi''$ ושתי
-      הנגזרות המעורבות $-\varphi''$.
-    wrongFeedback: >-
-      כל גזירה של $\varphi(x-y)$ כופלת בנגזרת הפנימית: $+1$ לפי $x$, $-1$ לפי $y$.
-    commonWrong:
-      - value: 6
-        feedback: >-
-          שכחתם את הנגזרת הפנימית $\frac{\partial(x-y)}{\partial y}=-1$.
-        misconception: MC-c5-chain-inner-derivative
-      - value: 3
-        feedback: >-
-          $3=\varphi'(1)$: גזרתם רק פעם אחת.
-        misconception: MC-c5-mixed-order-convention
-    hints:
-      - 'חזרו לשיעור 5.5: כלל השרשרת והנגזרת הפנימית, ולשיעור 5.7: נגזרות מסדר שני.'
-
-  - id: Q-5-review-14
-    type: multi
-    objectives: [OBJ-5.2-3, OBJ-5.3-3, OBJ-5.4-1, OBJ-5.7-3]
-    qualitative: true
-    level: exam
-    prompt: >-
-      $f:\mathbb{R}^2\to\mathbb{R}$ ו-$a\in\mathbb{R}^2$. אילו מהגרירות הבאות נכונות תמיד? סמנו את כולן.
-    choices:
-      - text: 'אם $f$ גזירה ברציפות בסביבה של $a$, אז $f$ דיפרנציאבילית ב-$a$'
-        correct: true
-        feedback: 'נכון: זה התנאי המספיק של שיעור 5.4 (ההוכחה בעזרת משפט לגרנז'' על כל קואורדינטה).'
-      - text: 'אם $f$ דיפרנציאבילית ב-$a$, אז כל $D_vf(a)$ קיימות ו-$v\mapsto D_vf(a)$ לינארית'
-        correct: true
-        feedback: 'נכון: $D_vf(a)=Df(a)v$.'
-      - text: 'אם כל $D_vf(a)$ קיימות ו-$v\mapsto D_vf(a)$ לינארית, אז $f$ דיפרנציאבילית ב-$a$'
-        feedback: >-
-          הפונקציה ששווה 1 על הפרבולה $y=x^2$ ($x\ne0$) ו-0 בכל מקום אחר: כל הנגזרות הכיווניות בראשית 0, והיא אינה
-          רציפה שם.
-        misconception: MC-c5-gateaux-enough
-      - text: 'אם $f\in C^1(\mathbb{R}^2)$ והנגזרות המעורבות קיימות, אז הן שוות'
-        feedback: >-
-          $xy\frac{x^2-y^2}{x^2+y^2}$ היא $C^1$, ובראשית הנגזרות המעורבות $-1$ ו-$1$.
-        misconception: MC-c5-c1-enough-schwarz
-      - text: 'אם שתי הנגזרות החלקיות קיימות ב-$a$, אז $f$ רציפה ב-$a$'
-        feedback: '$\frac{xy}{x^2+y^2}$ (ו-0 בראשית): נגזרות חלקיות 0, וערך $\frac12$ לאורך $y=x$.'
-        misconception: MC-c5-partials-imply-continuity
-    hints:
-      - 'חזרו לשיעורים 5.2–5.4 (סולם הגרירות: גזירה ברציפות, דיפרנציאבילית, נגזרות כיווניות, נגזרות חלקיות) ולשיעור 5.7 (שוורץ).'
-
-  - id: Q-5-review-15
-    type: numeric
-    objectives: [OBJ-5.3-2, OBJ-5.5-2]
-    level: basic
-    prompt: >-
-      $\Phi(r,\theta)=(r\cos\theta,\ r\sin\theta)$, ההעתקה של הקואורדינטות הקוטביות. חשבו את $\det J_\Phi(r,\theta)$ בנקודה
-      $(r,\theta)=\left(2,\frac\pi3\right)$.
-    answer: 2
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $J_\Phi(r,\theta)=\begin{pmatrix}\cos\theta&-r\sin\theta\\ \sin\theta&r\cos\theta\end{pmatrix}$, ולכן
-      $\det J_\Phi=r\cos^2\theta+r\sin^2\theta=r$, כאן 2. הערך אינו תלוי ב-$\theta$.
-    wrongFeedback: >-
-      בעמודה הראשונה הנגזרות לפי $r$, בשנייה לפי $\theta$. גזרו כל רכיב, וחשבו את הדטרמיננטה.
-    commonWrong:
-      - value: 1
-        feedback: >-
-          $\cos^2\theta+\sin^2\theta=1$ הוא הדטרמיננטה בלי הגורם $r$ שבעמודה השנייה: $\frac{\partial}{\partial\theta}(r\cos\theta)=-r\sin\theta$.
-        misconception: MC-c5-chain-inner-derivative
-      - value: 4
-        feedback: >-
-          $r^2=4$: כאילו שתי העמודות כפולות ב-$r$. רק השנייה כפולה ב-$r$; גזרו כל כניסה לחוד.
-        misconception: MC-c5-polar-rule
-    hints:
-      - 'חזרו לשיעור 5.3: מטריצת יעקובי (שורה לכל רכיב, עמודה לכל משתנה), ולשיעור 5.5: הקואורדינטות הקוטביות.'
-
-  - id: Q-5-review-16
     type: twotier
-    objectives: [OBJ-5.5-3, OBJ-5.5-1]
+    objectives: [OBJ-5.3-2, OBJ-5.3-1, OBJ-1.7-1]
     qualitative: true
-    level: mid
+    level: exam
     prompt: >-
-      $f$ דיפרנציאבילית על $\mathbb{R}^2\setminus\{0\}$ ומקיימת $x\cdot\nabla f(x)=0$ לכל $x\ne0$. נכון או לא נכון:
-      $f(tx)=f(x)$ לכל $t>0$ ולכל $x\ne0$, כלומר $f$ קבועה על כל קרן שיוצאת מהראשית.
+      $U=H_1\cup H_2$ עם $H_1=\{(x,y):\ y<0\}$ ו-$H_2=\{(x,y):\ x<0\}$: המישור בלי הרביע הראשון הסגור
+      $\{(x,y):\ x\ge0,\ y\ge0\}$. $f:U\to\mathbb{R}$ דיפרנציאבילית עם $\|\nabla f\|_2\le M$ בכל $U$. נכון או לא נכון:
+      $|f(p)-f(q)|\le\sqrt2\,M\|p-q\|_2$ לכל $p,q\in U$.
     choices:
       - text: 'נכון'
         correct: true
-        feedback: 'נכון. זה הכיוון ההפוך של משפט אוילר, עם הדרגה $k=0$.'
+        feedback: >-
+          נכון. $U$ אינה קמורה, אבל היא איחוד של שני חצאי מישור קמורים שנחתכים ברביע השלישי, ודרך נקודה בחיתוך האורך
+          גדל לכל היותר פי $\sqrt2$ מהמרחק.
       - text: 'לא נכון'
         feedback: >-
-          הנגזרת של $t\mapsto f(tx)$ היא $\nabla f(tx)\cdot x=\frac1t\,(tx)\cdot\nabla f(tx)=0$ לכל $t>0$, ולכן הפונקציה
-          הזו קבועה על הקטע $(0,\infty)$.
-        misconception: MC-c5-euler-any-function
+          חוסר קמירות לבדו אינו מפריך. בלי קמירות החסם הוא $M$ כפול אורך הדרך בתוך $U$, וכאן תמיד יש דרך שאורכה לכל
+          היותר $\sqrt2$ כפול המרחק. בטענה 5.3.3, לעומת זאת, כל דרך מקיפה את העיגול.
+        misconception: MC-c5-mvt-nonconvex
     reasons:
-      - text: >-
-          $\varphi(t)=f(tx)$ מקיימת, לפי כלל השרשרת, $\varphi'(t)=\nabla f(tx)\cdot x=\frac1t\,(tx)\cdot\nabla f(tx)=0$, ופונקציה
-          עם נגזרת 0 על קטע קבועה
+      - text: 'מ-$p\in H_1$ ל-$q\in H_2$ עוברים דרך $z=(q_1,p_2)\in H_1\cap H_2$ בשני קטעים מקבילים לצירים, ומסקנה 5.3.2(א) על כל חצי מישור נותנת $|f(p)-f(q)|\le M\|p-q\|_1$'
         correct: true
-        feedback: 'בדיוק. זו ההוכחה של הכיוון ההפוך של משפט אוילר (עם $t^{-k}$, וכאן $k=0$).'
-      - text: 'הזהות אומרת ש-$\nabla f(x)=0$ לכל $x$, ולכן $f$ קבועה בכל מקום'
         feedback: >-
-          הזהות אומרת רק ש-$\nabla f(x)$ ניצב ל-$x$. למשל $f=\frac{xy}{x^2+y^2}$ מקיימת אותה, ואינה קבועה: היא קבועה
-          על כל קרן, וערכה תלוי בזווית.
-        misconception: MC-c5-euler-any-function
-      - text: 'הזהות היא משפט אוילר, שנכון לכל פונקציה דיפרנציאבילית'
+          בדיוק. $p_2<0$ ו-$q_1<0$, ולכן $z$ ברביע השלישי; הקטע מ-$p$ ל-$z$ אופקי בתוך $H_1$, ומ-$z$ ל-$q$ אנכי בתוך
+          $H_2$. האורך הכולל $\|p-q\|_1$, ולפי משפט 1.7.3 $\|p-q\|_1\le\sqrt2\|p-q\|_2$. כש-$p,q$ באותו חצי מישור,
+          מסקנה 5.3.2(א) נותנת אפילו $M$.
+      - text: '$U$ קשירה מסילתית, ולכן מסקנה 5.3.2 חלה עליה, ואפילו עם הקבוע $M$'
         feedback: >-
-          משפט אוילר הוא $x\cdot\nabla f=kf$ לפונקציה **הומוגנית** מדרגה $k$; ל-$x^2+y$, למשל, $x\cdot\nabla f=2x^2+y$.
-          כאן הכיוון ההפוך: מהזהות נובעת הומוגניות מדרגה 0.
-        misconception: MC-c5-euler-any-function
+          מסקנה 5.3.2 דורשת קמירות, לא קשירות מסילתית: הזווית הקוטבית של טענה 5.3.3 מוגדרת על קבוצה קשירה מסילתית
+          ואינה ליפשיצית. כאן הקבוע $\sqrt2M$ בא מדרך מפורשת, לא ממסקנה 5.3.2 על $U$.
+        misconception: MC-c5-path-connected-convex
+      - text: 'הקטע $[p,q]$ תמיד בתוך $U$, ולכן אפילו הקבוע $M$ מתאים'
+        feedback: >-
+          לא תמיד: הקטע מ-$(1,-1)$ ל-$(-1,1)$ עובר בראשית, שאינה ב-$U$. לכן משפט 5.3.1 אינו חל ישירות על כל זוג.
+        misconception: MC-c5-mvt-nonconvex
+      - text: 'כמו בטענה 5.3.3, בקבוצה שאינה קמורה $f$ יכולה לקפוץ בין נקודות קרובות, ולכן אין קבוע בכלל'
+        feedback: >-
+          בטענה 5.3.3 כל דרך בתוך $U$ בין שתי הנקודות ארוכה בהרבה מהמרחק ביניהן. כאן תמיד יש דרך באורך לכל היותר
+          $\sqrt2$ כפול המרחק, ולכן יש קבוע.
+        misconception: MC-c5-mvt-nonconvex
     hints:
-      - 'חזרו לשיעור 5.5: משפט אוילר ושני הכיוונים שלו, ונגזרת לאורך מסילה.'
+      - 'חזרו לשיעור 5.3: הקמירות נחוצה (טענה 5.3.3 והפסקה "מה נשאר"), ולשיעור 1.7: משפט 1.7.3.'
 
-  - id: Q-5-review-17
-    type: multi
-    objectives: [OBJ-5.4-1, OBJ-5.7-1]
-    level: mid
-    prompt: >-
-      אילו מהפונקציות הבאות שייכות ל-$C^1(\mathbb{R}^2)$, כלומר שתי הנגזרות החלקיות שלהן קיימות ורציפות בכל המישור?
-      (בכל הנוסחאות שבהן מופיע $x^2+y^2$ במכנה או ב-$\sin$, הערך בראשית הוא 0.) סמנו את כולן.
-    choices:
-      - text: '$\frac{x^2y^2}{x^2+y^2}$'
-        correct: true
-        feedback: >-
-          נכון. מחוץ לראשית $\frac{\partial f}{\partial x}=\frac{2xy^4}{(x^2+y^2)^2}$, ו-$\left|\frac{\partial f}{\partial x}\right|\le2\|(x,y)\|_2\to0$;
-          בראשית הנגזרות החלקיות 0 (הפונקציה 0 על הצירים). אותו דבר לפי $y$ מסימטריה.
-      - text: '$(x^2+y^2)^{3/2}$'
-        correct: true
-        feedback: >-
-          נכון. $\nabla f=3\sqrt{x^2+y^2}\,(x,y)$ מחוץ לראשית, שואף ל-0, ובראשית $\frac{f(t,0)}t=|t|\,t\to0$.
-      - text: '$(x^2+y^2)\sin\frac1{\sqrt{x^2+y^2}}$'
-        feedback: >-
-          דיפרנציאבילית בכל מקום, אבל $\frac{\partial f}{\partial x}\left(\frac1{2\pi k},0\right)=-1$ לכל $k$ בעוד
-          $\frac{\partial f}{\partial x}(0,0)=0$: הנגזרת החלקית אינה רציפה בראשית.
-        misconception: MC-c5-differentiable-implies-c1
-      - text: '$x\,|y|$'
-        feedback: >-
-          בנקודה $(1,0)$: $\frac{f(1,t)-f(1,0)}t=\frac{|t|}t$, ואין לו גבול. $\frac{\partial f}{\partial y}$ אינה קיימת
-          בנקודות $(x,0)$ עם $x\ne0$.
-        misconception: MC-c5-ck-confusion
-      - text: '$|x|^3+y$'
-        correct: true
-        feedback: 'נכון. $\frac{\partial f}{\partial x}=3x|x|$ ו-$\frac{\partial f}{\partial y}=1$, שתיהן רציפות.'
-    hints:
-      - 'חזרו לשיעור 5.4: גזירה ברציפות והדוגמה הדיפרנציאבילית שאינה גזירה ברציפות, ולשיעור 5.7: המחלקות $C^k$.'
-
-  - id: Q-5-review-18
-    type: numeric
-    objectives: [OBJ-5.6-2, OBJ-5.6-3, OBJ-5.4-2]
+  - id: Q-5-review-14
+    type: mc
+    objectives: [OBJ-5.2-2, OBJ-5.3-1]
     level: exam
     prompt: >-
-      $f:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאבילית, $f(0,0)=1$, ו-$\|\nabla f(x)\|_2\le2$ לכל $x\in\mathbb{R}^2$. מהו הערך
-      הגדול ביותר האפשרי של $f(3,4)$?
-    answer: 11
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. לפי משפט הערך הממוצע על הקטע מהראשית ל-$(3,4)$:
-      $f(3,4)-f(0,0)=\nabla f(c)\cdot(3,4)\le\|\nabla f(c)\|_2\cdot5\le10$, ולכן $f(3,4)\le11$. הערך מתקבל: עבור
-      $f(x,y)=1+\frac{6x+8y}5$ הגרדיאנט $\left(\frac65,\frac85\right)$ באורך 2, ו-$f(3,4)=11$.
-    wrongFeedback: >-
-      הפעילו את משפט הערך הממוצע על הקטע $[0,(3,4)]$ ואת אי-שוויון קושי-שוורץ, ואז חפשו פונקציה שבה כל אי-השוויונים
-      הם שוויונים.
-    commonWrong:
-      - value: 10
-        feedback: '10 הוא החסם על ההפרש $f(3,4)-f(0,0)$. הוסיפו את $f(0,0)=1$.'
-        misconception: MC-c5-mvi-wrong-bound
-      - value: 15
+      על $(C[0,1],\|\cdot\|_\infty)$ יהי $\Psi(u)=\int_0^1\sin\big(u(x)\big)\,dx$. מהו הקבוע הקטן ביותר $L$ כך
+      ש-$|\Psi(w)-\Psi(u)|\le L\|w-u\|_\infty$ לכל $u,w\in C[0,1]$, ולמה?
+    choices:
+      - text: '$L=1$: $\|D\Psi(v)\|_{\mathrm{op}}\le1$ בכל $v$, והפונקציות הקבועות $u\equiv0$, $w\equiv t$ מראות שאין קבוע קטן יותר'
+        correct: true
         feedback: >-
-          $1+2\cdot7$: מדדתם את $(3,4)$ בנורמה $\|\cdot\|_1$. קושי-שוורץ נותן $|\nabla f\cdot v|\le\|\nabla f\|_2\|v\|_2$,
-          ו-$\|(3,4)\|_2=5$.
+          נכון. לפי טענה 5.2.4(ב), $D\Psi(v)h=\int_0^1\cos(v)h$ ו-$\|D\Psi(v)\|_{\mathrm{op}}\le1$. $C[0,1]$ פתוח וקמור,
+          ולפי מסקנה 5.3.2(ג) $|\Psi(w)-\Psi(u)|\le\|w-u\|_\infty$. ועם $u\equiv0$ ו-$w\equiv t$ היחס הוא
+          $\frac{|\sin t|}{|t|}\to1$ כש-$t\to0$.
+      - text: '$L=2$, כי $|\sin|\le1$ ולכן $|\Psi(w)-\Psi(u)|\le2$'
+        feedback: >-
+          זה חסם על ההפרש, לא קבוע ליפשיץ: הוא אינו אומר דבר כש-$w$ קרובה ל-$u$. הקבוע בא מהחסם על הדיפרנציאל,
+          $\sup\|D\Psi\|_{\mathrm{op}}=1$, והוא קטן מ-2.
+        misconception: MC-c5-mvi-wrong-bound
+      - text: 'אין קבוע אחד לכל המרחב: כמו ל-$\int_0^1u^3$, יש קבוע רק על כל כדור $B(0,R)$'
+        feedback: >-
+          ל-$\int_0^1u^3$ החסם על הדיפרנציאל גדל כמו $3\|v\|_\infty^2$ (דוגמה 6 בשיעור 5.3). כאן $|\cos|\le1$, והחסם
+          $1$ אחיד בכל $C[0,1]$.
+        misconception: MC-c5-mvi-wrong-bound
+      - text: '$L=\frac12$, הקבוע של חסם השארית $|r(h)|\le\frac12\|h\|_\infty^2$'
+        feedback: >-
+          חסם השארית אומר כמה $\Psi(u+h)$ רחוק מהקירוב הלינארי $\Psi(u)+D\Psi(u)h$, לא כמה הוא רחוק מ-$\Psi(u)$. עם
+          $u\equiv0$ ו-$w\equiv t$ קטן, היחס $\frac{\sin t}t$ קרוב ל-$1$.
         misconception: MC-c5-mvi-wrong-bound
     hints:
-      - 'חזרו לשיעור 5.6: משפט הערך הממוצע על קטע, ולשיעור 5.4: $\nabla f\cdot v\le\|\nabla f\|_2\|v\|_2$ והמקרה של שוויון.'
+      - 'חזרו לשיעור 5.2: טענה 5.2.4(ב), ולשיעור 5.3: אי-שוויון הערך הממוצע על מרחב נורמי (טענה 5.3.1א ומסקנה 5.3.2(ג)).'

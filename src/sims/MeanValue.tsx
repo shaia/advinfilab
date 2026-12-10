@@ -1,5 +1,5 @@
 /**
- * Lesson 5.6's figure: the mean value theorem in several variables, and why it has no vector form.
+ * The figure of lesson 5.3 and of the old lesson 5.6 (now infi2lab's 7.12): the mean value theorem in several variables, and why it has no vector form.
  *
  * Mode 'real': the level curves of a real f on the plane, a segment [a, b] with draggable ends, and the mean value
  * points c = a + τ(b − a) on it (filled green dots). Below: the graph of φ(t) = f(a + t(b − a)) on [0, 1], its chord

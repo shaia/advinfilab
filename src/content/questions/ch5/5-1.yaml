@@ -1,371 +1,464 @@
-# Lesson 5.1 — functions of several variables: limits and continuity.
+# Lesson 5.1 — the recap of Infi 2's differential calculus in R^n, and what does or does not depend on the norm.
 # Objectives (src/course.ts):
-#   OBJ-5.1-1  describe a function between Euclidean spaces by components, graph and level curves
-#   OBJ-5.1-2  prove that a limit does not exist with two paths; limits along every line are not enough
-#   OBJ-5.1-3  prove that a limit exists by a bound, e.g. in polar coordinates
+#   OBJ-5.1-1  state the main results of Infi 2's differential calculus in R^n and apply them
+#   OBJ-5.1-2  prove that limits, continuity and differentiability in R^n do not depend on the norms
+#   OBJ-5.1-3  compare the operator norm with the Frobenius norm; the steepest-ascent direction in other norms
+# Ported from the old chapter 5 (slugs kept where free): Q-5.3-norm -> Q-5.1-norm, Q-5.4-sup-norm -> Q-5.1-sup-norm,
+# Q-5.2-norm -> Q-5.1-norm-derivative.
 chapter: 5
 questions:
-  - id: Q-5.1-level
+  - id: Q-5.1-directional
+    type: numeric
+    objectives: [OBJ-5.1-1]
+    level: basic
+    prompt: >-
+      תהי $f(x,y)=x^2y$, $a=(1,2)$ ו-$v=\left(\tfrac35,\tfrac45\right)$. חשבו את $D_vf(a)$. (תשובה מדויקת: אפשר לכתוב
+      שבר.)
+    answer: 3.2
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $f$ פולינום, ולכן גזירה ברציפות ודיפרנציאבילית (מסקנה 7.8.3 באינפי 2). $\nabla f=(2xy,\ x^2)$,
+      $\nabla f(1,2)=(4,1)$, ולפי משפט 7.9.2 באינפי 2 $D_vf(a)=4\cdot\frac35+1\cdot\frac45=\frac{16}5$.
+    wrongFeedback: >-
+      חשבו את $\nabla f(1,2)$, ואז את המכפלה הסקלרית שלו עם $v$. בדקו ש-$v$ הוא וקטור יחידה: $\frac9{25}+\frac{16}{25}=1$.
+    commonWrong:
+      - value: 16
+        feedback: >-
+          זו המכפלה הסקלרית עם $(3,4)$, שאורכו 5: הנגזרת לאורך $(3,4)$, פי 5 מהנגזרת הכיוונית (טענה 7.4.3(ב) באינפי 2).
+          הכיוון הוא וקטור היחידה $\left(\frac35,\frac45\right)$.
+      - value: 4
+        feedback: >-
+          זו הנגזרת החלקית לפי $x$ בלבד, הנגזרת בכיוון $e_1$. הכיוון $v$ מערב את שני הצירים.
+        misconception: MC-c5-steepest-rate
+
+  - id: Q-5.1-partials-enough
+    type: twotier
+    objectives: [OBJ-5.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      נכון או לא נכון: אם $f:\mathbb{R}^2\to\mathbb{R}$ רציפה בראשית, ושתי הנגזרות החלקיות שלה קיימות בראשית, אז $f$
+      דיפרנציאבילית בראשית.
+    choices:
+      - text: 'לא נכון'
+        correct: true
+        feedback: >-
+          נכון. מטריצת יעקובי היא רק **המועמד** לדיפרנציאל; צריך עוד לבדוק שהשארית היא $o(\|h\|)$ (מסקנה 7.7.2 באינפי 2).
+      - text: 'נכון'
+        feedback: >-
+          רציפות ונגזרות חלקיות אינן מספיקות. $\sqrt{|xy|}$ רציפה, שתי הנגזרות החלקיות שלה בראשית $0$, והיא אינה
+          דיפרנציאבילית שם (טענה 7.7.3(א) באינפי 2).
+        misconception: MC-c5-partials-imply-differentiable
+    reasons:
+      - text: 'ל-$\sqrt{|xy|}$ המועמד הוא $T=0$, ועל האלכסון $\frac{|r(t,t)|}{\|(t,t)\|_2}=\frac1{\sqrt2}$ לכל $t\ne0$'
+        correct: true
+        feedback: >-
+          בדיוק. המנה של ההגדרה אינה שואפת ל-$0$ לאורך מסילה אחת (מסקנה 7.3.1 באינפי 2), ולכן אין דיפרנציאל.
+      - text: 'לפי התנאי המספיק (משפט 7.8.2 באינפי 2), נגזרות חלקיות ורציפות מספיקות'
+        feedback: >-
+          התנאי המספיק דורש שהנגזרות החלקיות יהיו קיימות **בסביבה** ו**רציפות** בנקודה. כאן נתון רק שהן קיימות בנקודה
+          אחת, ומה שרציף הוא $f$, לא הנגזרות.
+        misconception: MC-c5-partials-imply-differentiable
+      - text: 'כי $J_f(0)$ היא העתקה לינארית, ולכן היא הדיפרנציאל'
+        feedback: >-
+          לכל פונקציה שיש לה נגזרות חלקיות יש מטריצת יעקובי. היא הדיפרנציאל רק אם השארית קטנה ביחס ל-$\|h\|$.
+        misconception: MC-c5-partials-imply-differentiable
+
+  - id: Q-5.1-norm-derivative
+    type: twotier
+    objectives: [OBJ-5.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      תהי $f(x)=\|x\|_2$ על $\mathbb{R}^2$. האם $D_vf(0)$ קיימת לווקטור יחידה $v$?
+    choices:
+      - text: 'לא, לאף כיוון'
+        correct: true
+        feedback: >-
+          נכון. $\frac{f(tv)-f(0)}{t}=\frac{|t|}{t}$, שהוא $1$ כש-$t>0$ ו-$-1$ כש-$t<0$: לגבול הדו-צדדי אין ערך.
+      - text: 'כן, והיא 1 בכל כיוון'
+        feedback: >-
+          1 הוא הגבול החד-צדדי $t\to0^+$. ההגדרה דו-צדדית (הגדרה 7.4.2 באינפי 2), ומשמאל המנה $-1$. (בכיוון $v$ ובכיוון
+          $-v$ התקבל אותו 1, וזה כבר סימן: נגזרת אמיתית מקיימת $D_{-v}f=-D_vf$.)
+        misconception: MC-c5-one-sided-derivative
+    reasons:
+      - text: 'המנה $\frac{\|tv\|_2}{t}$ שווה $\frac{|t|}{t}$, והגבולות החד-צדדיים שלה $1$ ו-$-1$'
+        correct: true
+        feedback: >-
+          בדיוק. לאורך כל ישר דרך הראשית $f$ נראית כמו $|t|$, הדוגמה הבסיסית לפונקציה בלי נגזרת ב-0. וזה נכון לכל
+          נורמה, לא רק לאוקלידית (דוגמה 6 בשיעור).
+      - text: 'כי $f$ אינה רציפה בראשית'
+        feedback: >-
+          $f$ רציפה, ואפילו ליפשיצית עם קבוע 1, לפי אי-שוויון המשולש. רציפות פשוט אינה גוררת נגזרות כיווניות, כמו $|x|$
+          במשתנה אחד.
+      - text: 'כי $\|v\|_2=1$, ולכן המנה תמיד 1'
+        feedback: >-
+          המנה היא $\frac{|t|\,\|v\|_2}{t}=\frac{|t|}{t}$, והסימן של $t$ משנה. רק כש-$t>0$ היא 1.
+        misconception: MC-c5-one-sided-derivative
+
+  - id: Q-5.1-c1
+    type: mc
+    objectives: [OBJ-5.1-1]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f:\mathbb{R}^2\to\mathbb{R}$ דיפרנציאבילית בכל נקודה. איזו מהטענות הבאות נובעת מזה בהכרח?
+    choices:
+      - text: 'בכל נקודה $x$ ולכל וקטור יחידה $v$, $D_vf(x)$ קיימת ושווה ל-$\nabla f(x)\cdot v$'
+        correct: true
+        feedback: >-
+          נכון: משפט 7.7.1 באינפי 2 בכל נקודה. דיפרנציאביליות נותנת את כל הנגזרות הכיווניות, לינאריות בכיוון.
+      - text: 'הנגזרות החלקיות $\partial_xf$ ו-$\partial_yf$ רציפות, כלומר $f\in C^1(\mathbb{R}^2)$'
+        feedback: >-
+          לא בהכרח. $\rho^2\sin\frac1\rho$ (עם $0$ בראשית) דיפרנציאבילית בכל המישור, ו-$\partial_xf$ אינה רציפה בראשית
+          (טענה 7.8.4 באינפי 2). $C^1$ מספיק לדיפרנציאביליות, ואינו הכרחי.
+        misconception: MC-c5-differentiable-implies-c1
+      - text: 'אם בנוסף הנגזרות המעורבות קיימות בכל נקודה, הן שוות'
+        feedback: >-
+          לא. ל-$xy\frac{x^2-y^2}{x^2+y^2}$ (עם $0$ בראשית), שהיא אפילו $C^1$, הנגזרות המעורבות בראשית הן $-1$ ו-$1$
+          (טענה 7.14.2 באינפי 2). משפט שוורץ צריך שהן רציפות.
+        misconception: MC-c5-mixed-always-equal
+
+  - id: Q-5.1-schwarz
+    type: mc
+    objectives: [OBJ-5.1-1]
+    level: basic
+    prompt: >-
+      ל-$f(x,y)=xy\frac{x^2-y^2}{x^2+y^2}$, עם $f(0,0)=0$, מתקיים
+      $\frac{\partial^2f}{\partial y\,\partial x}(0,0)=-1$ ו-$\frac{\partial^2f}{\partial x\,\partial y}(0,0)=1$. איזו הנחה
+      של משפט שוורץ (משפט 7.13.6 באינפי 2) אינה מתקיימת כאן?
+    choices:
+      - text: 'הנגזרות המעורבות אינן רציפות בראשית'
+        correct: true
+        feedback: >-
+          נכון. מחוץ לראשית שתיהן שוות ל-$m(x,y)$, ש-$m(x,0)=1$ ו-$m(0,y)=-1$, ולכן אין לה גבול בראשית (טענה 7.14.2(ד)
+          באינפי 2). כל שאר ההנחות מתקיימות.
+      - text: 'אף הנחה אינה נכשלת: שתי הנגזרות המעורבות קיימות, ולכן יש טעות בחישוב'
+        feedback: >-
+          קיום אינו מספיק. השוויון הוא משפט, והוא דורש רציפות של הנגזרות המעורבות בנקודה.
+        misconception: MC-c5-mixed-always-equal
+      - text: 'אף הנחה אינה נכשלת: $f\in C^1(\mathbb{R}^2)$, ולכן הנגזרות המעורבות שוות'
+        feedback: >-
+          $f$ אכן $C^1$ (טענה 7.14.2(ב) באינפי 2), אבל משפט שוורץ דורש רציפות של הנגזרות **מסדר שני**, כמו ב-$C^2$.
+        misconception: MC-c5-mixed-always-equal
+
+  - id: Q-5.1-paths
     type: mc
     objectives: [OBJ-5.1-1]
     qualitative: true
     level: basic
     prompt: >-
-      תהי $f(x,y)=x^2+y^2$. מהי קבוצת הגובה $\{(x,y)\in\mathbb{R}^2:\ f(x,y)=c\}$ עבור $c>0$, ומה קורה כש-$c<0$?
+      ל-$f:\mathbb{R}^2\setminus\{0\}\to\mathbb{R}$ הגבול בראשית לאורך **כל** ישר דרך הראשית הוא $0$. מה אפשר להסיק?
     choices:
-      - text: 'מעגל ברדיוס $\sqrt c$ סביב הראשית; כש-$c<0$ הקבוצה ריקה'
+      - text: 'רק שאם ל-$f$ יש גבול בראשית, הוא $0$'
         correct: true
         feedback: >-
-          נכון. $x^2+y^2=c$ הוא מעגל ברדיוס $\sqrt c$. הפונקציה אינה שלילית, ולכן אין נקודה שבה היא מקבלת ערך שלילי.
-          כש-$c=0$ קבוצת הגובה היא נקודה אחת, הראשית.
-      - text: 'מעגל ברדיוס $c$ סביב הראשית; כש-$c<0$ מעגל ברדיוס $|c|$'
+          נכון. לפי מסקנה 7.3.1 באינפי 2, גבול, אם הוא קיים, שווה לגבול לאורך כל מסילה. קיום מוכיחים בחסם שתלוי רק
+          במרחק (טענה 7.3.4 באינפי 2).
+      - text: 'ש-$\lim_{(x,y)\to0}f=0$'
         feedback: >-
-          הרדיוס הוא $\sqrt c$, לא $c$: הנקודה $(\sqrt c,0)$ נותנת $f=c$. וכש-$c<0$ אין אף נקודה, כי $x^2+y^2\ge0$
-          תמיד: קבוצת גובה יכולה להיות ריקה.
-        misconception: MC-c5-level-set-shape
-      - text: 'פרבולואיד במרחב התלת-ממדי'
+          לא. $\frac{x^2y}{x^4+y^2}$ שואפת ל-$0$ לאורך כל ישר, ועל הפרבולה $y=x^2$ היא $\frac12$ (טענה 7.3.2(ב) באינפי
+          2).
+        misconception: MC-c5-paths-prove-limit
+      - text: 'ש-$\lim_{(x,y)\to0}f=0$, אם הגבול לאורך כל פרבולה $y=kx^2$ הוא גם $0$'
         feedback: >-
-          הפרבולואיד $z=x^2+y^2$ הוא **הגרף** של $f$, תת-קבוצה של $\mathbb{R}^3$. קבוצת גובה היא תת-קבוצה של התחום
-          $\mathbb{R}^2$: החיתוך של הגרף עם המישור $z=c$, מוטל למטה למישור.
-        misconception: MC-c5-graph-vs-level
-      - text: 'המישור $z=c$'
-        feedback: >-
-          המישור $z=c$ הוא מה שחותכים בו את הגרף. קבוצת הגובה היא קבוצת הנקודות $(x,y)$ שבהן $f=c$, והיא יושבת
-          במישור $\mathbb{R}^2$ של התחום.
-        misconception: MC-c5-graph-vs-level
+          גם לא. $\frac{x^4y}{x^8+y^2}$ שואפת ל-$0$ על כל ישר ועל כל פרבולה, ועל $y=x^4$ היא $\frac12$. בדיקה לאורך
+          עוד ועוד משפחות של עקומים אינה מוכיחה גבול; קיום מוכיחים בחסם שתלוי רק במרחק (טענה 7.3.4 באינפי 2).
+        misconception: MC-c5-paths-prove-limit
 
-  - id: Q-5.1-xy-levels
+  - id: Q-5.1-which-diff
     type: multi
     objectives: [OBJ-5.1-1]
-    qualitative: true
-    level: basic
+    level: exam
     prompt: >-
-      תהי $f(x,y)=xy$. אילו מהטענות נכונות? סמנו את כולן.
+      כל הפונקציות מוגדרות $0$ בראשית ובנוסחה שלידן מחוץ לה. סמנו את **כל** הפונקציות שדיפרנציאביליות בראשית.
     choices:
-      - text: 'קבוצת הגובה $f=0$ היא איחוד שני הצירים'
-        correct: true
-        feedback: 'נכון: $xy=0$ בדיוק כש-$x=0$ או $y=0$. קבוצת גובה לא חייבת להיות "קו" אחד חלק.'
-      - text: 'קבוצת הגובה $f=1$ היא היפרבולה בעלת שני ענפים, ברביע הראשון ובשלישי'
-        correct: true
-        feedback: 'נכון: $y=\frac1x$, ו-$xy=1>0$ פירושו ש-$x$ ו-$y$ באותו סימן.'
-      - text: 'שתי קבוצות גובה שונות יכולות להיחתך'
-        feedback: >-
-          לא ייתכן: בנקודת חיתוך $f$ הייתה מקבלת שני ערכים שונים. קבוצות הגובה של כל פונקציה זרות זו לזו, והאיחוד
-          שלהן הוא כל התחום.
-        misconception: MC-c5-level-set-shape
-      - text: 'הגרף של $f$ הוא תת-קבוצה של $\mathbb{R}^2$'
-        feedback: >-
-          הגרף הוא $\{(x,y,xy)\}\subset\mathbb{R}^3$. ב-$\mathbb{R}^2$ יושבות קבוצות הגובה, והן "המפה הטופוגרפית" של
-          הגרף.
-        misconception: MC-c5-graph-vs-level
-
-  - id: Q-5.1-line-value
-    type: numeric
-    objectives: [OBJ-5.1-2]
-    level: basic
-    prompt: >-
-      תהי $f(x,y)=\frac{xy}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$. מהו הערך של $f$ בנקודות הישר $y=2x$ (פרט לראשית)?
-    answer: 0.4
-    tolerance: 0.001
-    correctFeedback: >-
-      נכון. $f(x,2x)=\frac{2x^2}{x^2+4x^2}=\frac25$. לאורך הישר $y=mx$ הערך קבוע, $\frac{m}{1+m^2}$, ולכן הגבול
-      לאורך הישר הוא $\frac{m}{1+m^2}$, וישרים שונים נותנים גבולות שונים.
-    wrongFeedback: >-
-      הציבו $y=2x$ וצמצמו את $x^2$: המונה $2x^2$, המכנה $5x^2$.
-    commonWrong:
-      - value: 0
-        feedback: >-
-          0 הוא הגבול לאורך הצירים ($f(x,0)=0$), לא לאורך $y=2x$. הציבו $y=2x$ ממש: $f(x,2x)=\frac{2x^2}{5x^2}$.
-        misconception: MC-c5-paths-prove-limit
-
-  - id: Q-5.1-x3-bound
-    type: mc
-    objectives: [OBJ-5.1-3]
-    level: basic
-    prompt: >-
-      איזה חסם מוכיח ש-$\lim_{(x,y)\to(0,0)}\frac{x^3}{x^2+y^2}=0$?
-    choices:
-      - text: '$\left|\frac{x^3}{x^2+y^2}\right|\le|x|$, כי $x^2\le x^2+y^2$'
+      - text: '$\frac{x^4+y^4}{x^2+y^2}$'
         correct: true
         feedback: >-
-          נכון. $\frac{x^2}{x^2+y^2}\le1$, ולכן $|f|\le|x|\le\|(x,y)\|_2$. חסם שתלוי רק במרחק מהראשית ושואף ל-0
-          מוכיח את הגבול: בהינתן $\varepsilon$ בוחרים $\delta=\varepsilon$.
-      - text: '$\left|\frac{x^3}{x^2+y^2}\right|\le\frac{|x|^3}{y^2}$'
+          דיפרנציאבילית עם דיפרנציאל $0$: $0\le f\le\frac{(x^2+y^2)^2}{x^2+y^2}=\|(x,y)\|_2^2$, והמנה חסומה על ידי
+          $\|(x,y)\|_2\to0$ (טענה 7.7.3(ה) באינפי 2).
+      - text: '$\max(x^2,y^2)$'
+        correct: true
         feedback: >-
-          זה נכון כש-$y\ne0$, אבל החסם אינו קטן ליד הראשית: לאורך $y=x^2$ הוא $\frac{|x|^3}{x^4}\to\infty$. חסם
-          מועיל צריך לשאוף ל-0 בכל דרך ההגעה.
-        misconception: MC-c5-bound-not-vanishing
-      - text: 'לאורך $y=0$ ולאורך $x=0$ הגבול 0'
+          דיפרנציאבילית עם דיפרנציאל $0$: זו $\|(x,y)\|_\infty^2\le\|(x,y)\|_2^2$. (מחוץ לראשית היא אינה דיפרנציאבילית על
+          האלכסונים; דוגמה 6 בשיעור.)
+      - text: '$\frac{x^3}{x^2+y^2}$'
         feedback: >-
-          שתי מסילות לא מוכיחות קיום, רק מצביעות על המועמד. ראו את $\frac{xy}{x^2+y^2}$, שהיא 0 על שני הצירים ואין לה
-          גבול.
-        misconception: MC-c5-paths-prove-limit
-      - text: '$\left|\frac{x^3}{x^2+y^2}\right|\le1$ בכדור $B(0,1)$, כלומר $f$ חסומה ליד הראשית'
+          אינה דיפרנציאבילית. כל הנגזרות הכיווניות קיימות, $D_vf(0)=v_1^3$, אבל הן אינן לינאריות בכיוון:
+          $J_f(0)=(1\ \ 0)$ נותן $\frac35$ ב-$v=\left(\frac35,\frac45\right)$, ולא $\frac{27}{125}$ (טענה 7.7.3(ב) באינפי 2).
+        misconception: MC-c5-partials-imply-differentiable
+      - text: '$\sqrt{|xy|}$'
         feedback: >-
-          חסימות אינה שאיפה ל-0: $\frac{xy}{x^2+y^2}$ חסומה על ידי $\frac12$ ואין לה גבול בראשית. צריך חסם
-          שהוא עצמו שואף ל-0 כשהמרחק מהראשית שואף ל-0.
-        misconception: MC-c5-bound-not-vanishing
+          אינה דיפרנציאבילית, אף שהיא רציפה ושתי הנגזרות החלקיות $0$: על האלכסון המנה של ההגדרה היא $\frac1{\sqrt2}$
+          (טענה 7.7.3(א) באינפי 2).
+        misconception: MC-c5-partials-imply-differentiable
+      - text: '$\|(x,y)\|_1=|x|+|y|$'
+        feedback: >-
+          אינה דיפרנציאבילית: אין לה אפילו נגזרות כיווניות בראשית, כי $\frac{\|tv\|_1}{t}=\frac{|t|}{t}\|v\|_1$. ה-"1" שמימין
+          הוא גבול חד-צדדי.
+        misconception: MC-c5-one-sided-derivative
 
-  - id: Q-5.1-components
+  - id: Q-5.1-norm
     type: twotier
-    objectives: [OBJ-5.1-1]
+    objectives: [OBJ-5.1-2]
     qualitative: true
     level: mid
     prompt: >-
-      תהי $F:\mathbb{R}^2\to\mathbb{R}^3$, $F(x,y)=(F_1,F_2,F_3)$. נכון או לא נכון: $F$ רציפה בנקודה $a$ אם ורק
-      אם כל אחד מהרכיבים $F_1,F_2,F_3$ רציף ב-$a$?
+      $f:\mathbb{R}^n\to\mathbb{R}^m$ דיפרנציאבילית ב-$a$ כשמודדים בהגדרה עם $\|\cdot\|_2$ בשני הצדדים. האם היא
+      דיפרנציאבילית ב-$a$ גם כשמודדים עם $\|\cdot\|_1$ בתחום ו-$\|\cdot\|_\infty$ בטווח, ועם אותו $Df(a)$?
     choices:
-      - text: נכון
+      - text: 'כן, עם אותו דיפרנציאל'
         correct: true
-        feedback: 'נכון. לכן מספיק ללמוד גבולות ורציפות של פונקציות ממשיות, ולהפעיל על כל רכיב בנפרד.'
-      - text: לא נכון
+        feedback: 'נכון. זו טענה 5.1.2: דיפרנציאביליות ב-$\mathbb{R}^n$ והדיפרנציאל אינם תלויים בבחירת הנורמות.'
+      - text: 'לא בהכרח'
         feedback: >-
-          הטענה נכונה: המרחק בטווח שולט בכל רכיב ונשלט על ידי סכומם. הטעות הנפוצה היא בכיוון אחר: רציפות בכל **משתנה**
-          בנפרד אינה מספיקה, אבל רציפות של כל **רכיב** כן.
-        misconception: MC-c5-separate-continuity
+          במימד סופי כל הנורמות שקולות (משפט 3.5.5), ולכן "קטן ביחס ל-$\|h\|$" הוא אותו תנאי בכל נורמה. (במרחבי
+          פונקציות זה כבר לא נכון, כי שם נורמות אינן בהכרח שקולות.)
+        misconception: MC-c5-norm-dependent
     reasons:
-      - text: 'לכל $i$: $|F_i(x)-F_i(a)|\le\|F(x)-F(a)\|_2\le\sum_{j}|F_j(x)-F_j(a)|$'
+      - text: '$\|r(h)\|_\infty\le\|r(h)\|_2$ ו-$\|h\|_2\le\|h\|_1$, ולכן $\frac{\|r(h)\|_\infty}{\|h\|_1}\le\frac{\|r(h)\|_2}{\|h\|_2}\to0$'
         correct: true
         feedback: >-
-          בדיוק. אי-השוויון השמאלי נותן "רציפה ⇐ כל רכיב רציף", והימני את הכיוון ההפוך. זה אותו טיעון כמו בשיעור 1.5:
-          התכנסות ב-$\mathbb{R}^m$ שקולה להתכנסות בכל קואורדינטה.
-      - text: 'כי $F$ רציפה בכל משתנה בנפרד'
+          בדיוק. אותה שארית $r(h)=f(a+h)-f(a)-Df(a)h$, ושני אי-שוויונות אלמנטריים בין הנורמות (משפט 1.7.3). באופן כללי
+          משתמשים בשקילות כל הנורמות על $\mathbb{R}^n$, כמו בהוכחה של טענה 5.1.2.
+      - text: 'כי $\|h\|_1=\|h\|_2$ לכל $h$'
         feedback: >-
-          "רציפה בכל משתנה בנפרד" (מקבעים את $y$ ומזיזים את $x$, ולהפך) היא תכונה של המשתנים, לא של הרכיבים, והיא
-          חלשה מרציפות: $\frac{xy}{x^2+y^2}$ (עם 0 בראשית) רציפה בכל משתנה בנפרד ואינה רציפה בראשית.
-        misconception: MC-c5-separate-continuity
-      - text: 'זה נכון רק בנורמת המקסימום על $\mathbb{R}^3$; בנורמה אחרת רציפות של $F$ היא תכונה אחרת'
+          לא נכון: $\|(1,1)\|_1=2$ ו-$\|(1,1)\|_2=\sqrt2$. מה שנכון הוא שהן שקולות, $\|h\|_2\le\|h\|_1\le\sqrt n\|h\|_2$,
+          וזה מספיק.
+        misconception: MC-c5-norm-free-constants
+      - text: 'הנורמה משנה את מטריצת יעקובי, ולכן את הדיפרנציאל'
         feedback: >-
-          כל הנורמות על $\mathbb{R}^3$ שקולות (שיעור 3.5), ולכן הן נותנות אותן סדרות מתכנסות ואותן פונקציות רציפות.
-          הבחירה בנורמה משנה קבועים, לא את השאלה אם $F$ רציפה.
+          מטריצת יעקובי בנויה מנגזרות חלקיות, שאינן מזכירות נורמה בכלל. הנורמה רק מודדת את גודל השארית.
         misconception: MC-c5-norm-dependent
 
-  - id: Q-5.1-two-paths
-    type: twotier
-    objectives: [OBJ-5.1-2]
-    qualitative: true
-    level: mid
-    prompt: >-
-      האם $\lim_{(x,y)\to(0,0)}\frac{xy}{x^2+y^2}$ קיים?
-    choices:
-      - text: לא
-        correct: true
-        feedback: 'נכון. גבול, אם קיים, חייב להיות שווה לגבול לאורך כל מסילה שמגיעה לראשית.'
-      - text: 'כן, והוא 0'
-        feedback: >-
-          לאורך הצירים הערך 0, אבל לאורך $y=x$ הערך $\frac12$ בכל נקודה. גבול אחד צריך להתאים לכל דרך ההגעה.
-        misconception: MC-c5-paths-prove-limit
-    reasons:
-      - text: 'לאורך $y=0$ הערכים $0$, ולאורך $y=x$ הם $\frac12$: שני גבולות שונים לאורך שתי מסילות'
-        correct: true
-        feedback: >-
-          זו בדיוק ההוכחה: אם $L$ היה הגבול, אז $f(t,0)\to L$ וגם $f(t,t)\to L$, ולכן $L=0$ וגם $L=\frac12$.
-      - text: 'הגבולות הנשנים $\lim_{x\to0}\lim_{y\to0}f$ ו-$\lim_{y\to0}\lim_{x\to0}f$ שווים שניהם ל-0, ולכן הגבול 0'
-        feedback: >-
-          שני הגבולות הנשנים אכן 0, ובכל זאת הגבול אינו קיים. גבול נשנה הוא תהליך בשני שלבים: קודם $y\to0$ לכל $x$
-          קבוע, ורק אחר כך $x\to0$. הוא אינו בודק אף פעם נקודות כמו $(t,t)$ על האלכסון, ושם $f=\frac12$.
-        misconception: MC-c5-iterated-limit
-      - text: 'המכנה מתאפס בראשית'
-        feedback: >-
-          גם ב-$\frac{x^2y^2}{x^2+y^2}$ המכנה מתאפס, והגבול שם קיים ושווה 0. מכנה שמתאפס הוא סיבה לבדוק, לא הוכחה.
-        misconception: MC-c5-zero-denominator
-
-  - id: Q-5.1-iterated
-    type: mc
-    objectives: [OBJ-5.1-2]
-    qualitative: true
-    level: mid
-    prompt: >-
-      סטודנט בדק את $g(x,y)$ ליד הראשית ומצא: הגבול לאורך כל ישר דרך הראשית הוא 3, ושני הגבולות הנשנים שווים ל-3.
-      מה אפשר להסיק בוודאות?
-    choices:
-      - text: 'אם $\lim_{(x,y)\to(0,0)} g$ קיים, הוא 3; אבל ייתכן שאינו קיים'
-        correct: true
-        feedback: >-
-          נכון. בדיקה של מסילות יכולה רק **לשלול** גבול, או למצוא את המועמד היחיד. כדי להוכיח קיום צריך חסם שתלוי
-          רק במרחק מהראשית.
-      - text: 'הגבול קיים ושווה ל-3'
-        feedback: >-
-          ישרים הם רק חלק מהמסילות. ל-$\frac{x^2y}{x^4+y^2}$ (ועוד 3) הגבול לאורך כל ישר הוא 3, ולאורך הפרבולה
-          $y=x^2$ הוא $3\tfrac12$.
-        misconception: MC-c5-paths-prove-limit
-      - text: 'הגבול אינו קיים, כי לא נבדקו כל המסילות'
-        feedback: >-
-          אי-אפשר להסיק גם את זה: אולי הוא קיים. "לא נבדק" אינו "אינו קיים"; כדי לשלול גבול צריך שתי מסילות עם
-          גבולות שונים.
-        misconception: MC-c5-paths-prove-limit
-      - text: '$g$ רציפה בראשית'
-        feedback: >-
-          גם אם הגבול קיים, רציפות דורשת גם $g(0,0)=3$, ו-$g$ אולי אינה מוגדרת שם בכלל.
-        misconception: MC-c5-limit-vs-value
-
-  - id: Q-5.1-parabola
-    type: twotier
-    objectives: [OBJ-5.1-2]
-    qualitative: true
-    level: mid
-    prompt: >-
-      תהי $f(x,y)=\frac{x^2y}{x^4+y^2}$ ל-$(x,y)\ne(0,0)$. ידוע שהגבול של $f$ לאורך **כל** ישר דרך הראשית הוא 0.
-      האם $\lim_{(x,y)\to(0,0)}f(x,y)$ קיים?
-    choices:
-      - text: לא
-        correct: true
-        feedback: 'נכון. צריך מסילה שאינה ישר, ומתאימה לחזקות במכנה.'
-      - text: 'כן, והוא 0'
-        feedback: >-
-          כל הישרים נותנים 0, אבל לאורך הפרבולה $y=x^2$ הערך $\frac{x^4}{2x^4}=\frac12$ בכל נקודה.
-        misconception: MC-c5-paths-prove-limit
-    reasons:
-      - text: 'לאורך $y=x^2$ מתקבל $f(x,x^2)=\frac12$, שונה מ-0'
-        correct: true
-        feedback: >-
-          בדיוק. במכנה $x^4$ ו-$y^2$ מאוזנים כש-$y\approx x^2$, ושם $f$ לא קטנה. כך מוצאים את המסילה: משווים את
-          סדרי הגודל של שני המחוברים במכנה.
-      - text: 'לאורך $y=mx$ מתקבל $f=\frac{mx}{x^2+m^2}$, שאינו מוגדר כש-$m=0$'
-        feedback: >-
-          כש-$m=0$ פשוט $f(x,0)=0$; החישוב לאורך ישרים תקין, ונותן 0 בכל ישר. הבעיה היא שישרים אינם כל המסילות.
-        misconception: MC-c5-paths-prove-limit
-      - text: 'כי $f$ אינה מוגדרת בראשית'
-        feedback: >-
-          גבול לא דורש ש-$f$ תהיה מוגדרת בנקודה עצמה: ל-$\frac{x^3}{x^2+y^2}$, שגם היא אינה מוגדרת בראשית, יש גבול
-          0.
-        misconception: MC-c5-zero-denominator
-
-  - id: Q-5.1-polar-max
+  - id: Q-5.1-delta-norm
     type: numeric
-    objectives: [OBJ-5.1-3]
-    level: mid
+    objectives: [OBJ-5.1-2]
+    level: basic
     prompt: >-
-      כדי להוכיח ש-$\frac{x^2y^2}{x^2+y^2}\to0$ עוברים לקואורדינטות קוטביות: $x=r\cos\theta$, $y=r\sin\theta$,
-      ואז $f=r^2\cos^2\theta\sin^2\theta$. מהו $\max_\theta\cos^2\theta\sin^2\theta$, כך ש-$|f|\le C r^2$ עם
-      הקבוע הטוב ביותר $C$?
-    answer: 0.25
+      תהי $f(x,y)=2x+y$, ונמדוד את התחום בנורמה $\|\cdot\|_\infty$. מהו ה-$\delta$ **הגדול ביותר** כך
+      ש-$\|(x,y)\|_\infty<\delta$ גורר $|f(x,y)|<0.1$? (תשובה מדויקת; אפשר לכתוב שבר.)
+    answer: 0.0333333333
     tolerance: 0.001
     correctFeedback: >-
-      נכון. $\cos^2\theta\sin^2\theta=\frac14\sin^2 2\theta\le\frac14$, עם שוויון ב-$\theta=\frac\pi4$. לכן
-      $|f|\le\frac{r^2}{4}$ לכל $\theta$, והגבול 0. החסם תלוי רק ב-$r$: זה מה שהופך אותו להוכחה.
+      נכון, $\delta=\frac1{30}$. $|2x+y|\le2|x|+|y|\le3\|(x,y)\|_\infty$, עם שוויון ב-$(t,t)$, ולכן הסופרמום של $|f|$ על
+      $\|(x,y)\|_\infty<\delta$ הוא $3\delta$. צריך $3\delta\le0.1$.
     wrongFeedback: >-
-      כתבו $\cos\theta\sin\theta=\frac12\sin2\theta$ והעלו בריבוע. (החסם $C=1$ נכון ומספיק להוכחת הגבול, אבל
-      אינו הטוב ביותר: שני הגורמים אינם 1 באותה זווית.)
+      חשבו את $\sup\{|2x+y|:\ \|(x,y)\|_\infty<\delta\}$: באיזו פינה של הריבוע $|2x+y|$ הגדול ביותר?
+    commonWrong:
+      - value: 0.05
+        feedback: >-
+          זה ה-$\delta$ כשהתחום נמדד ב-$\|\cdot\|_1$: שם $|2x+y|\le2\|(x,y)\|_1$. בריבוע של $\|\cdot\|_\infty$ יש וקטורים
+          ארוכים יותר, כמו $(1,1)$, והקבוע הוא 3.
+        misconception: MC-c5-norm-free-constants
+      - value: 0.0447213595
+        feedback: >-
+          זה $\frac{0.1}{\sqrt5}$, ה-$\delta$ האוקלידי (קושי-שוורץ עם $(2,1)$). הרציפות אינה תלויה בנורמה, אבל ה-$\delta$ כן.
+        misconception: MC-c5-norm-free-constants
+      - value: 0.1
+        feedback: >-
+          $\delta=\varepsilon$ מתאים רק כשהקבוע הוא 1. כאן $(0.05,0.05)$ מקיים $\|\cdot\|_\infty<0.1$ ו-$|f|=0.15$.
+        misconception: MC-c5-norm-free-constants
 
-  - id: Q-5.1-rank-bound
-    type: rank
-    objectives: [OBJ-5.1-3]
-    level: mid
-    prompt: >-
-      סדרו את שלבי ההוכחה ש-$\lim_{(x,y)\to(0,0)}\frac{x^3+y^3}{x^2+y^2}=0$. סמנו $\rho=\|(x,y)\|_2$.
-    help: סדרו את שלבי ההוכחה מהראשון לאחרון.
-    items:
-      - id: a
-        label: 'יהי $\varepsilon>0$; צריך $\delta>0$ כך ש-$0<\rho<\delta$ גורר $|f(x,y)|<\varepsilon$.'
-      - id: b
-        label: '$|x^3+y^3|\le|x|\,x^2+|y|\,y^2$, לפי אי-שוויון המשולש.'
-      - id: c
-        label: 'כי $|x|\le\rho$ ו-$|y|\le\rho$, מתקבל $|x^3+y^3|\le\rho\,(x^2+y^2)$.'
-      - id: d
-        label: 'מחלקים ב-$x^2+y^2=\rho^2>0$: $|f(x,y)|\le\rho$, חסם שתלוי רק במרחק.'
-      - id: e
-        label: 'בוחרים $\delta=\varepsilon$: אם $0<\rho<\delta$ אז $|f(x,y)|\le\rho<\varepsilon$.'
-    order: [a, b, c, d, e]
-    correctFeedback: >-
-      נכון. המבנה של כל הוכחת קיום: מנסחים את המטרה, חוסמים את $|f-L|$ בפונקציה של המרחק בלבד, ובוחרים
-      $\delta$ לפי החסם.
-    wrongFeedback: >-
-      התחילו מהמטרה (מה צריך להוכיח), עברו לחסם על המונה, רק אז חלקו במכנה, ובחרו את $\delta$ אחרון: הבחירה תלויה
-      בחסם.
-
-  - id: Q-5.1-polar-trap
-    type: twotier
-    objectives: [OBJ-5.1-3]
+  - id: Q-5.1-infinite-dim
+    type: mc
+    objectives: [OBJ-5.1-2]
     qualitative: true
     level: exam
     prompt: >-
-      סטודנטית כתבה: "עבור $f=\frac{x^2y}{x^4+y^2}$ בקוטביות,
-      $$f=\frac{r\cos^2\theta\sin\theta}{r^2\cos^4\theta+\sin^2\theta},$$
-      ולכל $\theta$ קבוע הביטוי שואף ל-0 כש-$r\to0$. לכן הגבול בראשית 0." האם ההוכחה נכונה?
+      על $C[0,1]$ הפונקציה $\Phi(u)=u(0)$ רציפה ב-$\|\cdot\|_\infty$ ואינה רציפה ב-$\|\cdot\|_1$ (טענה 1.8.12). איפה
+      נשברת ההוכחה של טענה 5.1.1 כשמנסים להעביר אותה ל-$C[0,1]$?
     choices:
-      - text: לא
-        correct: true
-        feedback: 'נכון. וגם המסקנה שגויה: לאורך הפרבולה $y=x^2$ הערך של $f$ הוא $\frac12$ בכל נקודה.'
-      - text: כן
-        feedback: >-
-          "לכל $\theta$ קבוע" פירושו לאורך כל קרן מהראשית, כלומר לאורך ישרים בלבד. בפרבולה $y=x^2$ הזווית משתנה עם
-          $r$, ושם $f=\frac12$.
-        misconception: MC-c5-polar-fixed-theta
-    reasons:
-      - text: 'צריך חסם $|f|\le g(r)$ עם $g(r)\to0$ שאינו תלוי ב-$\theta$; כאן ליד $\sin\theta=0$ המכנה קטן כמו $r^2$, וכל חסם כזה נכשל'
+      - text: 'בשלב 1: אין $c>0$ עם $c\|u\|_\infty\le\|u\|_1$ לכל $u\in C[0,1]$'
         correct: true
         feedback: >-
-          בדיוק. ככל ש-$r$ קטן, הזווית שבה $f$ גדולה מתקרבת ל-0, כך שאין $r$ אחד שמתאים לכל הזוויות. אחידות
-          ב-$\theta$ היא כל העניין בשיטה הקוטבית.
-      - text: 'ההוכחה נכונה: כל נקודה במישור נמצאת על קרן כלשהי מהראשית, ועל כל קרן הגבול 0'
+          נכון. כל ההוכחה נשענת על שני הקבועים של משפט 3.5.5, והוא דורש מימד סופי. "קוץ" צר וגבוה $u_k$ עם
+          $\|u_k\|_\infty=1$ ו-$\|u_k\|_1\to0$ מראה שאין $c$.
+      - text: 'בשום מקום: $\Phi$ רציפה בשתי הנורמות, כי אי-התלות בנורמה היא עובדה כללית'
         feedback: >-
-          כל נקודה אכן על קרן, אבל סדרת נקודות שמתקרבת לראשית יכולה לעבור מקרן לקרן. על הפרבולה $y=x^2$ כל נקודה על
-          קרן אחרת, ושם $f=\frac12$. קוטביות הן שיטה מצוינת רק עם חסם אחיד:
-          $\frac{x^2y^2}{x^2+y^2}=r^2\cos^2\theta\sin^2\theta\le\frac{r^2}{4}$.
-        misconception: MC-c5-polar-fixed-theta
-      - text: 'המכנה מתאפס כש-$\theta=0$'
+          לפי טענה 1.8.12(ב) $\Phi$ אינה רציפה ב-$\|\cdot\|_1$. אי-התלות בנורמה היא משפט על $\mathbb{R}^n$, לא על כל
+          מרחב נורמי.
+        misconception: MC-c5-equivalence-infinite-dim
+      - text: 'בשלב 2: כדור של $\|\cdot\|_1$ אינו מכיל אף כדור של $\|\cdot\|_\infty$'
         feedback: >-
-          כש-$\theta=0$ המכנה $r^2\ne0$. העניין אינו התאפסות בזווית אחת אלא שהחסם אינו אחיד: לכל $r$ יש זווית קטנה
-          שבה $f=\frac12$.
-        misconception: MC-c5-polar-fixed-theta
+          להפך: $\|u\|_1\le\|u\|_\infty$, ולכן כל כדור של $\|\cdot\|_\infty$ ברדיוס $r$ מוכל בכדור של $\|\cdot\|_1$
+          באותו רדיוס. מה שחסר הוא ההכלה בכיוון השני.
+        misconception: MC-c5-norm-dependent
 
-  - id: Q-5.1-alpha
-    type: mc
-    objectives: [OBJ-5.1-2, OBJ-5.1-3]
-    level: exam
+  - id: Q-5.1-rank-proof
+    type: rank
+    objectives: [OBJ-5.1-2]
+    level: mid
     prompt: >-
-      עבור $\alpha>0$ תהי $f_\alpha(x,y)=\frac{|x|^\alpha\, y}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$. לאילו $\alpha$ קיים
-      $\lim_{(x,y)\to(0,0)}f_\alpha=0$?
-    choices:
-      - text: 'בדיוק ל-$\alpha>1$'
-        correct: true
-        feedback: >-
-          נכון. ל-$\alpha>1$: $|f_\alpha|\le\frac{\rho^\alpha\cdot\rho}{\rho^2}=\rho^{\alpha-1}\to0$, עם
-          $\rho=\|(x,y)\|_2$. ל-$\alpha\le1$, לאורך $y=x$ עם $x>0$: $f_\alpha=\frac{x^{\alpha+1}}{2x^2}=\frac{x^{\alpha-1}}{2}$,
-          שאינו שואף ל-0 (הוא $\frac12$ כש-$\alpha=1$, ושואף לאינסוף כש-$\alpha<1$).
-      - text: 'בדיוק ל-$\alpha\ge1$'
-        feedback: >-
-          ב-$\alpha=1$ לאורך $y=x$, $x>0$: $f_1=\frac{x^2}{2x^2}=\frac12$. החסם $\rho^{\alpha-1}$ שווה 1 שם, ואינו
-          שואף ל-0. בדקו את המקרה הגבולי בנפרד.
-        misconception: MC-c5-bound-not-vanishing
-      - text: 'לכל $\alpha>0$, כי לאורך הצירים $f_\alpha=0$'
-        feedback: >-
-          הצירים הם שתי מסילות בלבד. לאורך $y=x$ הערך $\frac{x^{\alpha-1}}{2}$, ולכן ל-$\alpha\le1$ אין גבול 0.
-        misconception: MC-c5-paths-prove-limit
-      - text: 'לאף $\alpha$, כי המכנה מתאפס בראשית'
-        feedback: >-
-          מכנה שמתאפס אינו סוף הסיפור: המונה $|x|^\alpha|y|$ הוא מסדר $\rho^{\alpha+1}$ והמכנה מסדר $\rho^2$, ולכן
-          כש-$\alpha+1>2$ המונה קטן מהר יותר והגבול 0.
-        misconception: MC-c5-zero-denominator
-    hints:
-      - 'חסמו את $|x|$ ואת $|y|$ על ידי $\rho$, ובדקו את הישר $y=x$ במקרה שהחסם אינו שואף ל-0.'
+      סדרו את שלבי ההוכחה שאם $\frac{\|r(h)\|_2}{\|h\|_2}\to0$, אז $\frac{N'(r(h))}{N(h)}\to0$ כש-$h\to0$, עבור נורמות
+      $N$ על $\mathbb{R}^n$ ו-$N'$ על $\mathbb{R}^m$ (טענה 5.1.2).
+    help: גררו את השלבים לסדר הנכון, מהשלב הראשון של ההוכחה לאחרון.
+    items:
+      - id: const
+        label: >-
+          לפי משפט 3.5.5 יש $c,C'>0$ עם $c\|h\|_2\le N(h)$ ו-$N'(y)\le C'\|y\|_2$.
+      - id: ratio
+        label: >-
+          מהקבועים האלה: $\frac{N'(r(h))}{N(h)}\le\frac{C'}c\cdot\frac{\|r(h)\|_2}{\|h\|_2}$ לכל $h\ne0$ עם $a+h\in U$.
+      - id: eps
+        label: >-
+          יהי $\varepsilon>0$. לפי אי-השוויון בין המנות מספיק ש-$\frac{\|r(h)\|_2}{\|h\|_2}<\frac{c\varepsilon}{C'}$, ולפי
+          ההנחה יש $\delta_2>0$ כך ש-$\|h\|_2<\delta_2$ גורר זאת.
+      - id: delta
+        label: >-
+          נבחר $\delta=c\,\delta_2$: אם $N(h)<\delta$, אז $\|h\|_2\le\frac{N(h)}c<\delta_2$.
+      - id: end
+        label: >-
+          ולכן לכל $h$ כזה $\frac{N'(r(h))}{N(h)}\le\frac{C'}c\cdot\frac{\|r(h)\|_2}{\|h\|_2}<\frac{C'}c\cdot\frac{c\varepsilon}{C'}=\varepsilon$.
+    order: [const, ratio, eps, delta, end]
+    correctFeedback: >-
+      נכון. קבועים, אי-שוויון בין המנות, ואז $\varepsilon$-$\delta$ שבו גם $\varepsilon$ וגם $\delta$ מוכפלים בקבוע.
+    wrongFeedback: >-
+      ההוכחה מתחילה בקבועים של שקילות הנורמות, משווה בעזרתם את שתי המנות, ורק אז בוחרת $\delta$ לפי $\varepsilon$.
 
-  - id: Q-5.1-fill-in
-    type: mc
+  - id: Q-5.1-frobenius
+    type: numeric
     objectives: [OBJ-5.1-3]
     level: basic
     prompt: >-
-      נגדיר $h(x,y)=\frac{x^2y}{x^2+y^2}$ ל-$(x,y)\ne(0,0)$, ו-$h(0,0)=c$. לאיזה ערך של $c$ הפונקציה $h$ רציפה
-      בראשית?
+      תהי $A=\begin{pmatrix}1&2\\2&1\end{pmatrix}$. מהי נורמת האופרטור $\|A\|_2$ (עם הנורמה האוקלידית בשני הצדדים)?
+    answer: 3
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. $A$ סימטרית עם הערכים העצמיים $3$ ו-$-1$, ולפי מסקנה 1.8.10א $\|A\|_2=3$. נורמת פרובניוס גדולה יותר,
+      $\sqrt{10}\approx3.162$, כפי שטענה 5.1.3 צופה לדרגה 2.
+    wrongFeedback: >-
+      לפי משפט 1.8.10, $\|A\|_2=\sqrt{\lambda_{\max}(A^TA)}$; למטריצה סימטרית זה הערך המוחלט הגדול של ערך עצמי של $A$.
+    commonWrong:
+      - value: 3.16227766
+        feedback: >-
+          זו $\|A\|_F=\sqrt{1+4+4+1}$, נורמת פרובניוס. היא חוסמת את $\|A\|_2$ מלמעלה, ושווה לה רק בדרגה $\le1$
+          (טענה 5.1.3).
+        misconception: MC-c5-frobenius-is-operator
+      - value: 9
+        feedback: >-
+          זה $\lambda_{\max}(A^TA)$, ריבוע הנורמה. לפי משפט 1.8.10 לוקחים שורש.
+        misconception: MC-c5-frobenius-is-operator
+
+  - id: Q-5.1-rank-one
+    type: twotier
+    objectives: [OBJ-5.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      תהי $A=\begin{pmatrix}2&4\\1&2\end{pmatrix}$. נכון או לא נכון: $\|A\|_2=\|A\|_F=5$.
     choices:
-      - text: 'רק $c=0$'
+      - text: 'נכון'
         correct: true
         feedback: >-
-          נכון. $\frac{x^2}{x^2+y^2}\le1$, ולכן $|h(x,y)|\le|y|\le\|(x,y)\|_2$: הגבול בראשית הוא 0. רציפות פירושה
-          שהגבול שווה לערך, ולכן $c=0$, ורק הוא.
-      - text: 'אין ערך כזה, כי המכנה מתאפס בראשית'
+          נכון. $\|A\|_F=\sqrt{4+16+1+4}=5$, ו-$A=uw^T$ עם $u=(2,1)$, $w=(1,2)$, מדרגה 1, ולכן לפי טענה 5.1.3(א)
+          $\|A\|_2=\|A\|_F=5$.
+      - text: 'לא נכון: נורמת פרובניוס תמיד גדולה ממש מנורמת האופרטור'
         feedback: >-
-          המכנה מתאפס, אבל המונה מסדר $\rho^3$ והמכנה מסדר $\rho^2$, כש-$\rho=\|(x,y)\|_2$: המונה קטן מהר יותר, והגבול
-          קיים ושווה 0. מה שקובע הוא השוואת סדרי הגודל, לא ההתאפסות.
-        misconception: MC-c5-zero-denominator
-      - text: 'כל ערך של $c$: הגבול בראשית קיים, ולכן $h$ רציפה שם'
+          לא תמיד: שוויון בדיוק כשהדרגה לכל היותר 1. כאן השורה הראשונה פי 2 מהשנייה.
+        misconception: MC-c5-frobenius-is-operator
+    reasons:
+      - text: 'הדרגה של $A$ היא 1, ולכן ל-$A^TA$ ערך עצמי אחד שאינו אפס, והוא גם הסכום של כולם'
+        correct: true
         feedback: >-
-          קיום הגבול אינו מספיק: רציפות דורשת שהגבול יהיה **שווה** לערך בנקודה. עם $c=1$, למשל, הגבול 0 ו-$h(0,0)=1$:
-          $h$ אינה רציפה.
-        misconception: MC-c5-limit-vs-value
-      - text: 'רק $c=\frac12$, הערך של $h$ על הישר $y=x$'
+          בדיוק: $\|A\|_F^2=\operatorname{tr}(A^TA)=\lambda_1+\lambda_2=\lambda_1=\|A\|_2^2$, כמו בהוכחה של טענה 5.1.3.
+      - text: 'לכל מטריצה $\|A\|_2=\|A\|_F$: שתיהן "הנורמה האוקלידית של המטריצה"'
         feedback: >-
-          על $y=x$, $h(x,x)=\frac{x^3}{2x^2}=\frac x2$, וזה שואף ל-0, לא $\frac12$. (הערך הקבוע $\frac12$ על $y=x$ שייך
-          ל-$\frac{xy}{x^2+y^2}$, שלה אין גבול כלל.) והחסם $|h|\le|y|$ מראה שהגבול 0 בכל דרך הגעה.
-        misconception: MC-c5-paths-prove-limit
+          לא: למטריצת היחידה $I_2$, $\|I_2\|_2=1$ ו-$\|I_2\|_F=\sqrt2$. נורמת האופרטור היא המתיחה הגדולה ביותר, לא
+          השורש של סכום הריבועים.
+        misconception: MC-c5-frobenius-is-operator
+      - text: 'כי $A$ מטריצה $2\times2$, ולכן $\|A\|_F\le\sqrt2\,\|A\|_2$'
+        feedback: >-
+          האי-שוויון נכון, אבל הוא חסם מלמעלה, והוא אינו נותן שוויון. השוויון נובע מהדרגה.
+        misconception: MC-c5-frobenius-is-operator
+
+  - id: Q-5.1-sup-norm
+    type: twotier
+    objectives: [OBJ-5.1-3]
+    qualitative: true
+    level: mid
+    prompt: >-
+      $f$ דיפרנציאבילית ב-$a$ ו-$\nabla f(a)=(2,1)$. נכון או לא נכון: בין הווקטורים $v$ עם $\|v\|_\infty=1$, הערך
+      $\nabla f(a)\cdot v$ (הנגזרת לאורך $v$) הגדול ביותר מתקבל בכיוון הגרדיאנט, ב-$v=\left(1,\tfrac12\right)$.
+    choices:
+      - text: 'לא נכון'
+        correct: true
+        feedback: >-
+          נכון. $(2,1)\cdot\left(1,\tfrac12\right)=2.5$, אבל $v=(1,1)$, שגם לו $\|v\|_\infty=1$, נותן 3. כיוון הגרדיאנט הוא
+          התלול ביותר בין וקטורי היחידה **האוקלידיים** בלבד.
+      - text: 'נכון'
+        feedback: >-
+          ההוכחה שהגרדיאנט הוא הכיוון התלול ביותר משתמשת בקושי-שוורץ, כלומר בנורמה האוקלידית. ב-$\|\cdot\|_\infty$ התשובה
+          היא $v=(1,1)$, עם הערך $3=\|\nabla f(a)\|_1$ (טענה 5.1.4(א)).
+        misconception: MC-c5-gradient-any-norm
+    reasons:
+      - text: '$\nabla f(a)\cdot v\le|2||v_1|+|1||v_2|\le3$ כש-$\|v\|_\infty=1$, עם שוויון ב-$v=(1,1)$'
+        correct: true
+        feedback: >-
+          בדיוק. החסם $\sum_i|g_i||v_i|\le\|g\|_1\|v\|_\infty$ מחליף כאן את קושי-שוורץ, והמקסימום הוא $\|g\|_1$, בווקטור
+          הסימנים של $g$.
+      - text: 'כי לפי קושי-שוורץ $\nabla f(a)\cdot v\le\|\nabla f(a)\|_2\|v\|_2$, עם שוויון רק בכיוון הגרדיאנט'
+        feedback: >-
+          קושי-שוורץ נכון, אבל כאן $\|v\|_2$ אינו קבוע: ל-$(1,\tfrac12)$ הוא $\approx1.118$ ול-$(1,1)$ הוא $\approx1.414$.
+          לכן הוא אינו מכריע בין הווקטורים של ריבוע היחידה.
+        misconception: MC-c5-gradient-any-norm
+      - text: 'הקצב הגדול ביותר הוא הנגזרת החלקית הגדולה, 2, בכיוון $(1,0)$'
+        feedback: >-
+          זה המקסימום על $\|v\|_1=1$ (טענה 5.1.4(ב)). על ריבוע היחידה מותר לזוז בשני הצירים יחד, ו-$(1,1)$ נותן 3.
+        misconception: MC-c5-steepest-rate
+
+  - id: Q-5.1-l1-rate
+    type: numeric
+    objectives: [OBJ-5.1-3]
+    level: basic
+    prompt: >-
+      $f$ דיפרנציאבילית ב-$a$ עם $\nabla f(a)=(3,-4,1)$. מהו הערך הגדול ביותר של $\nabla f(a)\cdot v$ בין הווקטורים
+      $v\in\mathbb{R}^3$ עם $\|v\|_1=1$?
+    answer: 4
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון. לפי טענה 5.1.4(ב), המקסימום הוא $\|\nabla f(a)\|_\infty=|-4|=4$, ב-$v=-e_2=(0,-1,0)$.
+    wrongFeedback: >-
+      $\nabla f(a)\cdot v\le\sum_i|g_i||v_i|\le\max_i|g_i|\cdot\|v\|_1$. איפה מתקבל שוויון?
+    commonWrong:
+      - value: 8
+        feedback: >-
+          זה $\|\nabla f(a)\|_1$, המקסימום על $\|v\|_\infty=1$ (טענה 5.1.4(א)). על $\|v\|_1=1$ "התקציב" מתחלק בין
+          הרכיבים, וכדאי להשקיע הכול ברכיב הגדול.
+        misconception: MC-c5-steepest-rate
+      - value: 5.0990195136
+        feedback: >-
+          זה $\|\nabla f(a)\|_2=\sqrt{26}$, הקצב בכיוון הגרדיאנט האוקלידי. אבל $\frac{\nabla f(a)}{\|\nabla f(a)\|_2}$ אינו
+          וקטור עם $\|v\|_1=1$; בנורמה 1 הכיוון התלול הוא ציר.
+        misconception: MC-c5-gradient-any-norm
+
+  - id: Q-5.1-sqrt-rank
+    type: numeric
+    objectives: [OBJ-5.1-3]
+    level: exam
+    prompt: >-
+      $A$ מטריצה ממשית מגודל $3\times5$ עם $\|A\|_2=2$. מהו הערך **הגדול ביותר** האפשרי של $\|A\|_F$? (כתבו מספר עשרוני
+      עם שלוש ספרות אחרי הנקודה לפחות.)
+    answer: 3.4641016151
+    tolerance: 0.001
+    correctFeedback: >-
+      נכון, $2\sqrt3$. לפי טענה 5.1.3, $\|A\|_F\le\sqrt{\operatorname{rank}A}\,\|A\|_2\le\sqrt3\cdot2$, כי
+      $\operatorname{rank}A\le\min(3,5)=3$. והחסם מושג: ל-$A=2\,(I_3\mid0)$ כל הערכים העצמיים של $A^TA$ שאינם אפס
+      שווים ל-$4$, ו-$\|A\|_F=\sqrt{3\cdot4}$.
+    wrongFeedback: >-
+      $\|A\|_F^2$ הוא סכום הערכים העצמיים של $A^TA$, כל אחד לכל היותר $\|A\|_2^2=4$. כמה מהם יכולים לא להיות אפס?
+    commonWrong:
+      - value: 4.472135955
+        feedback: >-
+          זה $2\sqrt5$: מספר הערכים העצמיים שאינם אפס הוא הדרגה, ולא $n=5$. מטריצה $3\times5$ מדרגה 3 לכל היותר.
+        misconception: MC-c5-frobenius-is-operator
+      - value: 2
+        feedback: >-
+          זה המינימום, לא המקסימום: $\|A\|_F=\|A\|_2$ רק בדרגה 1. מטריצה מדרגה 3 עם ערכים עצמיים שווים נותנת יותר.
+        misconception: MC-c5-frobenius-is-operator
+      - value: 7.7459666924
+        feedback: >-
+          זה $2\sqrt{15}$, כאילו כל אחת מ-15 הכניסות יכולה להיות 2. אבל $\|A\|_2=2$ מגביל את כל הכניסות **יחד**:
+          $\|A\|_F^2$ הוא סכום של לכל היותר 3 ערכים עצמיים, כל אחד לכל היותר 4.
+        misconception: MC-c5-frobenius-is-operator

@@ -1,26 +1,15 @@
-- id: v-5-3-yovel
-  youtubeId: 3cRXVCG4CM0
-  title: 'דיפרנציאביליות וחישוב דיפרנציאל: תרגול אינפי גאומטרי 1, אוניברסיטת בן-גוריון בנגב'
-  channel: Racheli Yovel
-  lang: he
-  captions: [he]
-  start: 0
-  minutes: 16
-  why: >-
-    לפי תיאור הסרטון (תרגול בקורס חשבון אינפיניטסימלי גאומטרי 1 באוניברסיטת בן-גוריון): תזכורת להגדרת
-    הדיפרנציאביליות ולאופן שבו היא מכלילה את הגדרת הנגזרת, וחישוב דיפרנציאל של פונקציה ממשית ושל פונקציה וקטורית.
-    מתאים אחרי הגדרה 5.3.1 ומשפט 5.3.7: השוו את הדיפרנציאל שמחושב שם למטריצת יעקובי.
-  verified: '2026-11-17'
-- id: v-5-3-bazett
-  youtubeId: 9n0cRmmxkJw
-  title: What is differentiability for multivariable functions??
-  channel: Dr. Trefor Bazett
+# Videos for lesson 5.3. The id was re-verified by oEmbed on 2026-12-10 (200, title and channel as below). The length
+# (about 23 minutes) is the old lesson 5.6's record, not re-confirmed in this session.
+- id: v-5-3-maultsby
+  youtubeId: vHVYWTjlmcA
+  title: Mean Value Theorem for Multivariable Functions, Real Analysis II
+  channel: Dr. Bevin Maultsby
   lang: en
-  captions: [en]
+  captions: []
   start: 0
-  minutes: 15
+  minutes: 23
   why: >-
-    לפי תיאור הסרטון: למה נגזרות חלקיות אינן מספיקות, ניסוח מחדש של הנגזרת מאינפי 1 במונחים של שגיאה, וההכללה שלו
-    להגדרה של דיפרנציאביליות בכמה משתנים. זו בדיוק הדרך מדוגמה 5.3.4(ה) להגדרה 5.3.1. הסרטון מזכיר בסופו את התנאי
-    המספיק של נגזרות חלקיות רציפות: זה שיעור 5.4.
-  verified: '2026-11-17'
+    לפי תיאור הסרטון (MA 426 Real Analysis II, הרצאה 46): ניסוח והוכחה של משפט הערך הממוצע לפונקציה ממשית
+    דיפרנציאבילית על קבוצה פתוחה ב-$\mathbb{R}^n$, כשהקטע בין שתי הנקודות כולו בתחום, עם נקודה על הקטע (משפט 7.12.3
+    באינפי 2); ובסוף דוגמה לכך שלפונקציות וקטוריות אין משפט ערך ממוצע, נקודת המוצא של אי-שוויון הערך הממוצע.
+  verified: '2026-12-10'

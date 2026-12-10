@@ -5,7 +5,7 @@ chapter: 7
 questions:
   - id: Q-7-review-01
     type: numeric
-    objectives: [OBJ-7.1-2, OBJ-5.3-2]
+    objectives: [OBJ-7.1-2, OBJ-5.1-1]
     level: basic
     prompt: >-
       $f(x,y)=(e^x+y,\ x-y)$, ו-$f(0,0)=(1,0)$. תהי $g=(g_1,g_2)$ ההופכית המקומית של $f$ ליד $(0,0)$, כפונקציה של
@@ -56,7 +56,7 @@ questions:
 
   - id: Q-7-review-03
     type: mc
-    objectives: [OBJ-7.4-2, OBJ-5.4-3]
+    objectives: [OBJ-7.4-2, OBJ-5.1-1]
     qualitative: true
     level: basic
     prompt: >-
@@ -66,7 +66,7 @@ questions:
         correct: true
         feedback: >-
           נכון. $\nabla F(2,3,6)=(y,x,-1)=(3,2,-1)$, והמישור $3(x-2)+2(y-3)-(z-6)=0$. זו אותה תוצאה כמו בנוסחה
-          לגרף מפרק 5: $z=6+3(x-2)+2(y-3)$.
+          לגרף (הגדרה 7.9.5 באינפי 2): $z=6+3(x-2)+2(y-3)$.
       - text: '$3x+2y-z=0$'
         feedback: >-
           זה המרחב המשיק $\ker DF(a)$, שעובר בראשית. המישור שעובר בנקודה הוא ההזזה שלו ב-$(2,3,6)$.
@@ -112,7 +112,7 @@ questions:
 
   - id: Q-7-review-05
     type: numeric
-    objectives: [OBJ-7.3-2, OBJ-5.5-2]
+    objectives: [OBJ-7.3-2, OBJ-5.1-1]
     level: mid
     prompt: >-
       המשוואה $xe^y+y=1$ מתקיימת ב-$(1,0)$, וליד $x=1$ היא מגדירה פונקציה $y=g(x)$ עם $g(1)=0$. חשבו את $g''(1)$.
@@ -172,7 +172,7 @@ questions:
 
   - id: Q-7-review-07
     type: numeric
-    objectives: [OBJ-7.2-1, OBJ-5.6-2, OBJ-1.8-2]
+    objectives: [OBJ-7.2-1, OBJ-5.3-1, OBJ-1.8-2]
     level: mid
     prompt: >-
       בהוכחת משפט הפונקציה ההפוכה מוכיחים $\|f(x)-f(y)\|\ge c\|x-y\|$ על $B(a,r)$, עם

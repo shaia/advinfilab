@@ -365,7 +365,7 @@ questions:
       - id: zero
         label: 'ב-$r$ השורות הראשונות של $J_{f\circ\Psi}(y)$ עומדת המטריצה $(I_r\ 0)$, והן כבר מדרגה $r$. לכן כל שורה אחרת היא צירוף שלהן, והרכיבים שלה בעמודות $s>r$ מתאפסים: $\partial_sh_j=0$ על $Q$.'
       - id: defG
-        label: '$Q$ קמורה, ולכן $h_j$ אינה תלויה ב-$y_{r+1},\dots,y_n$ (שיעור 5.6). מגדירים $G_j(z)=h_j(z,a_{r+1},\dots,a_n)$, ואז $f_j=h_j\circ\Phi=G_j(f_1,\dots,f_r)$ על $V$.'
+        label: '$Q$ קמורה, ולכן $h_j$ אינה תלויה ב-$y_{r+1},\dots,y_n$ (מסקנה 7.12.8 באינפי 2). מגדירים $G_j(z)=h_j(z,a_{r+1},\dots,a_n)$, ואז $f_j=h_j\circ\Phi=G_j(f_1,\dots,f_r)$ על $V$.'
     order: [defPhi, invPhi, form, rankcomp, zero, defG]
     correctFeedback: >-
       נכון. הרעיון: משלימים את $f_1,\dots,f_r$ לקואורדינטות חדשות $\Phi$ בעזרת המשתנים החופשיים. בקואורדינטות
